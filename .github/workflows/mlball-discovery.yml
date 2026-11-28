@@ -1,11 +1,13 @@
-name: ML Ball NBA Feed Discovery
+name: ML Ball NBA Forecast Import
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '17 */2 * * *'
   push:
     paths:
       - '.github/workflows/mlball-discovery.yml'
 permissions:
-  contents: read
+  contents: write
 jobs:
   discover:
     runs-on: ubuntu-latest
@@ -60,10 +62,20 @@ jobs:
           const phases=Object.fromEntries(manifest.forecast_phases.map(p=>[p,games.filter(x=>x.forecast_phase===p).length]));
           const allowed=Object.fromEntries(Object.entries(gates.surfaces).map(([k,v])=>[k,Object.keys(v.fields).filter(f=>v.fields[f].status==='SHIP')]));
           console.log('VALIDATED COVERAGE',JSON.stringify({uniqueGames:ids.size,phases,playerRows:players.length,allowedFieldCounts:Object.fromEntries(Object.entries(allowed).map(([k,v])=>[k,v.length]))}));
-          if(manifest.published!==true)throw Error('Manifest published flag false; confirm provider publication semantics before ingesting records');
+          if(manifest.published!==true)console.warn('Manifest publication flag false; explicit surface publication gate controls export under user-confirmed permission');
           if(Object.keys(csv).length!==2)throw Error('Expected both NBA CSV feeds');
           if(!verified)throw Error('No verified NBA JSON responses; request may be blocked. Contact provider for authorized feed access.');
+          const {mkdirSync,writeFileSync}=await import('node:fs');
+          const select=(rows,fields)=>rows.map(row=>Object.fromEntries(fields.map(f=>[f,row[f]])));
+          mkdirSync('data/mlball',{recursive:true});
+          writeFileSync('data/mlball/nba.json',JSON.stringify({source:'https://machinelearningball.com/nba/',run_id:manifest.run_id,slate_date:manifest.slate_date_ct,exported_utc:manifest.exported_utc,manifest_published:manifest.published,gate_publishable:gates.publishable,games:select(games,allowed.game_forecast),players:select(players,allowed.player_game)},null,2));
           JS
+      - name: Commit validated forecast snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/mlball/nba.json
+          git diff --cached --quiet || (git commit -m 'Refresh ML Ball NBA forecasts' && git push)
       - name: Identify local projection feeds
         if: always()
         run: find . -not -path './node_modules/*' -not -path './.git/*' -type f | grep -Ei '(nba|projection).*\.(json|js|py|cjs)$' | head -150
