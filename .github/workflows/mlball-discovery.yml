@@ -14,12 +14,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save playwright
+      - run: npm install --no-save playwright csv-parse
       - run: npx playwright install --with-deps chromium
       - name: Inspect public forecast requests
         run: |
           node --input-type=module <<'JS'
           import {chromium} from 'playwright';
+          import {parse} from 'csv-parse/sync';
           const browser=await chromium.launch({headless:true});
           const page=await browser.newPage();
           const pending=[]; let verified=0; const csv={}; let gates, manifest;
@@ -51,6 +52,14 @@ jobs:
           await browser.close();
           for(const [path,body] of Object.entries(csv))console.log('CSV COVERAGE',path,JSON.stringify({header:body.split(/\r?\n/)[0],nonemptyLines:body.trim().split(/\r?\n/).length-1}));
           if(!gates?.publishable || gates.preview || !manifest || gates.run_id!==manifest.run_id)throw Error('Publication gate not satisfied');
+          const games=parse(csv['/data/nba/game_forecast.csv']||'',{columns:true,skip_empty_lines:true});
+          const players=parse(csv['/data/nba/player_game.csv']||'',{columns:true,skip_empty_lines:true});
+          const ids=new Set(games.map(x=>x.game_id));
+          if(ids.size!==manifest.n_games || games.some(x=>!x.game_id||x.run_id!==manifest.run_id||x.slate_date_ct!==manifest.slate_date_ct))throw Error('Game coverage mismatch');
+          if(players.some(x=>!ids.has(x.game_id)||x.run_id!==manifest.run_id))throw Error('Player linkage mismatch');
+          const phases=Object.fromEntries(manifest.forecast_phases.map(p=>[p,games.filter(x=>x.forecast_phase===p).length]));
+          const allowed=Object.fromEntries(Object.entries(gates.surfaces).map(([k,v])=>[k,Object.keys(v.fields).filter(f=>v.fields[f].status==='SHIP')]));
+          console.log('VALIDATED COVERAGE',JSON.stringify({uniqueGames:ids.size,phases,playerRows:players.length,allowedFieldCounts:Object.fromEntries(Object.entries(allowed).map(([k,v])=>[k,v.length]))}));
           if(manifest.published!==true)throw Error('Manifest published flag false; confirm provider publication semantics before ingesting records');
           if(Object.keys(csv).length!==2)throw Error('Expected both NBA CSV feeds');
           if(!verified)throw Error('No verified NBA JSON responses; request may be blocked. Contact provider for authorized feed access.');
