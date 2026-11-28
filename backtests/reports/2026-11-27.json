@@ -1,6 +1,6 @@
 {
   "date": "2026-11-27",
-  "generated_at": "2026-11-28T03:52:57.613565+00:00",
+  "generated_at": "2026-11-28T19:56:30.212511+00:00",
   "sports": {
     "NFL": {
       "status": "PARTIALLY_SETTLED_MONEYLINES",
@@ -57,7 +57,7 @@
       "research_only_predictions": 14,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 2,
+      "graded": 4,
       "settled": [
         {
           "event": "Miami Heat @ New York Knicks",
@@ -70,9 +70,21 @@
           "market": "h2h",
           "selection": "Miami Heat",
           "outcome": "win"
+        },
+        {
+          "event": "Los Angeles Lakers @ San Antonio Spurs",
+          "market": "h2h",
+          "selection": "San Antonio Spurs",
+          "outcome": "win"
+        },
+        {
+          "event": "Los Angeles Lakers @ San Antonio Spurs",
+          "market": "h2h",
+          "selection": "Los Angeles Lakers",
+          "outcome": "loss"
         }
       ],
-      "pending": 12
+      "pending": 10
     },
     "NHL": {
       "status": "PARTIALLY_SETTLED_MONEYLINES",
@@ -81,7 +93,7 @@
       "research_only_predictions": 180,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 42,
+      "graded": 44,
       "settled": [
         {
           "event": "Toronto Maple Leafs @ Boston Bruins",
@@ -240,6 +252,18 @@
           "outcome": "win"
         },
         {
+          "event": "Pittsburgh Penguins @ Buffalo Sabres",
+          "market": "h2h",
+          "selection": "Buffalo Sabres",
+          "outcome": "loss"
+        },
+        {
+          "event": "Pittsburgh Penguins @ Buffalo Sabres",
+          "market": "h2h",
+          "selection": "Pittsburgh Penguins",
+          "outcome": "win"
+        },
+        {
           "event": "Seattle Kraken @ Edmonton Oilers",
           "market": "h2h",
           "selection": "Edmonton Oilers",
@@ -336,13 +360,13 @@
           "outcome": "loss"
         }
       ],
-      "pending": 138
+      "pending": 136
     }
   },
   "summary": {
-    "verified_picks": 50,
-    "wins": 25,
-    "losses": 25,
+    "verified_picks": 54,
+    "wins": 27,
+    "losses": 27,
     "pushes": 0,
     "roi": null,
     "hit_rate": 0.5

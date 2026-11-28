@@ -1,6 +1,6 @@
 {
   "date": "2026-11-28",
-  "generated_at": "2026-11-28T03:52:57.768577+00:00",
+  "generated_at": "2026-11-28T19:56:30.328847+00:00",
   "sports": {
     "NFL": {
       "status": "OUTCOMES_UNVERIFIED",
@@ -20,7 +20,7 @@
       "research_only_predictions": 14,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 2,
+      "graded": 4,
       "settled": [
         {
           "event": "Miami Heat @ New York Knicks",
@@ -33,18 +33,30 @@
           "market": "h2h",
           "selection": "Miami Heat",
           "outcome": "win"
+        },
+        {
+          "event": "Los Angeles Lakers @ San Antonio Spurs",
+          "market": "h2h",
+          "selection": "San Antonio Spurs",
+          "outcome": "win"
+        },
+        {
+          "event": "Los Angeles Lakers @ San Antonio Spurs",
+          "market": "h2h",
+          "selection": "Los Angeles Lakers",
+          "outcome": "loss"
         }
       ],
-      "pending": 12
+      "pending": 10
     },
     "NHL": {
       "status": "PARTIALLY_SETTLED_MONEYLINES",
       "saved_quotes": 0,
-      "eligible_predictions": 202,
-      "research_only_predictions": 202,
+      "eligible_predictions": 238,
+      "research_only_predictions": 238,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 6,
+      "graded": 8,
       "settled": [
         {
           "event": "New York Rangers @ Chicago Blackhawks",
@@ -71,6 +83,18 @@
           "outcome": "win"
         },
         {
+          "event": "Pittsburgh Penguins @ Buffalo Sabres",
+          "market": "h2h",
+          "selection": "Buffalo Sabres",
+          "outcome": "loss"
+        },
+        {
+          "event": "Pittsburgh Penguins @ Buffalo Sabres",
+          "market": "h2h",
+          "selection": "Pittsburgh Penguins",
+          "outcome": "win"
+        },
+        {
           "event": "Seattle Kraken @ Edmonton Oilers",
           "market": "h2h",
           "selection": "Edmonton Oilers",
@@ -83,13 +107,13 @@
           "outcome": "win"
         }
       ],
-      "pending": 196
+      "pending": 230
     }
   },
   "summary": {
-    "verified_picks": 8,
-    "wins": 4,
-    "losses": 4,
+    "verified_picks": 12,
+    "wins": 6,
+    "losses": 6,
     "pushes": 0,
     "roi": null,
     "hit_rate": 0.5
