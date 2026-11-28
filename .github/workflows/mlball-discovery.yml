@@ -19,13 +19,24 @@ jobs:
       - run: npm install --no-save playwright csv-parse
       - run: npx playwright install --with-deps chromium
       - name: Inspect public forecast requests
+        env:
+          MLBALL_FEED_BASE: ${{ secrets.MLBALL_FEED_BASE }}
+          MLBALL_FEED_TOKEN: ${{ secrets.MLBALL_FEED_TOKEN }}
         run: |
           node --input-type=module <<'JS'
           import {chromium} from 'playwright';
           import {parse} from 'csv-parse/sync';
+          let gates, manifest; const csv={}; let verified=0;
+          if(process.env.MLBALL_FEED_BASE){
+            const base=new URL(process.env.MLBALL_FEED_BASE);if(base.protocol!=='https:')throw Error('Authorized feed requires HTTPS');
+            const get=async name=>{const u=new URL(name,base.href.replace(/\/$/,'')+'/');const res=await fetch(u,{redirect:'error',headers:process.env.MLBALL_FEED_TOKEN?{Authorization:'Bearer '+process.env.MLBALL_FEED_TOKEN}:{},signal:AbortSignal.timeout(30000)});if(!res.ok)throw Error('Authorized feed HTTP '+res.status);return res.text()};
+            gates=JSON.parse(await get('publication_gates.json'));manifest=JSON.parse(await get('manifest.json'));
+            for(const name of ['game_forecast.csv','player_game.csv'])csv['/data/nba/'+name]=await get(name);
+            verified=2;
+          }else{
           const browser=await chromium.launch({headless:true});
           const page=await browser.newPage();
-          const pending=[]; let verified=0; const csv={}; let gates, manifest;
+          const pending=[];
           page.on('response',r=>{
             if (!['fetch','xhr'].includes(r.request().resourceType())) return;
             pending.push((async()=>{
@@ -52,6 +63,7 @@ jobs:
           }
           await Promise.allSettled(pending);
           await browser.close();
+          }
           for(const [path,body] of Object.entries(csv))console.log('CSV COVERAGE',path,JSON.stringify({header:body.split(/\r?\n/)[0],nonemptyLines:body.trim().split(/\r?\n/).length-1}));
           if(!gates?.publishable || gates.preview || !manifest || gates.run_id!==manifest.run_id)throw Error('Publication gate not satisfied');
           const games=parse(csv['/data/nba/game_forecast.csv']||'',{columns:true,skip_empty_lines:true});
