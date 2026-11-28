@@ -19,6 +19,8 @@ jobs:
       - run: npm install --no-save playwright csv-parse
       - run: npx playwright install --with-deps chromium
       - name: Inspect public forecast requests
+        id: import
+        continue-on-error: true
         env:
           MLBALL_FEED_BASE: ${{ secrets.MLBALL_FEED_BASE }}
           MLBALL_FEED_TOKEN: ${{ secrets.MLBALL_FEED_TOKEN }}
@@ -83,11 +85,18 @@ jobs:
           writeFileSync('data/mlball/nba.json',JSON.stringify({source:'https://machinelearningball.com/nba/',run_id:manifest.run_id,slate_date:manifest.slate_date_ct,exported_utc:manifest.exported_utc,manifest_published:manifest.published,gate_publishable:gates.publishable,games:select(games,allowed.game_forecast),players:select(players,allowed.player_game)},null,2));
           JS
       - name: Commit validated forecast snapshot
+        if: steps.import.outcome == 'success'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/mlball/nba.json
           git diff --cached --quiet || (git commit -m 'Refresh ML Ball NBA forecasts' && git push)
+      - name: Record source outage without replacing snapshot
+        if: steps.import.outcome == 'failure'
+        run: |
+          echo '### ML Ball source unavailable' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Import failed; any previous validated snapshot is retained. No new forecast is verified.' >> "$GITHUB_STEP_SUMMARY"
+          exit 1
       - name: Identify local projection feeds
         if: always()
         run: find . -not -path './node_modules/*' -not -path './.git/*' -type f | grep -Ei '(nba|projection).*\.(json|js|py|cjs)$' | head -150
