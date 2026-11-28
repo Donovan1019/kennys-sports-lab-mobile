@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T02:18:57.594Z",
+  "generated_at": "2026-11-28T21:55:51.300Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
   "games_examined": 22,
@@ -11,6 +11,48 @@
   },
   "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
+    {
+      "event": "New Orleans Saints @ Cincinnati Bengals",
+      "kickoff": "2026-11-29T18:00:00Z",
+      "legs": [
+        {
+          "player": "Tyler Shough",
+          "market": "player_pass_yds",
+          "selection": "Over",
+          "point": 233.5
+        },
+        {
+          "player": "Chris Olave",
+          "market": "player_reception_yds",
+          "selection": "Over",
+          "point": 68.5
+        }
+      ],
+      "joint_rate": 0.5035,
+      "trials": 2000,
+      "paired_events": 20
+    },
+    {
+      "event": "New Orleans Saints @ Cincinnati Bengals",
+      "kickoff": "2026-11-29T18:00:00Z",
+      "legs": [
+        {
+          "player": "Chase Brown",
+          "market": "player_rush_yds",
+          "selection": "Over",
+          "point": 43.5
+        },
+        {
+          "player": "Joe Burrow",
+          "market": "player_rush_yds",
+          "selection": "Over",
+          "point": 6.5
+        }
+      ],
+      "joint_rate": 0.4465,
+      "trials": 2000,
+      "paired_events": 16
+    },
     {
       "event": "New Orleans Saints @ Cincinnati Bengals",
       "kickoff": "2026-11-29T18:00:00Z",
@@ -28,51 +70,9 @@
           "point": 4.5
         }
       ],
-      "joint_rate": 0.49,
-      "trials": 2000,
-      "paired_events": 14
-    },
-    {
-      "event": "New Orleans Saints @ Cincinnati Bengals",
-      "kickoff": "2026-11-29T18:00:00Z",
-      "legs": [
-        {
-          "player": "Chase Brown",
-          "market": "player_rush_yds",
-          "selection": "Over",
-          "point": 41.5
-        },
-        {
-          "player": "Joe Burrow",
-          "market": "player_rush_yds",
-          "selection": "Over",
-          "point": 6.5
-        }
-      ],
-      "joint_rate": 0.4445,
+      "joint_rate": 0.4365,
       "trials": 2000,
       "paired_events": 16
-    },
-    {
-      "event": "New Orleans Saints @ Cincinnati Bengals",
-      "kickoff": "2026-11-29T18:00:00Z",
-      "legs": [
-        {
-          "player": "Tyler Shough",
-          "market": "player_pass_yds",
-          "selection": "Over",
-          "point": 233.5
-        },
-        {
-          "player": "Chris Olave",
-          "market": "player_reception_yds",
-          "selection": "Over",
-          "point": 70.5
-        }
-      ],
-      "joint_rate": 0.4385,
-      "trials": 2000,
-      "paired_events": 18
     }
   ]
 }
