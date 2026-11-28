@@ -22,14 +22,14 @@ jobs:
           import {chromium} from 'playwright';
           const browser=await chromium.launch({headless:true});
           const page=await browser.newPage();
-          const pending=[];
+          const pending=[]; let verified=0;
           page.on('response',r=>{
             if (!['fetch','xhr'].includes(r.request().resourceType())) return;
             pending.push((async()=>{
               const u=new URL(r.url());
               const type=r.headers()['content-type']||'';
               console.log(JSON.stringify({origin:u.origin,path:u.pathname,queryKeys:[...u.searchParams.keys()],status:r.status(),type}));
-              if(type.includes('json')){try{const j=await r.json();console.log('schema',JSON.stringify({keys:Object.keys(j),firstKeys:Array.isArray(j)&&j.length?Object.keys(j[0]):[]}));if(u.origin==='https://machinelearningball.com')console.log('PUBLIC DATA',JSON.stringify(j).slice(0,18000));}catch{}}
+              if(type.includes('json')){try{const j=await r.json();if(u.origin==='https://machinelearningball.com' && u.pathname.startsWith('/data/nba/') && r.ok())verified++;console.log('schema',JSON.stringify({keys:Object.keys(j),firstKeys:Array.isArray(j)&&j.length?Object.keys(j[0]):[]}));if(u.origin==='https://machinelearningball.com')console.log('PUBLIC DATA',JSON.stringify(j).slice(0,18000));}catch{}}
             })());
           });
           await page.goto('https://machinelearningball.com/nba/',{waitUntil:'domcontentloaded',timeout:60000});
@@ -46,7 +46,7 @@ jobs:
           }
           await Promise.allSettled(pending);
           await browser.close();
-          if(!pending.length)throw Error('No forecast network requests captured');
+          if(!verified)throw Error('No verified NBA JSON responses; request may be blocked. Contact provider for authorized feed access.');
           JS
       - name: Identify local projection feeds
         if: always()
