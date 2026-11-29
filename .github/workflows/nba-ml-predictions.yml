@@ -19,17 +19,18 @@ jobs:
       - name: Run prediction tests
         run: python -m unittest discover -s tests -p 'test_nba_ml_*.py'
       - name: Refresh NBA sportsbook odds via working SportsGameOdds API
+        continue-on-error: true
         env:
           SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
           ODDS_SPORT: basketball_nba
           ODDS_MARKETS: h2h
         run: python scripts/fetch_sportsgameodds.py
+      - name: Fetch NBA schedule evidence (free ESPN source)
+        run: python scripts/fetch_nba_ml_schedule_evidence.py
       - name: Build historical team ratings
         run: python scripts/build_nba_ml_ratings.py
       - name: Generate fail-closed prediction feed
         run: python scripts/build_nba_ml_predictions.py
-      - name: Fetch NBA schedule evidence (free ESPN source)
-        run: python scripts/fetch_nba_ml_schedule_evidence.py
       - name: Archive point-in-time NBA odds and predictions
         run: python scripts/archive_nba_ml_odds.py
       - name: Audit historical NBA market evidence coverage
