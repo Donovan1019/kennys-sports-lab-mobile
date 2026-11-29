@@ -38,12 +38,41 @@ def build(odds, ratings, now):
             predictions.append({"event_id":eid,"team":team,"date_et":date,"win_probability":round(prob,6)})
     return {"status":"validated","sport":"basketball_nba","generated_at":now.isoformat(),"calibration_passed":True,"model_version":ratings.get("model_version","unversioned"),"validation_report":ratings["validation_report"],"training_cutoff":ratings["training_cutoff"],"predictions":predictions}
 
+def schedule_input(schedule, odds, now):
+    """Use current ESPN events; retain matching bookmaker IDs where available."""
+    if schedule.get("status") != "ok" or schedule.get("source") != "espn-public-scoreboard":
+        raise ValueError("Verified ESPN schedule unavailable")
+    fetched=dt.datetime.fromisoformat(schedule["fetched_at"].replace("Z","+00:00"))
+    if not 0 <= (now-fetched).total_seconds() <= 7200:
+        raise ValueError("ESPN schedule stale")
+    rows=[]
+    for event in schedule.get("events",[]):
+        tip=dt.datetime.fromisoformat(event["commence_time"].replace("Z","+00:00"))
+        if tip<=now or event.get("status")!="STATUS_SCHEDULED":continue
+        name=event["away"]+" @ "+event["home"]
+        matches=set()
+        for row in odds.get("odds",[]):
+            if row.get("market")!="h2h" or row.get("event")!=name or not row.get("event_id"):continue
+            try:
+                other=dt.datetime.fromisoformat(row["commence_time"].replace("Z","+00:00"))
+                if abs((tip-other).total_seconds())<=1800:matches.add(row["event_id"])
+            except (KeyError,ValueError,TypeError):continue
+        eid=next(iter(matches)) if len(matches)==1 else "espn:"+event["event_id_espn"]
+        rows.append({"market":"h2h","event_id":eid,"event":name,"commence_time":tip.isoformat()})
+    return {"status":"ok","sport":"basketball_nba","odds":rows}
+
 def main():
     p=argparse.ArgumentParser();p.add_argument("--odds",default="feed/basketball_nba.json");p.add_argument("--ratings",default="data/nba_ml_validated_ratings.json");p.add_argument("--output",default="feed/nba_ml_predictions.json");args=p.parse_args()
     output=pathlib.Path(args.output);output.parent.mkdir(parents=True,exist_ok=True)
     now=dt.datetime.now(dt.timezone.utc)
     try:
-        result=build(json.loads(pathlib.Path(args.odds).read_text()),json.loads(pathlib.Path(args.ratings).read_text()),now)
+        try:
+            odds=json.loads(pathlib.Path(args.odds).read_text())
+        except (OSError,ValueError):
+            odds={}
+        schedule=json.loads(pathlib.Path("feed/nba_ml_schedule_evidence.json").read_text())
+        result=build(schedule_input(schedule,odds,now),json.loads(pathlib.Path(args.ratings).read_text()),now)
+        result["schedule_source"]="espn-public-scoreboard"
         if not result["predictions"]:raise ValueError("No eligible events")
     except (OSError,ValueError,KeyError,TypeError,OverflowError) as exc:
         result={"status":"unavailable","sport":"basketball_nba","generated_at":now.isoformat(),"calibration_passed":False,"predictions":[],"reason":str(exc)[:200]}
