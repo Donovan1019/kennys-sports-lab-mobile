@@ -1,0 +1,49 @@
+name: NFL Model Consensus Data
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/nfl-model-consensus.yml'
+  schedule:
+    - cron: '23 */3 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: nfl-model-consensus
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch and validate The Margin predictions against NFL schedule
+        run: |
+          node --input-type=module <<'JS'
+          import {mkdirSync,writeFileSync} from 'node:fs';
+          const get=async url=>{const r=await fetch(url,{signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error('HTTP '+r.status+' '+url);return r.json()};
+          const now=Date.now(), day=new Date(now).toISOString().slice(0,10).replaceAll('-',''), end=new Date(now+7*86400000).toISOString().slice(0,10).replaceAll('-','');
+          const [feed,schedule]=await Promise.all([get('https://themarginsports.com/v1/nfl/projections.json'),get('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates='+day+'-'+end+'&limit=100')]);
+          const norm=x=>({JAX:'JAC',LA:'LAR',WSH:'WAS'}[x]||x);
+          if(!Array.isArray(feed.rows)||!Array.isArray(schedule.events))throw Error('Invalid schema');
+          const actual=schedule.events.filter(e=>Date.parse(e.date)>now&&e.status?.type?.state==='pre').map(e=>{const c=e.competitions[0].competitors;return {id:e.id,kickoff:e.date,home:norm(c.find(x=>x.homeAway==='home').team.abbreviation),away:norm(c.find(x=>x.homeAway==='away').team.abbreviation)}});
+          if(!actual.length)throw Error('No upcoming games in schedule window');
+          const matches=actual.map(g=>{const rows=feed.rows.filter(r=>norm(r.home)===g.home&&norm(r.away)===g.away&&Math.abs(Date.parse(r.kickoff_utc)-Date.parse(g.kickoff))<3600000);
+          if(rows.length!==1)return {...g,status:'UNAVAILABLE',reason:'Missing or ambiguous forecast'};
+          const r=rows[0],age=now-Date.parse(r.as_of||feed.as_of);
+          if(!Number.isFinite(age)||age< -300000||age>48*3600000||r.schema_version!==1||!Number.isFinite(r.model_home_win_prob)||r.model_home_win_prob<0||r.model_home_win_prob>1||!Number.isFinite(r.model_margin_home))return {...g,status:'UNVERIFIED',reason:'Freshness or schema check failed'};
+          return {...g,status:'COMPLETE',source:'The Margin',as_of:r.as_of||feed.as_of,home_win_probability:r.model_home_win_prob,home_margin:r.model_margin_home,model_total:null,market_total:r.market_total??null}});
+          const good=matches.filter(g=>g.status==='COMPLETE').length;
+          console.log(JSON.stringify({expected:actual.length,verified:good,missing:matches.filter(g=>g.status!=='COMPLETE')}));
+          if(!good)throw Error('No verified predictions; preserve previous snapshot');
+          mkdirSync('data/nfl_consensus',{recursive:true});
+          writeFileSync('data/nfl_consensus/the_margin.json',JSON.stringify({source:'The Margin',attribution:'https://themarginsports.com',retrieved_utc:new Date(now).toISOString(),coverage:{expected:actual.length,verified:good},games:matches},null,2));
+          JS
+      - name: Save validated snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/nfl_consensus/the_margin.json
+          git diff --cached --quiet || (git commit -m 'Refresh NFL consensus source snapshot' && git push)
