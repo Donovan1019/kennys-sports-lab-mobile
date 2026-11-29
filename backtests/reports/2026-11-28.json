@@ -1,17 +1,90 @@
 {
   "date": "2026-11-28",
-  "generated_at": "2026-11-29T20:26:22.212307+00:00",
+  "generated_at": "2026-11-29T21:44:09.909412+00:00",
   "sports": {
     "NFL": {
-      "status": "OUTCOMES_UNVERIFIED",
+      "status": "PARTIALLY_SETTLED_MONEYLINES",
       "saved_quotes": 0,
       "eligible_predictions": 70,
       "research_only_predictions": 70,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 0,
-      "settled": [],
-      "pending": 70
+      "graded": 12,
+      "settled": [
+        {
+          "event": "Atlanta Falcons @ Minnesota Vikings",
+          "market": "h2h",
+          "selection": "Minnesota Vikings",
+          "outcome": "win"
+        },
+        {
+          "event": "Atlanta Falcons @ Minnesota Vikings",
+          "market": "h2h",
+          "selection": "Atlanta Falcons",
+          "outcome": "loss"
+        },
+        {
+          "event": "Baltimore Ravens @ Houston Texans",
+          "market": "h2h",
+          "selection": "Houston Texans",
+          "outcome": "win"
+        },
+        {
+          "event": "Baltimore Ravens @ Houston Texans",
+          "market": "h2h",
+          "selection": "Baltimore Ravens",
+          "outcome": "loss"
+        },
+        {
+          "event": "New Orleans Saints @ Cincinnati Bengals",
+          "market": "h2h",
+          "selection": "Cincinnati Bengals",
+          "outcome": "win"
+        },
+        {
+          "event": "New Orleans Saints @ Cincinnati Bengals",
+          "market": "h2h",
+          "selection": "New Orleans Saints",
+          "outcome": "loss"
+        },
+        {
+          "event": "New York Giants @ Indianapolis Colts",
+          "market": "h2h",
+          "selection": "Indianapolis Colts",
+          "outcome": "loss"
+        },
+        {
+          "event": "New York Giants @ Indianapolis Colts",
+          "market": "h2h",
+          "selection": "New York Giants",
+          "outcome": "win"
+        },
+        {
+          "event": "New York Jets @ Miami Dolphins",
+          "market": "h2h",
+          "selection": "Miami Dolphins",
+          "outcome": "loss"
+        },
+        {
+          "event": "New York Jets @ Miami Dolphins",
+          "market": "h2h",
+          "selection": "New York Jets",
+          "outcome": "win"
+        },
+        {
+          "event": "Tennessee Titans @ Jacksonville Jaguars",
+          "market": "h2h",
+          "selection": "Jacksonville Jaguars",
+          "outcome": "win"
+        },
+        {
+          "event": "Tennessee Titans @ Jacksonville Jaguars",
+          "market": "h2h",
+          "selection": "Tennessee Titans",
+          "outcome": "loss"
+        }
+      ],
+      "pending": 58
     },
     "NBA": {
       "status": "PARTIALLY_SETTLED_MONEYLINES",
@@ -56,7 +129,7 @@
       "research_only_predictions": 238,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 60,
+      "graded": 64,
       "settled": [
         {
           "event": "New York Rangers @ Chicago Blackhawks",
@@ -263,6 +336,18 @@
           "outcome": "win"
         },
         {
+          "event": "Minnesota Wild @ Chicago Blackhawks",
+          "market": "h2h",
+          "selection": "Chicago Blackhawks",
+          "outcome": "win"
+        },
+        {
+          "event": "Minnesota Wild @ Chicago Blackhawks",
+          "market": "h2h",
+          "selection": "Minnesota Wild",
+          "outcome": "loss"
+        },
+        {
           "event": "Montreal Canadiens @ Vegas Golden Knights",
           "market": "h2h",
           "selection": "Vegas Golden Knights",
@@ -407,6 +492,18 @@
           "outcome": "win"
         },
         {
+          "event": "Minnesota Wild @ Chicago Blackhawks",
+          "market": "h2h",
+          "selection": "Chicago Blackhawks",
+          "outcome": "win"
+        },
+        {
+          "event": "Minnesota Wild @ Chicago Blackhawks",
+          "market": "h2h",
+          "selection": "Minnesota Wild",
+          "outcome": "loss"
+        },
+        {
           "event": "Toronto Maple Leafs @ Pittsburgh Penguins",
           "market": "h2h",
           "selection": "Pittsburgh Penguins",
@@ -419,13 +516,13 @@
           "outcome": "loss"
         }
       ],
-      "pending": 178
+      "pending": 174
     }
   },
   "summary": {
-    "verified_picks": 64,
-    "wins": 32,
-    "losses": 32,
+    "verified_picks": 80,
+    "wins": 40,
+    "losses": 40,
     "pushes": 0,
     "roi": null,
     "hit_rate": 0.5
