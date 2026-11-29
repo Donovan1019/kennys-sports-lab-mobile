@@ -24,8 +24,11 @@ jobs:
           node --input-type=module <<'JS'
           import {mkdirSync,writeFileSync} from 'node:fs';
           const get=async url=>{const r=await fetch(url,{signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error('HTTP '+r.status+' '+url);return r.json()};
-          const now=Date.now(), day=new Date(now).toISOString().slice(0,10).replaceAll('-',''), end=new Date(now+7*86400000).toISOString().slice(0,10).replaceAll('-','');
-          const [feed,schedule]=await Promise.all([get('https://themarginsports.com/v1/nfl/projections.json'),get('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates='+day+'-'+end+'&limit=100')]);
+          const now=Date.now();
+          const dates=Array.from({length:8},(_,i)=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(now+i*86400000)).replaceAll('-',''));
+          const [feed,...daily]=await Promise.all([get('https://themarginsports.com/v1/nfl/projections.json'),...dates.map(d=>get('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates='+d))]);
+          const schedule={events:[...new Map(daily.flatMap(d=>d.events||[]).map(e=>[e.id,e])).values()]};
+          console.log('Feed schema',JSON.stringify({keys:Object.keys(feed),first:feed.rows?.[0],scheduleGames:schedule.events.length}));
           const norm=x=>({JAX:'JAC',LA:'LAR',WSH:'WAS'}[x]||x);
           if(!Array.isArray(feed.rows)||!Array.isArray(schedule.events))throw Error('Invalid schema');
           const actual=schedule.events.filter(e=>Date.parse(e.date)>now&&e.status?.type?.state==='pre').map(e=>{const c=e.competitions[0].competitors;return {id:e.id,kickoff:e.date,home:norm(c.find(x=>x.homeAway==='home').team.abbreviation),away:norm(c.find(x=>x.homeAway==='away').team.abbreviation)}});
