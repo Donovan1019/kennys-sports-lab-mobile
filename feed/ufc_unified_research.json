@@ -671,6 +671,159 @@
       }
     },
     {
+      "fight_id": "401936244",
+      "red": "Gabriel Santos",
+      "blue": "Luke Riley",
+      "opponent_adjustment": {
+        "elo_available": true,
+        "verified_strength_of_schedule": false
+      },
+      "sparse_data_probability": {
+        "red": 0.5047,
+        "blue": 0.4953,
+        "red_uncertainty_interval": [
+          0.1667,
+          0.8427
+        ],
+        "status": "UNCALIBRATED_RESEARCH"
+      },
+      "count_simulation": {
+        "Gabriel Santos": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 20.27,
+            "sig_attempted": 33.45,
+            "td_landed": 1.18,
+            "td_attempted": 2.18
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 51.12,
+                "sig_attempted": 84.09,
+                "takedowns_landed": 3.01,
+                "takedowns_attempted": 5.52
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  44.17,
+                  55.55
+                ],
+                "takedowns_landed_mean_range": [
+                  2.6,
+                  3.18
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 71.52,
+                "sig_attempted": 117.7,
+                "takedowns_landed": 4.2,
+                "takedowns_attempted": 7.67
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  55.81,
+                  86.02
+                ],
+                "takedowns_landed_mean_range": [
+                  3.24,
+                  5.06
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        },
+        "Luke Riley": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 26.17,
+            "sig_attempted": 44.5,
+            "td_landed": 0.0,
+            "td_attempted": 0.0
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 65.02,
+                "sig_attempted": 110.57,
+                "takedowns_landed": 0.0,
+                "takedowns_attempted": 0.0
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  57.42,
+                  72.75
+                ],
+                "takedowns_landed_mean_range": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 91.9,
+                "sig_attempted": 156.08,
+                "takedowns_landed": 0.0,
+                "takedowns_attempted": 0.0
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  74.16,
+                  110.93
+                ],
+                "takedowns_landed_mean_range": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        }
+      },
+      "input_evidence": {
+        "scheduled_rounds_verified": false,
+        "fighter_status_verified": false,
+        "odds_verified": false,
+        "paired_historical_round_rows": 6,
+        "opponent_quality_verified": false
+      },
+      "calibration": {
+        "status": "UNVERIFIED",
+        "point_in_time_validated": false,
+        "evaluated_fights": 0,
+        "brier": null,
+        "log_loss": null
+      },
+      "betting": {
+        "status": "NOT_ELIGIBLE",
+        "model_ev": null,
+        "reason": "No calibrated independent live probability and verified executable price"
+      }
+    },
+    {
       "fight_id": "401936473",
       "red": "Mateusz R\u0119becki",
       "blue": "Elves Brener",
@@ -1673,159 +1826,6 @@
         "fighter_status_verified": false,
         "odds_verified": false,
         "paired_historical_round_rows": 3,
-        "opponent_quality_verified": false
-      },
-      "calibration": {
-        "status": "UNVERIFIED",
-        "point_in_time_validated": false,
-        "evaluated_fights": 0,
-        "brier": null,
-        "log_loss": null
-      },
-      "betting": {
-        "status": "NOT_ELIGIBLE",
-        "model_ev": null,
-        "reason": "No calibrated independent live probability and verified executable price"
-      }
-    },
-    {
-      "fight_id": "401936244",
-      "red": "Gabriel Santos",
-      "blue": "Luke Riley",
-      "opponent_adjustment": {
-        "elo_available": true,
-        "verified_strength_of_schedule": false
-      },
-      "sparse_data_probability": {
-        "red": 0.5047,
-        "blue": 0.4953,
-        "red_uncertainty_interval": [
-          0.1667,
-          0.8427
-        ],
-        "status": "UNCALIBRATED_RESEARCH"
-      },
-      "count_simulation": {
-        "Gabriel Santos": {
-          "status": "UNAVAILABLE",
-          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
-          "historical_per_round": {
-            "sig_landed": 20.27,
-            "sig_attempted": 33.45,
-            "td_landed": 1.18,
-            "td_attempted": 2.18
-          },
-          "duration_scenarios": {
-            "3": {
-              "status": "HYPOTHETICAL_RESEARCH_ONLY",
-              "count_means": {
-                "sig_landed": 51.12,
-                "sig_attempted": 84.09,
-                "takedowns_landed": 3.01,
-                "takedowns_attempted": 5.52
-              },
-              "hazard_sensitivity": {
-                "low_finish_hazard": 0.08,
-                "high_finish_hazard": 0.3,
-                "sig_landed_mean_range": [
-                  44.17,
-                  55.55
-                ],
-                "takedowns_landed_mean_range": [
-                  2.6,
-                  3.18
-                ]
-              },
-              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
-            },
-            "5": {
-              "status": "HYPOTHETICAL_RESEARCH_ONLY",
-              "count_means": {
-                "sig_landed": 71.52,
-                "sig_attempted": 117.7,
-                "takedowns_landed": 4.2,
-                "takedowns_attempted": 7.67
-              },
-              "hazard_sensitivity": {
-                "low_finish_hazard": 0.08,
-                "high_finish_hazard": 0.3,
-                "sig_landed_mean_range": [
-                  55.81,
-                  86.02
-                ],
-                "takedowns_landed_mean_range": [
-                  3.24,
-                  5.06
-                ]
-              },
-              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
-            }
-          },
-          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
-        },
-        "Luke Riley": {
-          "status": "UNAVAILABLE",
-          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
-          "historical_per_round": {
-            "sig_landed": 26.17,
-            "sig_attempted": 44.5,
-            "td_landed": 0.0,
-            "td_attempted": 0.0
-          },
-          "duration_scenarios": {
-            "3": {
-              "status": "HYPOTHETICAL_RESEARCH_ONLY",
-              "count_means": {
-                "sig_landed": 65.02,
-                "sig_attempted": 110.57,
-                "takedowns_landed": 0.0,
-                "takedowns_attempted": 0.0
-              },
-              "hazard_sensitivity": {
-                "low_finish_hazard": 0.08,
-                "high_finish_hazard": 0.3,
-                "sig_landed_mean_range": [
-                  57.42,
-                  72.75
-                ],
-                "takedowns_landed_mean_range": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
-            },
-            "5": {
-              "status": "HYPOTHETICAL_RESEARCH_ONLY",
-              "count_means": {
-                "sig_landed": 91.9,
-                "sig_attempted": 156.08,
-                "takedowns_landed": 0.0,
-                "takedowns_attempted": 0.0
-              },
-              "hazard_sensitivity": {
-                "low_finish_hazard": 0.08,
-                "high_finish_hazard": 0.3,
-                "sig_landed_mean_range": [
-                  74.16,
-                  110.93
-                ],
-                "takedowns_landed_mean_range": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
-            }
-          },
-          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
-        }
-      },
-      "input_evidence": {
-        "scheduled_rounds_verified": false,
-        "fighter_status_verified": false,
-        "odds_verified": false,
-        "paired_historical_round_rows": 6,
         "opponent_quality_verified": false
       },
       "calibration": {
