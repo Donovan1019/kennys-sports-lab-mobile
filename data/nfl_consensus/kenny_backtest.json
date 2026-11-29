@@ -1,0 +1,88 @@
+{
+  "generated_utc": "2026-11-29T04:32:46.212Z",
+  "status": "WALK_FORWARD_RECONSTRUCTION",
+  "method": "Scoring-margin fallback only; prior regular season games within same season, minimum four, no same-day outcomes",
+  "results_source": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+  "seasons": {
+    "2016": {
+      "n": 191,
+      "brier_sum": 41.849362239700305,
+      "correct": 126,
+      "decisive": 188,
+      "brier": 0.21910660858481834,
+      "accuracy": 0.6702127659574468
+    },
+    "2017": {
+      "n": 191,
+      "brier_sum": 42.08799342950622,
+      "correct": 130,
+      "decisive": 191,
+      "brier": 0.22035598654191738,
+      "accuracy": 0.680628272251309
+    },
+    "2018": {
+      "n": 191,
+      "brier_sum": 41.590645616811805,
+      "correct": 129,
+      "decisive": 190,
+      "brier": 0.21775207129220842,
+      "accuracy": 0.6789473684210526
+    },
+    "2019": {
+      "n": 191,
+      "brier_sum": 42.44342694601359,
+      "correct": 117,
+      "decisive": 190,
+      "brier": 0.22221689500530675,
+      "accuracy": 0.6157894736842106
+    },
+    "2020": {
+      "n": 191,
+      "brier_sum": 42.75973900402258,
+      "correct": 119,
+      "decisive": 191,
+      "brier": 0.22387297907865225,
+      "accuracy": 0.6230366492146597
+    },
+    "2021": {
+      "n": 208,
+      "brier_sum": 48.659012075063444,
+      "correct": 133,
+      "decisive": 206,
+      "brier": 0.23393755805318964,
+      "accuracy": 0.6456310679611651
+    },
+    "2022": {
+      "n": 207,
+      "brier_sum": 46.84014671685459,
+      "correct": 131,
+      "decisive": 206,
+      "brier": 0.22628090201379028,
+      "accuracy": 0.6359223300970874
+    },
+    "2023": {
+      "n": 208,
+      "brier_sum": 49.59869777577,
+      "correct": 125,
+      "decisive": 207,
+      "brier": 0.238455277768125,
+      "accuracy": 0.6038647342995169
+    },
+    "2024": {
+      "n": 208,
+      "brier_sum": 43.55690934271483,
+      "correct": 142,
+      "decisive": 205,
+      "brier": 0.2094082179938213,
+      "accuracy": 0.6926829268292682
+    },
+    "2025": {
+      "n": 208,
+      "brier_sum": 45.41696414955687,
+      "correct": 134,
+      "decisive": 207,
+      "brier": 0.21835078918056186,
+      "accuracy": 0.6473429951690821
+    }
+  }
+}
