@@ -25,6 +25,7 @@ jobs:
           import {readFileSync,writeFileSync} from 'node:fs';
           const dir='data/nfl_consensus/',now=Date.now();
           const sources=['the_margin','nfelo'].map(name=>({name,...JSON.parse(readFileSync(dir+name+'.json','utf8'))}));
+          const internal=JSON.parse(readFileSync('feed/nfl_model_predictions.json','utf8'));
           const ids=new Set(sources.flatMap(s=>s.games.map(g=>g.id)));
           const games=[];
           for(const id of ids){
@@ -36,11 +37,19 @@ jobs:
               const valid=g?.status==='COMPLETE'&&g.home===base.home&&g.away===base.away&&Math.abs(Date.parse(g.kickoff)-Date.parse(base.kickoff))<=3600000&&Number.isFinite(age)&&age>=-300000&&age<=48*3600000&&Number.isFinite(g.home_win_probability)&&g.home_win_probability>=0&&g.home_win_probability<=1&&Number.isFinite(g.home_margin);
               return valid?{name,status:'COMPLETE',home_probability:g.home_win_probability,home_margin:g.home_margin,as_of:g.as_of}:{name,status:'UNAVAILABLE'};
             });
+            const candidates=internal.predictions.filter(r=>String(r.event_id)===String(id)&&r.market==='h2h'&&Math.abs(Date.parse(r.commence_time)-Date.parse(base.kickoff))<=3600000);
+            const home=candidates.filter(r=>r.selection===r.event.split(' @ ')[1]);
+            const away=candidates.filter(r=>r.selection===r.event.split(' @ ')[0]);
+            const age=now-Date.parse(internal.generated_at);
+            const ok=candidates.length===2&&home.length===1&&away.length===1&&age>=-300000&&age<=24*3600000&&[home[0],away[0]].every(r=>Number.isFinite(r.model_probability)&&r.model_probability>=0&&r.model_probability<=1)&&Math.abs(home[0].model_probability+away[0].model_probability-1)<0.001;
+            const kenny=ok?{name:'Kenny',status:'COMPLETE',home_probability:home[0].model_probability,as_of:internal.generated_at,research_only:true,home_margin:null}:{name:'Kenny',status:'UNAVAILABLE'};
             const valid=models.filter(m=>m.status==='COMPLETE');
             const p=valid.length>=2?valid.reduce((a,m)=>a+m.home_probability,0)/valid.length:null;
             const margin=p===null?null:valid.reduce((a,m)=>a+m.home_margin,0)/valid.length;
             const agreement=p===null?null:valid.every(m=>m.home_probability>0.5)||valid.every(m=>m.home_probability<0.5);
-            games.push({id,home:base.home,away:base.away,kickoff:base.kickoff,models,status:p===null?'UNAVAILABLE':'COMPLETE',home_probability:p,home_margin:margin,winner:p===null||p===0.5?null:p>0.5?base.home:base.away,agreement,probability_gap:p===null?null:Math.max(...valid.map(m=>m.home_probability))-Math.min(...valid.map(m=>m.home_probability)),model_total:null,simulation_status:'UNAVAILABLE',calibration_status:'UNVERIFIED'});
+            const all=kenny.status==='COMPLETE'?[...valid,kenny]:valid;
+            const comparison_probability=all.length===3?all.reduce((a,m)=>a+m.home_probability,0)/3:null;
+            games.push({kenny,comparison_probability,three_model_agreement:all.length===3?all.every(m=>m.home_probability>0.5)||all.every(m=>m.home_probability<0.5):null,id,home:base.home,away:base.away,kickoff:base.kickoff,models,status:p===null?'UNAVAILABLE':'COMPLETE',home_probability:p,home_margin:margin,winner:p===null||p===0.5?null:p>0.5?base.home:base.away,agreement,probability_gap:p===null?null:Math.max(...valid.map(m=>m.home_probability))-Math.min(...valid.map(m=>m.home_probability)),model_total:null,simulation_status:'UNAVAILABLE',calibration_status:'UNVERIFIED'});
           }
           games.sort((a,b)=>Date.parse(a.kickoff)-Date.parse(b.kickoff));
           const verified=games.filter(g=>g.status==='COMPLETE').length;
