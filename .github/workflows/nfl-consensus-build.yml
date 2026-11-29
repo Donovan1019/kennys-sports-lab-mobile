@@ -76,7 +76,30 @@ jobs:
               for(let i=0;i<10000;i++)if(rand()<comparison_probability)wins++;
               simulation={trials:10000,home_wins:wins,away_wins:10000-wins,home_probability:wins/10000,method:'Bernoulli sampling of uncalibrated three-model mean; not independent predictive evidence'};
             }
-            games.push({simulation,kenny,comparison_probability,three_model_agreement:all.length===3?all.every(m=>m.home_probability>0.5)||all.every(m=>m.home_probability<0.5):null,id,home:base.home,away:base.away,kickoff:base.kickoff,models,status:p===null?'UNAVAILABLE':'COMPLETE',home_probability:p,home_margin:margin,winner:p===null||p===0.5?null:p>0.5?base.home:base.away,agreement,probability_gap:p===null?null:Math.max(...valid.map(m=>m.home_probability))-Math.min(...valid.map(m=>m.home_probability)),model_total:null,simulation_status:simulation?'COMPLETE':'UNAVAILABLE',calibration_status:'UNVERIFIED'});
+            let scoring_simulation=null;
+            const sourceAge=now-Date.parse(inputs.source_games_fetched_at);
+            const matched=inputs.games.filter(g=>String(g.event_id)===String(id)&&Math.abs(Date.parse(g.commence_time)-Date.parse(base.kickoff))<=3600000);
+            if(matched.length===1&&sourceAge>=0&&sourceAge<=48*3600000){
+              const game=matched[0];
+              const history=name=>(game.teams.find(t=>t.team===name)?.score_history||[]).filter(r=>r.season_type===2&&Date.parse(r.date)<Date.parse(inputs.source_games_fetched_at)&&Number.isFinite(r.scored)&&Number.isFinite(r.allowed)&&r.scored>=0&&r.scored<=100&&r.allowed>=0&&r.allowed<=100).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,8);
+              const h=history(game.home),a=history(game.away);
+              if(h.length>=4&&a.length>=4){
+                let seed=2166136261;
+                for(const c of String(id)+inputs.source_games_fetched_at)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;
+                const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+                let hw=0,aw=0,ties=0,hs=0,as=0;
+                const margins=[],totals=[];
+                for(let i=0;i<10000;i++){
+                  const x=h[Math.floor(rand()*h.length)],y=a[Math.floor(rand()*a.length)];
+                  const hp=Math.round((x.scored+y.allowed)/2+0.75),ap=Math.max(0,Math.round((y.scored+x.allowed)/2-0.75));
+                  hs+=hp;as+=ap;margins.push(hp-ap);totals.push(hp+ap);
+                  if(hp>ap)hw++;else if(ap>hp)aw++;else ties++;
+                }
+                margins.sort((a,b)=>a-b);totals.sort((a,b)=>a-b);
+                scoring_simulation={trials:10000,home_wins:hw,away_wins:aw,ties,home_probability:hw/10000,away_probability:aw/10000,tie_probability:ties/10000,mean_home_score:hs/10000,mean_away_score:as/10000,mean_total:(hs+as)/10000,margin_p10:margins[999],margin_p90:margins[8999],total_p10:totals[999],total_p90:totals[8999],method:'Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments',as_of:inputs.source_games_fetched_at};
+              }
+            }
+            games.push({scoring_simulation,simulation,kenny,comparison_probability,three_model_agreement:all.length===3?all.every(m=>m.home_probability>0.5)||all.every(m=>m.home_probability<0.5):null,id,home:base.home,away:base.away,kickoff:base.kickoff,models,status:p===null?'UNAVAILABLE':'COMPLETE',home_probability:p,home_margin:margin,winner:p===null||p===0.5?null:p>0.5?base.home:base.away,agreement,probability_gap:p===null?null:Math.max(...valid.map(m=>m.home_probability))-Math.min(...valid.map(m=>m.home_probability)),model_total:null,simulation_status:simulation?'COMPLETE':'UNAVAILABLE',calibration_status:'UNVERIFIED'});
           }
           games.sort((a,b)=>Date.parse(a.kickoff)-Date.parse(b.kickoff));
           const verified=games.filter(g=>g.status==='COMPLETE').length;
