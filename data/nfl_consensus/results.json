@@ -1,8 +1,447 @@
 {
-  "generated_utc": "2026-11-29T15:53:42.227Z",
-  "settled": {},
-  "metrics": {},
-  "calibration": {},
+  "generated_utc": "2026-11-29T21:27:23.602Z",
+  "settled": {
+    "401873084": {
+      "home_score": 28,
+      "away_score": 14,
+      "verified_at": "2026-11-29T21:27:23.602Z",
+      "source": "ESPN final scoreboard"
+    },
+    "401873085": {
+      "home_score": 26,
+      "away_score": 23,
+      "verified_at": "2026-11-29T21:27:23.602Z",
+      "source": "ESPN final scoreboard"
+    },
+    "401873087": {
+      "home_score": 19,
+      "away_score": 9,
+      "verified_at": "2026-11-29T21:27:23.602Z",
+      "source": "ESPN final scoreboard"
+    },
+    "401873088": {
+      "home_score": 30,
+      "away_score": 34,
+      "verified_at": "2026-11-29T21:27:23.602Z",
+      "source": "ESPN final scoreboard"
+    },
+    "401873089": {
+      "home_score": 12,
+      "away_score": 23,
+      "verified_at": "2026-11-29T21:27:23.602Z",
+      "source": "ESPN final scoreboard"
+    },
+    "401873090": {
+      "home_score": 37,
+      "away_score": 20,
+      "verified_at": "2026-11-29T21:27:23.602Z",
+      "source": "ESPN final scoreboard"
+    }
+  },
+  "metrics": {
+    "the_margin": {
+      "n": 6,
+      "brier_sum": 0.63855165,
+      "wins": 6,
+      "losses": 0,
+      "ties": 0,
+      "brier": 0.106425275
+    },
+    "nfelo": {
+      "n": 6,
+      "brier_sum": 0.42999455999999997,
+      "wins": 6,
+      "losses": 0,
+      "ties": 0,
+      "brier": 0.07166576
+    },
+    "Kenny": {
+      "n": 6,
+      "brier_sum": 0.7856582321110002,
+      "wins": 6,
+      "losses": 0,
+      "ties": 0,
+      "brier": 0.13094303868516668
+    },
+    "Consensus": {
+      "n": 6,
+      "brier_sum": 0.599583430967889,
+      "wins": 6,
+      "losses": 0,
+      "ties": 0,
+      "brier": 0.0999305718279815
+    }
+  },
+  "calibration": {
+    "the_margin": [
+      {
+        "lower": 0,
+        "upper": 0.1,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      },
+      {
+        "lower": 0.1,
+        "upper": 0.2,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      },
+      {
+        "lower": 0.2,
+        "upper": 0.3,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      },
+      {
+        "lower": 0.3,
+        "upper": 0.4,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      },
+      {
+        "lower": 0.4,
+        "upper": 0.5,
+        "n": 2,
+        "predicted_sum": 0.9293,
+        "observed_sum": 0,
+        "mean_prediction": 0.46465,
+        "observed_rate": 0
+      },
+      {
+        "lower": 0.5,
+        "upper": 0.6,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.7,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      },
+      {
+        "lower": 0.7,
+        "upper": 0.8,
+        "n": 3,
+        "predicted_sum": 2.2508,
+        "observed_sum": 3,
+        "mean_prediction": 0.7502666666666666,
+        "observed_rate": 1
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "n": 1,
+        "predicted_sum": 0.8694,
+        "observed_sum": 1,
+        "mean_prediction": 0.8694,
+        "observed_rate": 1
+      },
+      {
+        "lower": 0.9,
+        "upper": 1,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      }
+    ],
+    "nfelo": [
+      {
+        "lower": 0,
+        "upper": 0.1,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      },
+      {
+        "lower": 0.1,
+        "upper": 0.2,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      },
+      {
+        "lower": 0.2,
+        "upper": 0.3,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      },
+      {
+        "lower": 0.3,
+        "upper": 0.4,
+        "n": 2,
+        "predicted_sum": 0.6747000000000001,
+        "observed_sum": 0,
+        "mean_prediction": 0.33735000000000004,
+        "observed_rate": 0
+      },
+      {
+        "lower": 0.4,
+        "upper": 0.5,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      },
+      {
+        "lower": 0.5,
+        "upper": 0.6,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.7,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      },
+      {
+        "lower": 0.7,
+        "upper": 0.8,
+        "n": 2,
+        "predicted_sum": 1.461,
+        "observed_sum": 2,
+        "mean_prediction": 0.7305,
+        "observed_rate": 1
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "n": 2,
+        "predicted_sum": 1.6741000000000001,
+        "observed_sum": 2,
+        "mean_prediction": 0.8370500000000001,
+        "observed_rate": 1
+      },
+      {
+        "lower": 0.9,
+        "upper": 1,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      }
+    ],
+    "Kenny": [
+      {
+        "lower": 0,
+        "upper": 0.1,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      },
+      {
+        "lower": 0.1,
+        "upper": 0.2,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      },
+      {
+        "lower": 0.2,
+        "upper": 0.3,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      },
+      {
+        "lower": 0.3,
+        "upper": 0.4,
+        "n": 1,
+        "predicted_sum": 0.373697,
+        "observed_sum": 0,
+        "mean_prediction": 0.373697,
+        "observed_rate": 0
+      },
+      {
+        "lower": 0.4,
+        "upper": 0.5,
+        "n": 1,
+        "predicted_sum": 0.441535,
+        "observed_sum": 0,
+        "mean_prediction": 0.441535,
+        "observed_rate": 0
+      },
+      {
+        "lower": 0.5,
+        "upper": 0.6,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.7,
+        "n": 3,
+        "predicted_sum": 1.905823,
+        "observed_sum": 3,
+        "mean_prediction": 0.6352743333333334,
+        "observed_rate": 1
+      },
+      {
+        "lower": 0.7,
+        "upper": 0.8,
+        "n": 1,
+        "predicted_sum": 0.776586,
+        "observed_sum": 1,
+        "mean_prediction": 0.776586,
+        "observed_rate": 1
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      },
+      {
+        "lower": 0.9,
+        "upper": 1,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      }
+    ],
+    "Consensus": [
+      {
+        "lower": 0,
+        "upper": 0.1,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      },
+      {
+        "lower": 0.1,
+        "upper": 0.2,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      },
+      {
+        "lower": 0.2,
+        "upper": 0.3,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      },
+      {
+        "lower": 0.3,
+        "upper": 0.4,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      },
+      {
+        "lower": 0.4,
+        "upper": 0.5,
+        "n": 2,
+        "predicted_sum": 0.8064106666666666,
+        "observed_sum": 0,
+        "mean_prediction": 0.4032053333333333,
+        "observed_rate": 0
+      },
+      {
+        "lower": 0.5,
+        "upper": 0.6,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.7,
+        "n": 2,
+        "predicted_sum": 1.3862889999999999,
+        "observed_sum": 2,
+        "mean_prediction": 0.6931444999999999,
+        "observed_rate": 1
+      },
+      {
+        "lower": 0.7,
+        "upper": 0.8,
+        "n": 1,
+        "predicted_sum": 0.7566186666666667,
+        "observed_sum": 1,
+        "mean_prediction": 0.7566186666666667,
+        "observed_rate": 1
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "n": 1,
+        "predicted_sum": 0.8363286666666667,
+        "observed_sum": 1,
+        "mean_prediction": 0.8363286666666667,
+        "observed_rate": 1
+      },
+      {
+        "lower": 0.9,
+        "upper": 1,
+        "n": 0,
+        "predicted_sum": 0,
+        "observed_sum": 0,
+        "mean_prediction": null,
+        "observed_rate": null
+      }
+    ]
+  },
   "calibration_status": "INSUFFICIENT_SAMPLE",
   "minimum_review_sample": 100,
   "weighting": "equal; calibration unverified"
