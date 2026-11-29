@@ -148,7 +148,19 @@ jobs:
             }
           }
           for(const m of Object.values(metrics))m.brier=m.brier_sum/m.n;
-          writeFileSync(resultPath,JSON.stringify({generated_utc:new Date(now).toISOString(),settled,metrics,weighting:'equal; calibration unverified'},null,2));
+          const calibration={};
+          for(const [id,r] of Object.entries(settled)){
+            const g=archive.forecasts[id];if(!g)continue;
+            const y=r.home_score>r.away_score?1:r.home_score<r.away_score?0:0.5;
+            for(const m of [...g.models,{name:'Consensus',home_probability:g.consensus}]){
+              const p=m.home_probability;if(!Number.isFinite(p)||p<0||p>1)continue;
+              const bins=calibration[m.name]??=Array.from({length:10},(_,i)=>({lower:i/10,upper:(i+1)/10,n:0,predicted_sum:0,observed_sum:0}));
+              const b=bins[Math.min(9,Math.floor(p*10))];b.n++;b.predicted_sum+=p;b.observed_sum+=y;
+            }
+          }
+          for(const bins of Object.values(calibration))for(const b of bins){b.mean_prediction=b.n?b.predicted_sum/b.n:null;b.observed_rate=b.n?b.observed_sum/b.n:null;}
+          const calibration_status=Object.keys(settled).length>=100?'REVIEW_REQUIRED':'INSUFFICIENT_SAMPLE';
+          writeFileSync(resultPath,JSON.stringify({generated_utc:new Date(now).toISOString(),settled,metrics,calibration,calibration_status,minimum_review_sample:100,weighting:'equal; calibration unverified'},null,2));
           JS
       - name: Publish snapshot
         run: |
