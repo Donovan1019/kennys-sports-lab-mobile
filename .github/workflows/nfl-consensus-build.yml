@@ -67,7 +67,16 @@ jobs:
             const agreement=p===null?null:valid.every(m=>m.home_probability>0.5)||valid.every(m=>m.home_probability<0.5);
             const all=kenny.status==='COMPLETE'?[...valid,kenny]:valid;
             const comparison_probability=all.length===3?all.reduce((a,m)=>a+m.home_probability,0)/3:null;
-            games.push({kenny,comparison_probability,three_model_agreement:all.length===3?all.every(m=>m.home_probability>0.5)||all.every(m=>m.home_probability<0.5):null,id,home:base.home,away:base.away,kickoff:base.kickoff,models,status:p===null?'UNAVAILABLE':'COMPLETE',home_probability:p,home_margin:margin,winner:p===null||p===0.5?null:p>0.5?base.home:base.away,agreement,probability_gap:p===null?null:Math.max(...valid.map(m=>m.home_probability))-Math.min(...valid.map(m=>m.home_probability)),model_total:null,simulation_status:'UNAVAILABLE',calibration_status:'UNVERIFIED'});
+            let simulation=null;
+            if(comparison_probability!==null){
+              let seed=2166136261;
+              for(const c of String(id)+models.map(m=>m.as_of||'').join('')+kenny.as_of)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;
+              const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+              let wins=0;
+              for(let i=0;i<10000;i++)if(rand()<comparison_probability)wins++;
+              simulation={trials:10000,home_wins:wins,away_wins:10000-wins,home_probability:wins/10000,method:'Bernoulli sampling of uncalibrated three-model mean; not independent predictive evidence'};
+            }
+            games.push({simulation,kenny,comparison_probability,three_model_agreement:all.length===3?all.every(m=>m.home_probability>0.5)||all.every(m=>m.home_probability<0.5):null,id,home:base.home,away:base.away,kickoff:base.kickoff,models,status:p===null?'UNAVAILABLE':'COMPLETE',home_probability:p,home_margin:margin,winner:p===null||p===0.5?null:p>0.5?base.home:base.away,agreement,probability_gap:p===null?null:Math.max(...valid.map(m=>m.home_probability))-Math.min(...valid.map(m=>m.home_probability)),model_total:null,simulation_status:simulation?'COMPLETE':'UNAVAILABLE',calibration_status:'UNVERIFIED'});
           }
           games.sort((a,b)=>Date.parse(a.kickoff)-Date.parse(b.kickoff));
           const verified=games.filter(g=>g.status==='COMPLETE').length;
