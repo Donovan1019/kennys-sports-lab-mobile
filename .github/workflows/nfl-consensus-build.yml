@@ -117,12 +117,44 @@ jobs:
             if(!archive.forecasts[g.id])archive.forecasts[g.id]={captured_at:new Date(now).toISOString(),id:g.id,kickoff:g.kickoff,home:g.home,away:g.away,models:[...g.models,g.kenny],consensus:g.comparison_probability,scoring_simulation:g.scoring_simulation};
           }
           writeFileSync(archivePath,JSON.stringify(archive,null,2));
+          const resultPath=dir+'results.json';
+          const settled=existsSync(resultPath)?JSON.parse(readFileSync(resultPath,'utf8')).settled:{};
+          const pending=Object.values(archive.forecasts).filter(g=>!settled[g.id]&&Date.parse(g.kickoff)<now);
+          const dates=[...new Set(pending.map(g=>new Date(g.kickoff).toLocaleDateString('en-CA',{timeZone:'America/New_York'}).replaceAll('-','')))];
+          for(const date of dates){
+            try{
+              const res=await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates='+date,{signal:AbortSignal.timeout(15000)});
+              if(!res.ok)continue;
+              const body=await res.json();
+              for(const e of body.events||[]){
+                const g=archive.forecasts[e.id],c=e.competitions?.[0];
+                if(!g||settled[e.id]||!c?.status?.type?.completed||c.status.type.name!=='STATUS_FINAL'||Date.parse(g.captured_at)>=Date.parse(g.kickoff)||Math.abs(Date.parse(e.date)-Date.parse(g.kickoff))>3600000)continue;
+                const h=c.competitors.find(t=>t.homeAway==='home'),a=c.competitors.find(t=>t.homeAway==='away');
+                const norm=x=>({JAX:'JAC',WSH:'WAS',LA:'LAR'}[x]||x);
+                if(!h||!a||norm(h.team.abbreviation)!==g.home||norm(a.team.abbreviation)!==g.away||!/^\d+$/.test(h.score)||!/^\d+$/.test(a.score))continue;
+                settled[e.id]={home_score:Number(h.score),away_score:Number(a.score),verified_at:new Date(now).toISOString(),source:'ESPN final scoreboard'};
+              }
+            }catch(e){console.warn('Settlement unavailable',date,e.message)}
+          }
+          const metrics={};
+          for(const [id,r] of Object.entries(settled)){
+            const g=archive.forecasts[id];if(!g)continue;
+            const y=r.home_score>r.away_score?1:r.home_score<r.away_score?0:0.5;
+            for(const m of [...g.models,{name:'Consensus',home_probability:g.consensus}]){
+              if(!Number.isFinite(m.home_probability))continue;
+              const x=metrics[m.name]??={n:0,brier_sum:0,wins:0,losses:0,ties:0};
+              x.n++;x.brier_sum+=(m.home_probability-y)**2;
+              if(y===0.5||m.home_probability===0.5)x.ties++;else if((m.home_probability>0.5)===(y===1))x.wins++;else x.losses++;
+            }
+          }
+          for(const m of Object.values(metrics))m.brier=m.brier_sum/m.n;
+          writeFileSync(resultPath,JSON.stringify({generated_utc:new Date(now).toISOString(),settled,metrics,weighting:'equal; calibration unverified'},null,2));
           JS
       - name: Publish snapshot
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/nfl_consensus/consensus.json data/nfl_consensus/forecast_archive.json
+          git add data/nfl_consensus/consensus.json data/nfl_consensus/forecast_archive.json data/nfl_consensus/results.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Refresh NFL model consensus'
           for attempt in 1 2 3 4 5 6; do
