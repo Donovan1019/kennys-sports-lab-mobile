@@ -1,124 +1,137 @@
 {
   "status": "validated",
   "sport": "basketball_nba",
-  "generated_at": "2026-11-25T14:23:18.629069+00:00",
+  "generated_at": "2026-11-29T22:18:11.438487+00:00",
   "calibration_passed": true,
   "model_version": "elo-walkforward-v1-holdout-audit",
   "validation_report": {
-    "walk_forward_games": 1331,
-    "brier": 0.21128,
-    "ece": 0.0357,
+    "walk_forward_games": 1356,
+    "brier": 0.21247,
+    "ece": 0.03353,
     "method": "chronological Elo, 200-game burn-in, no odds inputs",
     "holdout": {
-      "games": 307,
-      "start": "2026-04-13T00:30Z",
-      "end": "2026-11-25T03:00Z",
-      "brier": 0.218494,
-      "ece": 0.05966,
-      "constant_baseline_brier": 0.248597,
+      "games": 312,
+      "start": "2026-04-20T01:00Z",
+      "end": "2026-11-29T01:30Z",
+      "brier": 0.224266,
+      "ece": 0.076651,
+      "constant_baseline_brier": 0.249497,
       "beats_constant_baseline": true,
       "method": "untouched chronological final 20%; pregame Elo; descriptive only"
     },
     "holdout_promotion_approved": false,
     "holdout_review_reason": "Holdout metrics are descriptive; independent sportsbook price validation and injury availability remain unverified"
   },
-  "training_cutoff": "2026-11-25T03:00Z",
+  "training_cutoff": "2026-11-29T01:30Z",
   "predictions": [
     {
-      "event_id": "kQYH2MSvdDAlxmGqez8o",
-      "team": "Philadelphia 76ers",
-      "date_et": "2026-11-25",
-      "win_probability": 0.675521
+      "event_id": "espn:401910055",
+      "team": "Detroit Pistons",
+      "date_et": "2026-11-29",
+      "win_probability": 0.731636,
+      "event": "Orlando Magic @ Detroit Pistons",
+      "commence_time": "2026-11-29T23:00:00+00:00",
+      "prediction_created_at": "2026-11-29T22:18:11.438487+00:00"
     },
     {
-      "event_id": "kQYH2MSvdDAlxmGqez8o",
-      "team": "Miami Heat",
-      "date_et": "2026-11-25",
-      "win_probability": 0.324479
+      "event_id": "espn:401910055",
+      "team": "Orlando Magic",
+      "date_et": "2026-11-29",
+      "win_probability": 0.268364,
+      "event": "Orlando Magic @ Detroit Pistons",
+      "commence_time": "2026-11-29T23:00:00+00:00",
+      "prediction_created_at": "2026-11-29T22:18:11.438487+00:00"
     },
     {
-      "event_id": "FM2jeJCmEuFz6uNZZGCW",
-      "team": "Charlotte Hornets",
-      "date_et": "2026-11-25",
-      "win_probability": 0.727902
-    },
-    {
-      "event_id": "FM2jeJCmEuFz6uNZZGCW",
-      "team": "Chicago Bulls",
-      "date_et": "2026-11-25",
-      "win_probability": 0.272098
-    },
-    {
-      "event_id": "70vqXKvHbVeOB1RzzBYa",
-      "team": "Oklahoma City Thunder",
-      "date_et": "2026-11-25",
-      "win_probability": 0.639742
-    },
-    {
-      "event_id": "70vqXKvHbVeOB1RzzBYa",
-      "team": "Minnesota Timberwolves",
-      "date_et": "2026-11-25",
-      "win_probability": 0.360258
-    },
-    {
-      "event_id": "v5olKpRDigV3AsEYOoYI",
+      "event_id": "espn:401910056",
       "team": "New York Knicks",
-      "date_et": "2026-11-25",
-      "win_probability": 0.676757
+      "date_et": "2026-11-29",
+      "win_probability": 0.628831,
+      "event": "Atlanta Hawks @ New York Knicks",
+      "commence_time": "2026-11-29T23:00:00+00:00",
+      "prediction_created_at": "2026-11-29T22:18:11.438487+00:00"
     },
     {
-      "event_id": "v5olKpRDigV3AsEYOoYI",
-      "team": "Cleveland Cavaliers",
-      "date_et": "2026-11-25",
-      "win_probability": 0.323243
+      "event_id": "espn:401910056",
+      "team": "Atlanta Hawks",
+      "date_et": "2026-11-29",
+      "win_probability": 0.371169,
+      "event": "Atlanta Hawks @ New York Knicks",
+      "commence_time": "2026-11-29T23:00:00+00:00",
+      "prediction_created_at": "2026-11-29T22:18:11.438487+00:00"
     },
     {
-      "event_id": "VWHBb6jRy0y6u48KlHKU",
-      "team": "Milwaukee Bucks",
-      "date_et": "2026-11-25",
-      "win_probability": 0.654502
+      "event_id": "espn:401910057",
+      "team": "Toronto Raptors",
+      "date_et": "2026-11-29",
+      "win_probability": 0.39665,
+      "event": "Denver Nuggets @ Toronto Raptors",
+      "commence_time": "2026-11-29T23:00:00+00:00",
+      "prediction_created_at": "2026-11-29T22:18:11.438487+00:00"
     },
     {
-      "event_id": "VWHBb6jRy0y6u48KlHKU",
-      "team": "Brooklyn Nets",
-      "date_et": "2026-11-25",
-      "win_probability": 0.345498
+      "event_id": "espn:401910057",
+      "team": "Denver Nuggets",
+      "date_et": "2026-11-29",
+      "win_probability": 0.60335,
+      "event": "Denver Nuggets @ Toronto Raptors",
+      "commence_time": "2026-11-29T23:00:00+00:00",
+      "prediction_created_at": "2026-11-29T22:18:11.438487+00:00"
     },
     {
-      "event_id": "BOSZg7p5c9SZZrafcZBm",
-      "team": "Houston Rockets",
-      "date_et": "2026-11-25",
-      "win_probability": 0.69461
-    },
-    {
-      "event_id": "BOSZg7p5c9SZZrafcZBm",
-      "team": "Phoenix Suns",
-      "date_et": "2026-11-25",
-      "win_probability": 0.30539
-    },
-    {
-      "event_id": "5OABSZNDOfCQRWAWjOkO",
-      "team": "Golden State Warriors",
-      "date_et": "2026-11-25",
-      "win_probability": 0.760533
-    },
-    {
-      "event_id": "5OABSZNDOfCQRWAWjOkO",
-      "team": "Sacramento Kings",
-      "date_et": "2026-11-25",
-      "win_probability": 0.239467
-    },
-    {
-      "event_id": "F9rzkjzf607738mZZRhm",
+      "event_id": "espn:401910058",
       "team": "Portland Trail Blazers",
-      "date_et": "2026-11-25",
-      "win_probability": 0.407615
+      "date_et": "2026-11-29",
+      "win_probability": 0.84661,
+      "event": "New Orleans Pelicans @ Portland Trail Blazers",
+      "commence_time": "2026-11-29T23:00:00+00:00",
+      "prediction_created_at": "2026-11-29T22:18:11.438487+00:00"
     },
     {
-      "event_id": "F9rzkjzf607738mZZRhm",
-      "team": "San Antonio Spurs",
-      "date_et": "2026-11-25",
-      "win_probability": 0.592385
+      "event_id": "espn:401910058",
+      "team": "New Orleans Pelicans",
+      "date_et": "2026-11-29",
+      "win_probability": 0.15339,
+      "event": "New Orleans Pelicans @ Portland Trail Blazers",
+      "commence_time": "2026-11-29T23:00:00+00:00",
+      "prediction_created_at": "2026-11-29T22:18:11.438487+00:00"
+    },
+    {
+      "event_id": "espn:401910059",
+      "team": "Golden State Warriors",
+      "date_et": "2026-11-29",
+      "win_probability": 0.581805,
+      "event": "LA Clippers @ Golden State Warriors",
+      "commence_time": "2026-11-30T01:30:00+00:00",
+      "prediction_created_at": "2026-11-29T22:18:11.438487+00:00"
+    },
+    {
+      "event_id": "espn:401910059",
+      "team": "LA Clippers",
+      "date_et": "2026-11-29",
+      "win_probability": 0.418195,
+      "event": "LA Clippers @ Golden State Warriors",
+      "commence_time": "2026-11-30T01:30:00+00:00",
+      "prediction_created_at": "2026-11-29T22:18:11.438487+00:00"
+    },
+    {
+      "event_id": "espn:401910060",
+      "team": "Sacramento Kings",
+      "date_et": "2026-11-29",
+      "win_probability": 0.201642,
+      "event": "Minnesota Timberwolves @ Sacramento Kings",
+      "commence_time": "2026-11-30T02:00:00+00:00",
+      "prediction_created_at": "2026-11-29T22:18:11.438487+00:00"
+    },
+    {
+      "event_id": "espn:401910060",
+      "team": "Minnesota Timberwolves",
+      "date_et": "2026-11-29",
+      "win_probability": 0.798358,
+      "event": "Minnesota Timberwolves @ Sacramento Kings",
+      "commence_time": "2026-11-30T02:00:00+00:00",
+      "prediction_created_at": "2026-11-29T22:18:11.438487+00:00"
     }
-  ]
+  ],
+  "schedule_source": "espn-public-scoreboard"
 }
