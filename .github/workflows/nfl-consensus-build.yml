@@ -1,0 +1,55 @@
+name: NFL Consensus Build
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/nfl-consensus-build.yml'
+  schedule:
+    - cron: '55 */3 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: nfl-consensus-build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build consensus
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const dir='data/nfl_consensus/',now=Date.now();
+          const sources=['the_margin','nfelo'].map(name=>({name,...JSON.parse(readFileSync(dir+name+'.json','utf8'))}));
+          const ids=new Set(sources.flatMap(s=>s.games.map(g=>g.id)));
+          const games=[];
+          for(const id of ids){
+            const records=sources.map(s=>({name:s.name,g:s.games.find(g=>g.id===id)}));
+            const base=records.find(r=>r.g)?.g;
+            if(!base||Date.parse(base.kickoff)<=now)continue;
+            const models=records.map(({name,g})=>{
+              const age=now-Date.parse(g?.as_of);
+              const valid=g?.status==='COMPLETE'&&g.home===base.home&&g.away===base.away&&Math.abs(Date.parse(g.kickoff)-Date.parse(base.kickoff))<=3600000&&Number.isFinite(age)&&age>=-300000&&age<=48*3600000&&Number.isFinite(g.home_win_probability)&&g.home_win_probability>=0&&g.home_win_probability<=1&&Number.isFinite(g.home_margin);
+              return valid?{name,status:'COMPLETE',home_probability:g.home_win_probability,home_margin:g.home_margin,as_of:g.as_of}:{name,status:'UNAVAILABLE'};
+            });
+            const valid=models.filter(m=>m.status==='COMPLETE');
+            const p=valid.length>=2?valid.reduce((a,m)=>a+m.home_probability,0)/valid.length:null;
+            const margin=p===null?null:valid.reduce((a,m)=>a+m.home_margin,0)/valid.length;
+            const agreement=p===null?null:valid.every(m=>m.home_probability>0.5)||valid.every(m=>m.home_probability<0.5);
+            games.push({id,home:base.home,away:base.away,kickoff:base.kickoff,models,status:p===null?'UNAVAILABLE':'COMPLETE',home_probability:p,home_margin:margin,winner:p===null||p===0.5?null:p>0.5?base.home:base.away,agreement,probability_gap:p===null?null:Math.max(...valid.map(m=>m.home_probability))-Math.min(...valid.map(m=>m.home_probability)),model_total:null,simulation_status:'UNAVAILABLE',calibration_status:'UNVERIFIED'});
+          }
+          games.sort((a,b)=>Date.parse(a.kickoff)-Date.parse(b.kickoff));
+          const verified=games.filter(g=>g.status==='COMPLETE').length;
+          console.log(JSON.stringify({expected:games.length,verified,agreement:games.filter(g=>g.agreement===true).length}));
+          writeFileSync(dir+'consensus.json',JSON.stringify({generated_utc:new Date(now).toISOString(),method:'Equal weight external models; uncalibrated; not independent',coverage:{expected:games.length,verified},games},null,2));
+          JS
+      - name: Publish snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/nfl_consensus/consensus.json
+          git diff --cached --quiet || (git commit -m 'Refresh NFL model consensus' && git pull --rebase && git push)
