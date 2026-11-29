@@ -102,9 +102,14 @@ jobs:
             games.push({scoring_simulation,simulation,kenny,comparison_probability,three_model_agreement:all.length===3?all.every(m=>m.home_probability>0.5)||all.every(m=>m.home_probability<0.5):null,id,home:base.home,away:base.away,kickoff:base.kickoff,models,status:p===null?'UNAVAILABLE':'COMPLETE',home_probability:p,home_margin:margin,winner:p===null||p===0.5?null:p>0.5?base.home:base.away,agreement,probability_gap:p===null?null:Math.max(...valid.map(m=>m.home_probability))-Math.min(...valid.map(m=>m.home_probability)),model_total:null,simulation_status:simulation?'COMPLETE':'UNAVAILABLE',calibration_status:'UNVERIFIED'});
           }
           games.sort((a,b)=>Date.parse(a.kickoff)-Date.parse(b.kickoff));
+          for(const g of games){
+            const s=g.scoring_simulation;
+            if(s&&(s.trials!==10000||s.home_wins+s.away_wins+s.ties!==s.trials||Math.abs(s.mean_home_score+s.mean_away_score-s.mean_total)>0.001||s.total_p10>s.total_p90||s.margin_p10>s.margin_p90))throw Error('Invalid scoring simulation '+g.id);
+            if(g.simulation&&(g.simulation.home_wins+g.simulation.away_wins!==10000||g.simulation.trials!==10000))throw Error('Invalid consensus simulation '+g.id);
+          }
           const verified=games.filter(g=>g.status==='COMPLETE').length;
           console.log(JSON.stringify({expected:games.length,verified,agreement:games.filter(g=>g.agreement===true).length}));
-          writeFileSync(dir+'consensus.json',JSON.stringify({generated_utc:new Date(now).toISOString(),method:'Equal weight external models; uncalibrated; not independent',coverage:{expected:games.length,verified},games},null,2));
+          writeFileSync(dir+'consensus.json',JSON.stringify({generated_utc:new Date(now).toISOString(),method:'Equal weight external models; uncalibrated; not independent',coverage:{expected:games.length,verified,three_model:games.filter(g=>g.comparison_probability!==null).length,scoring_simulation:games.filter(g=>g.scoring_simulation!==null).length,probability_simulation:games.filter(g=>g.simulation!==null).length},games},null,2));
           JS
       - name: Publish snapshot
         run: |
