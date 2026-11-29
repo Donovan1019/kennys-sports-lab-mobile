@@ -55,11 +55,19 @@ jobs:
           mkdirSync('data/nfl_consensus',{recursive:true});
           writeFileSync('data/nfl_consensus/nfelo.json',JSON.stringify({source:'nfelo',attribution:'https://github.com/greerreNFL/nfelo',source_commit:commit.sha,source_commit_utc:stamp,retrieved_utc:new Date(now).toISOString(),coverage:{expected:games.length,verified},games},null,2));
           const seasons={};let skipped=0;
+          const resultsUrl='https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv';
+          const results=parse(await (await get(resultsUrl)).text(),{columns:true,skip_empty_lines:true,relax_column_count:true});
+          const key=id=>{const [y,w,a,h]=String(id||'').split('_');return [y,Number(w),norm(a),norm(h)].join('_')};
+          const outcomes=new Map();
+          for(const row of results){const k=key(row.game_id);if(outcomes.has(k))outcomes.set(k,null);else outcomes.set(k,row);}
+          const seen=new Set();
           for(const r of rows){
             const season=Number((r.game_id||'').split('_')[0]);
             if(!Number.isInteger(season)||season<2016||season>=new Date(now).getUTCFullYear())continue;
             const p=Number(r.nfelo_home_probability_close);
-            const hs=r.home_score??r.score_home??r.home_points,as=r.away_score??r.score_away??r.away_points;
+            const k=key(r.game_id), outcome=outcomes.get(k);
+            if(seen.has(k)||!outcome){skipped++;continue}seen.add(k);
+            const hs=outcome.home_score,as=outcome.away_score;
             const h=Number(hs),a=Number(as);
             if(!r.nfelo_home_probability_close||hs==null||as==null||hs===''||as===''||!Number.isFinite(p)||p<0||p>1||!Number.isInteger(h)||!Number.isInteger(a)||h<0||a<0){skipped++;continue}
             const y=h>a?1:h<a?0:0.5;
@@ -68,7 +76,7 @@ jobs:
             if(y!==0.5&&p!==0.5){m.decisive++;if((p>0.5)===(y===1))m.correct++}
           }
           for(const m of Object.values(seasons)){m.brier=m.brier_sum/m.n;m.accuracy=m.decisive?m.correct/m.decisive:null}
-          writeFileSync('data/nfl_consensus/nfelo_backtest.json',JSON.stringify({source_commit:commit.sha,generated_utc:new Date(now).toISOString(),status:Object.keys(seasons).length?'RETROSPECTIVE_ONLY':'UNAVAILABLE',method:'Published historical closing forecasts; no point-in-time verification; not independent out-of-sample evidence',seasons,skipped,source_columns:Object.keys(rows[0]||{})},null,2));
+          writeFileSync('data/nfl_consensus/nfelo_backtest.json',JSON.stringify({source_commit:commit.sha,generated_utc:new Date(now).toISOString(),status:Object.keys(seasons).length?'RETROSPECTIVE_ONLY':'UNAVAILABLE',method:'Published historical closing forecasts; no point-in-time verification; not independent out-of-sample evidence',seasons,skipped,results_source:resultsUrl,results_columns:Object.keys(results[0]||{}),source_columns:Object.keys(rows[0]||{})},null,2));
           JS
       - name: Save snapshot
         run: |
