@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-29T04:18:55.305Z",
+  "generated_utc": "2026-11-29T04:20:36.157Z",
   "method": "Equal weight external models; uncalibrated; not independent",
   "coverage": {
     "expected": 12,
@@ -255,10 +255,16 @@
     {
       "kenny": {
         "name": "Kenny",
-        "status": "UNAVAILABLE"
+        "status": "COMPLETE",
+        "home_probability": 0.4563613127629211,
+        "home_margin": -1.7500000000000004,
+        "as_of": "2026-11-28T18:58:05.399421+00:00",
+        "research_only": true,
+        "model_version": "nfl-score-margin-shrink-v1",
+        "fallback": "schedule-linked scoring history"
       },
-      "comparison_probability": null,
-      "three_model_agreement": null,
+      "comparison_probability": 0.43298710425430703,
+      "three_model_agreement": true,
       "id": "401873093",
       "home": "LAC",
       "away": "NE",
@@ -333,10 +339,16 @@
     {
       "kenny": {
         "name": "Kenny",
-        "status": "UNAVAILABLE"
+        "status": "COMPLETE",
+        "home_probability": 0.6322000416345195,
+        "home_margin": 5.416666666666667,
+        "as_of": "2026-11-28T18:58:05.399421+00:00",
+        "research_only": true,
+        "model_version": "nfl-score-margin-shrink-v1",
+        "fallback": "schedule-linked scoring history"
       },
-      "comparison_probability": null,
-      "three_model_agreement": null,
+      "comparison_probability": 0.5149666805448398,
+      "three_model_agreement": false,
       "id": "401873091",
       "home": "SF",
       "away": "SEA",
