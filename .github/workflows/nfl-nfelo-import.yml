@@ -77,10 +77,27 @@ jobs:
           }
           for(const m of Object.values(seasons)){m.brier=m.brier_sum/m.n;m.accuracy=m.decisive?m.correct/m.decisive:null}
           writeFileSync('data/nfl_consensus/nfelo_backtest.json',JSON.stringify({source_commit:commit.sha,generated_utc:new Date(now).toISOString(),status:Object.keys(seasons).length?'RETROSPECTIVE_ONLY':'UNAVAILABLE',method:'Published historical closing forecasts; no point-in-time verification; not independent out-of-sample evidence',seasons,skipped,results_source:resultsUrl,results_columns:Object.keys(results[0]||{}),source_columns:Object.keys(rows[0]||{})},null,2));
+          const history=new Map(), kennySeasons={};
+          const ordered=results.filter(r=>r.game_type==='REG'&&r.gameday&&r.home_score!==''&&r.away_score!==''&&Number.isFinite(Number(r.home_score))&&Number.isFinite(Number(r.away_score))).sort((a,b)=>a.gameday.localeCompare(b.gameday));
+          for(const day of [...new Set(ordered.map(r=>r.gameday))]){
+            const batch=ordered.filter(r=>r.gameday===day);
+            for(const r of batch){
+              const year=Number(r.season),h=norm(r.home_team),a=norm(r.away_team),hs=Number(r.home_score),as=Number(r.away_score);
+              const strength=t=>{const x=(history.get(year+'_'+t)||[]).slice(-8);return x.length>=4?x.reduce((s,v)=>s+v,0)/(x.length+4):null};
+              const x=strength(h),y=strength(a);
+              if(year<2016||year>=new Date(now).getUTCFullYear()||x===null||y===null)continue;
+              const p=1/(1+Math.exp(-(x-y+1.5)/10)),actual=hs>as?1:hs<as?0:0.5;
+              const m=kennySeasons[year]??={n:0,brier_sum:0,correct:0,decisive:0};
+              m.n++;m.brier_sum+=(p-actual)**2;if(actual!==0.5&&p!==0.5){m.decisive++;if((p>0.5)===(actual===1))m.correct++}
+            }
+            for(const r of batch){const year=Number(r.season),h=norm(r.home_team),a=norm(r.away_team),diff=Number(r.home_score)-Number(r.away_score);for(const [t,v] of [[h,diff],[a,-diff]]){const k=year+'_'+t;if(!history.has(k))history.set(k,[]);history.get(k).push(v)}}
+          }
+          for(const m of Object.values(kennySeasons)){m.brier=m.brier_sum/m.n;m.accuracy=m.decisive?m.correct/m.decisive:null}
+          writeFileSync('data/nfl_consensus/kenny_backtest.json',JSON.stringify({generated_utc:new Date(now).toISOString(),status:Object.keys(kennySeasons).length?'WALK_FORWARD_RECONSTRUCTION':'UNAVAILABLE',method:'Scoring-margin fallback only; prior regular season games within same season, minimum four, no same-day outcomes',results_source:resultsUrl,seasons:kennySeasons},null,2));
           JS
       - name: Save snapshot
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/nfl_consensus/nfelo.json data/nfl_consensus/nfelo_backtest.json
+          git add data/nfl_consensus/nfelo.json data/nfl_consensus/nfelo_backtest.json data/nfl_consensus/kenny_backtest.json
           git diff --cached --quiet || (git commit -m 'Refresh nfelo forecasts' && git pull --rebase && git push)
