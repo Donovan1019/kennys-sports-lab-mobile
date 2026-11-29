@@ -22,7 +22,7 @@ jobs:
       - name: Build consensus
         run: |
           node --input-type=module <<'JS'
-          import {readFileSync,writeFileSync} from 'node:fs';
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
           const dir='data/nfl_consensus/',now=Date.now();
           const sources=['the_margin','nfelo'].map(name=>({name,...JSON.parse(readFileSync(dir+name+'.json','utf8'))}));
           const internal=JSON.parse(readFileSync('feed/nfl_model_predictions.json','utf8'));
@@ -110,12 +110,19 @@ jobs:
           const verified=games.filter(g=>g.status==='COMPLETE').length;
           console.log(JSON.stringify({expected:games.length,verified,agreement:games.filter(g=>g.agreement===true).length}));
           writeFileSync(dir+'consensus.json',JSON.stringify({generated_utc:new Date(now).toISOString(),method:'Equal weight external models; uncalibrated; not independent',coverage:{expected:games.length,verified,three_model:games.filter(g=>g.comparison_probability!==null).length,scoring_simulation:games.filter(g=>g.scoring_simulation!==null).length,probability_simulation:games.filter(g=>g.simulation!==null).length},games},null,2));
+          const archivePath=dir+'forecast_archive.json';
+          const archive=existsSync(archivePath)?JSON.parse(readFileSync(archivePath,'utf8')):{version:1,forecasts:{}};
+          for(const g of games){
+            if(g.comparison_probability===null||Date.parse(g.kickoff)<=now)continue;
+            if(!archive.forecasts[g.id])archive.forecasts[g.id]={captured_at:new Date(now).toISOString(),id:g.id,kickoff:g.kickoff,home:g.home,away:g.away,models:[...g.models,g.kenny],consensus:g.comparison_probability,scoring_simulation:g.scoring_simulation};
+          }
+          writeFileSync(archivePath,JSON.stringify(archive,null,2));
           JS
       - name: Publish snapshot
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/nfl_consensus/consensus.json
+          git add data/nfl_consensus/consensus.json data/nfl_consensus/forecast_archive.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Refresh NFL model consensus'
           for attempt in 1 2 3 4 5 6; do
