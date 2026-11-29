@@ -26,6 +26,7 @@ jobs:
           const dir='data/nfl_consensus/',now=Date.now();
           const sources=['the_margin','nfelo'].map(name=>({name,...JSON.parse(readFileSync(dir+name+'.json','utf8'))}));
           const internal=JSON.parse(readFileSync('feed/nfl_model_predictions.json','utf8'));
+          const inputs=JSON.parse(readFileSync('feed/independent_game_inputs.json','utf8'));
           const ids=new Set(sources.flatMap(s=>s.games.map(g=>g.id)));
           const games=[];
           for(const id of ids){
@@ -42,7 +43,24 @@ jobs:
             const away=candidates.filter(r=>r.selection===r.event.split(' @ ')[0]);
             const age=now-Date.parse(internal.generated_at);
             const ok=candidates.length===2&&home.length===1&&away.length===1&&age>=-300000&&age<=24*3600000&&[home[0],away[0]].every(r=>Number.isFinite(r.model_probability)&&r.model_probability>=0&&r.model_probability<=1)&&Math.abs(home[0].model_probability+away[0].model_probability-1)<0.001;
-            const kenny=ok?{name:'Kenny',status:'COMPLETE',home_probability:home[0].model_probability,as_of:internal.generated_at,research_only:true,home_margin:null}:{name:'Kenny',status:'UNAVAILABLE'};
+            let kenny=ok?{name:'Kenny',status:'COMPLETE',home_probability:home[0].model_probability,as_of:internal.generated_at,research_only:true,home_margin:null}:{name:'Kenny',status:'UNAVAILABLE'};
+            if(!ok){
+              const sourceAge=now-Date.parse(inputs.source_games_fetched_at);
+              const match=inputs.games.filter(g=>String(g.event_id)===String(id)&&Math.abs(Date.parse(g.commence_time)-Date.parse(base.kickoff))<=3600000);
+              if(match.length===1&&sourceAge>=0&&sourceAge<=48*3600000){
+                const game=match[0];
+                const strength=name=>{
+                  const team=game.teams.find(t=>t.team===name);
+                  const rows=(team?.score_history||[]).filter(r=>r.season_type===2&&Date.parse(r.date)<Date.parse(inputs.source_games_fetched_at)&&Number.isFinite(r.scored)&&Number.isFinite(r.allowed)&&r.scored>=0&&r.scored<=100&&r.allowed>=0&&r.allowed<=100).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,8);
+                  return rows.length>=4?rows.reduce((a,r)=>a+r.scored-r.allowed,0)/(rows.length+4):null;
+                };
+                const h=strength(game.home),a=strength(game.away);
+                if(h!==null&&a!==null){
+                  const margin=h-a+1.5;
+                  kenny={name:'Kenny',status:'COMPLETE',home_probability:1/(1+Math.exp(-margin/10)),home_margin:margin,as_of:inputs.source_games_fetched_at,research_only:true,model_version:'nfl-score-margin-shrink-v1',fallback:'schedule-linked scoring history'};
+                }
+              }
+            }
             const valid=models.filter(m=>m.status==='COMPLETE');
             const p=valid.length>=2?valid.reduce((a,m)=>a+m.home_probability,0)/valid.length:null;
             const margin=p===null?null:valid.reduce((a,m)=>a+m.home_margin,0)/valid.length;
