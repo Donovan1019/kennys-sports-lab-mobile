@@ -59,15 +59,16 @@ jobs:
             const season=Number((r.game_id||'').split('_')[0]);
             if(!Number.isInteger(season)||season<2016||season>=new Date(now).getUTCFullYear())continue;
             const p=Number(r.nfelo_home_probability_close);
-            const h=Number(r.home_score),a=Number(r.away_score);
-            if(!r.nfelo_home_probability_close||!r.home_score||!r.away_score||!Number.isFinite(p)||p<0||p>1||!Number.isInteger(h)||!Number.isInteger(a)||h<0||a<0){skipped++;continue}
+            const hs=r.home_score??r.score_home??r.home_points,as=r.away_score??r.score_away??r.away_points;
+            const h=Number(hs),a=Number(as);
+            if(!r.nfelo_home_probability_close||hs==null||as==null||hs===''||as===''||!Number.isFinite(p)||p<0||p>1||!Number.isInteger(h)||!Number.isInteger(a)||h<0||a<0){skipped++;continue}
             const y=h>a?1:h<a?0:0.5;
             const m=seasons[season]??={n:0,brier_sum:0,correct:0,decisive:0};
             m.n++;m.brier_sum+=(p-y)**2;
             if(y!==0.5&&p!==0.5){m.decisive++;if((p>0.5)===(y===1))m.correct++}
           }
           for(const m of Object.values(seasons)){m.brier=m.brier_sum/m.n;m.accuracy=m.decisive?m.correct/m.decisive:null}
-          writeFileSync('data/nfl_consensus/nfelo_backtest.json',JSON.stringify({source_commit:commit.sha,generated_utc:new Date(now).toISOString(),status:Object.keys(seasons).length?'RETROSPECTIVE_ONLY':'UNAVAILABLE',method:'Published historical closing forecasts; no point-in-time verification; not independent out-of-sample evidence',seasons,skipped},null,2));
+          writeFileSync('data/nfl_consensus/nfelo_backtest.json',JSON.stringify({source_commit:commit.sha,generated_utc:new Date(now).toISOString(),status:Object.keys(seasons).length?'RETROSPECTIVE_ONLY':'UNAVAILABLE',method:'Published historical closing forecasts; no point-in-time verification; not independent out-of-sample evidence',seasons,skipped,source_columns:Object.keys(rows[0]||{})},null,2));
           JS
       - name: Save snapshot
         run: |
