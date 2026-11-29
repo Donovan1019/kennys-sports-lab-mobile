@@ -35,7 +35,7 @@ def build(odds, ratings, now):
         if not math.isfinite(scale) or scale<=0:raise ValueError("Invalid logistic scale")
         p=1/(1+math.exp(-max(-30,min(30,difference/scale))))
         for team,prob in ((home,p),(away,1-p)):
-            predictions.append({"event_id":eid,"team":team,"date_et":date,"win_probability":round(prob,6)})
+            predictions.append({"event_id":eid,"team":team,"date_et":date,"win_probability":round(prob,6),"event":event,"commence_time":tip.isoformat(),"prediction_created_at":now.isoformat()})
     return {"status":"validated","sport":"basketball_nba","generated_at":now.isoformat(),"calibration_passed":True,"model_version":ratings.get("model_version","unversioned"),"validation_report":ratings["validation_report"],"training_cutoff":ratings["training_cutoff"],"predictions":predictions}
 
 def schedule_input(schedule, odds, now):
