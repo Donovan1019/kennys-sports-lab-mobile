@@ -1,0 +1,63 @@
+name: NFL nfelo Import
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/nfl-nfelo-import.yml'
+  schedule:
+    - cron: '41 */3 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: nfl-nfelo-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save csv-parse
+      - name: Validate and import
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'JS'
+          import {parse} from 'csv-parse/sync';
+          import {mkdirSync,writeFileSync} from 'node:fs';
+          const now=Date.now();
+          const get=async(url,headers={})=>{const r=await fetch(url,{headers,signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error('HTTP '+r.status+' '+url);return r};
+          const path='output_data/nfelo_games.csv';
+          const commits=await (await get('https://api.github.com/repos/greerreNFL/nfelo/commits?path='+path+'&per_page=1',{Authorization:'Bearer '+process.env.GH_TOKEN})).json();
+          const commit=commits[0], stamp=commit?.commit?.committer?.date, age=now-Date.parse(stamp);
+          if(!Number.isFinite(age)||age< -300000||age>72*3600000)throw Error('Stale nfelo source commit');
+          const rows=parse(await (await get('https://raw.githubusercontent.com/greerreNFL/nfelo/'+commit.sha+'/'+path)).text(),{columns:true,skip_empty_lines:true,relax_column_count:true});
+          const dates=Array.from({length:8},(_,i)=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(now+i*86400000)).replaceAll('-',''));
+          const daily=await Promise.all(dates.map(async d=>(await get('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates='+d)).json()));
+          const norm=x=>({OAK:'LV',JAX:'JAC',LA:'LAR',STL:'LAR',SD:'LAC',WSH:'WAS'}[x]||x);
+          const events=new Map();
+          for(const day of daily)for(const e of day.events||[])if(Date.parse(e.date)>now&&e.status?.type?.state==='pre')events.set(e.id,{e,week:e.week?.number??day.week?.number,season:e.season?.year??day.season?.year});
+          const games=[];
+          for(const {e,week,season} of events.values()){
+            const c=e.competitions[0].competitors,home=norm(c.find(x=>x.homeAway==='home').team.abbreviation),away=norm(c.find(x=>x.homeAway==='away').team.abbreviation);
+            const base={id:e.id,kickoff:e.date,home,away,week,season};
+            const match=rows.filter(r=>{const [y,w,a,h]=(r.game_id||'').split('_');return +y===season&&+w===week&&norm(a)===away&&norm(h)===home});
+            if(match.length!==1){games.push({...base,status:'UNAVAILABLE',reason:'No unique season/week forecast'});continue}
+            const r=match[0],p=Number(r.nfelo_home_probability_close),s=Number(r.nfelo_home_line_close);
+            if(!r.nfelo_home_probability_close||!r.nfelo_home_line_close||!Number.isFinite(p)||p<0||p>1||!Number.isFinite(s)){games.push({...base,status:'UNVERIFIED'});continue}
+            games.push({...base,status:'COMPLETE',home_win_probability:p,home_margin:-s,model_total:null,as_of:stamp,source:'nfelo',source_game_id:r.game_id});
+          }
+          const verified=games.filter(g=>g.status==='COMPLETE').length;
+          console.log(JSON.stringify({expected:games.length,verified,missing:games.filter(g=>g.status!=='COMPLETE')}));
+          if(!verified)throw Error('No verified nfelo forecasts');
+          mkdirSync('data/nfl_consensus',{recursive:true});
+          writeFileSync('data/nfl_consensus/nfelo.json',JSON.stringify({source:'nfelo',attribution:'https://github.com/greerreNFL/nfelo',source_commit:commit.sha,source_commit_utc:stamp,retrieved_utc:new Date(now).toISOString(),coverage:{expected:games.length,verified},games},null,2));
+          JS
+      - name: Save snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/nfl_consensus/nfelo.json
+          git diff --cached --quiet || (git commit -m 'Refresh nfelo forecasts' && git pull --rebase && git push)
