@@ -36,10 +36,13 @@ def movement(archive, ledger=None, now=None):
         groups[(r["event_id"],r["bookmaker"],r["away"],r["home"])].append((stamp,p))
     changes=[]
     raw_quotes=defaultdict(set)
+    quote_times=defaultdict(set)
     for q in archive.get("quotes",[]):
         a,b=q.get("first_price"),q.get("second_price")
         if q.get("market")=="h2h" and all(type(v) in (int,float) and 100<=abs(v)<float("inf") for v in (a,b)):
-            raw_quotes[(q.get("event_id"),q.get("bookmaker"),q.get("away"),q.get("home"),parse(q.get("captured_at")),q.get("home_no_vig"))].add((a,b))
+            key=(q.get("event_id"),q.get("bookmaker"),q.get("away"),q.get("home"),parse(q.get("captured_at")),q.get("home_no_vig"))
+            raw_quotes[key].add((a,b))
+            if parse(q.get("quote_updated_at")):quote_times[key].add(parse(q["quote_updated_at"]))
     for (event,book,away,home),rows in groups.items():
         rows.sort()
         if len({t for t,_ in rows}) != len(set(rows)):
@@ -55,6 +58,7 @@ def movement(archive, ledger=None, now=None):
         for prefix in ("first","latest"):
             key=(row["event_id"],row["bookmaker"],row["away"],row["home"],parse(row[prefix+"_captured_at"]),row[prefix+"_home_no_vig"])
             prices=raw_quotes.get(key,set())
+            if quote_times.get(key):row[prefix+"_quote_updated_at"]=min(quote_times[key]).isoformat()
             if len(prices)==1:
                 a,b=next(iter(prices))
                 row[prefix+"_home_price"]=a
@@ -158,6 +162,8 @@ def market_intelligence(report, now):
         series = [s for s in report["series"] if s["event_id"] == row["event_id"]
                   and parse(s["event_start"]) == start
                   and start and now < start
+                  and parse(s.get("latest_quote_updated_at")) is not None
+                  and 0 <= (now-parse(s["latest_quote_updated_at"])).total_seconds() <= 900
                   and 0 <= (now-parse(s["latest_captured_at"])).total_seconds() <= 900
                   and (parse(s["latest_captured_at"])-parse(s["first_captured_at"])).total_seconds() <= 1800]
         books = {s["bookmaker"] for s in series}
@@ -222,6 +228,11 @@ def main():
                 row=next((r for r in report["event_consensus"] if r["event_id"]==eid and parse(r["event_start"])==parse(q["event_start"])),None)
                 if row is None:
                     row=dict(event_id=eid,home=q["home"],away=q["away"],event_start=q["event_start"],bookmakers=len(qs),median_change_pp=None,score_simulation=simulate(sport,q,games,parse(q["captured_at"])))
+                row=dict(row)
+                row["bookmakers"]=len({x["bookmaker"] for x in qs})
+                row["latest_home_probability"]=median(x["home_no_vig"] for x in qs)
+                row["fresh_bookmakers"]=len({x["bookmaker"] for x in qs if parse(x.get("quote_updated_at")) and 0<=(datetime.now(timezone.utc)-parse(x["quote_updated_at"])).total_seconds()<=900})
+                row["quote_freshness_status"]="FRESH" if row["fresh_bookmakers"] else "STALE_RESEARCH_ONLY"
                 report["current_slate"].append(row)
         now=datetime.now(timezone.utc)
         fixtures,status=schedule(sport,now)
