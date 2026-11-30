@@ -52,10 +52,13 @@ jobs:
               rows=[]
               rejected={}
               for e in data["events"]:
-                  start=date(e["start_date"])
-                  if start<=now: continue
-                  t1,t2=e["team1"],e["team2"]
-                  for p in e["odds"]:
+                  try:
+                      start=date(e["start_date"])
+                      t1,t2=e["team1"],e["team2"]
+                      prices=e["odds"]
+                      if start<=now or not isinstance(prices,list): continue
+                  except (KeyError, ValueError, TypeError, OverflowError, AttributeError): continue
+                  for p in prices:
                       try:
                           book={"dk":"draftkings","fd":"fanduel","mgm":"betmgm","pin":"pinnacle","circa":"circa","b365":"bet365","czr":"caesars","briv":"betrivers","hrb":"hardrock","bov":"bovada","boag":"betonlineag"}.get(p.get("book")) or {"DraftKings":"draftkings","FanDuel":"fanduel","BetMGM":"betmgm","Pinnacle":"pinnacle","Circa":"circa"}.get(p["book_name"])
                           market={"ml":"h2h","moneyline":"h2h","s":"spreads","spread":"spreads","t":"totals","total":"totals"}.get(p["market"])
@@ -78,6 +81,13 @@ jobs:
           example={"events":[{"event_id":"test","team1":"A","team2":"B","start_date":(now+timedelta(hours=1)).isoformat(),"odds":[{"book_name":"DraftKings","market":"ml","team":"A","american_odds":-110,"ts":now.timestamp()}]}]}
           assert normalize(example,"basketball_nba")[0]["price"]==-110
           key=os.environ["ODDIZE_API_KEY"].strip()
+          if not key:
+              raise SystemExit("Oddize key missing; no credits spent")
+          headers={"X-API-Key":key,"Accept":"application/json","User-Agent":"KennysSportsLab/1.0"}
+          with urllib.request.urlopen(urllib.request.Request("https://oddize.com/api/v1/account/usage",headers=headers),timeout=30) as response:
+              balance=response.headers.get("X-Credits-Remaining")
+          if balance is None or not balance.isdecimal() or int(balance)<54:
+              raise SystemExit("Oddize batch blocked: insufficient or unknown balance; reserve 50 credits")
           for short,sport in (("nba","basketball_nba"),("nfl","americanfootball_nfl"),("nhl","icehockey_nhl"),("ncaabm","basketball_ncaab")):
               req=urllib.request.Request("https://oddize.com/api/v1/odds/latest?sport="+short,headers={"X-API-Key":key,"Accept":"application/json","User-Agent":"KennysSportsLab/1.0"})
               try:
@@ -91,15 +101,18 @@ jobs:
                   print(f"::warning::{short} HTTP {exc.code}; preserving other sports")
                   if exc.code in (401,403,402,429): break
                   continue
+              if remaining is None or not remaining.isdecimal():
+                  raise SystemExit("Oddize credit tracking unavailable; stopping batch")
               if not rows:
                   print(f"::warning::{short}: no fresh compatible quotes; events returned={len(data.get('events',[]))}")
+                  if int(remaining)<=50: break
                   continue
               path=Path("feed")/(sport+".json")
               tmp=path.with_suffix(".tmp")
               tmp.write_text(json.dumps(dict(source="oddize-v1",status="ok",sport=sport,fetched_at=datetime.now(timezone.utc).isoformat(),odds=rows)))
               tmp.replace(path)
               print(short,len(rows),"fresh rows; credits remaining",remaining)
-              if remaining is None or int(remaining)<=50: break
+              if remaining is None or not remaining.isdecimal() or int(remaining)<=50: break
           PY
       - uses: actions/upload-artifact@v4
         if: always() && github.event_name == 'workflow_dispatch'
