@@ -1389,8 +1389,8 @@
       "home_support": 0,
       "away_support": 1,
       "prediction": null,
-      "outcome": null,
-      "movement_correct": null,
+      "outcome": "away",
+      "movement_correct": true,
       "score_simulation": {
         "status": "INDEPENDENT_SCORE_RESEARCH_ONLY",
         "trials": 10000,
@@ -1420,8 +1420,8 @@
       "home_support": 1,
       "away_support": 1,
       "prediction": null,
-      "outcome": null,
-      "movement_correct": null,
+      "outcome": "home",
+      "movement_correct": true,
       "score_simulation": {
         "status": "INDEPENDENT_SCORE_RESEARCH_ONLY",
         "trials": 10000,
@@ -1451,7 +1451,7 @@
       "home_support": 0,
       "away_support": 0,
       "prediction": null,
-      "outcome": null,
+      "outcome": "away",
       "movement_correct": null,
       "score_simulation": {
         "status": "INDEPENDENT_SCORE_RESEARCH_ONLY",
@@ -8060,9 +8060,9 @@
     }
   ],
   "outcome_audit": {
-    "graded_events": 60,
-    "correct": 34,
-    "hit_rate": 0.5666666666666667,
+    "graded_events": 62,
+    "correct": 36,
+    "hit_rate": 0.5806451612903226,
     "status": "descriptive_not_out_of_sample"
   },
   "current_slate": [
@@ -8088,7 +8088,7 @@
         "projected_total": 45.38238302538223,
         "away_games": 30,
         "home_games": 30,
-        "cutoff": "2026-11-30T02:42:50.964745+00:00",
+        "cutoff": "2026-11-30T03:30:19.015735+00:00",
         "bet_eligible": false
       }
     },
@@ -8114,7 +8114,7 @@
         "projected_total": 42.132948381252824,
         "away_games": 30,
         "home_games": 30,
-        "cutoff": "2026-11-30T02:42:50.964745+00:00",
+        "cutoff": "2026-11-30T03:30:19.015735+00:00",
         "bet_eligible": false
       }
     },
@@ -8140,7 +8140,7 @@
         "projected_total": 47.293877422460916,
         "away_games": 30,
         "home_games": 30,
-        "cutoff": "2026-11-30T02:42:50.964745+00:00",
+        "cutoff": "2026-11-30T03:30:19.015735+00:00",
         "bet_eligible": false
       }
     },
@@ -8166,7 +8166,7 @@
         "projected_total": 47.31735415427383,
         "away_games": 30,
         "home_games": 30,
-        "cutoff": "2026-11-30T02:42:50.964745+00:00",
+        "cutoff": "2026-11-30T03:30:19.015735+00:00",
         "bet_eligible": false
       }
     },
@@ -8192,7 +8192,7 @@
         "projected_total": 44.81852028599525,
         "away_games": 30,
         "home_games": 30,
-        "cutoff": "2026-11-30T02:42:50.964745+00:00",
+        "cutoff": "2026-11-30T03:30:19.015735+00:00",
         "bet_eligible": false
       }
     },
@@ -8210,15 +8210,15 @@
         "trials": 10000,
         "sample_quality": "STANDARD",
         "history_policy": "Recency weighted prior 550 days, up to 30 games per team",
-        "home_win_probability": 0.4163,
-        "away_win_probability": 0.5837,
+        "home_win_probability": 0.4027,
+        "away_win_probability": 0.5973,
         "tie_probability": 0.0,
-        "projected_away_score": 24.688496945146156,
-        "projected_home_score": 22.039940535050572,
-        "projected_total": 46.728437480196725,
+        "projected_away_score": 24.926299261014325,
+        "projected_home_score": 21.870207572054497,
+        "projected_total": 46.796506833068825,
         "away_games": 30,
         "home_games": 30,
-        "cutoff": "2026-11-30T02:42:50.964745+00:00",
+        "cutoff": "2026-11-30T03:30:19.015735+00:00",
         "bet_eligible": false
       }
     },
@@ -8244,7 +8244,7 @@
         "projected_total": 44.198188948086944,
         "away_games": 30,
         "home_games": 30,
-        "cutoff": "2026-11-30T02:42:50.964745+00:00",
+        "cutoff": "2026-11-30T03:30:19.015735+00:00",
         "bet_eligible": false
       }
     },
@@ -8262,15 +8262,15 @@
         "trials": 10000,
         "sample_quality": "STANDARD",
         "history_policy": "Recency weighted prior 550 days, up to 30 games per team",
-        "home_win_probability": 0.4224,
-        "away_win_probability": 0.5776,
+        "home_win_probability": 0.4249,
+        "away_win_probability": 0.5751,
         "tie_probability": 0.0,
-        "projected_away_score": 25.260166789064797,
-        "projected_home_score": 22.499182431816475,
-        "projected_total": 47.75934922088127,
+        "projected_away_score": 25.021672713941783,
+        "projected_home_score": 22.375925714647888,
+        "projected_total": 47.397598428589674,
         "away_games": 30,
         "home_games": 30,
-        "cutoff": "2026-11-30T02:42:50.964745+00:00",
+        "cutoff": "2026-11-30T03:30:19.015735+00:00",
         "bet_eligible": false
       }
     },
@@ -8288,15 +8288,15 @@
         "trials": 10000,
         "sample_quality": "STANDARD",
         "history_policy": "Recency weighted prior 550 days, up to 30 games per team",
-        "home_win_probability": 0.583,
-        "away_win_probability": 0.417,
+        "home_win_probability": 0.608,
+        "away_win_probability": 0.392,
         "tie_probability": 0.0,
-        "projected_away_score": 19.81251832287592,
-        "projected_home_score": 22.510914105397326,
-        "projected_total": 42.32343242827325,
+        "projected_away_score": 19.517129787925132,
+        "projected_home_score": 22.989167555503432,
+        "projected_total": 42.506297343428564,
         "away_games": 30,
         "home_games": 30,
-        "cutoff": "2026-11-30T02:42:50.964745+00:00",
+        "cutoff": "2026-11-30T03:30:19.015735+00:00",
         "bet_eligible": false
       }
     },
@@ -8322,7 +8322,7 @@
         "projected_total": 41.57509595778265,
         "away_games": 30,
         "home_games": 30,
-        "cutoff": "2026-11-30T02:42:50.964745+00:00",
+        "cutoff": "2026-11-30T03:30:19.015735+00:00",
         "bet_eligible": false
       }
     },
@@ -8340,15 +8340,15 @@
         "trials": 10000,
         "sample_quality": "STANDARD",
         "history_policy": "Recency weighted prior 550 days, up to 30 games per team",
-        "home_win_probability": 0.3832,
-        "away_win_probability": 0.6167,
+        "home_win_probability": 0.3815,
+        "away_win_probability": 0.6184,
         "tie_probability": 0.0001,
-        "projected_away_score": 24.759548293833753,
-        "projected_home_score": 21.224502553079827,
-        "projected_total": 45.984050846913576,
+        "projected_away_score": 24.72134962130553,
+        "projected_home_score": 21.17951828248508,
+        "projected_total": 45.90086790379061,
         "away_games": 30,
         "home_games": 30,
-        "cutoff": "2026-11-30T02:42:50.964745+00:00",
+        "cutoff": "2026-11-30T03:30:19.015735+00:00",
         "bet_eligible": false
       }
     },
@@ -8374,7 +8374,7 @@
         "projected_total": 41.752408058023065,
         "away_games": 30,
         "home_games": 30,
-        "cutoff": "2026-11-30T02:42:50.964745+00:00",
+        "cutoff": "2026-11-30T03:30:19.015735+00:00",
         "bet_eligible": false
       }
     },
@@ -8392,15 +8392,15 @@
         "trials": 10000,
         "sample_quality": "STANDARD",
         "history_policy": "Recency weighted prior 550 days, up to 30 games per team",
-        "home_win_probability": 0.3843,
-        "away_win_probability": 0.6156,
-        "tie_probability": 0.0001,
-        "projected_away_score": 25.068170717625456,
-        "projected_home_score": 21.05146947582699,
-        "projected_total": 46.11964019345245,
+        "home_win_probability": 0.4079,
+        "away_win_probability": 0.5921,
+        "tie_probability": 0.0,
+        "projected_away_score": 24.64024387125849,
+        "projected_home_score": 21.476470051450416,
+        "projected_total": 46.11671392270891,
         "away_games": 30,
         "home_games": 30,
-        "cutoff": "2026-11-30T02:42:50.964745+00:00",
+        "cutoff": "2026-11-30T03:30:19.015735+00:00",
         "bet_eligible": false
       }
     },
@@ -8426,7 +8426,7 @@
         "projected_total": 43.36221712548922,
         "away_games": 30,
         "home_games": 30,
-        "cutoff": "2026-11-30T02:42:50.964745+00:00",
+        "cutoff": "2026-11-30T03:30:19.015735+00:00",
         "bet_eligible": false
       }
     }
@@ -8435,11 +8435,11 @@
   "predictive_benchmark": {
     "status": "UNAVAILABLE",
     "reason": "At least 100 settled events required",
-    "settled_events": 80
+    "settled_events": 83
   },
   "combined_benchmark": {
     "status": "UNAVAILABLE",
-    "matched_events": 30,
+    "matched_events": 33,
     "reason": "100 settled independent score simulations required"
   },
   "core_market_movements": [
