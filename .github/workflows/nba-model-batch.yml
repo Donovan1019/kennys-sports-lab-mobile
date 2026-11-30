@@ -1,0 +1,62 @@
+name: NBA External Models Batch
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 15,19,22 * * *'
+  push:
+    paths:
+      - '.github/workflows/nba-model-batch.yml'
+      - 'scripts/import_basketlog.py'
+      - 'scripts/import_shadowcrypts.py'
+      - 'scripts/import_drop_coverage.py'
+permissions:
+  contents: write
+concurrency:
+  group: nba-external-model-batch
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refresh all configured providers
+        run: |
+          python - <<'PY'
+          import subprocess, json, datetime
+          from pathlib import Path
+          providers={"drop_coverage":"scripts/import_drop_coverage.py","shadowcrypts":"scripts/import_shadowcrypts.py","basketlog":"scripts/import_basketlog.py","the_margin":None,"dimers":None,"statz":None,"nbascope":None,"hoopmodel":None}
+          results={}
+          for name, script in providers.items():
+              if not script:
+                  results[name]={"status":"UNVERIFIED","reason":"No verified automated importer"}
+                  continue
+              try:
+                  p=subprocess.run(["python",script],capture_output=True,text=True,timeout=90)
+                  print(name,p.stdout,p.stderr)
+                  if p.returncode: raise RuntimeError("Importer failed")
+                  d=json.loads(Path("data",name,"nba.json").read_text())
+                  if not d.get("games"): raise ValueError("Empty forecast")
+                  results[name]={"status":"PASS","games":len(d["games"])}
+              except Exception as e:
+                  results[name]={"status":"UNAVAILABLE","reason":str(e)}
+          path=Path("data/nba_external_batch_status.json")
+          path.write_text(json.dumps({"updated_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"providers":results},indent=2)+"\n")
+          print(json.dumps(results,indent=2))
+          PY
+      - name: Publish batch snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nba_external_batch_status.json
+          for provider in drop_coverage shadowcrypts basketlog; do
+            if test -f "data/$provider/nba.json"; then git add "data/$provider/nba.json"; fi
+          done
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh NBA external model batch"
+          git pull --rebase origin main
+          git push origin HEAD:main
