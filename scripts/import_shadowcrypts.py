@@ -7,6 +7,7 @@ def parse(t): return datetime.fromisoformat(t.replace("Z","+00:00"))
 def main():
     now=datetime.now(timezone.utc)
     with urlopen(Request(URL,headers={"User-Agent":"KennySportsLab/1.0","Accept":"application/json"}),timeout=30) as res: data=json.load(res)
+    now=datetime.now(timezone.utc)
     stamp=parse(data["generatedAt"])
     if not 0 <= (now-stamp).total_seconds() <= 3600: raise ValueError("Stale source")
     games=[]
