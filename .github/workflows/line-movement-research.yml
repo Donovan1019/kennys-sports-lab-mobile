@@ -53,20 +53,23 @@ jobs:
           ODDIZE_API_KEY: ${{ secrets.ODDIZE_API_KEY }}
         run: |
           python - <<'PY'
-          import os, urllib.request, urllib.error
-          key = os.environ.get("ODDIZE_API_KEY")
+          import os, urllib.request, urllib.error, json
+          key = os.environ.get("ODDIZE_API_KEY", "").strip()
           if not key:
-              print("::warning::ODDIZE_API_KEY missing")
-          else:
-              req = urllib.request.Request("https://oddize.com/api/v1/account/usage", headers={"X-API-Key": key})
-              try:
-                  with urllib.request.urlopen(req, timeout=20) as response:
-                      print("Oddize authentication HTTP", response.status)
-                      print("Remaining credits:", response.headers.get("X-Credits-Remaining", "not supplied"))
-              except urllib.error.HTTPError as exc:
-                  print("::warning::Oddize account HTTP", exc.code)
-              except Exception as exc:
-                  print("::warning::Oddize connection failed:", type(exc).__name__)
+              raise SystemExit("ODDIZE_API_KEY missing")
+          print("Key prefix valid:", key.startswith("ozk_"))
+          for endpoint in ("sports", "books", "offer-types", "account/usage"):
+              for header in ({"X-API-Key": key}, {"Authorization": "Bearer " + key}):
+                  req = urllib.request.Request("https://oddize.com/api/v1/" + endpoint, headers={**header, "Accept": "application/json", "User-Agent": "KennysSportsLab/1.0"})
+                  try:
+                      with urllib.request.urlopen(req, timeout=20) as response:
+                          data = json.load(response)
+                          print(endpoint, "HTTP", response.status, "credits remaining:", response.headers.get("X-Credits-Remaining", "not supplied"), "JSON type:", type(data).__name__)
+                          break
+                  except urllib.error.HTTPError as exc:
+                      print(endpoint, next(iter(header)), "HTTP", exc.code, "content type:", exc.headers.get("Content-Type"))
+                  except Exception as exc:
+                      print(endpoint, type(exc).__name__)
           PY
       - run: python -m scripts.line_movement_capture
       - run: python -m scripts.line_movement_research
