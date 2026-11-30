@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Discover remaining provider public feeds
+        run: python scripts/probe_remaining_nba.py
       - name: Refresh all configured providers
         run: |
           python - <<'PY'
