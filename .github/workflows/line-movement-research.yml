@@ -69,3 +69,20 @@ jobs:
             sleep 2
           done
           exit 1
+      - name: Validate live odds coverage
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          failures = []
+          for path in sorted(Path("feed").glob("*_line_movement.json")):
+              coverage = json.loads(path.read_text()).get("coverage", {})
+              fixtures = coverage.get("fixtures", 0)
+              odds = coverage.get("with_odds", 0)
+              print(f"{path.stem}: {odds}/{fixtures} fixtures with odds")
+              if fixtures and not odds:
+                  failures.append(path.stem)
+          if failures:
+              raise SystemExit("Live odds unavailable: " + ", ".join(failures))
+          PY
