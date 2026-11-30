@@ -54,5 +54,17 @@ class ProviderIntegrationTest(unittest.TestCase):
         self.assertEqual(result[0]["score_simulation"]["home"],"Detroit Pistons")
         self.assertEqual(capture(dict(status="ok",fetched_at=now.isoformat(),odds=rows[:1]),now),[])
 
+class ScheduleDiagnosticsTest(unittest.TestCase):
+    def test_missing_and_ambiguous_provider_matches(self):
+        from scripts.line_movement_schedule import join_schedule
+        now=datetime(2026,11,30,14,30,tzinfo=timezone.utc)
+        fixture=dict(event_id="espn1",home="Detroit Pistons",away="Denver Nuggets",event_start="2026-12-01T00:00:00+00:00",schedule_source="ESPN scoreboard")
+        simulate=lambda *args: {}
+        for rows,reason in [([], "NO_COMPATIBLE_PROVIDER_EVENT"),([dict(fixture,event_id="a"),dict(fixture,event_id="b")], "AMBIGUOUS_PROVIDER_MATCH")]:
+            result=join_schedule(rows,[fixture],simulate,"basketball_nba",[],now)
+            self.assertEqual(result[0]["odds_reason"],reason)
+            self.assertEqual(result[0]["provider_match_count"],len(rows))
+            self.assertEqual(result[0]["odds_status"],"UNAVAILABLE")
+
 if __name__=="__main__":
     unittest.main()
