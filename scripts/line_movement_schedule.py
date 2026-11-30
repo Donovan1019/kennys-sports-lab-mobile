@@ -61,14 +61,20 @@ def schedule(sport,now):
         if not cs:continue
         sides={c.get("homeAway"):c.get("team",{}).get("displayName") for c in cs[0].get("competitors",[])}
         if not sides.get("home") or not sides.get("away"):continue
-        out.append(dict(event_id="espn-"+str(e["id"]),home=sides["home"],away=sides["away"],event_start=t.isoformat(),bookmakers=0,median_change_pp=None,schedule_source="ESPN scoreboard"))
+        out.append(dict(event_id="espn-"+str(e["id"]),home=sides["home"],away=sides["away"],event_start=t.isoformat(),bookmakers=0,median_change_pp=None,schedule_source="ESPN scoreboard",team_aliases={c["homeAway"]:[c.get("team",{}).get("abbreviation"),c.get("team",{}).get("shortDisplayName")] for c in cs[0].get("competitors",[]) if c.get("homeAway") in ("home","away")}))
     return out,"OK"
 def join_schedule(rows,fixtures,simulate,sport,games,now):
     out=[]
+    aliases={"cho":"cha","brk":"bkn","pho":"phx","no":"no","nor":"no","was":"wsh","vegas":"vgk","nj":"njd","la":"lak","tb":"tbl","sj":"sjs"}
+    def key(value):
+        n=normalize_team(value)
+        return aliases.get(n,n)
+    def same(r,f,k):
+        return key(r[k]) in {key(v) for v in [f[k]]+f.get("team_aliases",{}).get(k,[]) if v}
     for f in fixtures:
-        matches=[r for r in rows if all(normalize_team(r[k])==normalize_team(f[k]) for k in ("home","away")) and abs((parse(r["event_start"])-parse(f["event_start"])).total_seconds())<=1800]
+        matches=[r for r in rows if all(same(r,f,k) for k in ("home","away")) and abs((parse(r["event_start"])-parse(f["event_start"])).total_seconds())<=1800]
         if len(matches)==1:
-            out.append(dict(matches[0],schedule_source=f["schedule_source"],odds_status="AVAILABLE"))
+            out.append(dict(matches[0],home=f["home"],away=f["away"],schedule_source=f["schedule_source"],odds_status="AVAILABLE"))
         else:
             out.append(dict(f,odds_status="UNAVAILABLE",score_simulation=simulate(sport,f,games,now)))
     return out
