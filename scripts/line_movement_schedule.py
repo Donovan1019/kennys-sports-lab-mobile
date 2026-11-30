@@ -74,7 +74,9 @@ def join_schedule(rows,fixtures,simulate,sport,games,now):
     for f in fixtures:
         matches=[r for r in rows if all(same(r,f,k) for k in ("home","away")) and abs((parse(r["event_start"])-parse(f["event_start"])).total_seconds())<=1800]
         if len(matches)==1:
-            out.append(dict(matches[0],home=f["home"],away=f["away"],schedule_source=f["schedule_source"],odds_status="AVAILABLE"))
+            matched=dict(matches[0],home=f["home"],away=f["away"],schedule_source=f["schedule_source"],odds_status="AVAILABLE")
+            matched["score_simulation"]=simulate(sport,matched,games,now)
+            out.append(matched)
         else:
             out.append(dict(f,odds_status="UNAVAILABLE",score_simulation=simulate(sport,f,games,now)))
     return out
