@@ -61,12 +61,16 @@ def schedule(sport,now):
         if not cs:continue
         sides={c.get("homeAway"):c.get("team",{}).get("displayName") for c in cs[0].get("competitors",[])}
         if not sides.get("home") or not sides.get("away"):continue
-        out.append(dict(event_id="espn-"+str(e["id"]),home=sides["home"],away=sides["away"],event_start=t.isoformat(),bookmakers=0,median_change_pp=None,schedule_source="ESPN scoreboard",team_aliases={c["homeAway"]:[c.get("team",{}).get("abbreviation"),c.get("team",{}).get("shortDisplayName")] for c in cs[0].get("competitors",[]) if c.get("homeAway") in ("home","away")}))
+        out.append(dict(event_id="espn-"+str(e["id"]),home=sides["home"],away=sides["away"],event_start=t.isoformat(),bookmakers=0,median_change_pp=None,schedule_source="ESPN scoreboard",team_aliases={c["homeAway"]:[c.get("team",{}).get("abbreviation"),c.get("team",{}).get("shortDisplayName"),c.get("team",{}).get("location")] for c in cs[0].get("competitors",[]) if c.get("homeAway") in ("home","away")}))
     return out,"OK"
 def join_schedule(rows,fixtures,simulate,sport,games,now):
     out=[]
     aliases={"cho":"cha","brk":"bkn","pho":"phx","no":"no","nor":"no","was":"wsh","vegas":"vgk","nj":"njd","la":"lak","tb":"tbl","sj":"sjs"}
+    if sport=="basketball_ncaab":
+        aliases.update({"connecticut":"uconn","houstonbaptist":"houstonchristian","fdu":"fairleighdickinson","semissouri":"southeastmissouristate","willinois":"westernillinois","houchristian":"houstonchristian"})
     def key(value):
+        import re
+        if sport=="basketball_ncaab":value=re.sub(r"\bst\.?$","state",str(value).lower())
         n=normalize_team(value)
         return aliases.get(n,n)
     def same(r,f,k):
