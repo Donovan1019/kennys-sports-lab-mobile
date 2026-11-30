@@ -1,29 +1,14 @@
 {
   "source": "nfelo",
   "attribution": "https://github.com/greerreNFL/nfelo",
-  "source_commit": "0787712d6a0f0958dc5008ddea160c82e14ab98f",
-  "source_commit_utc": "2026-11-29T23:42:53Z",
-  "retrieved_utc": "2026-11-30T00:45:15.114Z",
+  "source_commit": "3a2588cfc7ebb5fe1a897b62131eea8f4179f8b0",
+  "source_commit_utc": "2026-11-30T13:42:56Z",
+  "retrieved_utc": "2026-11-30T14:24:14.604Z",
   "coverage": {
     "expected": 15,
-    "verified": 2
+    "verified": 1
   },
   "games": [
-    {
-      "id": "401873086",
-      "kickoff": "2026-11-30T01:20Z",
-      "home": "CLE",
-      "away": "LV",
-      "week": 12,
-      "season": 2026,
-      "status": "COMPLETE",
-      "home_win_probability": 0.7305,
-      "home_margin": 6.5,
-      "model_total": null,
-      "as_of": "2026-11-29T23:42:53Z",
-      "source": "nfelo",
-      "source_game_id": "2026_12_OAK_CLE"
-    },
     {
       "id": "401873094",
       "kickoff": "2026-12-01T01:15Z",
@@ -32,10 +17,10 @@
       "week": 12,
       "season": 2026,
       "status": "COMPLETE",
-      "home_win_probability": 0.5489,
+      "home_win_probability": 0.5652,
       "home_margin": 1.5,
       "model_total": null,
-      "as_of": "2026-11-29T23:42:53Z",
+      "as_of": "2026-11-30T13:42:56Z",
       "source": "nfelo",
       "source_game_id": "2026_12_CAR_TB"
     },
@@ -164,6 +149,16 @@
       "kickoff": "2026-12-07T01:20Z",
       "home": "PIT",
       "away": "HOU",
+      "week": 13,
+      "season": 2026,
+      "status": "UNAVAILABLE",
+      "reason": "No unique season/week forecast"
+    },
+    {
+      "id": "401873108",
+      "kickoff": "2026-12-08T01:15Z",
+      "home": "SEA",
+      "away": "DAL",
       "week": 13,
       "season": 2026,
       "status": "UNAVAILABLE",
