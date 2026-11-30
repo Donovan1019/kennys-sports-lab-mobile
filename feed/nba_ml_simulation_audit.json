@@ -1,24 +1,25 @@
 {
-  "status": "unavailable",
-  "generated_at": "2026-11-30T08:41:35.279377+00:00",
+  "status": "simulated_not_bet_eligible",
+  "generated_at": "2026-11-30T23:24:19.059990+00:00",
   "draws": 10000,
   "games": [],
   "parlays": [],
   "betting_eligible": false,
   "blockers": [
-    "odds_fresh",
-    "pregame_odds_archiving_active",
-    "historical_pregame_odds_backtest",
     "closing_line_value_verified",
-    "injury_lineup_rest_confirmed",
-    "executable_same_book_parlay_quote",
+    "correlation_model_unverified",
     "correlation_stress_test_verified",
+    "executable_parlay_quote_unavailable",
+    "executable_same_book_parlay_quote",
+    "historical_pregame_odds_backtest",
+    "injury_lineup_rest_confirmed",
     "negative_historical_paper_roi",
-    "stale_or_invalid_feed"
+    "pregame_odds_archiving_active"
   ],
   "historical_research": {
     "status": "research_only",
     "paper_roi": -0.007057,
     "paper_selected_events": 156
-  }
+  },
+  "market_divergence_flags": 0
 }
