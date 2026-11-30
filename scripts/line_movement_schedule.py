@@ -82,5 +82,5 @@ def join_schedule(rows,fixtures,simulate,sport,games,now):
             matched["score_simulation"]=simulate(sport,matched,games,now)
             out.append(matched)
         else:
-            out.append(dict(f,odds_status="UNAVAILABLE",score_simulation=simulate(sport,f,games,now)))
+            out.append(dict(f,odds_status="UNAVAILABLE",odds_reason="AMBIGUOUS_PROVIDER_MATCH" if matches else "NO_COMPATIBLE_PROVIDER_EVENT",provider_match_count=len(matches),score_simulation=simulate(sport,f,games,now)))
     return out
