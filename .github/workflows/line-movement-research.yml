@@ -47,6 +47,27 @@ jobs:
               fi
             fi
           done
+      - name: Verify Oddize account access (free endpoint)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          ODDIZE_API_KEY: ${{ secrets.ODDIZE_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os, urllib.request, urllib.error
+          key = os.environ.get("ODDIZE_API_KEY")
+          if not key:
+              print("::warning::ODDIZE_API_KEY missing")
+          else:
+              req = urllib.request.Request("https://oddize.com/api/v1/account/usage", headers={"X-API-Key": key})
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as response:
+                      print("Oddize authentication HTTP", response.status)
+                      print("Remaining credits:", response.headers.get("X-Credits-Remaining", "not supplied"))
+              except urllib.error.HTTPError as exc:
+                  print("::warning::Oddize account HTTP", exc.code)
+              except Exception as exc:
+                  print("::warning::Oddize connection failed:", type(exc).__name__)
+          PY
       - run: python -m scripts.line_movement_capture
       - run: python -m scripts.line_movement_research
       - uses: actions/upload-artifact@v4
