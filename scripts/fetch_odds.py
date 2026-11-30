@@ -6,6 +6,7 @@ from pathlib import Path
 
 SPORTS={"americanfootball_nfl","americanfootball_ncaaf","basketball_nba","basketball_ncaab","baseball_mlb","icehockey_nhl","soccer_epl","mma_mixed_martial_arts"}
 MARKETS={"h2h","spreads","totals"}
+BOOKS = ("fanduel", "draftkings", "betmgm")
 PROP_MARKETS={"player_pass_yds","player_pass_tds","player_rush_yds","player_reception_yds","player_receptions","player_anytime_td"}
 def validate_rows(rows, sport, now=None):
     """Reject empty or stale NFL moneyline responses before overwriting saved data."""
@@ -13,7 +14,7 @@ def validate_rows(rows, sport, now=None):
         return True
     now = now or datetime.now(timezone.utc)
     for row in rows:
-        if row.get("market") != "h2h" or row.get("bookmaker") not in ("fanduel", "draftkings"):
+        if row.get("market") != "h2h" or row.get("bookmaker") not in BOOKS:
             continue
         try:
             kickoff = datetime.fromisoformat(row["commence_time"].replace("Z", "+00:00"))
@@ -32,11 +33,11 @@ def validate_rows(rows, sport, now=None):
     return False
 
 def fresh_rows(rows, now=None, max_age_hours=8):
-    """Retain only valid recent pregame DK/FD sportsbook quotes."""
+    """Retain only valid recent pregame supported sportsbook sportsbook quotes."""
     now = now or datetime.now(timezone.utc)
     fresh = []
     for row in rows:
-        if row.get("bookmaker") not in ("fanduel", "draftkings"):
+        if row.get("bookmaker") not in BOOKS:
             continue
         try:
             kickoff = datetime.fromisoformat(str(row["commence_time"]).replace("Z", "+00:00"))
@@ -95,7 +96,7 @@ def main():
     if set(markets.split(",")) & PROP_MARKETS:
         print("Player props require event-level endpoint and separate credit accounting; no unsupported request sent")
         return 2
-    params=urllib.parse.urlencode({"apiKey":key,"regions":"us","bookmakers":"fanduel,draftkings","markets":markets,"oddsFormat":"american"})
+    params=urllib.parse.urlencode({"apiKey":key,"regions":"us","bookmakers":",".join(BOOKS),"markets":markets,"oddsFormat":"american"})
     req=urllib.request.Request("https://api.the-odds-api.com/v4/sports/"+sport+"/odds?"+params,headers={"User-Agent":"KennysSportsLab/1.0"})
     try:
         with urllib.request.urlopen(req,timeout=30) as response:
@@ -118,12 +119,12 @@ def main():
     rows=[]
     for event in events:
         for book in event.get("bookmakers",[]):
-            if book.get("key") not in ("fanduel","draftkings"):continue
+            if book.get("key") not in BOOKS:continue
             for market in book.get("markets",[]):
                 for outcome in market.get("outcomes",[]):
                     rows.append({"event":str(event.get("away_team",""))+" @ "+str(event.get("home_team","")),"event_id":event.get("id"),"commence_time":event.get("commence_time"),"sport":sport,"market":market.get("key"),"description":outcome.get("description"),"player":outcome.get("description"),"selection":outcome.get("name"),"point":outcome.get("point"),"price":outcome.get("price"),"bookmaker":book.get("key"),"updated_at":market.get("last_update") or book.get("last_update")})
     if not rows:
-        print("Odds response contains no DK/FD selections; existing snapshot retained")
+        print("Odds response contains no supported sportsbook selections; existing snapshot retained")
         return 1
     rows = upcoming_rows(rows)
     if not rows:
@@ -131,13 +132,13 @@ def main():
         return 1
     rows = fresh_rows(rows)
     if not rows:
-        print("Odds response has no fresh valid pregame DK/FD quotes; existing snapshot retained")
+        print("Odds response has no fresh valid pregame supported sportsbook quotes; existing snapshot retained")
         return 1
     if sport == "mma_mixed_martial_arts" and not validate_mma_pairs(rows):
         print("MMA odds response lacks a fresh complete same-book two-fighter moneyline; existing snapshot retained")
         return 1
     if not validate_rows(rows, sport):
-        print("NFL odds response has no fresh pregame DK/FD moneylines; existing snapshot retained")
+        print("NFL odds response has no fresh pregame supported sportsbook moneylines; existing snapshot retained")
         return 1
     output={"source":"the-odds-api-v4","status":"ok","sport":sport,"markets_requested":markets.split(","),"fetched_at":datetime.now(timezone.utc).isoformat(),"remaining_credits":remaining,"odds":rows}
     path=Path("feed") / (sport + ".json")
