@@ -24,8 +24,63 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest scripts.test_line_movement_research
-      - name: Provider credit protection
-        run: echo "Network odds collection paused pending verified adapter; cached inputs only."
+      - name: Normalize Oddize odds into core feeds
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+        env:
+          ODDIZE_API_KEY: ${{ secrets.ODDIZE_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os, json, urllib.request
+          from pathlib import Path
+          from datetime import datetime, timezone
+          now = datetime.now(timezone.utc)
+          def date(v):
+              if isinstance(v,(int,float)):
+                  return datetime.fromtimestamp(v/1000 if v>1e12 else v, timezone.utc)
+              return datetime.fromisoformat(v.replace("Z","+00:00"))
+          def normalize(data,sport):
+              rows=[]
+              for e in data["events"]:
+                  start=date(e["start_date"])
+                  if start<=now: continue
+                  t1,t2=e["team1"],e["team2"]
+                  for p in e["odds"]:
+                      try:
+                          book={"DraftKings":"draftkings","FanDuel":"fanduel","BetMGM":"betmgm","Pinnacle":"pinnacle","Circa":"circa"}.get(p["book_name"])
+                          market={"ml":"h2h","moneyline":"h2h","s":"spreads","spread":"spreads","t":"totals","total":"totals"}.get(p["market"])
+                          if not book or not market: continue
+                          stamp=date(p["ts"])
+                          if not 0<=(now-stamp).total_seconds()<=900: continue
+                          side=p["team"]
+                          if market=="totals":
+                              side=side.title()
+                              if side not in ("Over","Under"): continue
+                          elif side not in (t1,t2): continue
+                          price=int(p["american_odds"])
+                          if abs(price)<100: continue
+                          point=None if market=="h2h" else float(p["line"])
+                          rows.append(dict(event=f"{t1} @ {t2}",event_id=str(e["event_id"]),commence_time=start.isoformat(),sport=sport,market=market,description=None,player=None,selection=side,point=point,price=price,bookmaker=book,updated_at=stamp.isoformat()))
+                      except (KeyError, ValueError, TypeError, OverflowError): continue
+              return rows
+          # Validate conversion without network calls.
+          from datetime import timedelta
+          example={"events":[{"event_id":"test","team1":"A","team2":"B","start_date":(now+timedelta(hours=1)).isoformat(),"odds":[{"book_name":"DraftKings","market":"ml","team":"A","american_odds":-110,"ts":now.timestamp()}]}]}
+          assert normalize(example,"basketball_nba")[0]["price"]==-110
+          key=os.environ["ODDIZE_API_KEY"].strip()
+          for short,sport in (("nba","basketball_nba"),("nfl","americanfootball_nfl"),("nhl","icehockey_nhl"),("ncaab","basketball_ncaab")):
+              req=urllib.request.Request("https://oddize.com/api/v1/odds/latest?sport="+short,headers={"X-API-Key":key,"Accept":"application/json","User-Agent":"KennysSportsLab/1.0"})
+              with urllib.request.urlopen(req,timeout=30) as response:
+                  remaining=response.headers.get("X-Credits-Remaining")
+                  rows=normalize(json.load(response),sport)
+              if not rows:
+                  raise SystemExit(short+": no fresh compatible quotes; stopping further requests")
+              path=Path("feed")/(sport+".json")
+              tmp=path.with_suffix(".tmp")
+              tmp.write_text(json.dumps(dict(source="oddize-v1",status="ok",sport=sport,fetched_at=now.isoformat(),odds=rows)))
+              tmp.replace(path)
+              print(short,len(rows),"fresh rows; credits remaining",remaining)
+              if remaining is None or int(remaining)<=50: break
+          PY
       - run: python -m scripts.line_movement_capture
       - run: python -m scripts.line_movement_research
       - uses: actions/upload-artifact@v4
