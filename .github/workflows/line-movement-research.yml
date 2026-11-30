@@ -34,12 +34,14 @@ jobs:
           from pathlib import Path
           from datetime import datetime, timezone
           now = datetime.now(timezone.utc)
+          Path("oddize-diagnostics").mkdir(exist_ok=True)
           def date(v):
               if isinstance(v,(int,float)):
                   return datetime.fromtimestamp(v/1000 if v>1e12 else v, timezone.utc)
               return datetime.fromisoformat(v.replace("Z","+00:00"))
           def normalize(data,sport):
               rows=[]
+              rejected={}
               for e in data["events"]:
                   start=date(e["start_date"])
                   if start<=now: continue
@@ -50,7 +52,7 @@ jobs:
                           market={"ml":"h2h","moneyline":"h2h","s":"spreads","spread":"spreads","t":"totals","total":"totals"}.get(p["market"])
                           if not book or not market: continue
                           stamp=date(p["ts"])
-                          if not -60<=(now-stamp).total_seconds()<=900: continue
+                          if not 0<=(now-stamp).total_seconds()<=28800: continue
                           side=p["team"]
                           if market=="totals":
                               side=side.title()
@@ -73,6 +75,8 @@ jobs:
                   with urllib.request.urlopen(req,timeout=30) as response:
                       remaining=response.headers.get("X-Credits-Remaining")
                       data=json.load(response)
+                  now=datetime.now(timezone.utc)
+                  Path("oddize-diagnostics",short+".json").write_text(json.dumps({"events":len(data.get("events",[])),"markets":sorted({str(p.get("market")) for e in data.get("events",[]) for p in e.get("odds",[])}),"books":sorted({str(p.get("book")) for e in data.get("events",[]) for p in e.get("odds",[])}),"quote_count":sum(len(e.get("odds",[])) for e in data.get("events",[]))}))
                   rows=normalize(data,sport)
               except urllib.error.HTTPError as exc:
                   print(f"::warning::{short} HTTP {exc.code}; preserving other sports")
@@ -88,6 +92,12 @@ jobs:
               print(short,len(rows),"fresh rows; credits remaining",remaining)
               if remaining is None or int(remaining)<=50: break
           PY
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'workflow_dispatch'
+        with:
+          name: oddize-diagnostics
+          path: oddize-diagnostics/
+          if-no-files-found: warn
       - run: python -m scripts.line_movement_capture
       - run: python -m scripts.line_movement_research
       - uses: actions/upload-artifact@v4
