@@ -37,5 +37,22 @@ class ArchiveReplayTest(unittest.TestCase):
             with patch("scripts.line_movement_capture.Path.glob",return_value=[p]):
                 self.assertEqual(historical("basketball_nba"),[])
 
+class ProviderIntegrationTest(unittest.TestCase):
+    def test_pair_to_schedule(self):
+        from scripts.line_movement_capture import capture
+        from scripts.line_movement_schedule import join_schedule
+        now=datetime(2026,11,30,14,30,tzinfo=timezone.utc)
+        stamp="2026-11-30T14:20:00+00:00"
+        start="2026-12-01T00:00:00+00:00"
+        rows=[dict(event_id="oddize1",event="DEN @ DET",commence_time=start,bookmaker="draftkings",market="h2h",selection=t,price=p,updated_at=stamp) for t,p in [("DEN",105),("DET",-125),("DET",-125)]]
+        pairs=capture(dict(status="ok",fetched_at=now.isoformat(),odds=rows),now)
+        self.assertEqual(len(pairs),1)
+        self.assertEqual(pairs[0]["quote_updated_at"],stamp)
+        fixture=dict(event_id="espn1",home="Detroit Pistons",away="Denver Nuggets",event_start=start,schedule_source="ESPN scoreboard",team_aliases={"home":["DET"],"away":["DEN"]})
+        result=join_schedule([dict(pairs[0],bookmakers=1)],[fixture],lambda sport,row,games,now:{"home":row["home"]},"basketball_nba",[],now)
+        self.assertEqual(result[0]["odds_status"],"AVAILABLE")
+        self.assertEqual(result[0]["score_simulation"]["home"],"Detroit Pistons")
+        self.assertEqual(capture(dict(status="ok",fetched_at=now.isoformat(),odds=rows[:1]),now),[])
+
 if __name__=="__main__":
     unittest.main()
