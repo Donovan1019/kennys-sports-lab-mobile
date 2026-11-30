@@ -30,7 +30,7 @@ jobs:
           ODDIZE_API_KEY: ${{ secrets.ODDIZE_API_KEY }}
         run: |
           python - <<'PY'
-          import os, json, urllib.request
+          import os, json, urllib.request, urllib.error
           from pathlib import Path
           from datetime import datetime, timezone
           now = datetime.now(timezone.utc)
@@ -67,13 +67,19 @@ jobs:
           example={"events":[{"event_id":"test","team1":"A","team2":"B","start_date":(now+timedelta(hours=1)).isoformat(),"odds":[{"book_name":"DraftKings","market":"ml","team":"A","american_odds":-110,"ts":now.timestamp()}]}]}
           assert normalize(example,"basketball_nba")[0]["price"]==-110
           key=os.environ["ODDIZE_API_KEY"].strip()
-          for short,sport in (("nba","basketball_nba"),("nfl","americanfootball_nfl"),("nhl","icehockey_nhl"),("ncaab","basketball_ncaab")):
+          for short,sport in (("nba","basketball_nba"),("nfl","americanfootball_nfl"),("nhl","icehockey_nhl"),("ncaabm","basketball_ncaab")):
               req=urllib.request.Request("https://oddize.com/api/v1/odds/latest?sport="+short,headers={"X-API-Key":key,"Accept":"application/json","User-Agent":"KennysSportsLab/1.0"})
-              with urllib.request.urlopen(req,timeout=30) as response:
-                  remaining=response.headers.get("X-Credits-Remaining")
-                  rows=normalize(json.load(response),sport)
+              try:
+                  with urllib.request.urlopen(req,timeout=30) as response:
+                      remaining=response.headers.get("X-Credits-Remaining")
+                      rows=normalize(json.load(response),sport)
+              except urllib.error.HTTPError as exc:
+                  print(f"::warning::{short} HTTP {exc.code}; preserving other sports")
+                  if exc.code in (401,403,402,429): break
+                  continue
               if not rows:
-                  raise SystemExit(short+": no fresh compatible quotes; stopping further requests")
+                  print(f"::warning::{short}: no fresh compatible quotes")
+                  continue
               path=Path("feed")/(sport+".json")
               tmp=path.with_suffix(".tmp")
               tmp.write_text(json.dumps(dict(source="oddize-v1",status="ok",sport=sport,fetched_at=now.isoformat(),odds=rows)))
