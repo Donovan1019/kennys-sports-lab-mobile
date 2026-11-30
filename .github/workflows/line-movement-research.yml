@@ -71,12 +71,35 @@ jobs:
                   except Exception as exc:
                       print(endpoint, type(exc).__name__)
           PY
+      - name: Collect Oddize current odds pilot
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+        env:
+          ODDIZE_API_KEY: ${{ secrets.ODDIZE_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os, json, urllib.request
+          from pathlib import Path
+          from datetime import datetime, timezone
+          key = os.environ["ODDIZE_API_KEY"].strip()
+          for sport in ("nba", "nfl", "nhl", "ncaab"):
+              req = urllib.request.Request("https://oddize.com/api/v1/odds/latest?sport="+sport, headers={"X-API-Key":key,"Accept":"application/json","User-Agent":"KennysSportsLab/1.0"})
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  data = json.load(response)
+                  remaining = response.headers.get("X-Credits-Remaining")
+                  events = data["events"]
+                  print(sport, "events:",len(events),"quotes:",sum(len(e["odds"]) for e in events),"remaining:",remaining)
+                  Path("feed/oddize_"+sport+"_raw.json").write_text(json.dumps({"fetched_at":datetime.now(timezone.utc).isoformat(),"data":data}))
+                  if remaining is None or int(remaining)<=50:
+                      break
+          PY
       - run: python -m scripts.line_movement_capture
       - run: python -m scripts.line_movement_research
       - uses: actions/upload-artifact@v4
         with:
           name: line-movement-research
-          path: feed/*_line_movement.json
+          path: |
+            feed/*_line_movement.json
+            feed/oddize_*_raw.json
           if-no-files-found: error
       - name: Publish verified research feeds
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
