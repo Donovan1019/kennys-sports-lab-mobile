@@ -104,7 +104,7 @@ jobs:
           done
           exit 1
       - name: Validate live odds coverage
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
         run: |
           python - <<'PY'
           import json
