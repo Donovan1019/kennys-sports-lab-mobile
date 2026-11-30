@@ -1,5 +1,5 @@
 {
-  "last_update": "2026-11-29T22:30:05.197Z",
+  "last_update": "2026-11-30T08:30:05.265Z",
   "games": [
     {
       "id": "2026_08_CAR_GB",
@@ -3132,8 +3132,8 @@
         "locked_at": "2026-11-29T17:45:05.047Z",
         "components": []
       },
-      "away_final": null,
-      "home_final": null
+      "away_final": 9,
+      "home_final": 19
     },
     {
       "id": "2026_12_LV_CLE",
@@ -3154,59 +3154,16 @@
         "winner": "CLE",
         "status": "provisional",
         "call": "CLE by 5.4",
-        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. Older or unavailable inputs reduce conviction, but a winner is still selected. A selected winner is not a guaranteed result.",
+        "reason": "Pregame projection retained at its original kickoff lock.",
         "split": false,
         "stale": true,
         "base": {
-          "away_score": 16.821092122223778,
-          "home_score": 22.178907877776222,
+          "away_score": 16.721092122223776,
+          "home_score": 22.07890787777622,
           "margin": 5.357815755552444,
-          "total": 39
+          "total": 38.8
         },
-        "adjustments": [
-          {
-            "type": "market",
-            "label": "Market comparison only",
-            "margin": 0,
-            "total": 0,
-            "note": "The betting line has zero score weight. Market movement is shown for comparison and never changes the projected scores.",
-            "checked_at": null
-          },
-          {
-            "type": "score_adjustment",
-            "label": "Fixed score adjustment",
-            "margin": 0,
-            "total": -0.2,
-            "away_delta": -0.1,
-            "home_delta": -0.1,
-            "note": "Small fixed owner-requested offsets; cosmetic adjustments, not a fitted accuracy improvement."
-          },
-          {
-            "type": "quarterback",
-            "label": "Quarterback availability",
-            "margin": 0,
-            "total": 0,
-            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
-            "checked_at": "2026-11-24T15:45:05.373Z"
-          },
-          {
-            "type": "injury",
-            "label": "Injury / roster news",
-            "margin": 0,
-            "total": 0,
-            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
-            "checked_at": "2026-11-24T15:45:05.373Z"
-          },
-          {
-            "type": "weather",
-            "label": "Kickoff weather",
-            "margin": 0,
-            "total": 0,
-            "note": "Weather has not been verified; no weather adjustment assigned.",
-            "checked_at": null,
-            "error": null
-          }
-        ],
+        "adjustments": [],
         "lineup": {
           "away_qb": "Fernando Mendoza (projected)",
           "home_qb": "Deshaun Watson (projected)",
@@ -3214,10 +3171,11 @@
         },
         "news": [],
         "context_checked_at": "2026-11-24T15:45:05.373Z",
+        "locked_at": "2026-11-30T01:15:05.109Z",
         "components": []
       },
-      "away_final": null,
-      "home_final": null
+      "away_final": 16,
+      "home_final": 13
     },
     {
       "id": "2026_12_BAL_HOU",
@@ -3258,8 +3216,8 @@
         "locked_at": "2026-11-29T17:45:05.047Z",
         "components": []
       },
-      "away_final": null,
-      "home_final": null
+      "away_final": 23,
+      "home_final": 26
     },
     {
       "id": "2026_12_NYG_IND",
@@ -3300,8 +3258,8 @@
         "locked_at": "2026-11-29T17:45:05.047Z",
         "components": []
       },
-      "away_final": null,
-      "home_final": null
+      "away_final": 34,
+      "home_final": 30
     },
     {
       "id": "2026_12_NYJ_MIA",
@@ -3342,8 +3300,8 @@
         "locked_at": "2026-11-29T17:45:05.047Z",
         "components": []
       },
-      "away_final": null,
-      "home_final": null
+      "away_final": 23,
+      "home_final": 12
     },
     {
       "id": "2026_12_ATL_MIN",
@@ -3384,8 +3342,8 @@
         "locked_at": "2026-11-29T17:45:05.047Z",
         "components": []
       },
-      "away_final": null,
-      "home_final": null
+      "away_final": 14,
+      "home_final": 28
     },
     {
       "id": "2026_12_TEN_JAX",
@@ -3426,8 +3384,8 @@
         "locked_at": "2026-11-29T17:45:05.047Z",
         "components": []
       },
-      "away_final": null,
-      "home_final": null
+      "away_final": 20,
+      "home_final": 37
     },
     {
       "id": "2026_12_WAS_ARI",
@@ -3468,8 +3426,8 @@
         "locked_at": "2026-11-29T21:15:04.954Z",
         "components": []
       },
-      "away_final": null,
-      "home_final": null
+      "away_final": 27,
+      "home_final": 17
     },
     {
       "id": "2026_12_SEA_SF",
@@ -3510,8 +3468,8 @@
         "locked_at": "2026-11-29T21:15:04.954Z",
         "components": []
       },
-      "away_final": null,
-      "home_final": null
+      "away_final": 17,
+      "home_final": 20
     },
     {
       "id": "2026_12_NE_LAC",
@@ -3552,8 +3510,8 @@
         "locked_at": "2026-11-29T21:00:05.305Z",
         "components": []
       },
-      "away_final": null,
-      "home_final": null
+      "away_final": 35,
+      "home_final": 10
     },
     {
       "id": "2026_12_CAR_TB",
