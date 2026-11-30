@@ -46,11 +46,11 @@ jobs:
                   t1,t2=e["team1"],e["team2"]
                   for p in e["odds"]:
                       try:
-                          book={"DraftKings":"draftkings","FanDuel":"fanduel","BetMGM":"betmgm","Pinnacle":"pinnacle","Circa":"circa"}.get(p["book_name"])
+                          book={"dk":"draftkings","fd":"fanduel","mgm":"betmgm","pin":"pinnacle","circa":"circa","b365":"bet365","czr":"caesars","briv":"betrivers","hrb":"hardrock","bov":"bovada","boag":"betonlineag"}.get(p.get("book")) or {"DraftKings":"draftkings","FanDuel":"fanduel","BetMGM":"betmgm","Pinnacle":"pinnacle","Circa":"circa"}.get(p["book_name"])
                           market={"ml":"h2h","moneyline":"h2h","s":"spreads","spread":"spreads","t":"totals","total":"totals"}.get(p["market"])
                           if not book or not market: continue
                           stamp=date(p["ts"])
-                          if not 0<=(now-stamp).total_seconds()<=900: continue
+                          if not -60<=(now-stamp).total_seconds()<=900: continue
                           side=p["team"]
                           if market=="totals":
                               side=side.title()
@@ -72,17 +72,18 @@ jobs:
               try:
                   with urllib.request.urlopen(req,timeout=30) as response:
                       remaining=response.headers.get("X-Credits-Remaining")
-                      rows=normalize(json.load(response),sport)
+                      data=json.load(response)
+                  rows=normalize(data,sport)
               except urllib.error.HTTPError as exc:
                   print(f"::warning::{short} HTTP {exc.code}; preserving other sports")
                   if exc.code in (401,403,402,429): break
                   continue
               if not rows:
-                  print(f"::warning::{short}: no fresh compatible quotes")
+                  print(f"::warning::{short}: no fresh compatible quotes; events returned={len(data.get('events',[]))}")
                   continue
               path=Path("feed")/(sport+".json")
               tmp=path.with_suffix(".tmp")
-              tmp.write_text(json.dumps(dict(source="oddize-v1",status="ok",sport=sport,fetched_at=now.isoformat(),odds=rows)))
+              tmp.write_text(json.dumps(dict(source="oddize-v1",status="ok",sport=sport,fetched_at=datetime.now(timezone.utc).isoformat(),odds=rows)))
               tmp.replace(path)
               print(short,len(rows),"fresh rows; credits remaining",remaining)
               if remaining is None or int(remaining)<=50: break
