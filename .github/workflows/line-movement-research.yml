@@ -13,8 +13,17 @@ on:
       - '.github/workflows/line-movement-research.yml'
       - 'feed/*_paired_moneyline_archive.json'
   workflow_dispatch:
+    inputs:
+      recovery_run:
+        description: "Prior run ID to recover generated feeds without API calls"
+        required: false
+        type: string
 permissions:
   contents: write
+  actions: read
+concurrency:
+  group: line-movement-publish
+  cancel-in-progress: false
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -25,7 +34,7 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest scripts.test_line_movement_research
       - name: Normalize Oddize odds into core feeds
-        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && !inputs.recovery_run
         env:
           ODDIZE_API_KEY: ${{ secrets.ODDIZE_API_KEY }}
         run: |
@@ -99,18 +108,37 @@ jobs:
           path: oddize-diagnostics/
           if-no-files-found: warn
       - run: python -m scripts.line_movement_capture
+        if: "!inputs.recovery_run"
       - run: python -m scripts.line_movement_research
+        if: "!inputs.recovery_run"
+      - uses: actions/download-artifact@v4
+        if: inputs.recovery_run != ''
+        with:
+          name: line-movement-research
+          run-id: ${{ inputs.recovery_run }}
+          github-token: ${{ github.token }}
+          path: feed
       - uses: actions/upload-artifact@v4
         with:
           name: line-movement-research
-          path: feed/*_line_movement.json
+          path: |
+            feed/*_line_movement.json
+            feed/*_core_movement_archive.json
+            feed/basketball_nba.json
+            feed/americanfootball_nfl.json
+            feed/icehockey_nhl.json
+            feed/basketball_ncaab.json
           if-no-files-found: error
       - name: Publish verified research feeds
         if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [ -n "${{ inputs.recovery_run }}" ]; then
+            git add feed/*_line_movement.json
+          else
           git add feed/*_line_movement.json feed/*_core_movement_archive.json feed/basketball_nba.json feed/americanfootball_nfl.json feed/icehockey_nhl.json feed/basketball_ncaab.json feed/mma_mixed_martial_arts.json
+          fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Publish verified line movement research'
           for attempt in 1 2 3 4; do
