@@ -254,6 +254,24 @@ def main():
                 row["existing_model_projection"]={"home_probability":f["home_probability"],"away_probability":1-f["home_probability"],"forecast_at":f["forecast_at"],"source":"immutable independent forecast ledger","status":f.get("status"),"bet_eligible":False}
         report["coverage"]={"fixtures":len(report["current_slate"]),"with_odds":sum(r.get("bookmakers",0)>0 for r in report["current_slate"]),"with_score_simulation":sum(bool(r.get("score_simulation",{}).get("trials")) for r in report["current_slate"]),"with_existing_projection":sum("existing_model_projection" in r for r in report["current_slate"]),"with_movement":sum(r.get("median_change_pp") is not None for r in report["current_slate"])}
 
+        # Separate today's ET slate from the rolling schedule and stale quotes.
+        from zoneinfo import ZoneInfo
+        et = ZoneInfo("America/New_York")
+        today = now.astimezone(et).date()
+        def coverage_for(rows):
+            return {
+                "fixtures": len(rows),
+                "with_odds": sum(r.get("bookmakers", 0)>0 for r in rows),
+                "with_fresh_odds": sum(r.get("fresh_bookmakers", 0)>0 for r in rows),
+                "without_odds": sum(not r.get("bookmakers", 0) for r in rows),
+                "with_stale_only_odds": sum(r.get("bookmakers", 0)>0 and not r.get("fresh_bookmakers", 0) for r in rows),
+                "with_score_simulation": sum(bool(r.get("score_simulation", {}).get("trials")) for r in rows),
+            }
+        today_rows = [r for r in report["current_slate"] if parse(r.get("event_start")) and parse(r["event_start"]).astimezone(et).date()==today]
+        report["coverage"]["today_et"] = coverage_for(today_rows)
+        report["coverage"]["rolling_schedule"] = coverage_for(report["current_slate"])
+        report["coverage"]["date_et"] = today.isoformat()
+        report["coverage"]["schedule_verified"] = status == "OK"
         market_intelligence(report, now)
         Path(f"feed/{sport}_line_movement.json").write_text(json.dumps(report,indent=2)+"\n")
         print(sport,"multi-snapshot bookmaker series:",report["paired_bookmaker_series"])
