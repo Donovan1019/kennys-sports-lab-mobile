@@ -151,6 +151,28 @@ def combined_benchmark(report):
     w,b=min(((i/10,j/4) for i in range(11) for j in range(-8,9)),key=lambda x:score(train,*x))
     report["combined_benchmark"]={"status":"RESEARCH_ONLY","train_events":len(train),"holdout_events":len(test),"independent_weight":w,"movement_coefficient":b,"combined_brier":score(test,w,b),"market_brier":score(test,0,0),"independent_brier":score(test,1,0),"bet_eligible":False}
 
+def market_intelligence(report, now):
+    """Fresh multi-book directional agreement; not proof of sharp betting."""
+    for row in report["current_slate"]:
+        start = parse(row.get("event_start"))
+        series = [s for s in report["series"] if s["event_id"] == row["event_id"]
+                  and parse(s["event_start"]) == start
+                  and start and now < start
+                  and 0 <= (now-parse(s["latest_captured_at"])).total_seconds() <= 900
+                  and (parse(s["latest_captured_at"])-parse(s["first_captured_at"])).total_seconds() <= 1800]
+        books = {s["bookmaker"] for s in series}
+        home = sum(s["home_probability_change_pp"] >= .5 for s in series)
+        away = sum(s["home_probability_change_pp"] <= -.5 for s in series)
+        direction = "home" if home >= 3 and home == len(series) else "away" if away >= 3 and away == len(series) else None
+        row["market_intelligence"] = {
+            "status": "COMPLETE" if len(books) >= 3 and len(books)==len(series) else "UNAVAILABLE",
+            "fresh_books": len(books),
+            "directional_agreement": direction if len(books)==len(series) else None,
+            "sharp_money_status": "UNAVAILABLE",
+            "sharp_money_reason": "Verified contemporaneous betting splits required",
+            "bet_eligible": False
+        }
+
 def main():
     sports={p.name.removesuffix("_paired_moneyline_archive.json") for p in Path("feed").glob("*_paired_moneyline_archive.json")} | {p.name.removesuffix("_core_movement_archive.json") for p in Path("feed").glob("*_core_movement_archive.json")}
     from scripts.line_movement_schedule import LEAGUES, college_history, college_scoreboard_history, schedule, join_schedule
@@ -221,6 +243,7 @@ def main():
                 row["existing_model_projection"]={"home_probability":f["home_probability"],"away_probability":1-f["home_probability"],"forecast_at":f["forecast_at"],"source":"immutable independent forecast ledger","status":f.get("status"),"bet_eligible":False}
         report["coverage"]={"fixtures":len(report["current_slate"]),"with_odds":sum(r.get("bookmakers",0)>0 for r in report["current_slate"]),"with_score_simulation":sum(bool(r.get("score_simulation",{}).get("trials")) for r in report["current_slate"]),"with_existing_projection":sum("existing_model_projection" in r for r in report["current_slate"]),"with_movement":sum(r.get("median_change_pp") is not None for r in report["current_slate"])}
 
+        market_intelligence(report, now)
         Path(f"feed/{sport}_line_movement.json").write_text(json.dumps(report,indent=2)+"\n")
         print(sport,"multi-snapshot bookmaker series:",report["paired_bookmaker_series"])
 if __name__=="__main__":main()
