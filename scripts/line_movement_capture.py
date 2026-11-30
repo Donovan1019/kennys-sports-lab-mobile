@@ -20,7 +20,9 @@ def capture(data, now):
         if event.count(" @ ")!=1:continue
         away,home=event.split(" @ ")
         sides=(home,away) if market!="totals" else ("Over","Under")
-        if len(rs)!=2 or {r["selection"] for r in rs}!=set(sides):continue
+        # Keep newest observation per side; never pair different lines.
+        if {r["selection"] for r in rs}!=set(sides):continue
+        rs=[max((r for r in rs if r["selection"]==s),key=lambda r:parse(r["updated_at"])) for s in sides]
         a,b=(next(r for r in rs if r["selection"]==s) for s in sides)
         point=a.get("point")
         if market!="h2h":
@@ -28,7 +30,7 @@ def capture(data, now):
             if type(point) not in (int,float) or type(q) not in (int,float) or not math.isfinite(point) or not math.isfinite(q) or (point!=-q if market=="spreads" else point!=q):continue
         def implied(p):return -p/(100-p) if p<0 else 100/(100+p)
         pa,pb=implied(a["price"]),implied(b["price"])
-        out.append(dict(event_id=eid,home=home,away=away,bookmaker=book,market=market,event_start=start,captured_at=fetched.isoformat(),point=point,home_no_vig=pa/(pa+pb),source=data.get("source"),first_price=a["price"],second_price=b["price"]))
+        out.append(dict(event_id=eid,home=home,away=away,bookmaker=book,market=market,event_start=start,captured_at=fetched.isoformat(),point=point,home_no_vig=pa/(pa+pb),source=data.get("source"),quote_updated_at=min(parse(a["updated_at"]),parse(b["updated_at"])).isoformat(),first_price=a["price"],second_price=b["price"]))
     return out
 def historical(sport):
     """Replay existing immutable source snapshots at their original observation time."""
