@@ -35,7 +35,7 @@ def public_predictions(provider,games):
             if tag in ("script","style"): self.skip=max(0,self.skip-1)
         def handle_data(self,data):
             if not self.skip: self.parts.append(data)
-    url={"puckpreview":"https://puckpreview.com/games/"+DAY+"/","valuepuck":"https://valuepuck.com/"}[provider]
+    url={"puckpreview":"https://puckpreview.com/games/"+DAY+"/","valuepuck":"https://valuepuck.com/","dimers":"https://www.dimers.com/nhl/predictions"}[provider]
     with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"KSL comparison/1.0"}),timeout=30) as response:
         parser=Plain(); parser.feed(response.read().decode("utf-8"))
     s=" ".join(" ".join(parser.parts).split())
@@ -51,23 +51,34 @@ def public_predictions(provider,games):
         a,h=g["away"],g["home"]
         if provider=="puckpreview":
             pattern=r"\b"+re.escape(names[a])+r"\s+"+re.escape(names[h])+r"\s+(\d+(?:\.\d+)?)\s*%\s*(\d+(?:\.\d+)?)\s*%\s*"+a+r"\b"
+        elif provider=="dimers":
+            pattern=r"\b"+re.escape(names[a])+r"\s*(\d+(?:\.\d+)?)%\s+(?:\d+¢|[+-]\d+)\s*"+re.escape(names[h])+r"\s*(\d+(?:\.\d+)?)%"
         else:
             pattern=r"\b"+a+r"\s+\d{1,2}:\d{2}\s*(?:AM|PM)\s*@\s*"+h+r"\s*(\d+(?:\.\d+)?)\s*%\s*prediction\s*(\d+(?:\.\d+)?)\s*%"
         pairs=set(re.findall(pattern,s,re.I))
         if len(pairs)!=1: continue
         x,y=map(float,next(iter(pairs)))
         if abs(x+y-100)>0.11: continue
-        rows.append({"id":gid,"away":a,"home":h,"home_probability":y/100})
+        rows.append({"id":gid,"away":a,"home":h,"home_probability":y/(x+y)})
     if not rows: raise ValueError("No validated public prediction rows")
     return {"updated_at":NOW.isoformat(),"games":rows}
 def main():
     schedule=get("https://api-web.nhle.com/v1/score/"+DAY)
     games={str(g["id"]):{"id":str(g["id"]),"away":g["awayTeam"]["abbrev"],"home":g["homeTeam"]["abbrev"],"start":g["startTimeUTC"],"state":g["gameState"],"away_score":g["awayTeam"].get("score"),"home_score":g["homeTeam"].get("score"),"models":{}} for g in schedule["games"]}
+    archive=ROOT/"nhl_comparison_history"
+    previous=archive/(DAY+".json")
+    if not previous.exists(): previous=ROOT/"nhl_comparison.json"
+    if previous.exists():
+        old=json.loads(previous.read_text())
+        if old.get("date")==DAY:
+            for row in old["games"]:
+                if row["id"] in games and row["home"]==games[row["id"]]["home"] and row["away"]==games[row["id"]]["away"]:
+                    games[row["id"]]["models"]=row["models"]
     status={}
     for provider in ("puckcast","puckpreview","valuepuck","moneypuck","dimers","kennys"):
         path=ROOT/provider/"nhl.json"
         try:
-            doc=puckcast() if provider=="puckcast" and games else public_predictions(provider,games) if provider in ("puckpreview","valuepuck") and games else json.loads(path.read_text())
+            doc=puckcast() if provider=="puckcast" and games else public_predictions(provider,games) if provider in ("puckpreview","valuepuck","dimers") and games else json.loads(path.read_text())
             stamp=datetime.datetime.fromisoformat(doc["updated_at"].replace("Z","+00:00"))
             if not 0 <= (NOW-stamp).total_seconds() <= 86400: raise ValueError("Stale or future snapshot")
             seen=set()
@@ -78,6 +89,7 @@ def main():
                 if row["home"]!=g["home"] or row["away"]!=g["away"]: continue
                 p=float(row["home_probability"])
                 if not math.isfinite(p) or not 0<=p<=1: continue
+                if NOW >= datetime.datetime.fromisoformat(g["start"].replace("Z","+00:00")) or g["state"] not in ("FUT","PRE"): continue
                 if stamp >= datetime.datetime.fromisoformat(g["start"].replace("Z","+00:00")): continue
                 g["models"][provider]={"home_probability":p,"away_probability":1-p,"updated_at":stamp.isoformat()}
                 seen.add(gid)
@@ -88,4 +100,32 @@ def main():
         probs=[m["home_probability"] for m in g["models"].values()]
         g["consensus"]=None if len(probs)<2 else {"home_probability":sum(probs)/len(probs),"home_votes":sum(p>.5 for p in probs),"away_votes":sum(p<.5 for p in probs),"models":len(probs)}
     write(ROOT/"nhl_comparison.json",{"date":DAY,"updated_at":NOW.isoformat(),"providers":status,"games":list(games.values())})
+    write(archive/(DAY+".json"),json.loads((ROOT/"nhl_comparison.json").read_text()))
+    results={}
+    for p in sorted(archive.glob("*.json")):
+        d=json.loads(p.read_text())
+        if d["date"]<DAY and any(g["state"] not in ("OFF","FINAL") for g in d["games"]):
+            try:
+                scores={str(g["id"]):g for g in get("https://api-web.nhle.com/v1/score/"+d["date"])["games"]}
+                for g in d["games"]:
+                    s=scores.get(g["id"],{})
+                    if s.get("gameState") in ("OFF","FINAL"):
+                        g.update(state=s["gameState"],away_score=s["awayTeam"]["score"],home_score=s["homeTeam"]["score"])
+                write(p,d)
+            except Exception as e: print("Settlement deferred",d["date"],str(e))
+        for g in d["games"]:
+            if g["state"] not in ("OFF","FINAL") or g["home_score"] is None or g["away_score"] is None or g["home_score"]==g["away_score"]: continue
+            y=int(g["home_score"]>g["away_score"])
+            for name,m in g["models"].items():
+                prob=m["home_probability"]
+                r=results.setdefault(name,{"games":0,"calls":0,"wins":0,"brier_sum":0})
+                r["games"]+=1
+                r["brier_sum"]+=(prob-y)**2
+                if prob!=.5:
+                    r["calls"]+=1
+                    r["wins"]+=int((prob>.5)==bool(y))
+    for r in results.values():
+        r["brier"]=r["brier_sum"]/r["games"]
+        r["accuracy"]=r["wins"]/r["calls"] if r["calls"] else None
+    write(ROOT/"nhl_comparison_results.json",{"updated_at":NOW.isoformat(),"models":results})
 if __name__=="__main__": main()
