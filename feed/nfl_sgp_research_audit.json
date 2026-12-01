@@ -1,12 +1,78 @@
 {
-  "generated_at": "2026-12-01T04:38:43.015Z",
+  "generated_at": "2026-12-01T05:16:54.876Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "source": "verified historical player logs + timestamped published DK/FD quotes",
-  "games_examined": 0,
-  "combinations_examined": 0,
-  "simulated": 0,
-  "blocked": 0,
-  "reasons": {},
-  "samples": []
+  "games_examined": 11,
+  "combinations_examined": 200,
+  "simulated": 95,
+  "blocked": 105,
+  "reasons": {
+    "Fewer than five complete same-game samples": 105
+  },
+  "source": "PropLine private processing + existing NFL joint simulator",
+  "samples": [
+    {
+      "event": "Kansas City Chiefs @ Los Angeles Rams",
+      "kickoff": "2026-12-04T01:15:00Z",
+      "legs": [
+        {
+          "player": "Matthew Stafford",
+          "market": "player_pass_tds",
+          "selection": "Over",
+          "point": 1.5
+        },
+        {
+          "player": "Kyren Williams",
+          "market": "player_rush_yds",
+          "selection": "Over",
+          "point": 38.5
+        }
+      ],
+      "joint_rate": 0.728,
+      "trials": 2000,
+      "paired_events": 19
+    },
+    {
+      "event": "Kansas City Chiefs @ Los Angeles Rams",
+      "kickoff": "2026-12-04T01:15:00Z",
+      "legs": [
+        {
+          "player": "Matthew Stafford",
+          "market": "player_pass_yds",
+          "selection": "Over",
+          "point": 210.5
+        },
+        {
+          "player": "Kyren Williams",
+          "market": "player_rush_yds",
+          "selection": "Over",
+          "point": 38.5
+        }
+      ],
+      "joint_rate": 0.684,
+      "trials": 2000,
+      "paired_events": 19
+    },
+    {
+      "event": "Kansas City Chiefs @ Los Angeles Rams",
+      "kickoff": "2026-12-04T01:15:00Z",
+      "legs": [
+        {
+          "player": "Patrick Mahomes",
+          "market": "player_pass_yds",
+          "selection": "Over",
+          "point": 245.5
+        },
+        {
+          "player": "Josh Downs",
+          "market": "player_reception_yds",
+          "selection": "Over",
+          "point": 35.5
+        }
+      ],
+      "joint_rate": 0.605,
+      "trials": 2000,
+      "paired_events": 5
+    }
+  ]
 }
