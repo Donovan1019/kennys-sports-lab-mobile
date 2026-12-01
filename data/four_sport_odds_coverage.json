@@ -1,30 +1,42 @@
 {
-  "generated_at": "2026-12-01T09:22:09.670519+00:00",
+  "generated_at": "2026-12-01T09:26:50.861838+00:00",
   "status": "UNAVAILABLE",
   "sports": {
     "NBA": {
-      "status": "STALE",
-      "age_minutes": 150.9,
-      "missing_markets": [],
+      "status": "PARTIAL",
+      "age_minutes": 0.2,
+      "missing_markets": [
+        "spreads",
+        "totals"
+      ],
       "events_with_quotes": 12
     },
     "NHL": {
-      "status": "STALE",
-      "age_minutes": 683.4,
-      "missing_markets": [],
-      "events_with_quotes": 14
+      "status": "PARTIAL",
+      "age_minutes": 0.2,
+      "missing_markets": [
+        "spreads",
+        "totals"
+      ],
+      "events_with_quotes": 9
     },
     "NFL": {
-      "status": "STALE",
-      "age_minutes": 683.4,
-      "missing_markets": [],
-      "events_with_quotes": 15
+      "status": "PARTIAL",
+      "age_minutes": 0.1,
+      "missing_markets": [
+        "spreads",
+        "totals"
+      ],
+      "events_with_quotes": 14
     },
     "NCAAB": {
-      "status": "STALE",
-      "age_minutes": 683.3,
-      "missing_markets": [],
-      "events_with_quotes": 47
+      "status": "PARTIAL",
+      "age_minutes": 0.1,
+      "missing_markets": [
+        "spreads",
+        "totals"
+      ],
+      "events_with_quotes": 49
     }
   },
   "note": "Read-only coverage audit; no additional Odds API requests or credits used"
