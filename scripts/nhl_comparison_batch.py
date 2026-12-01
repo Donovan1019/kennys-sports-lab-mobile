@@ -11,6 +11,19 @@ def write(path,data):
     tmp=path.with_suffix(".tmp")
     tmp.write_text(json.dumps(data,indent=2,allow_nan=False)+"\n")
     tmp.replace(path)
+def puckcast():
+    key=os.environ.get("PUCKAPI_API_KEY")
+    if not key: raise ValueError("PUCKAPI_API_KEY secret missing")
+    req=urllib.request.Request("https://mcp.puckapi.com/v1/get_predictions",data=b"{}",headers={"Content-Type":"application/json","x-api-key":key},method="POST")
+    with urllib.request.urlopen(req,timeout=30) as response:
+        d=json.load(response)["data"]
+    rows=[]
+    for g in d["games"]:
+        if g["gameDate"]!=DAY: continue
+        p=float(g["homeWinProb"]); q=float(g["awayWinProb"])
+        if not (0<=p<=1 and 0<=q<=1 and abs(p+q-1)<0.001): raise ValueError("Invalid PuckCast probabilities")
+        rows.append({"id":g["gameId"],"home":g["homeTeam"],"away":g["awayTeam"],"home_probability":p,"grade":g.get("grade")})
+    return {"updated_at":d["generatedAt"],"model_version":d.get("modelVersion"),"games":rows}
 def main():
     schedule=get("https://api-web.nhle.com/v1/score/"+DAY)
     games={str(g["id"]):{"id":str(g["id"]),"away":g["awayTeam"]["abbrev"],"home":g["homeTeam"]["abbrev"],"start":g["startTimeUTC"],"state":g["gameState"],"away_score":g["awayTeam"].get("score"),"home_score":g["homeTeam"].get("score"),"models":{}} for g in schedule["games"]}
@@ -18,9 +31,9 @@ def main():
     for provider in ("puckcast","puckpreview","valuepuck","moneypuck","dimers","kennys"):
         path=ROOT/provider/"nhl.json"
         try:
-            doc=json.loads(path.read_text())
+            doc=puckcast() if provider=="puckcast" and games else json.loads(path.read_text())
             stamp=datetime.datetime.fromisoformat(doc["updated_at"].replace("Z","+00:00"))
-            if not 0 <= (NOW-stamp).total_seconds() <= 43200: raise ValueError("Stale or future snapshot")
+            if not 0 <= (NOW-stamp).total_seconds() <= 86400: raise ValueError("Stale or future snapshot")
             seen=set()
             for row in doc["games"]:
                 gid=str(row["id"])
