@@ -1,0 +1,42 @@
+import json, os, urllib.request, datetime, pathlib, math
+from zoneinfo import ZoneInfo
+ROOT=pathlib.Path("data")
+NOW=datetime.datetime.now(datetime.timezone.utc)
+DAY=NOW.astimezone(ZoneInfo("America/New_York")).date().isoformat()
+def get(url):
+    with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"KSL comparison/1.0"}),timeout=30) as r:
+        return json.load(r)
+def write(path,data):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    tmp=path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data,indent=2,allow_nan=False)+"\n")
+    tmp.replace(path)
+def main():
+    schedule=get("https://api-web.nhle.com/v1/score/"+DAY)
+    games={str(g["id"]):{"id":str(g["id"]),"away":g["awayTeam"]["abbrev"],"home":g["homeTeam"]["abbrev"],"start":g["startTimeUTC"],"state":g["gameState"],"away_score":g["awayTeam"].get("score"),"home_score":g["homeTeam"].get("score"),"models":{}} for g in schedule["games"]}
+    status={}
+    for provider in ("puckcast","puckpreview","valuepuck","moneypuck","dimers","kennys"):
+        path=ROOT/provider/"nhl.json"
+        try:
+            doc=json.loads(path.read_text())
+            stamp=datetime.datetime.fromisoformat(doc["updated_at"].replace("Z","+00:00"))
+            if not 0 <= (NOW-stamp).total_seconds() <= 43200: raise ValueError("Stale or future snapshot")
+            seen=set()
+            for row in doc["games"]:
+                gid=str(row["id"])
+                if gid not in games or gid in seen: continue
+                g=games[gid]
+                if row["home"]!=g["home"] or row["away"]!=g["away"]: continue
+                p=float(row["home_probability"])
+                if not math.isfinite(p) or not 0<=p<=1: continue
+                if stamp >= datetime.datetime.fromisoformat(g["start"].replace("Z","+00:00")): continue
+                g["models"][provider]={"home_probability":p,"away_probability":1-p,"updated_at":stamp.isoformat()}
+                seen.add(gid)
+            status[provider]={"status":"PASS" if seen and len(seen)==len(games) else "UNVERIFIED","matched":len(seen),"scheduled":len(games)}
+        except Exception as e:
+            status[provider]={"status":"UNAVAILABLE","reason":str(e)}
+    for g in games.values():
+        probs=[m["home_probability"] for m in g["models"].values()]
+        g["consensus"]=None if len(probs)<2 else {"home_probability":sum(probs)/len(probs),"home_votes":sum(p>.5 for p in probs),"away_votes":sum(p<.5 for p in probs),"models":len(probs)}
+    write(ROOT/"nhl_comparison.json",{"date":DAY,"updated_at":NOW.isoformat(),"providers":status,"games":list(games.values())})
+if __name__=="__main__": main()
