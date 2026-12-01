@@ -24,6 +24,42 @@ def puckcast():
         if not (0<=p<=1 and 0<=q<=1 and abs(p+q-1)<0.001): raise ValueError("Invalid PuckCast probabilities")
         rows.append({"id":g["gameId"],"home":g["homeTeam"],"away":g["awayTeam"],"home_probability":p,"grade":g.get("grade")})
     return {"updated_at":d["generatedAt"],"model_version":d.get("modelVersion"),"games":rows}
+def public_predictions(provider,games):
+    import re
+    from html.parser import HTMLParser
+    class Plain(HTMLParser):
+        def __init__(self): super().__init__(); self.parts=[]; self.skip=0
+        def handle_starttag(self,tag,attrs):
+            if tag in ("script","style"): self.skip+=1
+        def handle_endtag(self,tag):
+            if tag in ("script","style"): self.skip=max(0,self.skip-1)
+        def handle_data(self,data):
+            if not self.skip: self.parts.append(data)
+    url={"puckpreview":"https://puckpreview.com/games/"+DAY+"/","valuepuck":"https://valuepuck.com/"}[provider]
+    with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"KSL comparison/1.0"}),timeout=30) as response:
+        parser=Plain(); parser.feed(response.read().decode("utf-8"))
+    s=" ".join(" ".join(parser.parts).split())
+    names={"ANA":"Ducks","BOS":"Bruins","BUF":"Sabres","CAR":"Hurricanes","CBJ":"Blue Jackets","CGY":"Flames","CHI":"Blackhawks","COL":"Avalanche","DAL":"Stars","DET":"Red Wings","EDM":"Oilers","FLA":"Panthers","LAK":"Kings","MIN":"Wild","MTL":"Canadiens","NJD":"Devils","NSH":"Predators","NYI":"Islanders","NYR":"Rangers","OTT":"Senators","PHI":"Flyers","PIT":"Penguins","SEA":"Kraken","SJS":"Sharks","STL":"Blues","TBL":"Lightning","TOR":"Maple Leafs","UTA":"Mammoth","VAN":"Canucks","VGK":"Golden Knights","WPG":"Jets","WSH":"Capitals"}
+    date=NOW.astimezone(ZoneInfo("America/New_York")).strftime("%b %d").replace(" 0"," ")
+    if date not in s: raise ValueError("Source date not found")
+    if provider=="valuepuck":
+        m=re.search(r"Today\s+"+re.escape(date)+r"\b(.*?)(?:Tomorrow|All predictions|Who Will Score|$)",s,re.I)
+        if not m: raise ValueError("Today's section missing")
+        s=m.group(1)
+    rows=[]
+    for gid,g in games.items():
+        a,h=g["away"],g["home"]
+        if provider=="puckpreview":
+            pattern=r"\b"+re.escape(names[a])+r"\s+"+re.escape(names[h])+r"\s+(\d+(?:\.\d+)?)\s*%\s*(\d+(?:\.\d+)?)\s*%\s*"+a+r"\b"
+        else:
+            pattern=r"\b"+a+r"\s+\d{1,2}:\d{2}\s*(?:AM|PM)\s*@\s*"+h+r"\s*(\d+(?:\.\d+)?)\s*%\s*prediction\s*(\d+(?:\.\d+)?)\s*%"
+        pairs=set(re.findall(pattern,s,re.I))
+        if len(pairs)!=1: continue
+        x,y=map(float,next(iter(pairs)))
+        if abs(x+y-100)>0.11: continue
+        rows.append({"id":gid,"away":a,"home":h,"home_probability":y/100})
+    if not rows: raise ValueError("No validated public prediction rows")
+    return {"updated_at":NOW.isoformat(),"games":rows}
 def main():
     schedule=get("https://api-web.nhle.com/v1/score/"+DAY)
     games={str(g["id"]):{"id":str(g["id"]),"away":g["awayTeam"]["abbrev"],"home":g["homeTeam"]["abbrev"],"start":g["startTimeUTC"],"state":g["gameState"],"away_score":g["awayTeam"].get("score"),"home_score":g["homeTeam"].get("score"),"models":{}} for g in schedule["games"]}
@@ -31,7 +67,7 @@ def main():
     for provider in ("puckcast","puckpreview","valuepuck","moneypuck","dimers","kennys"):
         path=ROOT/provider/"nhl.json"
         try:
-            doc=puckcast() if provider=="puckcast" and games else json.loads(path.read_text())
+            doc=puckcast() if provider=="puckcast" and games else public_predictions(provider,games) if provider in ("puckpreview","valuepuck") and games else json.loads(path.read_text())
             stamp=datetime.datetime.fromisoformat(doc["updated_at"].replace("Z","+00:00"))
             if not 0 <= (NOW-stamp).total_seconds() <= 86400: raise ValueError("Stale or future snapshot")
             seen=set()
