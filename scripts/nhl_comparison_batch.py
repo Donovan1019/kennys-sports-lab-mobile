@@ -62,6 +62,21 @@ def public_predictions(provider,games):
         rows.append({"id":gid,"away":a,"home":h,"home_probability":y/(x+y)})
     if not rows: raise ValueError("No validated public prediction rows")
     return {"updated_at":NOW.isoformat(),"games":rows}
+def kennys(games):
+    doc=json.loads(pathlib.Path("feed/nhl_ml_predictions.json").read_text())
+    names=dict(zip("ANA BOS BUF CAR CBJ CGY CHI COL DAL DET EDM FLA LAK MIN MTL NJD NSH NYI NYR OTT PHI PIT SEA SJS STL TBL TOR UTA VAN VGK WPG WSH".split(),"Ducks|Bruins|Sabres|Hurricanes|Blue Jackets|Flames|Blackhawks|Avalanche|Stars|Red Wings|Oilers|Panthers|Kings|Wild|Canadiens|Devils|Predators|Islanders|Rangers|Senators|Flyers|Penguins|Kraken|Sharks|Blues|Lightning|Maple Leafs|Mammoth|Canucks|Golden Knights|Jets|Capitals".split("|")))
+    rows=[]
+    for g in games.values():
+        matches=[]
+        for p in doc["predictions"]:
+            teams=p.get("event","").split(" @ ")
+            if len(teams)!=2 or not teams[0].endswith(" "+names[g["away"]]) or not teams[1].endswith(" "+names[g["home"]]): continue
+            delta=abs((datetime.datetime.fromisoformat(p["commence_time"].replace("Z","+00:00"))-datetime.datetime.fromisoformat(g["start"].replace("Z","+00:00"))).total_seconds())
+            if delta<=1800 and p.get("status")=="RESEARCH_ONLY": matches.append(p)
+        if len(matches)==1:
+            p=matches[0]
+            rows.append({"id":g["id"],"away":g["away"],"home":g["home"],"home_probability":p["home_win_probability"],"simulation_iterations":p.get("simulation_iterations"),"simulation_home_probability":p.get("simulation_home_probability"),"calibration_status":p.get("calibration_status"),"goalie_status":p.get("goalie_status")})
+    return {"updated_at":doc["generated_at"],"games":rows}
 def main():
     schedule=get("https://api-web.nhle.com/v1/score/"+DAY)
     games={str(g["id"]):{"id":str(g["id"]),"away":g["awayTeam"]["abbrev"],"home":g["homeTeam"]["abbrev"],"start":g["startTimeUTC"],"state":g["gameState"],"away_score":g["awayTeam"].get("score"),"home_score":g["homeTeam"].get("score"),"models":{}} for g in schedule["games"]}
@@ -78,7 +93,7 @@ def main():
     for provider in ("puckcast","puckpreview","valuepuck","moneypuck","dimers","kennys"):
         path=ROOT/provider/"nhl.json"
         try:
-            doc=puckcast() if provider=="puckcast" and games else public_predictions(provider,games) if provider in ("puckpreview","valuepuck","dimers") and games else json.loads(path.read_text())
+            doc=kennys(games) if provider=="kennys" else puckcast() if provider=="puckcast" and games else public_predictions(provider,games) if provider in ("puckpreview","valuepuck","dimers") and games else json.loads(path.read_text())
             stamp=datetime.datetime.fromisoformat(doc["updated_at"].replace("Z","+00:00"))
             if not 0 <= (NOW-stamp).total_seconds() <= 86400: raise ValueError("Stale or future snapshot")
             seen=set()
@@ -92,6 +107,8 @@ def main():
                 if NOW >= datetime.datetime.fromisoformat(g["start"].replace("Z","+00:00")) or g["state"] not in ("FUT","PRE"): continue
                 if stamp >= datetime.datetime.fromisoformat(g["start"].replace("Z","+00:00")): continue
                 g["models"][provider]={"home_probability":p,"away_probability":1-p,"updated_at":stamp.isoformat()}
+                if provider=="kennys":
+                    g["models"][provider].update({k:row.get(k) for k in ("simulation_iterations","simulation_home_probability","calibration_status","goalie_status")})
                 seen.add(gid)
             status[provider]={"status":"PASS" if seen and len(seen)==len(games) else "UNVERIFIED","matched":len(seen),"scheduled":len(games)}
         except Exception as e:
