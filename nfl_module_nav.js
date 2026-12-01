@@ -15,6 +15,6 @@ const targets=[
 ['Research','#ksl-research-root'],
 ['Betting tool','./betting-ready-simulator.html?sport=NFL']
 ];
-for(const [label,target] of targets){const a=document.createElement('a');a.textContent=label;a.href=target;a.style.cssText='display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;border:1px solid #45687d;border-radius:10px;background:#10283a;color:#eaf4ff;padding:10px 13px;font-weight:650;text-decoration:none;font-size:14px;min-height:40px';if(target.startsWith('#'))a.addEventListener('click',e=>{const element=document.querySelector(target);if(!element){e.preventDefault();return}e.preventDefault();element.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'',target)});nav.append(a)}
+for(const [label,target] of targets){const a=document.createElement('a');a.textContent=label;a.href=target;a.style.cssText='display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;border:1px solid #353839;border-radius:10px;background:#171a1b;color:#f1f3f4;padding:10px 13px;font-weight:650;text-decoration:none;font-size:14px;min-height:40px';if(target.startsWith('#'))a.addEventListener('click',e=>{const element=document.querySelector(target);if(!element){e.preventDefault();return}e.preventDefault();element.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'',target)});nav.append(a)}
 heading.parentNode.insertBefore(nav,heading);
 })();
