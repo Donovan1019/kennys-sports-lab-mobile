@@ -1,78 +1,12 @@
 {
-  "generated_at": "2026-11-29T21:57:46.981Z",
+  "generated_at": "2026-12-01T04:38:43.015Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "games_examined": 4,
-  "combinations_examined": 200,
-  "simulated": 100,
-  "blocked": 100,
-  "reasons": {
-    "Fewer than five complete same-game samples": 100
-  },
-  "source": "PropLine private processing + existing NFL joint simulator",
-  "samples": [
-    {
-      "event": "Las Vegas Raiders @ Cleveland Browns",
-      "kickoff": "2026-11-30T01:20:00Z",
-      "legs": [
-        {
-          "player": "Deshaun Watson",
-          "market": "player_pass_yds",
-          "selection": "Over",
-          "point": 205.5
-        },
-        {
-          "player": "Quinshon Judkins",
-          "market": "player_reception_yds",
-          "selection": "Over",
-          "point": 7.5
-        }
-      ],
-      "joint_rate": 0.642,
-      "trials": 2000,
-      "paired_events": 8
-    },
-    {
-      "event": "Las Vegas Raiders @ Cleveland Browns",
-      "kickoff": "2026-11-30T01:20:00Z",
-      "legs": [
-        {
-          "player": "Deshaun Watson",
-          "market": "player_pass_yds",
-          "selection": "Over",
-          "point": 206.5
-        },
-        {
-          "player": "Quinshon Judkins",
-          "market": "player_reception_yds",
-          "selection": "Over",
-          "point": 7.5
-        }
-      ],
-      "joint_rate": 0.6195,
-      "trials": 2000,
-      "paired_events": 8
-    },
-    {
-      "event": "Las Vegas Raiders @ Cleveland Browns",
-      "kickoff": "2026-11-30T01:20:00Z",
-      "legs": [
-        {
-          "player": "Deshaun Watson",
-          "market": "player_pass_yds",
-          "selection": "Over",
-          "point": 205.5
-        },
-        {
-          "player": "Quinshon Judkins",
-          "market": "player_receptions",
-          "selection": "Over",
-          "point": 1.5
-        }
-      ],
-      "joint_rate": 0.5145,
-      "trials": 2000,
-      "paired_events": 8
-    }
-  ]
+  "source": "verified historical player logs + timestamped published DK/FD quotes",
+  "games_examined": 0,
+  "combinations_examined": 0,
+  "simulated": 0,
+  "blocked": 0,
+  "reasons": {},
+  "samples": []
 }
