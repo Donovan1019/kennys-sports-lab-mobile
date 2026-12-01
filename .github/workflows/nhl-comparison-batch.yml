@@ -22,6 +22,8 @@ jobs:
           python-version: '3.12'
       - run: python -m py_compile scripts/nhl_comparison_batch.py
       - run: python scripts/nhl_comparison_batch.py
+        env:
+          PUCKAPI_API_KEY: ${{ secrets.PUCKAPI_API_KEY }}
       - name: Publish validated snapshot
         run: |
           git config user.name "github-actions[bot]"
