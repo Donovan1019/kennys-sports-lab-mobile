@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "updated_at": "2026-12-01T22:26:38.684394+00:00",
+  "updated_at": "2026-12-01T22:28:04.171308+00:00",
   "providers": {
     "puckcast": {
       "status": "PASS",
@@ -8,12 +8,14 @@
       "scheduled": 9
     },
     "puckpreview": {
-      "status": "UNAVAILABLE",
-      "reason": "[Errno 2] No such file or directory: 'data/puckpreview/nhl.json'"
+      "status": "PASS",
+      "matched": 9,
+      "scheduled": 9
     },
     "valuepuck": {
-      "status": "UNAVAILABLE",
-      "reason": "[Errno 2] No such file or directory: 'data/valuepuck/nhl.json'"
+      "status": "PASS",
+      "matched": 9,
+      "scheduled": 9
     },
     "moneypuck": {
       "status": "UNAVAILABLE",
@@ -42,9 +44,24 @@
           "home_probability": 0.5922,
           "away_probability": 0.40780000000000005,
           "updated_at": "2026-12-01T19:17:25.631683+00:00"
+        },
+        "puckpreview": {
+          "home_probability": 0.631,
+          "away_probability": 0.369,
+          "updated_at": "2026-12-01T22:28:04.171308+00:00"
+        },
+        "valuepuck": {
+          "home_probability": 0.56,
+          "away_probability": 0.43999999999999995,
+          "updated_at": "2026-12-01T22:28:04.171308+00:00"
         }
       },
-      "consensus": null
+      "consensus": {
+        "home_probability": 0.5943999999999999,
+        "home_votes": 3,
+        "away_votes": 0,
+        "models": 3
+      }
     },
     {
       "id": "2026020438",
@@ -59,9 +76,24 @@
           "home_probability": 0.4572,
           "away_probability": 0.5428,
           "updated_at": "2026-12-01T19:17:25.631683+00:00"
+        },
+        "puckpreview": {
+          "home_probability": 0.511,
+          "away_probability": 0.489,
+          "updated_at": "2026-12-01T22:28:04.171308+00:00"
+        },
+        "valuepuck": {
+          "home_probability": 0.53,
+          "away_probability": 0.47,
+          "updated_at": "2026-12-01T22:28:04.171308+00:00"
         }
       },
-      "consensus": null
+      "consensus": {
+        "home_probability": 0.4994,
+        "home_votes": 2,
+        "away_votes": 1,
+        "models": 3
+      }
     },
     {
       "id": "2026020439",
@@ -76,9 +108,24 @@
           "home_probability": 0.7429,
           "away_probability": 0.2571,
           "updated_at": "2026-12-01T19:17:25.631683+00:00"
+        },
+        "puckpreview": {
+          "home_probability": 0.755,
+          "away_probability": 0.245,
+          "updated_at": "2026-12-01T22:28:04.171308+00:00"
+        },
+        "valuepuck": {
+          "home_probability": 0.78,
+          "away_probability": 0.21999999999999997,
+          "updated_at": "2026-12-01T22:28:04.171308+00:00"
         }
       },
-      "consensus": null
+      "consensus": {
+        "home_probability": 0.7593,
+        "home_votes": 3,
+        "away_votes": 0,
+        "models": 3
+      }
     },
     {
       "id": "2026020437",
@@ -93,9 +140,24 @@
           "home_probability": 0.6853,
           "away_probability": 0.3147,
           "updated_at": "2026-12-01T19:17:25.631683+00:00"
+        },
+        "puckpreview": {
+          "home_probability": 0.698,
+          "away_probability": 0.30200000000000005,
+          "updated_at": "2026-12-01T22:28:04.171308+00:00"
+        },
+        "valuepuck": {
+          "home_probability": 0.7,
+          "away_probability": 0.30000000000000004,
+          "updated_at": "2026-12-01T22:28:04.171308+00:00"
         }
       },
-      "consensus": null
+      "consensus": {
+        "home_probability": 0.6944333333333333,
+        "home_votes": 3,
+        "away_votes": 0,
+        "models": 3
+      }
     },
     {
       "id": "2026020440",
@@ -110,9 +172,24 @@
           "home_probability": 0.4668,
           "away_probability": 0.5332,
           "updated_at": "2026-12-01T19:17:25.631683+00:00"
+        },
+        "puckpreview": {
+          "home_probability": 0.498,
+          "away_probability": 0.502,
+          "updated_at": "2026-12-01T22:28:04.171308+00:00"
+        },
+        "valuepuck": {
+          "home_probability": 0.54,
+          "away_probability": 0.45999999999999996,
+          "updated_at": "2026-12-01T22:28:04.171308+00:00"
         }
       },
-      "consensus": null
+      "consensus": {
+        "home_probability": 0.5015999999999999,
+        "home_votes": 1,
+        "away_votes": 2,
+        "models": 3
+      }
     },
     {
       "id": "2026020441",
@@ -127,9 +204,24 @@
           "home_probability": 0.5511,
           "away_probability": 0.44889999999999997,
           "updated_at": "2026-12-01T19:17:25.631683+00:00"
+        },
+        "puckpreview": {
+          "home_probability": 0.532,
+          "away_probability": 0.46799999999999997,
+          "updated_at": "2026-12-01T22:28:04.171308+00:00"
+        },
+        "valuepuck": {
+          "home_probability": 0.48,
+          "away_probability": 0.52,
+          "updated_at": "2026-12-01T22:28:04.171308+00:00"
         }
       },
-      "consensus": null
+      "consensus": {
+        "home_probability": 0.5210333333333333,
+        "home_votes": 2,
+        "away_votes": 1,
+        "models": 3
+      }
     },
     {
       "id": "2026020442",
@@ -144,9 +236,24 @@
           "home_probability": 0.4011,
           "away_probability": 0.5989,
           "updated_at": "2026-12-01T19:17:25.631683+00:00"
+        },
+        "puckpreview": {
+          "home_probability": 0.413,
+          "away_probability": 0.587,
+          "updated_at": "2026-12-01T22:28:04.171308+00:00"
+        },
+        "valuepuck": {
+          "home_probability": 0.43,
+          "away_probability": 0.5700000000000001,
+          "updated_at": "2026-12-01T22:28:04.171308+00:00"
         }
       },
-      "consensus": null
+      "consensus": {
+        "home_probability": 0.4147,
+        "home_votes": 0,
+        "away_votes": 3,
+        "models": 3
+      }
     },
     {
       "id": "2026020443",
@@ -161,9 +268,24 @@
           "home_probability": 0.4113,
           "away_probability": 0.5887,
           "updated_at": "2026-12-01T19:17:25.631683+00:00"
+        },
+        "puckpreview": {
+          "home_probability": 0.385,
+          "away_probability": 0.615,
+          "updated_at": "2026-12-01T22:28:04.171308+00:00"
+        },
+        "valuepuck": {
+          "home_probability": 0.44,
+          "away_probability": 0.56,
+          "updated_at": "2026-12-01T22:28:04.171308+00:00"
         }
       },
-      "consensus": null
+      "consensus": {
+        "home_probability": 0.41209999999999997,
+        "home_votes": 0,
+        "away_votes": 3,
+        "models": 3
+      }
     },
     {
       "id": "2026020444",
@@ -178,9 +300,24 @@
           "home_probability": 0.4553,
           "away_probability": 0.5447,
           "updated_at": "2026-12-01T19:17:25.631683+00:00"
+        },
+        "puckpreview": {
+          "home_probability": 0.47600000000000003,
+          "away_probability": 0.524,
+          "updated_at": "2026-12-01T22:28:04.171308+00:00"
+        },
+        "valuepuck": {
+          "home_probability": 0.5,
+          "away_probability": 0.5,
+          "updated_at": "2026-12-01T22:28:04.171308+00:00"
         }
       },
-      "consensus": null
+      "consensus": {
+        "home_probability": 0.4771,
+        "home_votes": 0,
+        "away_votes": 2,
+        "models": 3
+      }
     }
   ]
 }
