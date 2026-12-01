@@ -62,3 +62,8 @@ jobs:
           git commit -m "Refresh NBA external model batch"
           git pull --rebase origin main
           git push origin HEAD:main
+
+  mlball:
+    needs: refresh
+    uses: ./.github/workflows/mlball-discovery.yml
+    secrets: inherit
