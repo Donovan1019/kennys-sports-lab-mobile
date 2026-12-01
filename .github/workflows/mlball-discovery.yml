@@ -1,6 +1,7 @@
 name: ML Ball NBA Forecast Import
 on:
   workflow_dispatch:
+  workflow_call:
   schedule:
     - cron: '17 */2 * * *'
   push:
@@ -70,6 +71,8 @@ jobs:
           if(!gates?.publishable || gates.preview || !manifest || gates.run_id!==manifest.run_id)throw Error('Publication gate not satisfied');
           const games=parse(csv['/data/nba/game_forecast.csv']||'',{columns:true,skip_empty_lines:true});
           const players=parse(csv['/data/nba/player_game.csv']||'',{columns:true,skip_empty_lines:true});
+          const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+          if(manifest.slate_date_ct!==today)throw Error('Stale ML Ball slate: '+manifest.slate_date_ct+' expected '+today);
           const ids=new Set(games.map(x=>x.game_id));
           if(ids.size!==manifest.n_games || games.some(x=>!x.game_id||x.run_id!==manifest.run_id||x.slate_date_ct!==manifest.slate_date_ct))throw Error('Game coverage mismatch');
           if(players.some(x=>!ids.has(x.game_id)||x.run_id!==manifest.run_id))throw Error('Player linkage mismatch');
@@ -90,7 +93,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/mlball/nba.json
-          git diff --cached --quiet || (git commit -m 'Refresh ML Ball NBA forecasts' && git push)
+          git diff --cached --quiet || (git commit -m 'Refresh ML Ball NBA forecasts' && git pull --rebase origin main && git push)
       - name: Record source outage without replacing snapshot
         if: steps.import.outcome == 'failure'
         run: |
