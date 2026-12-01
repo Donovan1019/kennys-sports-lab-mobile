@@ -1,5 +1,5 @@
 {
-  "last_update": "2026-11-30T08:30:05.265Z",
+  "last_update": "2026-12-01T02:15:05.401Z",
   "games": [
     {
       "id": "2026_08_CAR_GB",
@@ -3072,7 +3072,7 @@
         "call": "DEN by 1.0",
         "reason": "Pregame projection retained at its original kickoff lock.",
         "split": false,
-        "stale": false,
+        "stale": true,
         "base": {
           "away_score": 22.5,
           "home_score": 21.5,
@@ -3532,59 +3532,16 @@
         "winner": "TB",
         "status": "limited",
         "call": "TB by 1.8",
-        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. Older or unavailable inputs reduce conviction, but a winner is still selected. A selected winner is not a guaranteed result.",
+        "reason": "Pregame projection retained at its original kickoff lock.",
         "split": false,
-        "stale": true,
+        "stale": false,
         "base": {
-          "away_score": 20.8,
-          "home_score": 22.6,
+          "away_score": 20.900000000000006,
+          "home_score": 22.700000000000003,
           "margin": 1.8000000000000007,
-          "total": 43.400000000000006
+          "total": 43.60000000000001
         },
-        "adjustments": [
-          {
-            "type": "market",
-            "label": "Market comparison only",
-            "margin": 0,
-            "total": 0,
-            "note": "The betting line has zero score weight. Market movement is shown for comparison and never changes the projected scores.",
-            "checked_at": null
-          },
-          {
-            "type": "score_adjustment",
-            "label": "Fixed score adjustment",
-            "margin": 0,
-            "total": 0.2,
-            "away_delta": 0.1,
-            "home_delta": 0.1,
-            "note": "Small fixed owner-requested offsets; cosmetic adjustments, not a fitted accuracy improvement."
-          },
-          {
-            "type": "quarterback",
-            "label": "Quarterback availability",
-            "margin": 0,
-            "total": 0,
-            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
-            "checked_at": "2026-11-24T15:45:05.373Z"
-          },
-          {
-            "type": "injury",
-            "label": "Injury / roster news",
-            "margin": 0,
-            "total": 0,
-            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
-            "checked_at": "2026-11-24T15:45:05.373Z"
-          },
-          {
-            "type": "weather",
-            "label": "Kickoff weather",
-            "margin": 0,
-            "total": 0,
-            "note": "Weather has not been verified; no weather adjustment assigned.",
-            "checked_at": null,
-            "error": null
-          }
-        ],
+        "adjustments": [],
         "lineup": {
           "away_qb": "Bryce Young (projected)",
           "home_qb": "Baker Mayfield (projected)",
@@ -3592,6 +3549,7 @@
         },
         "news": [],
         "context_checked_at": "2026-11-24T15:45:05.373Z",
+        "locked_at": "2026-12-01T01:00:05.597Z",
         "components": []
       },
       "away_final": null,
