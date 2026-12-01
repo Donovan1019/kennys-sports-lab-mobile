@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-04T00:26:16.893Z",
+  "generated_at": "2026-12-01T04:47:20.730Z",
   "status": "UNAVAILABLE",
-  "reason": "verified provider identity crosswalk missing",
+  "reason": "verified game-log payload missing",
   "coverage": {
     "total": 600,
     "matched": 0,
@@ -18,9 +18,9 @@
   "modelValidated": false,
   "sourceStatus": "UNAVAILABLE",
   "identityReadiness": {
-    "providerPlayers": 178,
+    "providerPlayers": 113,
     "providerPlayersMissingId": 0,
-    "historicalPlayerMarketRecords": 9785,
+    "historicalPlayerMarketRecords": 0,
     "verifiedMappingsProvided": 0,
     "verifiedMappingsWithBothIdsPresent": 0,
     "distinctProviderPlayersWithCandidateMappings": 0,
@@ -31,19 +31,19 @@
     "byLeague": {
       "NBA": {
         "sourceLines": 200,
-        "providerPlayers": 40,
+        "providerPlayers": 23,
         "historicalPlayerMarketRecords": 0,
         "verifiedPlayerMappings": 0
       },
       "NFL": {
         "sourceLines": 200,
-        "providerPlayers": 18,
-        "historicalPlayerMarketRecords": 9785,
+        "providerPlayers": 21,
+        "historicalPlayerMarketRecords": 0,
         "verifiedPlayerMappings": 0
       },
       "NHL": {
         "sourceLines": 200,
-        "providerPlayers": 120,
+        "providerPlayers": 69,
         "historicalPlayerMarketRecords": 0,
         "verifiedPlayerMappings": 0
       }
@@ -53,69 +53,54 @@
     "NBA": {
       "sourceLines": 200,
       "markets": {
-        "Points": {
-          "lines": 35,
-          "historyMarket": "Points",
-          "historyMarketAvailable": false
-        },
-        "Pts+Rebs+Asts": {
-          "lines": 37,
-          "historyMarket": "Pts+Rebs+Asts",
-          "historyMarketAvailable": false
-        },
-        "Double-Double": {
-          "lines": 16,
-          "historyMarket": "Double-Double",
-          "historyMarketAvailable": false
-        },
-        "Pts+Asts": {
-          "lines": 7,
-          "historyMarket": "Pts+Asts",
-          "historyMarketAvailable": false
-        },
-        "Rebs+Asts": {
-          "lines": 17,
-          "historyMarket": "Rebs+Asts",
-          "historyMarketAvailable": false
-        },
-        "Blocked Shots": {
-          "lines": 4,
-          "historyMarket": "Blocked Shots",
-          "historyMarketAvailable": false
-        },
         "Rebounds": {
-          "lines": 10,
+          "lines": 30,
           "historyMarket": "Rebounds",
           "historyMarketAvailable": false
         },
         "Assists": {
-          "lines": 15,
+          "lines": 21,
           "historyMarket": "Assists",
           "historyMarketAvailable": false
         },
-        "3-PT Made": {
-          "lines": 21,
-          "historyMarket": "3-PT Made",
+        "Pts+Asts": {
+          "lines": 22,
+          "historyMarket": "Points + Assists",
           "historyMarketAvailable": false
         },
-        "Steals": {
-          "lines": 23,
-          "historyMarket": "Steals",
+        "Rebs+Asts": {
+          "lines": 19,
+          "historyMarket": "Rebounds + Assists",
+          "historyMarketAvailable": false
+        },
+        "Pts+Rebs+Asts": {
+          "lines": 26,
+          "historyMarket": "Points + Rebounds + Assists",
+          "historyMarketAvailable": false
+        },
+        "Points": {
+          "lines": 26,
+          "historyMarket": "Points",
           "historyMarketAvailable": false
         },
         "Pts+Rebs": {
-          "lines": 12,
-          "historyMarket": "Pts+Rebs",
+          "lines": 26,
+          "historyMarket": "Points + Rebounds",
           "historyMarketAvailable": false
         },
-        "Triple-Double": {
-          "lines": 1,
-          "historyMarket": "Triple-Double",
+        "3-PT Made": {
+          "lines": 17,
+          "historyMarket": "3-Pointers Made",
           "historyMarketAvailable": false
         },
-        "Blks+Stls": {
-          "lines": 2,
-          "historyMarket": "Blks+Stls",
+        "Fantasy Score": {
+          "lines": 4,
+          "historyMarket": "Fantasy Score",
+          "historyMarketAvailable": false
+        },
+        "Double-Double": {
+          "lines": 9,
+          "historyMarket": "Double Doubles",
           "historyMarketAvailable": false
         }
       },
@@ -125,106 +110,121 @@
     "NFL": {
       "sourceLines": 200,
       "markets": {
-        "Pass TDs": {
-          "lines": 6,
-          "historyMarket": "Passing touchdowns",
-          "historyMarketAvailable": true
+        "Longest Completion": {
+          "lines": 10,
+          "historyMarket": "Longest Completion",
+          "historyMarketAvailable": false
+        },
+        "INT": {
+          "lines": 2,
+          "historyMarket": "INT",
+          "historyMarketAvailable": false
+        },
+        "Pass Attempts": {
+          "lines": 2,
+          "historyMarket": "Pass Attempts",
+          "historyMarketAvailable": false
         },
         "Pass Yards": {
           "lines": 11,
           "historyMarket": "Passing yards",
-          "historyMarketAvailable": true
+          "historyMarketAvailable": false
+        },
+        "Receptions": {
+          "lines": 27,
+          "historyMarket": "Receptions",
+          "historyMarketAvailable": false
+        },
+        "Longest Reception": {
+          "lines": 24,
+          "historyMarket": "Longest Reception",
+          "historyMarketAvailable": false
+        },
+        "Receiving Yards": {
+          "lines": 42,
+          "historyMarket": "Receiving yards",
+          "historyMarketAvailable": false
+        },
+        "Rush Yards": {
+          "lines": 18,
+          "historyMarket": "Rushing yards",
+          "historyMarketAvailable": false
+        },
+        "Rec TDs": {
+          "lines": 2,
+          "historyMarket": "Receiving touchdowns",
+          "historyMarketAvailable": false
+        },
+        "Pass+Rush Yds": {
+          "lines": 11,
+          "historyMarket": "Pass+Rush Yds",
+          "historyMarketAvailable": false
+        },
+        "Rush TDs": {
+          "lines": 3,
+          "historyMarket": "Rushing touchdowns",
+          "historyMarketAvailable": false
+        },
+        "Rush Attempts": {
+          "lines": 7,
+          "historyMarket": "Rush Attempts",
+          "historyMarketAvailable": false
+        },
+        "Longest Rush": {
+          "lines": 4,
+          "historyMarket": "Longest Rush",
+          "historyMarketAvailable": false
+        },
+        "Pass TDs": {
+          "lines": 6,
+          "historyMarket": "Passing touchdowns",
+          "historyMarketAvailable": false
+        },
+        "Pass Completions": {
+          "lines": 6,
+          "historyMarket": "Pass Completions",
+          "historyMarketAvailable": false
+        },
+        "FG Made": {
+          "lines": 3,
+          "historyMarket": "FG Made",
+          "historyMarketAvailable": false
+        },
+        "Kicking Points": {
+          "lines": 3,
+          "historyMarket": "Kicking Points",
+          "historyMarketAvailable": false
         },
         "Anytime TDs": {
           "lines": 19,
           "historyMarket": "Anytime TDs",
           "historyMarketAvailable": false
-        },
-        "Pass Completions": {
-          "lines": 8,
-          "historyMarket": "Pass Completions",
-          "historyMarketAvailable": true
-        },
-        "INT": {
-          "lines": 1,
-          "historyMarket": "INT",
-          "historyMarketAvailable": false
-        },
-        "Pass Attempts": {
-          "lines": 11,
-          "historyMarket": "Pass Attempts",
-          "historyMarketAvailable": true
-        },
-        "Completion Percentage": {
-          "lines": 1,
-          "historyMarket": "Completion Percentage",
-          "historyMarketAvailable": false
-        },
-        "Rush Yards": {
-          "lines": 14,
-          "historyMarket": "Rushing yards",
-          "historyMarketAvailable": true
-        },
-        "Rush+Rec Yds": {
-          "lines": 7,
-          "historyMarket": "Rush+Rec Yds",
-          "historyMarketAvailable": true
-        },
-        "Receptions": {
-          "lines": 39,
-          "historyMarket": "Receptions",
-          "historyMarketAvailable": true
-        },
-        "Receiving Yards": {
-          "lines": 61,
-          "historyMarket": "Receiving yards",
-          "historyMarketAvailable": true
-        },
-        "Fantasy Score": {
-          "lines": 16,
-          "historyMarket": "Fantasy Score",
-          "historyMarketAvailable": false
-        },
-        "Rush Attempts": {
-          "lines": 5,
-          "historyMarket": "Rush Attempts",
-          "historyMarketAvailable": true
-        },
-        "Rush Yards Per Carry": {
-          "lines": 1,
-          "historyMarket": "Rush Yards Per Carry",
-          "historyMarketAvailable": false
         }
       },
-      "supportedLines": 162,
-      "unsupportedLines": 38
+      "supportedLines": 0,
+      "unsupportedLines": 200
     },
     "NHL": {
       "sourceLines": 200,
       "markets": {
-        "Points": {
-          "lines": 102,
-          "historyMarket": "Points",
-          "historyMarketAvailable": false
-        },
         "Goals": {
-          "lines": 78,
+          "lines": 75,
           "historyMarket": "Goals",
           "historyMarketAvailable": false
         },
-        "Faceoffs Won": {
-          "lines": 4,
-          "historyMarket": "Faceoffs Won",
-          "historyMarketAvailable": false
-        },
         "Assists": {
-          "lines": 1,
+          "lines": 43,
           "historyMarket": "Assists",
           "historyMarketAvailable": false
         },
+        "Points": {
+          "lines": 43,
+          "historyMarket": "Points",
+          "historyMarketAvailable": false
+        },
         "Shots On Goal": {
-          "lines": 15,
-          "historyMarket": "Shots On Goal",
+          "lines": 39,
+          "historyMarket": "Shots on Goal",
           "historyMarketAvailable": false
         }
       },
@@ -233,23 +233,64 @@
     }
   },
   "historySourceDiagnostics": {
-    "explicitHistory": {
-      "status": "NOT_CONFIGURED"
-    },
+    "explicitHistory": [
+      {
+        "status": "NOT_CONFIGURED",
+        "reason": null
+      },
+      {
+        "status": "VERIFIED_HISTORY_INPUT",
+        "reason": null
+      },
+      {
+        "status": "UNAVAILABLE",
+        "reason": "verified historical source payload missing"
+      },
+      {
+        "status": "VERIFIED_HISTORY_INPUT",
+        "reason": null
+      },
+      {
+        "status": "VERIFIED_HISTORY_INPUT",
+        "reason": null
+      }
+    ],
     "nflArchive": {
-      "status": "VERIFIED_GAME_LOGS",
-      "reason": null
+      "status": "UNAVAILABLE",
+      "reason": "nflverse archive lacks independent verification"
     },
-    "selected": "NFL_ARCHIVE",
+    "selected": "EXPLICIT",
+    "historyInputDiagnostics": [
+      {
+        "file": "feed/prizepicks_verified_history.json",
+        "status": "MISSING"
+      },
+      {
+        "file": "feed/prizepicks_nba_verified_history.json",
+        "status": "FOUND"
+      },
+      {
+        "file": "feed/prizepicks_nhl_verified_history.json",
+        "status": "FOUND"
+      },
+      {
+        "file": "feed/prizepicks_nba_module_history.json",
+        "status": "FOUND"
+      },
+      {
+        "file": "feed/prizepicks_nhl_module_history.json",
+        "status": "FOUND"
+      }
+    ],
     "archiveAudit": {
       "status": "SOURCE_PROVENANCE_VERIFIED",
-      "gameCount": 26942,
-      "playerCount": 2349
+      "gameCount": 30883,
+      "playerCount": 2417
     }
   },
   "inputs": {
     "rawLines": "PRESENT",
-    "historicalSource": "PRESENT",
+    "historicalSource": "MISSING_OR_UNVERIFIED",
     "verifiedCrosswalk": "MISSING",
     "nflArchive": "FOUND"
   }
