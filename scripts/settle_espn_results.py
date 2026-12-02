@@ -45,3 +45,52 @@ for row in rows.values():
  p,y=row['probability'],row['outcome'];g['calls']+=1;g['wins']+=int((p>.5)==bool(y));g['brier']+=(p-y)**2
 for g in groups.values(): g['accuracy']=g['wins']/g['calls'];g['brier']/=g['calls']
 write('data/nhl_espn_results.json',dict(updated_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),models=groups))
+
+# Additional independent moneyline archives; never infer missing historical picks.
+extra=P('data/espn_model_ledger.json')
+records=read(extra) if extra.exists() else {}
+def capture(sport,model,event,start,stamp,p):
+ try:
+  p=float(p)
+  if not 0<=p<=1 or datetime.datetime.fromisoformat(stamp.replace('Z','+00:00'))>=datetime.datetime.fromisoformat(start.replace('Z','+00:00')): return
+  records.setdefault(':'.join([sport,model,str(event)]),dict(sport=sport,model=model,id=str(event),start=start,captured_at=stamp,probability=p))
+ except (ValueError,TypeError,AttributeError): return
+if P('data/mlball/nba.json').exists():
+ d=read('data/mlball/nba.json')
+ if d.get('gate_publishable'):
+  for g in d.get('games',[]):
+   if g.get('forecast_phase')=='pregame': capture('NBA','ML Ball',g['game_id'],g['tip_utc'],d['exported_utc'],g['p_home'])
+if P('feed/armchairlogan_kenny_archive.json').exists():
+ for g in read('feed/armchairlogan_kenny_archive.json').get('games',[]):
+  capture('NFL','Kenny / ArmchairLogan comparison',g['event_id'],g['kickoff'],g['captured_at'],g['home_win'])
+cache={}
+for row in records.values():
+ if 'outcome' in row: continue
+ start=datetime.datetime.fromisoformat(row['start'].replace('Z','+00:00'))
+ if start>datetime.datetime.now(datetime.timezone.utc): continue
+ day=start.astimezone(ZoneInfo('America/New_York')).strftime('%Y%m%d')
+ league={'NBA':'basketball/nba','NFL':'football/nfl'}[row['sport']]
+ key=(league,day)
+ if key not in cache:
+  try:
+   with urllib.request.urlopen('https://site.api.espn.com/apis/site/v2/sports/'+league+'/scoreboard?dates='+day,timeout=30) as f: cache[key]=json.load(f)['events']
+  except Exception as e: print(key,e);cache[key]=[]
+ for e in cache[key]:
+  if str(e['id'])!=row['id']: continue
+  c=e['competitions'][0]
+  if not c['status']['type'].get('completed') or c['status']['type'].get('name')!='STATUS_FINAL': continue
+  teams={t['homeAway']:t for t in c['competitors']}
+  h,a=int(teams['home']['score']),int(teams['away']['score'])
+  row.update(home_score=h,away_score=a,outcome=1 if h>a else 0 if h<a else None)
+write(extra,records)
+report={}
+for row in records.values():
+ g=report.setdefault(row['sport'],{}).setdefault(row['model'],dict(wins=0,losses=0,pushes=0,pending=0,brier_sum=0,calls=0))
+ if 'outcome' not in row: g['pending']+=1;continue
+ y,p=row['outcome'],row['probability']
+ if y is None: g['pushes']+=1;continue
+ if p==.5: continue
+ g['calls']+=1;g['wins' if (p>.5)==bool(y) else 'losses']+=1;g['brier_sum']+=(p-y)**2
+for models in report.values():
+ for g in models.values(): g['brier']=g['brier_sum']/g['calls'] if g['calls'] else None
+write('data/espn_model_results.json',report)
