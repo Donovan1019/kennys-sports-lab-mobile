@@ -554,6 +554,734 @@
         "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
         "as_of": "2026-11-28T18:58:05.399421+00:00"
       }
+    },
+    "401873095": {
+      "captured_at": "2026-12-02T15:20:53.980Z",
+      "id": "401873095",
+      "kickoff": "2026-12-06T18:00Z",
+      "home": "NYG",
+      "away": "SF",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.3106,
+          "home_margin": -6.45,
+          "as_of": "2026-12-01T15:16:03Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "COMPLETE",
+          "home_probability": 0.3383,
+          "home_margin": -4.5,
+          "as_of": "2026-12-02T02:42:46Z"
+        },
+        {
+          "name": "Kenny",
+          "status": "COMPLETE",
+          "home_probability": 0.4542946124155941,
+          "home_margin": -1.8333333333333335,
+          "as_of": "2026-12-02T09:02:23.935923+00:00",
+          "research_only": true,
+          "model_version": "nfl-score-margin-shrink-v1",
+          "fallback": "schedule-linked scoring history"
+        }
+      ],
+      "consensus": 0.36773153747186466,
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 4395,
+        "away_wins": 4985,
+        "ties": 620,
+        "home_probability": 0.4395,
+        "away_probability": 0.4985,
+        "tie_probability": 0.062,
+        "mean_home_score": 25.04,
+        "mean_away_score": 25.925,
+        "mean_total": 50.965,
+        "margin_p10": -9,
+        "margin_p90": 6,
+        "total_p10": 40,
+        "total_p90": 63,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-02T09:02:23.935923+00:00"
+      }
+    },
+    "401873096": {
+      "captured_at": "2026-12-02T15:20:53.980Z",
+      "id": "401873096",
+      "kickoff": "2026-12-04T01:15Z",
+      "home": "LAR",
+      "away": "KC",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.5899,
+          "home_margin": 2.97,
+          "as_of": "2026-12-01T15:16:03Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "COMPLETE",
+          "home_probability": 0.4862,
+          "home_margin": -0.5,
+          "as_of": "2026-12-02T02:42:46Z"
+        },
+        {
+          "name": "Kenny",
+          "status": "COMPLETE",
+          "home_probability": 0.520821285372743,
+          "home_margin": 0.8333333333333339,
+          "as_of": "2026-12-02T09:02:23.935923+00:00",
+          "research_only": true,
+          "model_version": "nfl-score-margin-shrink-v1",
+          "fallback": "schedule-linked scoring history"
+        }
+      ],
+      "consensus": 0.5323070951242477,
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 5336,
+        "away_wins": 4532,
+        "ties": 132,
+        "home_probability": 0.5336,
+        "away_probability": 0.4532,
+        "tie_probability": 0.0132,
+        "mean_home_score": 21.9677,
+        "mean_away_score": 20.9306,
+        "mean_total": 42.8983,
+        "margin_p10": -11,
+        "margin_p90": 14,
+        "total_p10": 31,
+        "total_p90": 56,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-02T09:02:23.935923+00:00"
+      }
+    },
+    "401873097": {
+      "captured_at": "2026-12-02T15:20:53.980Z",
+      "id": "401873097",
+      "kickoff": "2026-12-06T18:00Z",
+      "home": "CLE",
+      "away": "CIN",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.2059,
+          "home_margin": -10.72,
+          "as_of": "2026-12-01T15:16:03Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "COMPLETE",
+          "home_probability": 0.2695,
+          "home_margin": -6.5,
+          "as_of": "2026-12-02T02:42:46Z"
+        },
+        {
+          "name": "Kenny",
+          "status": "COMPLETE",
+          "home_probability": 0.34675509928171655,
+          "home_margin": -6.333333333333333,
+          "as_of": "2026-12-02T09:02:23.935923+00:00",
+          "research_only": true,
+          "model_version": "nfl-score-margin-shrink-v1",
+          "fallback": "schedule-linked scoring history"
+        }
+      ],
+      "consensus": 0.2740516997605722,
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 2036,
+        "away_wins": 7812,
+        "ties": 152,
+        "home_probability": 0.2036,
+        "away_probability": 0.7812,
+        "tie_probability": 0.0152,
+        "mean_home_score": 20.142,
+        "mean_away_score": 24.3923,
+        "mean_total": 44.5343,
+        "margin_p10": -11,
+        "margin_p90": 4,
+        "total_p10": 34,
+        "total_p90": 54,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-02T09:02:23.935923+00:00"
+      }
+    },
+    "401873098": {
+      "captured_at": "2026-12-02T15:20:53.980Z",
+      "id": "401873098",
+      "kickoff": "2026-12-06T18:00Z",
+      "home": "ATL",
+      "away": "DET",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.318,
+          "home_margin": -6.18,
+          "as_of": "2026-12-01T15:16:03Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "COMPLETE",
+          "home_probability": 0.3008,
+          "home_margin": -5.5,
+          "as_of": "2026-12-02T02:42:46Z"
+        },
+        {
+          "name": "Kenny",
+          "status": "COMPLETE",
+          "home_probability": 0.29943285752602705,
+          "home_margin": -8.5,
+          "as_of": "2026-12-02T09:02:23.935923+00:00",
+          "research_only": true,
+          "model_version": "nfl-score-margin-shrink-v1",
+          "fallback": "schedule-linked scoring history"
+        }
+      ],
+      "consensus": 0.3060776191753423,
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 2093,
+        "away_wins": 7283,
+        "ties": 624,
+        "home_probability": 0.2093,
+        "away_probability": 0.7283,
+        "tie_probability": 0.0624,
+        "mean_home_score": 21.4059,
+        "mean_away_score": 27.3677,
+        "mean_total": 48.7736,
+        "margin_p10": -18,
+        "margin_p90": 7,
+        "total_p10": 37,
+        "total_p90": 62,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-02T09:02:23.935923+00:00"
+      }
+    },
+    "401873099": {
+      "captured_at": "2026-12-02T15:20:53.980Z",
+      "id": "401873099",
+      "kickoff": "2026-12-06T18:00Z",
+      "home": "NO",
+      "away": "GB",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.4193,
+          "home_margin": -2.66,
+          "as_of": "2026-12-01T15:16:03Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "COMPLETE",
+          "home_probability": 0.3354,
+          "home_margin": -4.5,
+          "as_of": "2026-12-02T02:42:46Z"
+        },
+        {
+          "name": "Kenny",
+          "status": "COMPLETE",
+          "home_probability": 0.39532091528599067,
+          "home_margin": -4.25,
+          "as_of": "2026-12-02T09:02:23.935923+00:00",
+          "research_only": true,
+          "model_version": "nfl-score-margin-shrink-v1",
+          "fallback": "schedule-linked scoring history"
+        }
+      ],
+      "consensus": 0.3833403050953302,
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 3267,
+        "away_wins": 6265,
+        "ties": 468,
+        "home_probability": 0.3267,
+        "away_probability": 0.6265,
+        "tie_probability": 0.0468,
+        "mean_home_score": 19.9551,
+        "mean_away_score": 22.7228,
+        "mean_total": 42.6779,
+        "margin_p10": -14,
+        "margin_p90": 9,
+        "total_p10": 32,
+        "total_p90": 55,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-02T09:02:23.935923+00:00"
+      }
+    },
+    "401873100": {
+      "captured_at": "2026-12-02T15:20:53.980Z",
+      "id": "401873100",
+      "kickoff": "2026-12-06T18:00Z",
+      "home": "CHI",
+      "away": "JAC",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.5122,
+          "home_margin": 0.4,
+          "as_of": "2026-12-01T15:16:03Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "COMPLETE",
+          "home_probability": 0.552,
+          "home_margin": 1.5,
+          "as_of": "2026-12-02T02:42:46Z"
+        },
+        {
+          "name": "Kenny",
+          "status": "COMPLETE",
+          "home_probability": 0.4174297935376853,
+          "home_margin": -3.333333333333333,
+          "as_of": "2026-12-02T09:02:23.935923+00:00",
+          "research_only": true,
+          "model_version": "nfl-score-margin-shrink-v1",
+          "fallback": "schedule-linked scoring history"
+        }
+      ],
+      "consensus": 0.49387659784589505,
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 4796,
+        "away_wins": 5204,
+        "ties": 0,
+        "home_probability": 0.4796,
+        "away_probability": 0.5204,
+        "tie_probability": 0,
+        "mean_home_score": 23.5553,
+        "mean_away_score": 25.5088,
+        "mean_total": 49.0641,
+        "margin_p10": -13,
+        "margin_p90": 8,
+        "total_p10": 38,
+        "total_p90": 59,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-02T09:02:23.935923+00:00"
+      }
+    },
+    "401873101": {
+      "captured_at": "2026-12-02T15:20:53.980Z",
+      "id": "401873101",
+      "kickoff": "2026-12-06T18:00Z",
+      "home": "TB",
+      "away": "LAC",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.7771,
+          "home_margin": 9.95,
+          "as_of": "2026-12-01T15:16:03Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "COMPLETE",
+          "home_probability": 0.7015,
+          "home_margin": 5.5,
+          "as_of": "2026-12-02T02:42:46Z"
+        },
+        {
+          "name": "Kenny",
+          "status": "COMPLETE",
+          "home_probability": 0.7343227981915377,
+          "home_margin": 10.166666666666666,
+          "as_of": "2026-12-02T09:02:23.935923+00:00",
+          "research_only": true,
+          "model_version": "nfl-score-margin-shrink-v1",
+          "fallback": "schedule-linked scoring history"
+        }
+      ],
+      "consensus": 0.7376409327305126,
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 8055,
+        "away_wins": 1356,
+        "ties": 589,
+        "home_probability": 0.8055,
+        "away_probability": 0.1356,
+        "tie_probability": 0.0589,
+        "mean_home_score": 26.1091,
+        "mean_away_score": 18.0707,
+        "mean_total": 44.1798,
+        "margin_p10": -2,
+        "margin_p90": 20,
+        "total_p10": 32,
+        "total_p90": 54,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-02T09:02:23.935923+00:00"
+      }
+    },
+    "401873102": {
+      "captured_at": "2026-12-02T15:20:53.980Z",
+      "id": "401873102",
+      "kickoff": "2026-12-06T18:00Z",
+      "home": "TEN",
+      "away": "WAS",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.4349,
+          "home_margin": -2.14,
+          "as_of": "2026-12-01T15:16:03Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "COMPLETE",
+          "home_probability": 0.334,
+          "home_margin": -4.5,
+          "as_of": "2026-12-02T02:42:46Z"
+        },
+        {
+          "name": "Kenny",
+          "status": "COMPLETE",
+          "home_probability": 0.35434369377420455,
+          "home_margin": -6,
+          "as_of": "2026-12-02T09:02:23.935923+00:00",
+          "research_only": true,
+          "model_version": "nfl-score-margin-shrink-v1",
+          "fallback": "schedule-linked scoring history"
+        }
+      ],
+      "consensus": 0.3744145645914015,
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 2609,
+        "away_wins": 7099,
+        "ties": 292,
+        "home_probability": 0.2609,
+        "away_probability": 0.7099,
+        "tie_probability": 0.0292,
+        "mean_home_score": 22.4575,
+        "mean_away_score": 26.6215,
+        "mean_total": 49.079,
+        "margin_p10": -12,
+        "margin_p90": 4,
+        "total_p10": 37,
+        "total_p90": 62,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-02T09:02:23.935923+00:00"
+      }
+    },
+    "401873103": {
+      "captured_at": "2026-12-02T15:20:53.980Z",
+      "id": "401873103",
+      "kickoff": "2026-12-06T21:05Z",
+      "home": "DEN",
+      "away": "MIA",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.8257,
+          "home_margin": 12.24,
+          "as_of": "2026-12-01T15:16:03Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "COMPLETE",
+          "home_probability": 0.9263,
+          "home_margin": 16.5,
+          "as_of": "2026-12-02T02:42:46Z"
+        },
+        {
+          "name": "Kenny",
+          "status": "COMPLETE",
+          "home_probability": 0.71775105695774,
+          "home_margin": 9.333333333333334,
+          "as_of": "2026-12-02T09:02:23.935923+00:00",
+          "research_only": true,
+          "model_version": "nfl-score-margin-shrink-v1",
+          "fallback": "schedule-linked scoring history"
+        }
+      ],
+      "consensus": 0.8232503523192466,
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 9234,
+        "away_wins": 597,
+        "ties": 169,
+        "home_probability": 0.9234,
+        "away_probability": 0.0597,
+        "tie_probability": 0.0169,
+        "mean_home_score": 25.3603,
+        "mean_away_score": 17.9268,
+        "mean_total": 43.2871,
+        "margin_p10": 2,
+        "margin_p90": 13,
+        "total_p10": 33,
+        "total_p90": 53,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-02T09:02:23.935923+00:00"
+      }
+    },
+    "401873104": {
+      "captured_at": "2026-12-02T15:20:53.980Z",
+      "id": "401873104",
+      "kickoff": "2026-12-06T21:05Z",
+      "home": "ARI",
+      "away": "PHI",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.4997,
+          "home_margin": -0.01,
+          "as_of": "2026-12-01T15:16:03Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "COMPLETE",
+          "home_probability": 0.3853,
+          "home_margin": -3,
+          "as_of": "2026-12-02T02:42:46Z"
+        },
+        {
+          "name": "Kenny",
+          "status": "COMPLETE",
+          "home_probability": 0.41945769517934034,
+          "home_margin": -3.250000000000001,
+          "as_of": "2026-12-02T09:02:23.935923+00:00",
+          "research_only": true,
+          "model_version": "nfl-score-margin-shrink-v1",
+          "fallback": "schedule-linked scoring history"
+        }
+      ],
+      "consensus": 0.43481923172644676,
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 3775,
+        "away_wins": 5891,
+        "ties": 334,
+        "home_probability": 0.3775,
+        "away_probability": 0.5891,
+        "tie_probability": 0.0334,
+        "mean_home_score": 21.1456,
+        "mean_away_score": 23.2572,
+        "mean_total": 44.4028,
+        "margin_p10": -11,
+        "margin_p90": 7,
+        "total_p10": 32,
+        "total_p90": 59,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-02T09:02:23.935923+00:00"
+      }
+    },
+    "401873105": {
+      "captured_at": "2026-12-02T15:20:53.980Z",
+      "id": "401873105",
+      "kickoff": "2026-12-06T21:25Z",
+      "home": "NE",
+      "away": "BUF",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.329,
+          "home_margin": -5.78,
+          "as_of": "2026-12-01T15:16:03Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "COMPLETE",
+          "home_probability": 0.2444,
+          "home_margin": -7.5,
+          "as_of": "2026-12-02T02:42:46Z"
+        },
+        {
+          "name": "Kenny",
+          "status": "COMPLETE",
+          "home_probability": 0.401312339887548,
+          "home_margin": -4,
+          "as_of": "2026-12-02T09:02:23.935923+00:00",
+          "research_only": true,
+          "model_version": "nfl-score-margin-shrink-v1",
+          "fallback": "schedule-linked scoring history"
+        }
+      ],
+      "consensus": 0.32490411329584934,
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 4343,
+        "away_wins": 5499,
+        "ties": 158,
+        "home_probability": 0.4343,
+        "away_probability": 0.5499,
+        "tie_probability": 0.0158,
+        "mean_home_score": 23.2084,
+        "mean_away_score": 25.943,
+        "mean_total": 49.1514,
+        "margin_p10": -16,
+        "margin_p90": 12,
+        "total_p10": 37,
+        "total_p90": 62,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-02T09:02:23.935923+00:00"
+      }
+    },
+    "401873106": {
+      "captured_at": "2026-12-02T15:20:53.980Z",
+      "id": "401873106",
+      "kickoff": "2026-12-06T21:25Z",
+      "home": "MIN",
+      "away": "CAR",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.692,
+          "home_margin": 6.55,
+          "as_of": "2026-12-01T15:16:03Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "COMPLETE",
+          "home_probability": 0.6612,
+          "home_margin": 4.5,
+          "as_of": "2026-12-02T02:42:46Z"
+        },
+        {
+          "name": "Kenny",
+          "status": "COMPLETE",
+          "home_probability": 0.5621765008857981,
+          "home_margin": 2.5,
+          "as_of": "2026-12-02T09:02:23.935923+00:00",
+          "research_only": true,
+          "model_version": "nfl-score-margin-shrink-v1",
+          "fallback": "schedule-linked scoring history"
+        }
+      ],
+      "consensus": 0.6384588336285993,
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 6020,
+        "away_wins": 3806,
+        "ties": 174,
+        "home_probability": 0.602,
+        "away_probability": 0.3806,
+        "tie_probability": 0.0174,
+        "mean_home_score": 22.5332,
+        "mean_away_score": 20.3739,
+        "mean_total": 42.9071,
+        "margin_p10": -12,
+        "margin_p90": 15,
+        "total_p10": 36,
+        "total_p90": 51,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-02T09:02:23.935923+00:00"
+      }
+    },
+    "401873107": {
+      "captured_at": "2026-12-02T15:20:53.980Z",
+      "id": "401873107",
+      "kickoff": "2026-12-07T01:20Z",
+      "home": "PIT",
+      "away": "HOU",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.4947,
+          "home_margin": -0.17,
+          "as_of": "2026-12-01T15:16:03Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "COMPLETE",
+          "home_probability": 0.4053,
+          "home_margin": -2.5,
+          "as_of": "2026-12-02T02:42:46Z"
+        },
+        {
+          "name": "Kenny",
+          "status": "COMPLETE",
+          "home_probability": 0.45842951678320015,
+          "home_margin": -1.666666666666666,
+          "as_of": "2026-12-02T09:02:23.935923+00:00",
+          "research_only": true,
+          "model_version": "nfl-score-margin-shrink-v1",
+          "fallback": "schedule-linked scoring history"
+        }
+      ],
+      "consensus": 0.45280983892773335,
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 5285,
+        "away_wins": 4715,
+        "ties": 0,
+        "home_probability": 0.5285,
+        "away_probability": 0.4715,
+        "tie_probability": 0,
+        "mean_home_score": 23.2699,
+        "mean_away_score": 24.1558,
+        "mean_total": 47.4257,
+        "margin_p10": -12,
+        "margin_p90": 10,
+        "total_p10": 37,
+        "total_p90": 60,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-02T09:02:23.935923+00:00"
+      }
+    },
+    "401873108": {
+      "captured_at": "2026-12-02T15:20:53.980Z",
+      "id": "401873108",
+      "kickoff": "2026-12-08T01:15Z",
+      "home": "SEA",
+      "away": "DAL",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.7338,
+          "home_margin": 8.15,
+          "as_of": "2026-12-01T15:16:03Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "COMPLETE",
+          "home_probability": 0.6612,
+          "home_margin": 4.5,
+          "as_of": "2026-12-02T02:42:46Z"
+        },
+        {
+          "name": "Kenny",
+          "status": "COMPLETE",
+          "home_probability": 0.549833997312478,
+          "home_margin": 2,
+          "as_of": "2026-12-02T09:02:23.935923+00:00",
+          "research_only": true,
+          "model_version": "nfl-score-margin-shrink-v1",
+          "fallback": "schedule-linked scoring history"
+        }
+      ],
+      "consensus": 0.6482779991041593,
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 6018,
+        "away_wins": 3542,
+        "ties": 440,
+        "home_probability": 0.6018,
+        "away_probability": 0.3542,
+        "tie_probability": 0.044,
+        "mean_home_score": 26.0322,
+        "mean_away_score": 24.2578,
+        "mean_total": 50.29,
+        "margin_p10": -9,
+        "margin_p90": 11,
+        "total_p10": 35,
+        "total_p90": 66,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-02T09:02:23.935923+00:00"
+      }
     }
   }
 }
