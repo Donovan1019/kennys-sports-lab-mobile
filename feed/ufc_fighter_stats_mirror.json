@@ -2,7 +2,7 @@
   "schema": 1,
   "sport": "UFC",
   "source": "Greco1899/scrape_ufc_stats public CSV mirror",
-  "retrieved_at": "2026-11-29T22:08:14.304834+00:00",
+  "retrieved_at": "2026-12-02T13:04:31.022217+00:00",
   "source_files": [
     "ufc_fighter_details.csv",
     "ufc_fighter_tott.csv",
@@ -38,6 +38,19 @@
       "source_profile": "http://ufcstats.com/fighter-details/24cb8f04de1310cb",
       "height": "--",
       "weight": "155 lbs.",
+      "reach": "--",
+      "stance": "",
+      "career_round_totals": null,
+      "fighter_status_verified": false,
+      "stats_asof_verified": false,
+      "bet_eligible": false
+    },
+    {
+      "name": "Anvarbek Daniyalbekov",
+      "status": "INSUFFICIENT_OR_AMBIGUOUS",
+      "source_profile": "http://ufcstats.com/fighter-details/859e0dafd04fe1ca",
+      "height": "--",
+      "weight": "185 lbs.",
       "reach": "--",
       "stance": "",
       "career_round_totals": null,
@@ -473,6 +486,29 @@
         "submission_attempts": 0,
         "knockdowns": 0,
         "control_seconds": 366
+      },
+      "fighter_status_verified": false,
+      "stats_asof_verified": false,
+      "bet_eligible": false
+    },
+    {
+      "name": "Robert Bryczek",
+      "status": "MATCHED_HISTORICAL_STATS",
+      "source_profile": "http://ufcstats.com/fighter-details/f96856f9d69fd7e4",
+      "height": "6' 0\"",
+      "weight": "185 lbs.",
+      "reach": "75\"",
+      "stance": "Orthodox",
+      "career_round_totals": {
+        "round_rows": 12,
+        "sig_landed": 154,
+        "sig_attempted": 384,
+        "total_landed": 204,
+        "td_landed": 1,
+        "td_attempted": 1,
+        "submission_attempts": 0,
+        "knockdowns": 0,
+        "control_seconds": 117
       },
       "fighter_status_verified": false,
       "stats_asof_verified": false,
