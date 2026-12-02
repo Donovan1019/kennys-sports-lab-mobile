@@ -1,93 +1,78 @@
 {
-  "generated_at": "2026-12-01T11:41:53.620Z",
+  "generated_at": "2026-12-02T12:46:11.189Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "source": "verified historical player logs + timestamped published DK/FD quotes",
-  "games_examined": 11,
+  "games_examined": 25,
   "combinations_examined": 200,
-  "simulated": 78,
-  "blocked": 122,
+  "simulated": 95,
+  "blocked": 105,
   "reasons": {
-    "Fewer than five complete same-game samples": 122
+    "Fewer than five complete same-game samples": 105
   },
+  "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
     {
-      "event_id": "06e52a676b516186989e3b181a37c8a7",
       "event": "Kansas City Chiefs @ Los Angeles Rams",
       "kickoff": "2026-12-04T01:15:00Z",
-      "bookmaker": "fanduel",
       "legs": [
         {
-          "player": "Josh Downs",
-          "market": "player_reception_yds",
-          "selection": "Over",
-          "point": 35.5
-        },
-        {
-          "player": "Rashee Rice",
-          "market": "player_reception_yds",
-          "selection": "Over",
-          "point": 47.5
-        }
-      ],
-      "joint_rate": 0.616,
-      "trials": 2000,
-      "simulation_status": "EXPERIMENTAL",
-      "paired_events": 5,
-      "betting_eligible": false,
-      "official_combined_price_available": false
-    },
-    {
-      "event_id": "06e52a676b516186989e3b181a37c8a7",
-      "event": "Kansas City Chiefs @ Los Angeles Rams",
-      "kickoff": "2026-12-04T01:15:00Z",
-      "bookmaker": "draftkings",
-      "legs": [
-        {
-          "player": "Patrick Mahomes",
+          "player": "Matthew Stafford",
           "market": "player_pass_tds",
           "selection": "Over",
           "point": 1.5
         },
         {
-          "player": "Josh Downs",
-          "market": "player_reception_yds",
+          "player": "Kyren Williams",
+          "market": "player_rush_yds",
           "selection": "Over",
-          "point": 34.5
+          "point": 39.5
         }
       ],
-      "joint_rate": 0.6115,
+      "joint_rate": 0.744,
       "trials": 2000,
-      "simulation_status": "EXPERIMENTAL",
-      "paired_events": 5,
-      "betting_eligible": false,
-      "official_combined_price_available": false
+      "paired_events": 19
     },
     {
-      "event_id": "06e52a676b516186989e3b181a37c8a7",
       "event": "Kansas City Chiefs @ Los Angeles Rams",
       "kickoff": "2026-12-04T01:15:00Z",
-      "bookmaker": "fanduel",
       "legs": [
         {
-          "player": "Patrick Mahomes",
-          "market": "player_pass_yds",
+          "player": "Matthew Stafford",
+          "market": "player_pass_tds",
           "selection": "Over",
-          "point": 245.5
+          "point": 1.5
         },
         {
-          "player": "Josh Downs",
-          "market": "player_reception_yds",
+          "player": "Kyren Williams",
+          "market": "player_rush_yds",
           "selection": "Over",
-          "point": 35.5
+          "point": 38.5
         }
       ],
-      "joint_rate": 0.605,
+      "joint_rate": 0.728,
       "trials": 2000,
-      "simulation_status": "EXPERIMENTAL",
-      "paired_events": 5,
-      "betting_eligible": false,
-      "official_combined_price_available": false
+      "paired_events": 19
+    },
+    {
+      "event": "Kansas City Chiefs @ Los Angeles Rams",
+      "kickoff": "2026-12-04T01:15:00Z",
+      "legs": [
+        {
+          "player": "Matthew Stafford",
+          "market": "player_pass_yds",
+          "selection": "Over",
+          "point": 214.5
+        },
+        {
+          "player": "Tutu Atwell",
+          "market": "player_receptions",
+          "selection": "Over",
+          "point": 0.5
+        }
+      ],
+      "joint_rate": 0.7145,
+      "trials": 2000,
+      "paired_events": 10
     }
   ]
 }
