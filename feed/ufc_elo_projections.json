@@ -2,7 +2,7 @@
   "schema": 1,
   "sport": "UFC",
   "model": "TidyTuesday historical Elo K48 min8",
-  "as_of": "2026-12-03T16:49:14.362359+00:00",
+  "as_of": "2026-12-03T20:43:29.966154+00:00",
   "historical_source_independently_verified": false,
   "identity_matching": "exact normalized source names only",
   "research_only": true,
@@ -188,6 +188,20 @@
       "red_research_probability": null,
       "blue_research_probability": null,
       "status": "INSUFFICIENT_MATCHED_HISTORY",
+      "bet_eligible": false
+    },
+    {
+      "fight_id": "401938020",
+      "red": "Israel Adesanya",
+      "blue": "Roman Kopylov",
+      "start_time": "2026-12-05T18:00:00+00:00",
+      "red_prior_bouts": 19,
+      "blue_prior_bouts": 12,
+      "red_elo": 1632.97,
+      "blue_elo": 1556.66,
+      "red_research_probability": 0.608082,
+      "blue_research_probability": 0.391918,
+      "status": "HISTORICAL_RESEARCH_ONLY",
       "bet_eligible": false
     }
   ],
