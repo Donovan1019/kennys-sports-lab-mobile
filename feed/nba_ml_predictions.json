@@ -1,83 +1,8 @@
 {
-  "status": "validated",
+  "status": "unavailable",
   "sport": "basketball_nba",
-  "generated_at": "2026-12-03T17:22:04.110655+00:00",
-  "calibration_passed": true,
-  "model_version": "elo-walkforward-v1-holdout-audit",
-  "validation_report": {
-    "walk_forward_games": 1392,
-    "brier": 0.21403,
-    "ece": 0.03435,
-    "method": "chronological Elo, 200-game burn-in, no odds inputs",
-    "holdout": {
-      "games": 319,
-      "start": "2026-04-29T23:00Z",
-      "end": "2026-12-03T03:30Z",
-      "brier": 0.228342,
-      "ece": 0.073961,
-      "constant_baseline_brier": 0.249585,
-      "beats_constant_baseline": true,
-      "method": "untouched chronological final 20%; pregame Elo; descriptive only"
-    },
-    "holdout_promotion_approved": false,
-    "holdout_review_reason": "Holdout metrics are descriptive; independent sportsbook price validation and injury availability remain unverified"
-  },
-  "training_cutoff": "2026-12-03T03:30Z",
-  "predictions": [
-    {
-      "event_id": "8710b631f69438db26a552b01d05929e",
-      "team": "Miami Heat",
-      "date_et": "2026-12-03",
-      "win_probability": 0.866957,
-      "event": "Washington Wizards @ Miami Heat",
-      "commence_time": "2026-12-04T00:30:00+00:00",
-      "prediction_created_at": "2026-12-03T17:22:04.110655+00:00"
-    },
-    {
-      "event_id": "8710b631f69438db26a552b01d05929e",
-      "team": "Washington Wizards",
-      "date_et": "2026-12-03",
-      "win_probability": 0.133043,
-      "event": "Washington Wizards @ Miami Heat",
-      "commence_time": "2026-12-04T00:30:00+00:00",
-      "prediction_created_at": "2026-12-03T17:22:04.110655+00:00"
-    },
-    {
-      "event_id": "3501807d08043d51846c1b0560635af4",
-      "team": "Chicago Bulls",
-      "date_et": "2026-12-03",
-      "win_probability": 0.419308,
-      "event": "Cleveland Cavaliers @ Chicago Bulls",
-      "commence_time": "2026-12-04T01:00:00+00:00",
-      "prediction_created_at": "2026-12-03T17:22:04.110655+00:00"
-    },
-    {
-      "event_id": "3501807d08043d51846c1b0560635af4",
-      "team": "Cleveland Cavaliers",
-      "date_et": "2026-12-03",
-      "win_probability": 0.580692,
-      "event": "Cleveland Cavaliers @ Chicago Bulls",
-      "commence_time": "2026-12-04T01:00:00+00:00",
-      "prediction_created_at": "2026-12-03T17:22:04.110655+00:00"
-    },
-    {
-      "event_id": "c2d0bca6e7481862bbe33b6af92850ed",
-      "team": "Portland Trail Blazers",
-      "date_et": "2026-12-03",
-      "win_probability": 0.879923,
-      "event": "Utah Jazz @ Portland Trail Blazers",
-      "commence_time": "2026-12-04T03:00:00+00:00",
-      "prediction_created_at": "2026-12-03T17:22:04.110655+00:00"
-    },
-    {
-      "event_id": "c2d0bca6e7481862bbe33b6af92850ed",
-      "team": "Utah Jazz",
-      "date_et": "2026-12-03",
-      "win_probability": 0.120077,
-      "event": "Utah Jazz @ Portland Trail Blazers",
-      "commence_time": "2026-12-04T03:00:00+00:00",
-      "prediction_created_at": "2026-12-03T17:22:04.110655+00:00"
-    }
-  ],
-  "schedule_source": "espn-public-scoreboard"
+  "generated_at": "2026-12-03T20:36:13.219594+00:00",
+  "calibration_passed": false,
+  "predictions": [],
+  "reason": "ESPN schedule stale"
 }
