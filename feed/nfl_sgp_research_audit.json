@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-02T12:46:11.189Z",
+  "generated_at": "2026-12-03T16:57:58.932Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "games_examined": 25,
+  "games_examined": 28,
   "combinations_examined": 200,
   "simulated": 95,
   "blocked": 105,
@@ -11,27 +11,6 @@
   },
   "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
-    {
-      "event": "Kansas City Chiefs @ Los Angeles Rams",
-      "kickoff": "2026-12-04T01:15:00Z",
-      "legs": [
-        {
-          "player": "Matthew Stafford",
-          "market": "player_pass_tds",
-          "selection": "Over",
-          "point": 1.5
-        },
-        {
-          "player": "Kyren Williams",
-          "market": "player_rush_yds",
-          "selection": "Over",
-          "point": 39.5
-        }
-      ],
-      "joint_rate": 0.744,
-      "trials": 2000,
-      "paired_events": 19
-    },
     {
       "event": "Kansas City Chiefs @ Los Angeles Rams",
       "kickoff": "2026-12-04T01:15:00Z",
@@ -61,7 +40,7 @@
           "player": "Matthew Stafford",
           "market": "player_pass_yds",
           "selection": "Over",
-          "point": 214.5
+          "point": 218.5
         },
         {
           "player": "Tutu Atwell",
@@ -70,9 +49,30 @@
           "point": 0.5
         }
       ],
-      "joint_rate": 0.7145,
+      "joint_rate": 0.719,
       "trials": 2000,
       "paired_events": 10
+    },
+    {
+      "event": "Kansas City Chiefs @ Los Angeles Rams",
+      "kickoff": "2026-12-04T01:15:00Z",
+      "legs": [
+        {
+          "player": "Kyren Williams",
+          "market": "player_rush_yds",
+          "selection": "Over",
+          "point": 38.5
+        },
+        {
+          "player": "Tutu Atwell",
+          "market": "player_receptions",
+          "selection": "Over",
+          "point": 0.5
+        }
+      ],
+      "joint_rate": 0.7135,
+      "trials": 2000,
+      "paired_events": 14
     }
   ]
 }
