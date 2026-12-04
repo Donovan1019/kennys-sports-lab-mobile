@@ -136,10 +136,10 @@
       "commence_time": "2026-12-15T01:15:00Z"
     }
   ],
-  "generated_at": "2026-12-04T10:16:41.918967+00:00",
+  "generated_at": "2026-12-04T11:29:55.157290+00:00",
   "target_date": null,
   "expected_upcoming_events": 27,
-  "requested_events": 2,
+  "requested_events": 16,
   "cached_complete_events": 0,
   "captured_event_ids": [
     "c94419ba8fb818fc36a5b21b526aab75",
@@ -173,15 +173,42 @@
     "c4877c048defcb80e0ab37c0688f37f6",
     "690e2ee2ed5f0875f7cbaecdc51373f5"
   ],
-  "unrequested_events": 25,
+  "unrequested_events": 11,
   "complete": false,
-  "requested_scope_complete": true,
-  "errors": [],
+  "requested_scope_complete": false,
+  "errors": [
+    {
+      "event_id": "01548e41e7ba5318bb25c9bc2a32f73d",
+      "error": "no_supported_bookmaker_props"
+    },
+    {
+      "event_id": "f7fba6b1804e02292ee0ce4738484258",
+      "error": "no_supported_bookmaker_props"
+    },
+    {
+      "event_id": "bec99e2f2b4c80e345731d69ee38d831",
+      "error": "no_supported_bookmaker_props"
+    }
+  ],
   "status": "PARTIAL",
-  "requested_scope_status": "COMPLETE",
+  "requested_scope_status": "PARTIAL",
   "retry_missing_only": false,
   "attempted_event_ids": [
     "c94419ba8fb818fc36a5b21b526aab75",
-    "0236f9aa68d65ea03bd1ca025b749c20"
+    "0236f9aa68d65ea03bd1ca025b749c20",
+    "b447fab53534af892f98a74eae26c1c6",
+    "1ccb61b811b7aae4270df22a67e6459f",
+    "f8a92363386bd337975650879086cca6",
+    "a5495c3360b3bb13da76ba23a675c9ef",
+    "ae3429e95ee704c7fd001cade20072d0",
+    "f4897f48a5351881280f7598bd826408",
+    "9a55467e1cd6310ae2af20d8154612e1",
+    "4116dbff75ab7957b69c2152f204b74d",
+    "c186c605febd6370b292469c9151cfb3",
+    "26bf8e165d2d273ed0772a355f07ab16",
+    "0db4646c964ecdff19957373fe707546",
+    "01548e41e7ba5318bb25c9bc2a32f73d",
+    "f7fba6b1804e02292ee0ce4738484258",
+    "bec99e2f2b4c80e345731d69ee38d831"
   ]
 }
