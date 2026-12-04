@@ -1,93 +1,78 @@
 {
-  "generated_at": "2026-12-04T11:29:55.403Z",
+  "generated_at": "2026-12-04T22:14:18.053Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "source": "verified historical player logs + timestamped published DK/FD quotes",
   "games_examined": 26,
   "combinations_examined": 200,
-  "simulated": 96,
-  "blocked": 104,
+  "simulated": 127,
+  "blocked": 73,
   "reasons": {
-    "Fewer than five complete same-game samples": 104
+    "Fewer than five complete same-game samples": 73
   },
+  "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
     {
-      "event_id": "c94419ba8fb818fc36a5b21b526aab75",
-      "event": "Detroit Lions @ Atlanta Falcons",
+      "event": "Jacksonville Jaguars @ Chicago Bears",
       "kickoff": "2026-12-06T18:00:00Z",
-      "bookmaker": "fanduel",
       "legs": [
         {
-          "player": "Michael Penix Jr.",
+          "player": "Caleb Williams",
           "market": "player_pass_yds",
           "selection": "Over",
-          "point": 231.5
+          "point": 218.5
         },
         {
-          "player": "Bijan Robinson",
-          "market": "player_receptions",
-          "selection": "Over",
-          "point": 3.5
-        }
-      ],
-      "joint_rate": 0.5075,
-      "trials": 2000,
-      "simulation_status": "EXPERIMENTAL",
-      "paired_events": 12,
-      "betting_eligible": false,
-      "official_combined_price_available": false
-    },
-    {
-      "event_id": "c94419ba8fb818fc36a5b21b526aab75",
-      "event": "Detroit Lions @ Atlanta Falcons",
-      "kickoff": "2026-12-06T18:00:00Z",
-      "bookmaker": "draftkings",
-      "legs": [
-        {
-          "player": "Sam LaPorta",
+          "player": "Rome Odunze",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 43.5
-        },
-        {
-          "player": "Jameson Williams",
-          "market": "player_receptions",
-          "selection": "Over",
-          "point": 3.5
+          "point": 52.5
         }
       ],
-      "joint_rate": 0.4805,
+      "joint_rate": 0.4085,
       "trials": 2000,
-      "simulation_status": "EXPERIMENTAL",
-      "paired_events": 19,
-      "betting_eligible": false,
-      "official_combined_price_available": false
+      "paired_events": 19
     },
     {
-      "event_id": "c94419ba8fb818fc36a5b21b526aab75",
-      "event": "Detroit Lions @ Atlanta Falcons",
+      "event": "Jacksonville Jaguars @ Chicago Bears",
       "kickoff": "2026-12-06T18:00:00Z",
-      "bookmaker": "fanduel",
       "legs": [
         {
-          "player": "Jared Goff",
-          "market": "player_pass_yds",
+          "player": "Caleb Williams",
+          "market": "player_pass_tds",
           "selection": "Over",
-          "point": 256.5
+          "point": 1.5
         },
         {
-          "player": "Sam LaPorta",
-          "market": "player_reception_yds",
+          "player": "Kalif Raymond",
+          "market": "player_receptions",
           "selection": "Over",
-          "point": 42.5
+          "point": 2.5
         }
       ],
-      "joint_rate": 0.4715,
+      "joint_rate": 0.401,
       "trials": 2000,
-      "simulation_status": "EXPERIMENTAL",
-      "paired_events": 17,
-      "betting_eligible": false,
-      "official_combined_price_available": false
+      "paired_events": 10
+    },
+    {
+      "event": "Jacksonville Jaguars @ Chicago Bears",
+      "kickoff": "2026-12-06T18:00:00Z",
+      "legs": [
+        {
+          "player": "Caleb Williams",
+          "market": "player_pass_tds",
+          "selection": "Over",
+          "point": 1.5
+        },
+        {
+          "player": "Sam Roush",
+          "market": "player_reception_yds",
+          "selection": "Over",
+          "point": 21.5
+        }
+      ],
+      "joint_rate": 0.4005,
+      "trials": 2000,
+      "paired_events": 5
     }
   ]
 }
