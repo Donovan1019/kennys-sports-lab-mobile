@@ -1,78 +1,93 @@
 {
-  "generated_at": "2026-12-03T16:57:58.932Z",
+  "generated_at": "2026-12-04T08:34:37.758Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "games_examined": 28,
+  "source": "verified historical player logs + timestamped published DK/FD quotes",
+  "games_examined": 26,
   "combinations_examined": 200,
-  "simulated": 95,
-  "blocked": 105,
+  "simulated": 93,
+  "blocked": 107,
   "reasons": {
-    "Fewer than five complete same-game samples": 105
+    "Fewer than five complete same-game samples": 107
   },
-  "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
     {
-      "event": "Kansas City Chiefs @ Los Angeles Rams",
-      "kickoff": "2026-12-04T01:15:00Z",
+      "event_id": "c94419ba8fb818fc36a5b21b526aab75",
+      "event": "Detroit Lions @ Atlanta Falcons",
+      "kickoff": "2026-12-06T18:00:00Z",
+      "bookmaker": "fanduel",
       "legs": [
         {
-          "player": "Matthew Stafford",
-          "market": "player_pass_tds",
-          "selection": "Over",
-          "point": 1.5
-        },
-        {
-          "player": "Kyren Williams",
-          "market": "player_rush_yds",
-          "selection": "Over",
-          "point": 38.5
-        }
-      ],
-      "joint_rate": 0.728,
-      "trials": 2000,
-      "paired_events": 19
-    },
-    {
-      "event": "Kansas City Chiefs @ Los Angeles Rams",
-      "kickoff": "2026-12-04T01:15:00Z",
-      "legs": [
-        {
-          "player": "Matthew Stafford",
+          "player": "Michael Penix Jr.",
           "market": "player_pass_yds",
           "selection": "Over",
-          "point": 218.5
+          "point": 231.5
         },
         {
-          "player": "Tutu Atwell",
+          "player": "Bijan Robinson",
           "market": "player_receptions",
           "selection": "Over",
-          "point": 0.5
+          "point": 3.5
         }
       ],
-      "joint_rate": 0.719,
+      "joint_rate": 0.5075,
       "trials": 2000,
-      "paired_events": 10
+      "simulation_status": "EXPERIMENTAL",
+      "paired_events": 12,
+      "betting_eligible": false,
+      "official_combined_price_available": false
     },
     {
-      "event": "Kansas City Chiefs @ Los Angeles Rams",
-      "kickoff": "2026-12-04T01:15:00Z",
+      "event_id": "c94419ba8fb818fc36a5b21b526aab75",
+      "event": "Detroit Lions @ Atlanta Falcons",
+      "kickoff": "2026-12-06T18:00:00Z",
+      "bookmaker": "fanduel",
       "legs": [
         {
-          "player": "Kyren Williams",
-          "market": "player_rush_yds",
+          "player": "Jared Goff",
+          "market": "player_pass_yds",
           "selection": "Over",
-          "point": 38.5
+          "point": 256.5
         },
         {
-          "player": "Tutu Atwell",
-          "market": "player_receptions",
+          "player": "Sam LaPorta",
+          "market": "player_reception_yds",
           "selection": "Over",
-          "point": 0.5
+          "point": 42.5
         }
       ],
-      "joint_rate": 0.7135,
+      "joint_rate": 0.4715,
       "trials": 2000,
-      "paired_events": 14
+      "simulation_status": "EXPERIMENTAL",
+      "paired_events": 17,
+      "betting_eligible": false,
+      "official_combined_price_available": false
+    },
+    {
+      "event_id": "c94419ba8fb818fc36a5b21b526aab75",
+      "event": "Detroit Lions @ Atlanta Falcons",
+      "kickoff": "2026-12-06T18:00:00Z",
+      "bookmaker": "draftkings",
+      "legs": [
+        {
+          "player": "Jared Goff",
+          "market": "player_pass_yds",
+          "selection": "Over",
+          "point": 258.5
+        },
+        {
+          "player": "Sam LaPorta",
+          "market": "player_reception_yds",
+          "selection": "Over",
+          "point": 43.5
+        }
+      ],
+      "joint_rate": 0.467,
+      "trials": 2000,
+      "simulation_status": "EXPERIMENTAL",
+      "paired_events": 17,
+      "betting_eligible": false,
+      "official_combined_price_available": false
     }
   ]
 }
