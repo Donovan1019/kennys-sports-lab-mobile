@@ -136,11 +136,11 @@
       "commence_time": "2026-12-15T01:15:00Z"
     }
   ],
-  "generated_at": "2026-12-04T08:44:31.072787+00:00",
+  "generated_at": "2026-12-04T10:16:41.918967+00:00",
   "target_date": null,
   "expected_upcoming_events": 27,
   "requested_events": 2,
-  "cached_complete_events": 13,
+  "cached_complete_events": 0,
   "captured_event_ids": [
     "c94419ba8fb818fc36a5b21b526aab75",
     "0236f9aa68d65ea03bd1ca025b749c20",
@@ -175,22 +175,13 @@
   ],
   "unrequested_events": 25,
   "complete": false,
-  "requested_scope_complete": false,
-  "errors": [
-    {
-      "event_id": "01548e41e7ba5318bb25c9bc2a32f73d",
-      "error": "no_supported_bookmaker_props"
-    },
-    {
-      "event_id": "f7fba6b1804e02292ee0ce4738484258",
-      "error": "no_supported_bookmaker_props"
-    }
-  ],
+  "requested_scope_complete": true,
+  "errors": [],
   "status": "PARTIAL",
-  "requested_scope_status": "PARTIAL",
+  "requested_scope_status": "COMPLETE",
   "retry_missing_only": false,
   "attempted_event_ids": [
-    "01548e41e7ba5318bb25c9bc2a32f73d",
-    "f7fba6b1804e02292ee0ce4738484258"
+    "c94419ba8fb818fc36a5b21b526aab75",
+    "0236f9aa68d65ea03bd1ca025b749c20"
   ]
 }
