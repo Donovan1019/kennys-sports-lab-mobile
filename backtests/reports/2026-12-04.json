@@ -1,10 +1,10 @@
 {
   "date": "2026-12-04",
-  "generated_at": "2026-12-04T08:55:54.355446+00:00",
+  "generated_at": "2026-12-05T03:37:50.513003+00:00",
   "sports": {
     "NFL": {
       "status": "OUTCOMES_UNVERIFIED",
-      "saved_quotes": 2165,
+      "saved_quotes": 6494,
       "eligible_predictions": 88,
       "research_only_predictions": 88,
       "bet_eligible_predictions": 0,
@@ -25,23 +25,48 @@
       "pending": 10
     },
     "NHL": {
-      "status": "OUTCOMES_UNVERIFIED",
+      "status": "PARTIALLY_SETTLED_MONEYLINES",
       "saved_quotes": 0,
       "eligible_predictions": 100,
       "research_only_predictions": 100,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 0,
-      "settled": [],
-      "pending": 100
+      "graded": 4,
+      "settled": [
+        {
+          "event": "San Jose Sharks @ New York Islanders",
+          "market": "h2h",
+          "selection": "New York Islanders",
+          "outcome": "loss"
+        },
+        {
+          "event": "San Jose Sharks @ New York Islanders",
+          "market": "h2h",
+          "selection": "San Jose Sharks",
+          "outcome": "win"
+        },
+        {
+          "event": "Chicago Blackhawks @ St. Louis Blues",
+          "market": "h2h",
+          "selection": "St. Louis Blues",
+          "outcome": "win"
+        },
+        {
+          "event": "Chicago Blackhawks @ St. Louis Blues",
+          "market": "h2h",
+          "selection": "Chicago Blackhawks",
+          "outcome": "loss"
+        }
+      ],
+      "pending": 96
     }
   },
   "summary": {
-    "verified_picks": 0,
-    "wins": 0,
-    "losses": 0,
+    "verified_picks": 4,
+    "wins": 2,
+    "losses": 2,
     "pushes": 0,
     "roi": null,
-    "hit_rate": null
+    "hit_rate": 0.5
   }
 }
