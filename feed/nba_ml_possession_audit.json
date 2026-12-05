@@ -1,6 +1,6 @@
 {
   "status": "diagnostic_only",
-  "generated_at": "2026-12-04T19:04:03.880379+00:00",
+  "generated_at": "2026-12-05T02:27:10.889436+00:00",
   "source": "historical team box-score possessions, not Elo or bookmaker odds",
   "qualified_teams": 30,
   "games": [
@@ -71,6 +71,24 @@
       "regulation_tie_probability": 0.0204,
       "home_full_game_win_probability": 0.5449,
       "overtime_periods_simulated": 218,
+      "overtime_unmodeled": false,
+      "injuries_rest_unmodeled": true,
+      "historical_calibration_unverified": true,
+      "betting_eligible": false
+    },
+    {
+      "event_id": "028e5ee425462599c489905e1781f155",
+      "status": "diagnostic_only",
+      "home": "Houston Rockets",
+      "away": "Phoenix Suns",
+      "draws": 10000,
+      "estimated_possessions": 98.5,
+      "home_offense_ppp": 1.1641,
+      "away_offense_ppp": 1.1086,
+      "home_regulation_win_probability": 0.6264,
+      "regulation_tie_probability": 0.0225,
+      "home_full_game_win_probability": 0.6264,
+      "overtime_periods_simulated": 241,
       "overtime_unmodeled": false,
       "injuries_rest_unmodeled": true,
       "historical_calibration_unverified": true,
