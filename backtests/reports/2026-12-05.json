@@ -1,17 +1,17 @@
 {
   "date": "2026-12-05",
-  "generated_at": "2026-12-05T03:37:50.659214+00:00",
+  "generated_at": "2026-12-05T20:23:46.343598+00:00",
   "sports": {
     "NFL": {
       "status": "OUTCOMES_UNVERIFIED",
       "saved_quotes": 4328,
-      "eligible_predictions": 88,
-      "research_only_predictions": 88,
+      "eligible_predictions": 104,
+      "research_only_predictions": 104,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
       "graded": 0,
       "settled": [],
-      "pending": 88
+      "pending": 104
     },
     "NBA": {
       "status": "OUTCOMES_UNVERIFIED",
@@ -27,11 +27,11 @@
     "NHL": {
       "status": "PARTIALLY_SETTLED_MONEYLINES",
       "saved_quotes": 0,
-      "eligible_predictions": 190,
-      "research_only_predictions": 190,
+      "eligible_predictions": 236,
+      "research_only_predictions": 236,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 4,
+      "graded": 8,
       "settled": [
         {
           "event": "San Jose Sharks @ New York Islanders",
@@ -56,15 +56,39 @@
           "market": "h2h",
           "selection": "Chicago Blackhawks",
           "outcome": "loss"
+        },
+        {
+          "event": "Buffalo Sabres @ Vancouver Canucks",
+          "market": "h2h",
+          "selection": "Vancouver Canucks",
+          "outcome": "loss"
+        },
+        {
+          "event": "Buffalo Sabres @ Vancouver Canucks",
+          "market": "h2h",
+          "selection": "Buffalo Sabres",
+          "outcome": "win"
+        },
+        {
+          "event": "Seattle Kraken @ Anaheim Ducks",
+          "market": "h2h",
+          "selection": "Anaheim Ducks",
+          "outcome": "win"
+        },
+        {
+          "event": "Seattle Kraken @ Anaheim Ducks",
+          "market": "h2h",
+          "selection": "Seattle Kraken",
+          "outcome": "loss"
         }
       ],
-      "pending": 186
+      "pending": 228
     }
   },
   "summary": {
-    "verified_picks": 4,
-    "wins": 2,
-    "losses": 2,
+    "verified_picks": 8,
+    "wins": 4,
+    "losses": 4,
     "pushes": 0,
     "roi": null,
     "hit_rate": 0.5
