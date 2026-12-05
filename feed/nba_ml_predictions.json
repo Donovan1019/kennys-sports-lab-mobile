@@ -1,8 +1,65 @@
 {
-  "status": "unavailable",
+  "status": "validated",
   "sport": "basketball_nba",
-  "generated_at": "2026-12-05T02:31:58.327187+00:00",
-  "calibration_passed": false,
-  "predictions": [],
-  "reason": "No eligible events"
+  "generated_at": "2026-12-05T13:21:07.620282+00:00",
+  "calibration_passed": true,
+  "model_version": "elo-walkforward-v1-holdout-audit",
+  "validation_report": {
+    "walk_forward_games": 1397,
+    "brier": 0.21363,
+    "ece": 0.03417,
+    "method": "chronological Elo, 200-game burn-in, no odds inputs",
+    "holdout": {
+      "games": 320,
+      "start": "2026-05-01T00:00Z",
+      "end": "2026-12-05T02:30Z",
+      "brier": 0.226336,
+      "ece": 0.071575,
+      "constant_baseline_brier": 0.249521,
+      "beats_constant_baseline": true,
+      "method": "untouched chronological final 20%; pregame Elo; descriptive only"
+    },
+    "holdout_promotion_approved": false,
+    "holdout_review_reason": "Holdout metrics are descriptive; independent sportsbook price validation and injury availability remain unverified"
+  },
+  "training_cutoff": "2026-12-05T02:30Z",
+  "predictions": [
+    {
+      "event_id": "660e53501179ad96e6e960f9b259529e",
+      "team": "Detroit Pistons",
+      "date_et": "2026-12-05",
+      "win_probability": 0.603474,
+      "event": "Boston Celtics @ Detroit Pistons",
+      "commence_time": "2026-12-06T00:30:00+00:00",
+      "prediction_created_at": "2026-12-05T13:21:07.620282+00:00"
+    },
+    {
+      "event_id": "660e53501179ad96e6e960f9b259529e",
+      "team": "Boston Celtics",
+      "date_et": "2026-12-05",
+      "win_probability": 0.396526,
+      "event": "Boston Celtics @ Detroit Pistons",
+      "commence_time": "2026-12-06T00:30:00+00:00",
+      "prediction_created_at": "2026-12-05T13:21:07.620282+00:00"
+    },
+    {
+      "event_id": "c831f17ecf92e2899770e70dd077daad",
+      "team": "Portland Trail Blazers",
+      "date_et": "2026-12-05",
+      "win_probability": 0.779601,
+      "event": "Memphis Grizzlies @ Portland Trail Blazers",
+      "commence_time": "2026-12-06T03:00:00+00:00",
+      "prediction_created_at": "2026-12-05T13:21:07.620282+00:00"
+    },
+    {
+      "event_id": "c831f17ecf92e2899770e70dd077daad",
+      "team": "Memphis Grizzlies",
+      "date_et": "2026-12-05",
+      "win_probability": 0.220399,
+      "event": "Memphis Grizzlies @ Portland Trail Blazers",
+      "commence_time": "2026-12-06T03:00:00+00:00",
+      "prediction_created_at": "2026-12-05T13:21:07.620282+00:00"
+    }
+  ],
+  "schedule_source": "espn-public-scoreboard"
 }
