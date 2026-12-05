@@ -1,91 +1,9 @@
 {
   "source": "https://shadowcrypts.com/api/predictions?league=nba",
-  "generated_at": "2026-12-04T22:39:41.785Z",
-  "retrieved_at": "2026-12-04T22:39:41.835687+00:00",
+  "generated_at": "2026-12-05T22:25:21.825Z",
+  "retrieved_at": "2026-12-05T22:25:21.854135+00:00",
   "research_only": true,
   "games": [
-    {
-      "event_id": "401909450",
-      "home": "Atlanta Hawks",
-      "away": "Philadelphia 76ers",
-      "tip_utc": "2026-12-05T00:00Z",
-      "home_probability": 0.5476,
-      "home_margin": 1,
-      "total": null,
-      "market_reference": {
-        "provider": "DraftKings",
-        "homeWinProbability": 0.4684,
-        "homeSpread": 1.5,
-        "homeMoneyline": 105,
-        "awayMoneyline": -124,
-        "total": 229.5
-      },
-      "factors": [
-        {
-          "label": "Team rating",
-          "detail": "Elo entering the game; 1500 is league average",
-          "home": 1572.5927078723455,
-          "away": 1543.4783289803597,
-          "kind": "rating"
-        },
-        {
-          "label": "Home field",
-          "detail": "Worth 36 Elo in the NBA",
-          "home": 36,
-          "away": 0,
-          "kind": "adjustment"
-        },
-        {
-          "label": "Lineups",
-          "detail": "PHI: Missing Jaylen Brown \u221233 \u00b7 otherwise stronger than recent lineups \u00b7 ATL: Missing CJ McCollum \u221211, Jock Landale \u22122 \u00b7 otherwise weaker than recent lineups (from the injury report)",
-          "home": -20.11823180376073,
-          "away": 11.849667672302093,
-          "kind": "adjustment"
-        }
-      ],
-      "basis": "ratingModel"
-    },
-    {
-      "event_id": "401909451",
-      "home": "Dallas Mavericks",
-      "away": "San Antonio Spurs",
-      "tip_utc": "2026-12-05T02:30Z",
-      "home_probability": 0.3003,
-      "home_margin": -5,
-      "total": null,
-      "market_reference": {
-        "provider": "DraftKings",
-        "homeWinProbability": 0.2737,
-        "homeSpread": 8.5,
-        "homeMoneyline": 251,
-        "awayMoneyline": -310,
-        "total": 222.5
-      },
-      "factors": [
-        {
-          "label": "Team rating",
-          "detail": "Elo entering the game; 1500 is league average",
-          "home": 1472.6625813165128,
-          "away": 1670.4828585479906,
-          "kind": "rating"
-        },
-        {
-          "label": "Home field",
-          "detail": "Worth 36 Elo in the NBA",
-          "home": 36,
-          "away": 0,
-          "kind": "adjustment"
-        },
-        {
-          "label": "Lineups",
-          "detail": "SA: Missing Stephon Castle \u221214 \u00b7 otherwise stronger than recent lineups \u00b7 DAL: Missing Dereck Lively II \u221213 \u00b7 otherwise stronger than recent lineups (from the injury report)",
-          "home": 24.458462582268687,
-          "away": 9.578863945019762,
-          "kind": "adjustment"
-        }
-      ],
-      "basis": "ratingModel"
-    },
     {
       "event_id": "401909452",
       "home": "Detroit Pistons",
