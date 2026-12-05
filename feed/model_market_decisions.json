@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T22:20:31.587945+00:00",
+  "generated_at": "2026-12-05T23:10:51.980634+00:00",
   "status": "ok",
   "reason": null,
   "decisions": [
@@ -13,10 +13,15 @@
       "model_source": "elo-walkforward-v1-holdout-audit",
       "research_only": false,
       "model_status": "READY",
-      "bet_status": "PROVISIONAL",
+      "bet_status": "NO_VALUE",
       "model_probability": 0.396526,
       "fair_odds": 152,
-      "reason": "Price timestamp stale or invalid"
+      "offered_odds": -205,
+      "break_even_probability": 0.6721311475409836,
+      "edge_probability_points": -27.56051475409836,
+      "expected_value": -0.41004668292682933,
+      "price_age_minutes": 29.633010566666666,
+      "reason": "No positive edge at offered price"
     },
     {
       "sport": "basketball_nba",
@@ -31,7 +36,10 @@
       "bet_status": "PROVISIONAL",
       "model_probability": 0.603474,
       "fair_odds": -152,
-      "reason": "Price timestamp stale or invalid"
+      "offered_odds": 171,
+      "break_even_probability": 0.36900369003690037,
+      "price_age_minutes": 29.633010566666666,
+      "reason": "Model uncertainty and lineup certification unavailable"
     },
     {
       "sport": "basketball_nba",
@@ -43,10 +51,15 @@
       "model_source": "elo-walkforward-v1-holdout-audit",
       "research_only": false,
       "model_status": "READY",
-      "bet_status": "PROVISIONAL",
+      "bet_status": "NO_VALUE",
       "model_probability": 0.396526,
       "fair_odds": 152,
-      "reason": "Price timestamp stale or invalid"
+      "offered_odds": -210,
+      "break_even_probability": 0.6774193548387096,
+      "edge_probability_points": -28.089335483870965,
+      "expected_value": -0.4146520952380952,
+      "price_age_minutes": 29.0163439,
+      "reason": "No positive edge at offered price"
     },
     {
       "sport": "basketball_nba",
@@ -61,7 +74,10 @@
       "bet_status": "PROVISIONAL",
       "model_probability": 0.603474,
       "fair_odds": -152,
-      "reason": "Price timestamp stale or invalid"
+      "offered_odds": 176,
+      "break_even_probability": 0.3623188405797102,
+      "price_age_minutes": 29.0163439,
+      "reason": "Model uncertainty and lineup certification unavailable"
     },
     {
       "sport": "basketball_nba",
@@ -73,10 +89,15 @@
       "model_source": "elo-walkforward-v1-holdout-audit",
       "research_only": false,
       "model_status": "READY",
-      "bet_status": "PROVISIONAL",
+      "bet_status": "NO_VALUE",
       "model_probability": 0.220399,
       "fair_odds": 354,
-      "reason": "Price timestamp stale or invalid"
+      "offered_odds": 142,
+      "break_even_probability": 0.4132231404958678,
+      "edge_probability_points": -19.282414049586777,
+      "expected_value": -0.46663442,
+      "price_age_minutes": 29.633010566666666,
+      "reason": "No positive edge at offered price"
     },
     {
       "sport": "basketball_nba",
@@ -91,7 +112,10 @@
       "bet_status": "PROVISIONAL",
       "model_probability": 0.779601,
       "fair_odds": -354,
-      "reason": "Price timestamp stale or invalid"
+      "offered_odds": -170,
+      "break_even_probability": 0.6296296296296295,
+      "price_age_minutes": 29.633010566666666,
+      "reason": "Model uncertainty and lineup certification unavailable"
     },
     {
       "sport": "basketball_nba",
@@ -103,10 +127,15 @@
       "model_source": "elo-walkforward-v1-holdout-audit",
       "research_only": false,
       "model_status": "READY",
-      "bet_status": "PROVISIONAL",
+      "bet_status": "NO_VALUE",
       "model_probability": 0.220399,
       "fair_odds": 354,
-      "reason": "Price timestamp stale or invalid"
+      "offered_odds": 140,
+      "break_even_probability": 0.4166666666666667,
+      "edge_probability_points": -19.62676666666667,
+      "expected_value": -0.47104239999999997,
+      "price_age_minutes": 29.0163439,
+      "reason": "No positive edge at offered price"
     },
     {
       "sport": "basketball_nba",
@@ -121,127 +150,10 @@
       "bet_status": "PROVISIONAL",
       "model_probability": 0.779601,
       "fair_odds": -354,
-      "reason": "Price timestamp stale or invalid"
-    },
-    {
-      "sport": "basketball_ncaab",
-      "event_id": "6567f69cb88b9cc807ff405c9d8a080a",
-      "event": "SMU Mustangs @ DePaul Blue Demons",
-      "start_time": "2026-12-05T22:30:00Z",
-      "selection": "DePaul Blue Demons",
-      "bookmaker": "fanduel",
-      "model_source": "independent-score-margin-shrinkage-baseline",
-      "research_only": true,
-      "model_status": "READY",
-      "bet_status": "PROVISIONAL",
-      "model_probability": 0.606172,
-      "fair_odds": -154,
-      "reason": "Independent research projection is not calibrated for betting"
-    },
-    {
-      "sport": "basketball_ncaab",
-      "event_id": "6567f69cb88b9cc807ff405c9d8a080a",
-      "event": "SMU Mustangs @ DePaul Blue Demons",
-      "start_time": "2026-12-05T22:30:00Z",
-      "selection": "SMU Mustangs",
-      "bookmaker": "fanduel",
-      "model_source": "independent-score-margin-shrinkage-baseline",
-      "research_only": true,
-      "model_status": "READY",
-      "bet_status": "PROVISIONAL",
-      "model_probability": 0.393828,
-      "fair_odds": 154,
-      "reason": "Independent research projection is not calibrated for betting"
-    },
-    {
-      "sport": "basketball_ncaab",
-      "event_id": "2df42955868513e72e7e7131ebd83880",
-      "event": "Texas State Bobcats @ Houston Cougars",
-      "start_time": "2026-12-05T22:30:00Z",
-      "selection": "Houston Cougars",
-      "bookmaker": "fanduel",
-      "model_source": "independent-score-margin-shrinkage-baseline",
-      "research_only": true,
-      "model_status": "READY",
-      "bet_status": "PROVISIONAL",
-      "model_probability": 0.512729,
-      "fair_odds": -105,
-      "reason": "Independent research projection is not calibrated for betting"
-    },
-    {
-      "sport": "basketball_ncaab",
-      "event_id": "2df42955868513e72e7e7131ebd83880",
-      "event": "Texas State Bobcats @ Houston Cougars",
-      "start_time": "2026-12-05T22:30:00Z",
-      "selection": "Texas State Bobcats",
-      "bookmaker": "fanduel",
-      "model_source": "independent-score-margin-shrinkage-baseline",
-      "research_only": true,
-      "model_status": "READY",
-      "bet_status": "PROVISIONAL",
-      "model_probability": 0.487271,
-      "fair_odds": 105,
-      "reason": "Independent research projection is not calibrated for betting"
-    },
-    {
-      "sport": "basketball_ncaab",
-      "event_id": "047ce440565d407b8777b2963f747eeb",
-      "event": "Kent State Golden Flashes @ Toledo Rockets",
-      "start_time": "2026-12-05T23:00:00Z",
-      "selection": "Kent State Golden Flashes",
-      "bookmaker": "fanduel",
-      "model_source": "independent-score-margin-shrinkage-baseline",
-      "research_only": true,
-      "model_status": "READY",
-      "bet_status": "PROVISIONAL",
-      "model_probability": 0.583246,
-      "fair_odds": -140,
-      "reason": "Independent research projection is not calibrated for betting"
-    },
-    {
-      "sport": "basketball_ncaab",
-      "event_id": "047ce440565d407b8777b2963f747eeb",
-      "event": "Kent State Golden Flashes @ Toledo Rockets",
-      "start_time": "2026-12-05T23:00:00Z",
-      "selection": "Toledo Rockets",
-      "bookmaker": "fanduel",
-      "model_source": "independent-score-margin-shrinkage-baseline",
-      "research_only": true,
-      "model_status": "READY",
-      "bet_status": "PROVISIONAL",
-      "model_probability": 0.416754,
-      "fair_odds": 140,
-      "reason": "Independent research projection is not calibrated for betting"
-    },
-    {
-      "sport": "basketball_ncaab",
-      "event_id": "047ce440565d407b8777b2963f747eeb",
-      "event": "Kent State Golden Flashes @ Toledo Rockets",
-      "start_time": "2026-12-05T23:00:00Z",
-      "selection": "Kent State Golden Flashes",
-      "bookmaker": "draftkings",
-      "model_source": "independent-score-margin-shrinkage-baseline",
-      "research_only": true,
-      "model_status": "READY",
-      "bet_status": "PROVISIONAL",
-      "model_probability": 0.583246,
-      "fair_odds": -140,
-      "reason": "Independent research projection is not calibrated for betting"
-    },
-    {
-      "sport": "basketball_ncaab",
-      "event_id": "047ce440565d407b8777b2963f747eeb",
-      "event": "Kent State Golden Flashes @ Toledo Rockets",
-      "start_time": "2026-12-05T23:00:00Z",
-      "selection": "Toledo Rockets",
-      "bookmaker": "draftkings",
-      "model_source": "independent-score-margin-shrinkage-baseline",
-      "research_only": true,
-      "model_status": "READY",
-      "bet_status": "PROVISIONAL",
-      "model_probability": 0.416754,
-      "fair_odds": 140,
-      "reason": "Independent research projection is not calibrated for betting"
+      "offered_odds": -166,
+      "break_even_probability": 0.6240601503759399,
+      "price_age_minutes": 29.0163439,
+      "reason": "Model uncertainty and lineup certification unavailable"
     },
     {
       "sport": "basketball_ncaab",
