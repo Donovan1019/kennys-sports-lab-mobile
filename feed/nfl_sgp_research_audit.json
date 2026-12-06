@@ -1,78 +1,94 @@
 {
-  "generated_at": "2026-12-05T22:03:28.113Z",
+  "generated_at": "2026-12-06T21:47:04.297Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "games_examined": 26,
+  "source": "verified historical player logs + timestamped published DK/FD quotes",
+  "games_examined": 4,
   "combinations_examined": 200,
-  "simulated": 127,
-  "blocked": 73,
+  "simulated": 65,
+  "blocked": 135,
   "reasons": {
-    "Fewer than five complete same-game samples": 73
+    "Fewer than five complete same-game samples": 113,
+    "Player not uniquely matched: Michael Pittman Jr.": 22
   },
-  "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
     {
-      "event": "Jacksonville Jaguars @ Chicago Bears",
-      "kickoff": "2026-12-06T18:00:00Z",
+      "event_id": "26bf8e165d2d273ed0772a355f07ab16",
+      "event": "Houston Texans @ Pittsburgh Steelers",
+      "kickoff": "2026-12-07T01:20:00Z",
+      "bookmaker": "draftkings",
       "legs": [
         {
-          "player": "Caleb Williams",
-          "market": "player_pass_yds",
-          "selection": "Over",
-          "point": 215.5
-        },
-        {
-          "player": "Rome Odunze",
+          "player": "Pat Freiermuth",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 51.5
+          "point": 15.5
+        },
+        {
+          "player": "Darnell Washington",
+          "market": "player_reception_yds",
+          "selection": "Over",
+          "point": 11.5
         }
       ],
-      "joint_rate": 0.4345,
+      "joint_rate": 0.611,
       "trials": 2000,
-      "paired_events": 20
+      "simulation_status": "EXPERIMENTAL",
+      "paired_events": 21,
+      "betting_eligible": false,
+      "official_combined_price_available": false
     },
     {
-      "event": "Jacksonville Jaguars @ Chicago Bears",
-      "kickoff": "2026-12-06T18:00:00Z",
+      "event_id": "26bf8e165d2d273ed0772a355f07ab16",
+      "event": "Houston Texans @ Pittsburgh Steelers",
+      "kickoff": "2026-12-07T01:20:00Z",
+      "bookmaker": "draftkings",
       "legs": [
         {
-          "player": "Caleb Williams",
-          "market": "player_pass_yds",
+          "player": "C.J. Stroud",
+          "market": "player_pass_tds",
           "selection": "Over",
-          "point": 221.5
+          "point": 1.5
         },
         {
-          "player": "Rome Odunze",
+          "player": "Tank Dell",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 49.5
+          "point": 29.5
         }
       ],
-      "joint_rate": 0.4045,
+      "joint_rate": 0.5955,
       "trials": 2000,
-      "paired_events": 20
+      "simulation_status": "EXPERIMENTAL",
+      "paired_events": 5,
+      "betting_eligible": false,
+      "official_combined_price_available": false
     },
     {
-      "event": "Jacksonville Jaguars @ Chicago Bears",
-      "kickoff": "2026-12-06T18:00:00Z",
+      "event_id": "26bf8e165d2d273ed0772a355f07ab16",
+      "event": "Houston Texans @ Pittsburgh Steelers",
+      "kickoff": "2026-12-07T01:20:00Z",
+      "bookmaker": "draftkings",
       "legs": [
         {
-          "player": "Caleb Williams",
-          "market": "player_pass_yds",
-          "selection": "Over",
-          "point": 215.5
-        },
-        {
-          "player": "Sam Roush",
+          "player": "Tank Dell",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 19.5
+          "point": 29.5
+        },
+        {
+          "player": "Dalton Schultz",
+          "market": "player_reception_yds",
+          "selection": "Over",
+          "point": 24.5
         }
       ],
-      "joint_rate": 0.403,
+      "joint_rate": 0.5895,
       "trials": 2000,
-      "paired_events": 5
+      "simulation_status": "EXPERIMENTAL",
+      "paired_events": 5,
+      "betting_eligible": false,
+      "official_combined_price_available": false
     }
   ]
 }
