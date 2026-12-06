@@ -1,24 +1,273 @@
 {
-  "status": "unavailable",
-  "generated_at": "2026-12-06T21:53:45.710213+00:00",
+  "status": "simulated_not_bet_eligible",
+  "generated_at": "2026-12-06T22:24:44.497465+00:00",
   "draws": 10000,
-  "games": [],
-  "parlays": [],
-  "betting_eligible": false,
-  "blockers": [
-    "odds_fresh",
-    "pregame_odds_archiving_active",
-    "historical_pregame_odds_backtest",
-    "closing_line_value_verified",
-    "injury_lineup_rest_confirmed",
-    "executable_same_book_parlay_quote",
-    "correlation_stress_test_verified",
-    "negative_historical_paper_roi",
-    "stale_or_invalid_feed"
+  "games": [
+    {
+      "event_id": "a0f9e8fe2bf16915a30b5f5033b2a519",
+      "bookmaker": "fanduel",
+      "team": "Cleveland Cavaliers",
+      "price": -112.0,
+      "model_probability": 0.567281,
+      "mc_probability": 0.5694,
+      "single_leg_ev": 0.07378189285714298,
+      "stress_ev_minus_3pp": 0.016996178571428544,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "a0f9e8fe2bf16915a30b5f5033b2a519",
+      "bookmaker": "fanduel",
+      "team": "Orlando Magic",
+      "price": -106.0,
+      "model_probability": 0.432719,
+      "mc_probability": 0.4261,
+      "single_leg_ev": -0.15905552830188674,
+      "stress_ev_minus_3pp": -0.21735741509433948,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "a0f9e8fe2bf16915a30b5f5033b2a519",
+      "bookmaker": "draftkings",
+      "team": "Cleveland Cavaliers",
+      "price": -117.0,
+      "model_probability": 0.567281,
+      "mc_probability": 0.5666,
+      "single_leg_ev": 0.05213655555555574,
+      "stress_ev_minus_3pp": -0.0035044700854700572,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "a0f9e8fe2bf16915a30b5f5033b2a519",
+      "bookmaker": "draftkings",
+      "team": "Orlando Magic",
+      "price": -101.0,
+      "model_probability": 0.432719,
+      "mc_probability": 0.4247,
+      "single_leg_ev": -0.13884634653465344,
+      "stress_ev_minus_3pp": -0.1985493168316831,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "a0f9e8fe2bf16915a30b5f5033b2a519",
+      "bookmaker": "betmgm",
+      "team": "Cleveland Cavaliers",
+      "price": -118.0,
+      "model_probability": 0.567281,
+      "mc_probability": 0.5683,
+      "single_leg_ev": 0.04802761016949164,
+      "stress_ev_minus_3pp": -0.007396118644067751,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "a0f9e8fe2bf16915a30b5f5033b2a519",
+      "bookmaker": "betmgm",
+      "team": "Orlando Magic",
+      "price": -102.0,
+      "model_probability": 0.432719,
+      "mc_probability": 0.4231,
+      "single_leg_ev": -0.14304668627450978,
+      "stress_ev_minus_3pp": -0.20245845098039206,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "882987ed4060bb57d0b0e2304d93d5fd",
+      "bookmaker": "fanduel",
+      "team": "New York Knicks",
+      "price": -375.0,
+      "model_probability": 0.870998,
+      "mc_probability": 0.8719,
+      "single_leg_ev": 0.10326413333333329,
+      "stress_ev_minus_3pp": 0.06526413333333325,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "882987ed4060bb57d0b0e2304d93d5fd",
+      "bookmaker": "fanduel",
+      "team": "Washington Wizards",
+      "price": 300.0,
+      "model_probability": 0.129002,
+      "mc_probability": 0.1312,
+      "single_leg_ev": -0.483992,
+      "stress_ev_minus_3pp": -0.603992,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "882987ed4060bb57d0b0e2304d93d5fd",
+      "bookmaker": "draftkings",
+      "team": "New York Knicks",
+      "price": -382.0,
+      "model_probability": 0.870998,
+      "mc_probability": 0.8694,
+      "single_leg_ev": 0.09900794764397913,
+      "stress_ev_minus_3pp": 0.061154544502617814,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "882987ed4060bb57d0b0e2304d93d5fd",
+      "bookmaker": "draftkings",
+      "team": "Washington Wizards",
+      "price": 303.0,
+      "model_probability": 0.129002,
+      "mc_probability": 0.1306,
+      "single_leg_ev": -0.4801219400000001,
+      "stress_ev_minus_3pp": -0.6010219400000001,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "882987ed4060bb57d0b0e2304d93d5fd",
+      "bookmaker": "betmgm",
+      "team": "New York Knicks",
+      "price": -375.0,
+      "model_probability": 0.870998,
+      "mc_probability": 0.8717,
+      "single_leg_ev": 0.10326413333333329,
+      "stress_ev_minus_3pp": 0.06526413333333325,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "882987ed4060bb57d0b0e2304d93d5fd",
+      "bookmaker": "betmgm",
+      "team": "Washington Wizards",
+      "price": 290.0,
+      "model_probability": 0.129002,
+      "mc_probability": 0.1289,
+      "single_leg_ev": -0.4968922,
+      "stress_ev_minus_3pp": -0.6138922,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "4e4abcf8e47129e452d8e536f709a7bb",
+      "bookmaker": "fanduel",
+      "team": "Los Angeles Lakers",
+      "price": -102.0,
+      "model_probability": 0.451221,
+      "mc_probability": 0.4586,
+      "single_leg_ev": -0.10640547058823535,
+      "stress_ev_minus_3pp": -0.16581723529411774,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "4e4abcf8e47129e452d8e536f709a7bb",
+      "bookmaker": "fanduel",
+      "team": "Oklahoma City Thunder",
+      "price": -116.0,
+      "model_probability": 0.548779,
+      "mc_probability": 0.5401,
+      "single_leg_ev": 0.021864344827586146,
+      "stress_ev_minus_3pp": -0.03399772413793112,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "4e4abcf8e47129e452d8e536f709a7bb",
+      "bookmaker": "draftkings",
+      "team": "Los Angeles Lakers",
+      "price": 103.0,
+      "model_probability": 0.451221,
+      "mc_probability": 0.4547,
+      "single_leg_ev": -0.08402136999999987,
+      "stress_ev_minus_3pp": -0.14492136999999994,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "4e4abcf8e47129e452d8e536f709a7bb",
+      "bookmaker": "draftkings",
+      "team": "Oklahoma City Thunder",
+      "price": -121.0,
+      "model_probability": 0.548779,
+      "mc_probability": 0.5401,
+      "single_leg_ev": 0.002315363636363532,
+      "stress_ev_minus_3pp": -0.05247802479338848,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "4e4abcf8e47129e452d8e536f709a7bb",
+      "bookmaker": "betmgm",
+      "team": "Los Angeles Lakers",
+      "price": 100.0,
+      "model_probability": 0.451221,
+      "mc_probability": 0.4547,
+      "single_leg_ev": -0.09755800000000003,
+      "stress_ev_minus_3pp": -0.1575580000000001,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "4e4abcf8e47129e452d8e536f709a7bb",
+      "bookmaker": "betmgm",
+      "team": "Oklahoma City Thunder",
+      "price": -120.0,
+      "model_probability": 0.548779,
+      "mc_probability": 0.5488,
+      "single_leg_ev": 0.006094833333333494,
+      "stress_ev_minus_3pp": -0.048905166666666555,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "c7bd9abc529347daa96b4268f0fa8c77",
+      "bookmaker": "fanduel",
+      "team": "Denver Nuggets",
+      "price": -900.0,
+      "model_probability": 0.878836,
+      "mc_probability": 0.8747,
+      "single_leg_ev": -0.023515555555555512,
+      "stress_ev_minus_3pp": -0.05684888888888895,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "c7bd9abc529347daa96b4268f0fa8c77",
+      "bookmaker": "fanduel",
+      "team": "Sacramento Kings",
+      "price": 610.0,
+      "model_probability": 0.121164,
+      "mc_probability": 0.1278,
+      "single_leg_ev": -0.13973560000000007,
+      "stress_ev_minus_3pp": -0.35273560000000004,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "c7bd9abc529347daa96b4268f0fa8c77",
+      "bookmaker": "draftkings",
+      "team": "Denver Nuggets",
+      "price": -930.0,
+      "model_probability": 0.878836,
+      "mc_probability": 0.883,
+      "single_leg_ev": -0.026665505376344267,
+      "stress_ev_minus_3pp": -0.05989131182795715,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "c7bd9abc529347daa96b4268f0fa8c77",
+      "bookmaker": "draftkings",
+      "team": "Sacramento Kings",
+      "price": 620.0,
+      "model_probability": 0.121164,
+      "mc_probability": 0.1211,
+      "single_leg_ev": -0.12761920000000004,
+      "stress_ev_minus_3pp": -0.3436192,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "c7bd9abc529347daa96b4268f0fa8c77",
+      "bookmaker": "betmgm",
+      "team": "Denver Nuggets",
+      "price": -900.0,
+      "model_probability": 0.878836,
+      "mc_probability": 0.8699,
+      "single_leg_ev": -0.023515555555555512,
+      "stress_ev_minus_3pp": -0.05684888888888895,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "c7bd9abc529347daa96b4268f0fa8c77",
+      "bookmaker": "betmgm",
+      "team": "Sacramento Kings",
+      "price": 650.0,
+      "model_probability": 0.121164,
+      "mc_probability": 0.1247,
+      "single_leg_ev": -0.09127000000000007,
+      "stress_ev_minus_3pp": -0.31627000000000005,
+      "market_divergence_flag": false
+    }
   ],
-  "historical_research": {
-    "status": "research_only",
-    "paper_roi": -0.008381,
-    "paper_selected_events": 164
-  }
+  "parlays": [],
+  "reason": "Independent-game research simulations only; lineup, correlation, executable parlay quote and CLV unverified"
 }
