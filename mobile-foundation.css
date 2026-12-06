@@ -1,0 +1,16 @@
+:root{--lab-bg:#101419;--lab-card:#1d252e;--lab-border:#39434d;--lab-text:#f1f5f9;--lab-muted:#b7c0cb;--lab-positive:#54d59a;--lab-warning:#e9ad49;--lab-negative:#e97878}
+html,body{background:var(--lab-bg)!important;color:var(--lab-text)!important}
+body>.ksl-primary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;overflow:visible;white-space:normal;background:var(--lab-bg)!important;border-color:var(--lab-border)!important;padding:8px;align-items:start}
+.ksl-primary details{min-width:0;position:relative}
+.ksl-primary>a,.ksl-primary summary{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 2px;border:1px solid var(--lab-border);border-radius:8px;color:var(--lab-text);font-size:clamp(11px,2.8vw,14px);font-weight:700;text-decoration:none;cursor:pointer;list-style:none}
+.ksl-primary summary::-webkit-details-marker{display:none}
+.ksl-primary summary:after{content:" ▾";margin-left:3px}
+.ksl-primary a[aria-current=page]{background:#214b3c;border-color:var(--lab-positive)}
+.ksl-primary .ksl-menu{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:min(210px,75vw);max-height:65vh;overflow:auto;background:var(--lab-card);border:1px solid var(--lab-border);border-radius:12px;padding:6px;box-shadow:0 8px 24px #0008}
+.ksl-primary .ksl-menu a{display:block;white-space:normal;padding:12px;margin:3px 0;border-color:var(--lab-border);font-size:14px}
+.ksl-primary summary:focus-visible{outline:2px solid var(--lab-positive);outline-offset:2px}
+.ksl-home-hero,#ksl-best-ml-parlay,#ksl-market-edge,#ksl-pipeline-status,#ksl-refresh-all{background:var(--lab-card)!important;border-color:var(--lab-border)!important;color:var(--lab-text)!important}
+.ksl-home-eyebrow{color:var(--lab-muted)}
+#ksl-best-ml-parlay .kml-head h2,#ksl-market-edge h2,#ksl-pipeline-status h2{color:var(--lab-text)!important}
+#ksl-best-ml-parlay .kml-summary strong,#ksl-market-edge .me-positive{color:var(--lab-positive)!important}
+@media(max-width:380px){.ksl-primary summary:after{display:none}}
