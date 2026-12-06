@@ -1,48 +1,40 @@
 {
-  "generated_at": "2026-12-06T21:47:04.297Z",
+  "generated_at": "2026-12-06T22:07:57.720Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "source": "verified historical player logs + timestamped published DK/FD quotes",
   "games_examined": 4,
   "combinations_examined": 200,
-  "simulated": 65,
-  "blocked": 135,
+  "simulated": 98,
+  "blocked": 102,
   "reasons": {
-    "Fewer than five complete same-game samples": 113,
-    "Player not uniquely matched: Michael Pittman Jr.": 22
+    "Fewer than five complete same-game samples": 102
   },
+  "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
     {
-      "event_id": "26bf8e165d2d273ed0772a355f07ab16",
       "event": "Houston Texans @ Pittsburgh Steelers",
       "kickoff": "2026-12-07T01:20:00Z",
-      "bookmaker": "draftkings",
       "legs": [
         {
-          "player": "Pat Freiermuth",
+          "player": "David Montgomery",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 15.5
+          "point": 9.5
         },
         {
-          "player": "Darnell Washington",
+          "player": "Nico Collins",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 11.5
+          "point": 57.5
         }
       ],
-      "joint_rate": 0.611,
+      "joint_rate": 0.806,
       "trials": 2000,
-      "simulation_status": "EXPERIMENTAL",
-      "paired_events": 21,
-      "betting_eligible": false,
-      "official_combined_price_available": false
+      "paired_events": 5
     },
     {
-      "event_id": "26bf8e165d2d273ed0772a355f07ab16",
       "event": "Houston Texans @ Pittsburgh Steelers",
       "kickoff": "2026-12-07T01:20:00Z",
-      "bookmaker": "draftkings",
       "legs": [
         {
           "player": "C.J. Stroud",
@@ -52,43 +44,35 @@
         },
         {
           "player": "Tank Dell",
-          "market": "player_reception_yds",
+          "market": "player_receptions",
           "selection": "Over",
-          "point": 29.5
+          "point": 2.5
         }
       ],
-      "joint_rate": 0.5955,
+      "joint_rate": 0.787,
       "trials": 2000,
-      "simulation_status": "EXPERIMENTAL",
-      "paired_events": 5,
-      "betting_eligible": false,
-      "official_combined_price_available": false
+      "paired_events": 5
     },
     {
-      "event_id": "26bf8e165d2d273ed0772a355f07ab16",
       "event": "Houston Texans @ Pittsburgh Steelers",
       "kickoff": "2026-12-07T01:20:00Z",
-      "bookmaker": "draftkings",
       "legs": [
         {
-          "player": "Tank Dell",
+          "player": "David Montgomery",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 29.5
+          "point": 9.5
         },
         {
-          "player": "Dalton Schultz",
-          "market": "player_reception_yds",
+          "player": "Nico Collins",
+          "market": "player_receptions",
           "selection": "Over",
-          "point": 24.5
+          "point": 4.5
         }
       ],
-      "joint_rate": 0.5895,
+      "joint_rate": 0.602,
       "trials": 2000,
-      "simulation_status": "EXPERIMENTAL",
-      "paired_events": 5,
-      "betting_eligible": false,
-      "official_combined_price_available": false
+      "paired_events": 5
     }
   ]
 }
