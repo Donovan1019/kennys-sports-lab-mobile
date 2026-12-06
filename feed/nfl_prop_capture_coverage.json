@@ -9,11 +9,46 @@
       "event_id": "0db4646c964ecdff19957373fe707546",
       "event": "Dallas Cowboys @ Seattle Seahawks",
       "commence_time": "2026-12-08T01:15:00Z"
+    },
+    {
+      "event_id": "01548e41e7ba5318bb25c9bc2a32f73d",
+      "event": "Minnesota Vikings @ New England Patriots",
+      "commence_time": "2026-12-11T01:15:00Z"
+    },
+    {
+      "event_id": "f7fba6b1804e02292ee0ce4738484258",
+      "event": "Atlanta Falcons @ Cleveland Browns",
+      "commence_time": "2026-12-13T18:00:00Z"
+    },
+    {
+      "event_id": "bec99e2f2b4c80e345731d69ee38d831",
+      "event": "Tampa Bay Buccaneers @ Baltimore Ravens",
+      "commence_time": "2026-12-13T18:00:00Z"
+    },
+    {
+      "event_id": "2c6added7199a59f1e9dae8492c29da4",
+      "event": "Chicago Bears @ Miami Dolphins",
+      "commence_time": "2026-12-13T18:00:00Z"
+    },
+    {
+      "event_id": "180b5fa7ea6bd0d2d9ddb9ba5ee38cc0",
+      "event": "Kansas City Chiefs @ Cincinnati Bengals",
+      "commence_time": "2026-12-13T18:00:00Z"
+    },
+    {
+      "event_id": "a31f461ccd92e1072f23ccfae281ae9a",
+      "event": "Tennessee Titans @ Detroit Lions",
+      "commence_time": "2026-12-13T18:00:00Z"
+    },
+    {
+      "event_id": "484c491dc1dee090d740ba077b7d9709",
+      "event": "Los Angeles Chargers @ Las Vegas Raiders",
+      "commence_time": "2026-12-13T21:05:00Z"
     }
   ],
-  "generated_at": "2026-12-06T21:47:03.939524+00:00",
+  "generated_at": "2026-12-06T22:22:57.082235+00:00",
   "target_date": null,
-  "expected_upcoming_events": 2,
+  "expected_upcoming_events": 9,
   "requested_events": 2,
   "cached_complete_events": 0,
   "captured_event_ids": [
@@ -21,12 +56,20 @@
     "0db4646c964ecdff19957373fe707546"
   ],
   "captured_events": 2,
-  "missing_event_ids": [],
-  "unrequested_events": 0,
-  "complete": true,
+  "missing_event_ids": [
+    "01548e41e7ba5318bb25c9bc2a32f73d",
+    "f7fba6b1804e02292ee0ce4738484258",
+    "bec99e2f2b4c80e345731d69ee38d831",
+    "2c6added7199a59f1e9dae8492c29da4",
+    "180b5fa7ea6bd0d2d9ddb9ba5ee38cc0",
+    "a31f461ccd92e1072f23ccfae281ae9a",
+    "484c491dc1dee090d740ba077b7d9709"
+  ],
+  "unrequested_events": 7,
+  "complete": false,
   "requested_scope_complete": true,
   "errors": [],
-  "status": "COMPLETE",
+  "status": "PARTIAL",
   "requested_scope_status": "COMPLETE",
   "retry_missing_only": false,
   "attempted_event_ids": [
