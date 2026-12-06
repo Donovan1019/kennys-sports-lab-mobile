@@ -2,20 +2,20 @@
   "status": "research_only",
   "method": "strict_walk_forward_same_games",
   "trials_per_game": 10000,
-  "sample_size": 441,
+  "sample_size": 453,
   "independent": {
-    "sample_size": 441,
-    "brier": 0.222292,
-    "total_interval_80_coverage": 0.786848,
-    "total_interval_80_width": 34.248113
+    "sample_size": 453,
+    "brier": 0.220982,
+    "total_interval_80_coverage": 0.785872,
+    "total_interval_80_width": 34.253635
   },
   "correlated": {
-    "sample_size": 441,
-    "brier": 0.222276,
-    "total_interval_80_coverage": 0.786848,
-    "total_interval_80_width": 34.518879
+    "sample_size": 453,
+    "brier": 0.220944,
+    "total_interval_80_coverage": 0.785872,
+    "total_interval_80_width": 34.528331
   },
-  "correlated_minus_independent_brier": -1.6e-05,
+  "correlated_minus_independent_brier": -3.8e-05,
   "promotion_approved": false,
   "warning": "Score correlation is observational; game-total interval coverage and Brier alone do not establish betting edge or calibrated player-prop dependencies.",
   "results": [
@@ -7955,6 +7955,222 @@
         "home_won": 1,
         "total_interval_contains_actual": 1,
         "total_interval_width": 33.25628670113663
+      }
+    },
+    {
+      "date": "2026-11-29T18:00:00+00:00",
+      "event_id": "401873087",
+      "correlation": 0.025016,
+      "history_size": 582,
+      "independent": {
+        "home_win_probability": 0.7389,
+        "home_won": 1,
+        "total_interval_contains_actual": 0,
+        "total_interval_width": 31.775520431504383
+      },
+      "correlated": {
+        "home_win_probability": 0.7412,
+        "home_won": 1,
+        "total_interval_contains_actual": 0,
+        "total_interval_width": 32.114383657055946
+      }
+    },
+    {
+      "date": "2026-11-29T18:00:00+00:00",
+      "event_id": "401873088",
+      "correlation": 0.025016,
+      "history_size": 582,
+      "independent": {
+        "home_win_probability": 0.3222,
+        "home_won": 0,
+        "total_interval_contains_actual": 0,
+        "total_interval_width": 32.34514705367717
+      },
+      "correlated": {
+        "home_win_probability": 0.3173,
+        "home_won": 0,
+        "total_interval_contains_actual": 0,
+        "total_interval_width": 32.745344909287795
+      }
+    },
+    {
+      "date": "2026-11-29T18:00:00+00:00",
+      "event_id": "401873089",
+      "correlation": 0.025016,
+      "history_size": 582,
+      "independent": {
+        "home_win_probability": 0.4317,
+        "home_won": 0,
+        "total_interval_contains_actual": 1,
+        "total_interval_width": 26.541718800512328
+      },
+      "correlated": {
+        "home_win_probability": 0.4317,
+        "home_won": 0,
+        "total_interval_contains_actual": 1,
+        "total_interval_width": 26.976609120925602
+      }
+    },
+    {
+      "date": "2026-11-29T18:00:00+00:00",
+      "event_id": "401873084",
+      "correlation": 0.025016,
+      "history_size": 582,
+      "independent": {
+        "home_win_probability": 0.5154732098147221,
+        "home_won": 1,
+        "total_interval_contains_actual": 1,
+        "total_interval_width": 38.75998105444445
+      },
+      "correlated": {
+        "home_win_probability": 0.5162744116174262,
+        "home_won": 1,
+        "total_interval_contains_actual": 1,
+        "total_interval_width": 39.26864397431152
+      }
+    },
+    {
+      "date": "2026-11-29T18:00:00+00:00",
+      "event_id": "401873090",
+      "correlation": 0.025016,
+      "history_size": 582,
+      "independent": {
+        "home_win_probability": 0.7310193057917376,
+        "home_won": 1,
+        "total_interval_contains_actual": 1,
+        "total_interval_width": 37.187349867611076
+      },
+      "correlated": {
+        "home_win_probability": 0.7343937575030012,
+        "home_won": 1,
+        "total_interval_contains_actual": 1,
+        "total_interval_width": 37.56581368425008
+      }
+    },
+    {
+      "date": "2026-11-29T18:00:00+00:00",
+      "event_id": "401873085",
+      "correlation": 0.025016,
+      "history_size": 582,
+      "independent": {
+        "home_win_probability": 0.5546554655465546,
+        "home_won": 1,
+        "total_interval_contains_actual": 1,
+        "total_interval_width": 38.46845039950099
+      },
+      "correlated": {
+        "home_win_probability": 0.5555555555555556,
+        "home_won": 1,
+        "total_interval_contains_actual": 1,
+        "total_interval_width": 38.96568533938725
+      }
+    },
+    {
+      "date": "2026-11-29T21:05:00+00:00",
+      "event_id": "401873093",
+      "correlation": 0.025863,
+      "history_size": 588,
+      "independent": {
+        "home_win_probability": 0.3931,
+        "home_won": 0,
+        "total_interval_contains_actual": 1,
+        "total_interval_width": 33.65005648312044
+      },
+      "correlated": {
+        "home_win_probability": 0.392,
+        "home_won": 0,
+        "total_interval_contains_actual": 1,
+        "total_interval_width": 34.11651517635271
+      }
+    },
+    {
+      "date": "2026-11-29T21:25:00+00:00",
+      "event_id": "401873092",
+      "correlation": 0.023119,
+      "history_size": 589,
+      "independent": {
+        "home_win_probability": 0.41114111411141113,
+        "home_won": 0,
+        "total_interval_contains_actual": 1,
+        "total_interval_width": 34.79576755670307
+      },
+      "correlated": {
+        "home_win_probability": 0.41024102410241026,
+        "home_won": 0,
+        "total_interval_contains_actual": 1,
+        "total_interval_width": 35.20359414465849
+      }
+    },
+    {
+      "date": "2026-11-29T21:25:00+00:00",
+      "event_id": "401873091",
+      "correlation": 0.023119,
+      "history_size": 589,
+      "independent": {
+        "home_win_probability": 0.6064,
+        "home_won": 1,
+        "total_interval_contains_actual": 1,
+        "total_interval_width": 35.02899970175966
+      },
+      "correlated": {
+        "home_win_probability": 0.608,
+        "home_won": 1,
+        "total_interval_contains_actual": 1,
+        "total_interval_width": 35.421432539704284
+      }
+    },
+    {
+      "date": "2026-11-30T01:20:00+00:00",
+      "event_id": "401873086",
+      "correlation": 0.022866,
+      "history_size": 591,
+      "independent": {
+        "home_win_probability": 0.5321,
+        "home_won": 0,
+        "total_interval_contains_actual": 0,
+        "total_interval_width": 32.0417611989275
+      },
+      "correlated": {
+        "home_win_probability": 0.5323,
+        "home_won": 0,
+        "total_interval_contains_actual": 0,
+        "total_interval_width": 32.40504309805805
+      }
+    },
+    {
+      "date": "2026-12-01T01:15:00+00:00",
+      "event_id": "401873094",
+      "correlation": 0.023776,
+      "history_size": 592,
+      "independent": {
+        "home_win_probability": 0.4822,
+        "home_won": 0,
+        "total_interval_contains_actual": 1,
+        "total_interval_width": 38.69026779932374
+      },
+      "correlated": {
+        "home_win_probability": 0.4831483148314831,
+        "home_won": 0,
+        "total_interval_contains_actual": 1,
+        "total_interval_width": 39.191153059192644
+      }
+    },
+    {
+      "date": "2026-12-04T01:15:00+00:00",
+      "event_id": "401873096",
+      "correlation": 0.022901,
+      "history_size": 593,
+      "independent": {
+        "home_win_probability": 0.46474647464746477,
+        "home_won": 0,
+        "total_interval_contains_actual": 1,
+        "total_interval_width": 34.19367576279731
+      },
+      "correlated": {
+        "home_win_probability": 0.46434643464346437,
+        "home_won": 0,
+        "total_interval_contains_actual": 1,
+        "total_interval_width": 34.53408481455156
       }
     }
   ]

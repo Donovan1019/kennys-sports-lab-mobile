@@ -1,13 +1,13 @@
 {
   "status": "research_only",
-  "sample_size": 2133,
-  "block_count": 13,
+  "sample_size": 2177,
+  "block_count": 14,
   "bootstrap_replicates": 2000,
   "block_method": "NFL calendar week / NBA calendar month",
-  "correlated_minus_independent_brier": -0.001244,
+  "correlated_minus_independent_brier": -0.001207,
   "paired_block_bootstrap_95_interval": [
-    -0.00189,
-    -0.000516
+    -0.001856,
+    -0.000474
   ],
   "seasons": [
     {
@@ -24,8 +24,8 @@
     },
     {
       "season": "2026-27",
-      "games": 283,
-      "correlated_minus_independent_brier": -0.001228,
+      "games": 327,
+      "correlated_minus_independent_brier": -0.000981,
       "winner": "correlated"
     }
   ],
