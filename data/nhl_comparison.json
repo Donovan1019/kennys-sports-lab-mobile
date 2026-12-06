@@ -1,21 +1,21 @@
 {
-  "date": "2026-12-05",
-  "updated_at": "2026-12-05T22:14:19.402515+00:00",
+  "date": "2026-12-06",
+  "updated_at": "2026-12-06T22:00:48.673562+00:00",
   "providers": {
     "puckcast": {
       "status": "UNVERIFIED",
-      "matched": 7,
-      "scheduled": 12
+      "matched": 4,
+      "scheduled": 6
     },
     "puckpreview": {
       "status": "UNVERIFIED",
-      "matched": 7,
-      "scheduled": 12
+      "matched": 4,
+      "scheduled": 6
     },
     "valuepuck": {
       "status": "UNVERIFIED",
-      "matched": 7,
-      "scheduled": 12
+      "matched": 4,
+      "scheduled": 6
     },
     "moneypuck": {
       "status": "UNAVAILABLE",
@@ -23,388 +23,217 @@
     },
     "dimers": {
       "status": "UNVERIFIED",
-      "matched": 7,
-      "scheduled": 12
+      "matched": 4,
+      "scheduled": 6
     },
     "kennys": {
       "status": "UNVERIFIED",
-      "matched": 7,
-      "scheduled": 12
+      "matched": 4,
+      "scheduled": 6
     }
   },
   "games": [
     {
-      "id": "2026020464",
-      "away": "DET",
-      "home": "BOS",
-      "start": "2026-12-05T18:00:00Z",
-      "state": "OFF",
-      "away_score": 3,
-      "home_score": 6,
-      "models": {},
-      "consensus": null
-    },
-    {
-      "id": "2026020465",
-      "away": "FLA",
-      "home": "MTL",
-      "start": "2026-12-05T18:00:00Z",
-      "state": "OFF",
-      "away_score": 2,
-      "home_score": 4,
-      "models": {},
-      "consensus": null
-    },
-    {
-      "id": "2026020466",
-      "away": "CBJ",
-      "home": "NSH",
-      "start": "2026-12-05T19:00:00Z",
-      "state": "OFF",
+      "id": "2026020476",
+      "away": "SJS",
+      "home": "PIT",
+      "start": "2026-12-06T20:00:00Z",
+      "state": "LIVE",
       "away_score": 2,
       "home_score": 1,
       "models": {},
       "consensus": null
     },
     {
-      "id": "2026020467",
-      "away": "NJD",
-      "home": "PIT",
-      "start": "2026-12-05T20:00:00Z",
-      "state": "LIVE",
-      "away_score": 4,
-      "home_score": 3,
+      "id": "2026020477",
+      "away": "NSH",
+      "home": "STL",
+      "start": "2026-12-06T22:00:00Z",
+      "state": "PRE",
+      "away_score": null,
+      "home_score": null,
       "models": {},
       "consensus": null
     },
     {
-      "id": "2026020468",
-      "away": "WSH",
-      "home": "CGY",
-      "start": "2026-12-05T20:30:00Z",
-      "state": "LIVE",
-      "away_score": 9,
-      "home_score": 2,
-      "models": {},
-      "consensus": null
-    },
-    {
-      "id": "2026020469",
-      "away": "TBL",
-      "home": "OTT",
-      "start": "2026-12-06T00:00:00Z",
+      "id": "2026020478",
+      "away": "OTT",
+      "home": "MTL",
+      "start": "2026-12-07T00:00:00Z",
       "state": "FUT",
       "away_score": null,
       "home_score": null,
       "models": {
         "puckcast": {
-          "home_probability": 0.4787,
-          "away_probability": 0.5213,
-          "updated_at": "2026-12-05T19:17:31.265353+00:00"
+          "home_probability": 0.5257,
+          "away_probability": 0.47430000000000005,
+          "updated_at": "2026-12-06T19:17:30.935538+00:00"
         },
         "puckpreview": {
-          "home_probability": 0.524,
-          "away_probability": 0.476,
-          "updated_at": "2026-12-05T22:14:19.402515+00:00"
+          "home_probability": 0.48,
+          "away_probability": 0.52,
+          "updated_at": "2026-12-06T22:00:48.673562+00:00"
         },
         "valuepuck": {
-          "home_probability": 0.55,
-          "away_probability": 0.44999999999999996,
-          "updated_at": "2026-12-05T22:14:19.402515+00:00"
+          "home_probability": 0.5,
+          "away_probability": 0.5,
+          "updated_at": "2026-12-06T22:00:48.673562+00:00"
         },
         "dimers": {
-          "home_probability": 0.5529999999999999,
-          "away_probability": 0.44700000000000006,
-          "updated_at": "2026-12-05T22:14:19.402515+00:00"
+          "home_probability": 0.509,
+          "away_probability": 0.491,
+          "updated_at": "2026-12-06T22:00:48.673562+00:00"
         },
         "kennys": {
-          "home_probability": 0.6001879953299456,
-          "away_probability": 0.3998120046700544,
-          "updated_at": "2026-12-05T02:32:03.182212+00:00",
+          "home_probability": 0.33716124112774054,
+          "away_probability": 0.6628387588722595,
+          "updated_at": "2026-12-06T01:47:07.847054+00:00",
           "simulation_iterations": 20000,
-          "simulation_home_probability": 0.60455,
+          "simulation_home_probability": 0.33575,
           "calibration_status": "UNVERIFIED",
           "goalie_status": "UNVERIFIED"
         }
       },
       "consensus": {
-        "home_probability": 0.5411775990659892,
-        "home_votes": 4,
-        "away_votes": 1,
+        "home_probability": 0.4703722482255481,
+        "home_votes": 2,
+        "away_votes": 2,
         "models": 5
       }
     },
     {
-      "id": "2026020470",
-      "away": "COL",
-      "home": "NYR",
-      "start": "2026-12-06T00:00:00Z",
+      "id": "2026020479",
+      "away": "EDM",
+      "home": "CHI",
+      "start": "2026-12-07T00:00:00Z",
       "state": "FUT",
       "away_score": null,
       "home_score": null,
       "models": {
         "puckcast": {
-          "home_probability": 0.4161,
-          "away_probability": 0.5839,
-          "updated_at": "2026-12-05T19:17:31.265353+00:00"
+          "home_probability": 0.3323,
+          "away_probability": 0.6677,
+          "updated_at": "2026-12-06T19:17:30.935538+00:00"
         },
         "puckpreview": {
-          "home_probability": 0.524,
-          "away_probability": 0.476,
-          "updated_at": "2026-12-05T22:14:19.402515+00:00"
-        },
-        "valuepuck": {
-          "home_probability": 0.47,
-          "away_probability": 0.53,
-          "updated_at": "2026-12-05T22:14:19.402515+00:00"
-        },
-        "dimers": {
-          "home_probability": 0.42200000000000004,
-          "away_probability": 0.578,
-          "updated_at": "2026-12-05T22:14:19.402515+00:00"
-        },
-        "kennys": {
-          "home_probability": 0.3847514954557983,
-          "away_probability": 0.6152485045442018,
-          "updated_at": "2026-12-05T02:32:03.182212+00:00",
-          "simulation_iterations": 20000,
-          "simulation_home_probability": 0.3893,
-          "calibration_status": "UNVERIFIED",
-          "goalie_status": "UNVERIFIED"
-        }
-      },
-      "consensus": {
-        "home_probability": 0.44337029909115966,
-        "home_votes": 1,
-        "away_votes": 4,
-        "models": 5
-      }
-    },
-    {
-      "id": "2026020471",
-      "away": "TOR",
-      "home": "CAR",
-      "start": "2026-12-06T00:00:00Z",
-      "state": "FUT",
-      "away_score": null,
-      "home_score": null,
-      "models": {
-        "puckcast": {
-          "home_probability": 0.796,
-          "away_probability": 0.20399999999999996,
-          "updated_at": "2026-12-05T19:17:31.265353+00:00"
-        },
-        "puckpreview": {
-          "home_probability": 0.735,
-          "away_probability": 0.265,
-          "updated_at": "2026-12-05T22:14:19.402515+00:00"
-        },
-        "valuepuck": {
-          "home_probability": 0.69,
-          "away_probability": 0.31000000000000005,
-          "updated_at": "2026-12-05T22:14:19.402515+00:00"
-        },
-        "dimers": {
-          "home_probability": 0.6906906906906907,
-          "away_probability": 0.30930930930930933,
-          "updated_at": "2026-12-05T22:14:19.402515+00:00"
-        },
-        "kennys": {
-          "home_probability": 0.6351490463860058,
-          "away_probability": 0.3648509536139942,
-          "updated_at": "2026-12-05T02:32:03.182212+00:00",
-          "simulation_iterations": 20000,
-          "simulation_home_probability": 0.63595,
-          "calibration_status": "UNVERIFIED",
-          "goalie_status": "UNVERIFIED"
-        }
-      },
-      "consensus": {
-        "home_probability": 0.7093679474153393,
-        "home_votes": 5,
-        "away_votes": 0,
-        "models": 5
-      }
-    },
-    {
-      "id": "2026020472",
-      "away": "WPG",
-      "home": "VGK",
-      "start": "2026-12-06T00:00:00Z",
-      "state": "FUT",
-      "away_score": null,
-      "home_score": null,
-      "models": {
-        "puckcast": {
-          "home_probability": 0.5617,
-          "away_probability": 0.4383,
-          "updated_at": "2026-12-05T19:17:31.265353+00:00"
-        },
-        "puckpreview": {
-          "home_probability": 0.593,
-          "away_probability": 0.40700000000000003,
-          "updated_at": "2026-12-05T22:14:19.402515+00:00"
-        },
-        "valuepuck": {
-          "home_probability": 0.59,
-          "away_probability": 0.41000000000000003,
-          "updated_at": "2026-12-05T22:14:19.402515+00:00"
-        },
-        "dimers": {
-          "home_probability": 0.59,
-          "away_probability": 0.41000000000000003,
-          "updated_at": "2026-12-05T22:14:19.402515+00:00"
-        },
-        "kennys": {
-          "home_probability": 0.4948019600461748,
-          "away_probability": 0.5051980399538252,
-          "updated_at": "2026-12-05T02:32:03.182212+00:00",
-          "simulation_iterations": 20000,
-          "simulation_home_probability": 0.4945,
-          "calibration_status": "UNVERIFIED",
-          "goalie_status": "UNVERIFIED"
-        }
-      },
-      "consensus": {
-        "home_probability": 0.5659003920092349,
-        "home_votes": 4,
-        "away_votes": 1,
-        "models": 5
-      }
-    },
-    {
-      "id": "2026020473",
-      "away": "PHI",
-      "home": "MIN",
-      "start": "2026-12-06T01:00:00Z",
-      "state": "FUT",
-      "away_score": null,
-      "home_score": null,
-      "models": {
-        "puckcast": {
-          "home_probability": 0.686,
-          "away_probability": 0.31399999999999995,
-          "updated_at": "2026-12-05T19:17:31.265353+00:00"
-        },
-        "puckpreview": {
-          "home_probability": 0.6409999999999999,
-          "away_probability": 0.3590000000000001,
-          "updated_at": "2026-12-05T22:14:19.402515+00:00"
-        },
-        "valuepuck": {
-          "home_probability": 0.59,
-          "away_probability": 0.41000000000000003,
-          "updated_at": "2026-12-05T22:14:19.402515+00:00"
-        },
-        "dimers": {
-          "home_probability": 0.634,
-          "away_probability": 0.366,
-          "updated_at": "2026-12-05T22:14:19.402515+00:00"
-        },
-        "kennys": {
-          "home_probability": 0.5984539744667158,
-          "away_probability": 0.4015460255332842,
-          "updated_at": "2026-12-05T02:32:03.182212+00:00",
-          "simulation_iterations": 20000,
-          "simulation_home_probability": 0.5995,
-          "calibration_status": "UNVERIFIED",
-          "goalie_status": "UNVERIFIED"
-        }
-      },
-      "consensus": {
-        "home_probability": 0.6298907948933431,
-        "home_votes": 5,
-        "away_votes": 0,
-        "models": 5
-      }
-    },
-    {
-      "id": "2026020474",
-      "away": "UTA",
-      "home": "LAK",
-      "start": "2026-12-06T03:00:00Z",
-      "state": "FUT",
-      "away_score": null,
-      "home_score": null,
-      "models": {
-        "puckcast": {
-          "home_probability": 0.4878,
-          "away_probability": 0.5122,
-          "updated_at": "2026-12-05T19:17:31.265353+00:00"
-        },
-        "puckpreview": {
-          "home_probability": 0.484,
-          "away_probability": 0.516,
-          "updated_at": "2026-12-05T22:14:19.402515+00:00"
+          "home_probability": 0.42100000000000004,
+          "away_probability": 0.579,
+          "updated_at": "2026-12-06T22:00:48.673562+00:00"
         },
         "valuepuck": {
           "home_probability": 0.45,
           "away_probability": 0.55,
-          "updated_at": "2026-12-05T22:14:19.402515+00:00"
+          "updated_at": "2026-12-06T22:00:48.673562+00:00"
         },
         "dimers": {
-          "home_probability": 0.503,
-          "away_probability": 0.497,
-          "updated_at": "2026-12-05T22:14:19.402515+00:00"
+          "home_probability": 0.364,
+          "away_probability": 0.636,
+          "updated_at": "2026-12-06T22:00:48.673562+00:00"
         },
         "kennys": {
-          "home_probability": 0.5018860992977452,
-          "away_probability": 0.4981139007022548,
-          "updated_at": "2026-12-05T02:32:03.182212+00:00",
+          "home_probability": 0.4819400570207156,
+          "away_probability": 0.5180599429792845,
+          "updated_at": "2026-12-06T01:47:07.847054+00:00",
           "simulation_iterations": 20000,
-          "simulation_home_probability": 0.5129,
+          "simulation_home_probability": 0.4856,
           "calibration_status": "UNVERIFIED",
           "goalie_status": "UNVERIFIED"
         }
       },
       "consensus": {
-        "home_probability": 0.48533721985954903,
-        "home_votes": 2,
-        "away_votes": 3,
+        "home_probability": 0.40984801140414306,
+        "home_votes": 0,
+        "away_votes": 5,
         "models": 5
       }
     },
     {
-      "id": "2026020475",
-      "away": "DAL",
-      "home": "VAN",
-      "start": "2026-12-06T03:00:00Z",
+      "id": "2026020480",
+      "away": "WPG",
+      "home": "ANA",
+      "start": "2026-12-07T01:00:00Z",
       "state": "FUT",
       "away_score": null,
       "home_score": null,
       "models": {
         "puckcast": {
-          "home_probability": 0.2735,
-          "away_probability": 0.7264999999999999,
-          "updated_at": "2026-12-05T19:17:31.265353+00:00"
+          "home_probability": 0.5751,
+          "away_probability": 0.42490000000000006,
+          "updated_at": "2026-12-06T19:17:30.935538+00:00"
         },
         "puckpreview": {
-          "home_probability": 0.26899999999999996,
-          "away_probability": 0.7310000000000001,
-          "updated_at": "2026-12-05T22:14:19.402515+00:00"
+          "home_probability": 0.48100000000000004,
+          "away_probability": 0.5189999999999999,
+          "updated_at": "2026-12-06T22:00:48.673562+00:00"
         },
         "valuepuck": {
-          "home_probability": 0.28,
-          "away_probability": 0.72,
-          "updated_at": "2026-12-05T22:14:19.402515+00:00"
+          "home_probability": 0.6,
+          "away_probability": 0.4,
+          "updated_at": "2026-12-06T22:00:48.673562+00:00"
         },
         "dimers": {
-          "home_probability": 0.3043043043043043,
-          "away_probability": 0.6956956956956957,
-          "updated_at": "2026-12-05T22:14:19.402515+00:00"
+          "home_probability": 0.5525525525525525,
+          "away_probability": 0.44744744744744747,
+          "updated_at": "2026-12-06T22:00:48.673562+00:00"
         },
         "kennys": {
-          "home_probability": 0.4316137628980526,
-          "away_probability": 0.5683862371019475,
-          "updated_at": "2026-12-05T02:32:03.182212+00:00",
+          "home_probability": 0.5584248898929467,
+          "away_probability": 0.4415751101070533,
+          "updated_at": "2026-12-06T01:47:07.847054+00:00",
           "simulation_iterations": 20000,
-          "simulation_home_probability": 0.4392,
+          "simulation_home_probability": 0.54985,
           "calibration_status": "UNVERIFIED",
           "goalie_status": "UNVERIFIED"
         }
       },
       "consensus": {
-        "home_probability": 0.31168361344047135,
+        "home_probability": 0.5534154884890998,
+        "home_votes": 4,
+        "away_votes": 1,
+        "models": 5
+      }
+    },
+    {
+      "id": "2026020481",
+      "away": "BUF",
+      "home": "SEA",
+      "start": "2026-12-07T01:00:00Z",
+      "state": "FUT",
+      "away_score": null,
+      "home_score": null,
+      "models": {
+        "puckcast": {
+          "home_probability": 0.4519,
+          "away_probability": 0.5481,
+          "updated_at": "2026-12-06T19:17:30.935538+00:00"
+        },
+        "puckpreview": {
+          "home_probability": 0.46799999999999997,
+          "away_probability": 0.532,
+          "updated_at": "2026-12-06T22:00:48.673562+00:00"
+        },
+        "valuepuck": {
+          "home_probability": 0.45,
+          "away_probability": 0.55,
+          "updated_at": "2026-12-06T22:00:48.673562+00:00"
+        },
+        "dimers": {
+          "home_probability": 0.4144144144144144,
+          "away_probability": 0.5855855855855856,
+          "updated_at": "2026-12-06T22:00:48.673562+00:00"
+        },
+        "kennys": {
+          "home_probability": 0.41690719103176305,
+          "away_probability": 0.583092808968237,
+          "updated_at": "2026-12-06T01:47:07.847054+00:00",
+          "simulation_iterations": 20000,
+          "simulation_home_probability": 0.4131,
+          "calibration_status": "UNVERIFIED",
+          "goalie_status": "UNVERIFIED"
+        }
+      },
+      "consensus": {
+        "home_probability": 0.4402443210892355,
         "home_votes": 0,
         "away_votes": 5,
         "models": 5
