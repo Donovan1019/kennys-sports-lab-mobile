@@ -1,17 +1,17 @@
 {
   "date": "2026-12-06",
-  "generated_at": "2026-12-06T03:12:11.685941+00:00",
+  "generated_at": "2026-12-06T20:25:19.224905+00:00",
   "sports": {
     "NFL": {
       "status": "OUTCOMES_UNVERIFIED",
       "saved_quotes": 0,
-      "eligible_predictions": 96,
-      "research_only_predictions": 96,
+      "eligible_predictions": 112,
+      "research_only_predictions": 112,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
       "graded": 0,
       "settled": [],
-      "pending": 96
+      "pending": 112
     },
     "NBA": {
       "status": "OUTCOMES_UNVERIFIED",
@@ -27,11 +27,11 @@
     "NHL": {
       "status": "PARTIALLY_SETTLED_MONEYLINES",
       "saved_quotes": 0,
-      "eligible_predictions": 216,
-      "research_only_predictions": 216,
+      "eligible_predictions": 252,
+      "research_only_predictions": 252,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 10,
+      "graded": 16,
       "settled": [
         {
           "event": "Washington Capitals @ Calgary Flames",
@@ -92,15 +92,51 @@
           "market": "h2h",
           "selection": "Winnipeg Jets",
           "outcome": "loss"
+        },
+        {
+          "event": "Philadelphia Flyers @ Minnesota Wild",
+          "market": "h2h",
+          "selection": "Minnesota Wild",
+          "outcome": "win"
+        },
+        {
+          "event": "Philadelphia Flyers @ Minnesota Wild",
+          "market": "h2h",
+          "selection": "Philadelphia Flyers",
+          "outcome": "loss"
+        },
+        {
+          "event": "Utah Mammoth @ Los Angeles Kings",
+          "market": "h2h",
+          "selection": "Los Angeles Kings",
+          "outcome": "win"
+        },
+        {
+          "event": "Utah Mammoth @ Los Angeles Kings",
+          "market": "h2h",
+          "selection": "Utah Mammoth",
+          "outcome": "loss"
+        },
+        {
+          "event": "Dallas Stars @ Vancouver Canucks",
+          "market": "h2h",
+          "selection": "Vancouver Canucks",
+          "outcome": "loss"
+        },
+        {
+          "event": "Dallas Stars @ Vancouver Canucks",
+          "market": "h2h",
+          "selection": "Dallas Stars",
+          "outcome": "win"
         }
       ],
-      "pending": 206
+      "pending": 236
     }
   },
   "summary": {
-    "verified_picks": 10,
-    "wins": 5,
-    "losses": 5,
+    "verified_picks": 16,
+    "wins": 8,
+    "losses": 8,
     "pushes": 0,
     "roi": null,
     "hit_rate": 0.5
