@@ -2,13 +2,13 @@
   "schema": 1,
   "sport": "UFC",
   "model_version": "ufc-elo-baseline-v1",
-  "historical_bouts_used": 1025,
+  "historical_bouts_used": 1039,
   "excluded_ambiguous_date_events": 0,
   "pre_update_evaluated_fights": 0,
-  "all_pre_update_evaluated_fights": 1025,
-  "all_pre_update_brier": 0.2481454701475407,
-  "all_pre_update_log_loss": 0.6894311951353193,
-  "all_pre_update_brier_skill_vs_50pct": 0.007418119409837165,
+  "all_pre_update_evaluated_fights": 1039,
+  "all_pre_update_brier": 0.24801902644968937,
+  "all_pre_update_log_loss": 0.689178095029202,
+  "all_pre_update_brier_skill_vs_50pct": 0.00792389420124251,
   "brier": null,
   "log_loss": null,
   "baseline_brier": null,
@@ -10346,6 +10346,146 @@
       "loser_prior_bouts": 5,
       "winner_days_since_last_fight": 364,
       "loser_days_since_last_fight": 147
+    },
+    {
+      "fight_id": "401933601",
+      "event_id": "600062700",
+      "start_time": "2026-12-05T14:50:00+00:00",
+      "winner_probability": 0.5287048147928985,
+      "winner_prior_bouts": 4,
+      "loser_prior_bouts": 4,
+      "winner_days_since_last_fight": 223,
+      "loser_days_since_last_fight": 181
+    },
+    {
+      "fight_id": "401933602",
+      "event_id": "600062700",
+      "start_time": "2026-12-05T14:50:00+00:00",
+      "winner_probability": 0.5005550404559266,
+      "winner_prior_bouts": 2,
+      "loser_prior_bouts": 0,
+      "winner_days_since_last_fight": 469,
+      "loser_days_since_last_fight": null
+    },
+    {
+      "fight_id": "401933603",
+      "event_id": "600062700",
+      "start_time": "2026-12-05T14:50:00+00:00",
+      "winner_probability": 0.4994279043982793,
+      "winner_prior_bouts": 3,
+      "loser_prior_bouts": 3,
+      "winner_days_since_last_fight": 406,
+      "loser_days_since_last_fight": 209
+    },
+    {
+      "fight_id": "401933604",
+      "event_id": "600062700",
+      "start_time": "2026-12-05T14:50:00+00:00",
+      "winner_probability": 0.5190214901617539,
+      "winner_prior_bouts": 1,
+      "loser_prior_bouts": 0,
+      "winner_days_since_last_fight": 90,
+      "loser_days_since_last_fight": null
+    },
+    {
+      "fight_id": "401933605",
+      "event_id": "600062700",
+      "start_time": "2026-12-05T14:50:00+00:00",
+      "winner_probability": 0.5005962261887815,
+      "winner_prior_bouts": 1,
+      "loser_prior_bouts": 1,
+      "winner_days_since_last_fight": 90,
+      "loser_days_since_last_fight": 94
+    },
+    {
+      "fight_id": "401933606",
+      "event_id": "600062700",
+      "start_time": "2026-12-05T14:50:00+00:00",
+      "winner_probability": 0.4988253537350579,
+      "winner_prior_bouts": 1,
+      "loser_prior_bouts": 1,
+      "winner_days_since_last_fight": 133,
+      "loser_days_since_last_fight": 265
+    },
+    {
+      "fight_id": "401936473",
+      "event_id": "600062700",
+      "start_time": "2026-12-05T14:50:00+00:00",
+      "winner_probability": 0.513975189896494,
+      "winner_prior_bouts": 2,
+      "loser_prior_bouts": 5,
+      "winner_days_since_last_fight": 69,
+      "loser_days_since_last_fight": 126
+    },
+    {
+      "fight_id": "401937586",
+      "event_id": "600062700",
+      "start_time": "2026-12-05T14:50:00+00:00",
+      "winner_probability": 0.5183939089774056,
+      "winner_prior_bouts": 0,
+      "loser_prior_bouts": 3,
+      "winner_days_since_last_fight": null,
+      "loser_days_since_last_fight": 69
+    },
+    {
+      "fight_id": "401933596",
+      "event_id": "600062700",
+      "start_time": "2026-12-05T18:00:00+00:00",
+      "winner_probability": 0.4988294655392885,
+      "winner_prior_bouts": 1,
+      "loser_prior_bouts": 1,
+      "winner_days_since_last_fight": 378,
+      "loser_days_since_last_fight": 209
+    },
+    {
+      "fight_id": "401933598",
+      "event_id": "600062700",
+      "start_time": "2026-12-05T18:00:00+00:00",
+      "winner_probability": 0.5,
+      "winner_prior_bouts": 1,
+      "loser_prior_bouts": 1,
+      "winner_days_since_last_fight": 167,
+      "loser_days_since_last_fight": 503
+    },
+    {
+      "fight_id": "401933599",
+      "event_id": "600062700",
+      "start_time": "2026-12-05T18:00:00+00:00",
+      "winner_probability": 0.517302951429154,
+      "winner_prior_bouts": 2,
+      "loser_prior_bouts": 1,
+      "winner_days_since_last_fight": 363,
+      "loser_days_since_last_fight": 80
+    },
+    {
+      "fight_id": "401933600",
+      "event_id": "600062700",
+      "start_time": "2026-12-05T18:00:00+00:00",
+      "winner_probability": 0.497717775196119,
+      "winner_prior_bouts": 1,
+      "loser_prior_bouts": 3,
+      "winner_days_since_last_fight": 133,
+      "loser_days_since_last_fight": 650
+    },
+    {
+      "fight_id": "401936244",
+      "event_id": "600062700",
+      "start_time": "2026-12-05T18:00:00+00:00",
+      "winner_probability": 0.5332990202697644,
+      "winner_prior_bouts": 3,
+      "loser_prior_bouts": 1,
+      "winner_days_since_last_fight": 146,
+      "loser_days_since_last_fight": 818
+    },
+    {
+      "fight_id": "401938020",
+      "event_id": "600062700",
+      "start_time": "2026-12-05T18:00:00+00:00",
+      "winner_probability": 0.5350547026631077,
+      "winner_prior_bouts": 1,
+      "loser_prior_bouts": 1,
+      "winner_days_since_last_fight": 209,
+      "loser_days_since_last_fight": 672
     }
   ],
   "ratings": {
@@ -10358,8 +10498,8 @@
       "historical_bouts": 2
     },
     "Abdul Hussein": {
-      "elo": 1511.58,
-      "historical_bouts": 1
+      "elo": 1523.61,
+      "historical_bouts": 2
     },
     "Abdul-Kareem Al-Selwady": {
       "elo": 1500.01,
@@ -10414,8 +10554,8 @@
       "historical_bouts": 4
     },
     "Akbar Abdullaev": {
-      "elo": 1512.0,
-      "historical_bouts": 1
+      "elo": 1500.42,
+      "historical_bouts": 2
     },
     "Alatengheili": {
       "elo": 1498.83,
@@ -10636,6 +10776,10 @@
     "Antonio Trocoli": {
       "elo": 1455.2,
       "historical_bouts": 4
+    },
+    "Anvarbek Daniyalbekov": {
+      "elo": 1511.56,
+      "historical_bouts": 1
     },
     "Aoriqileng": {
       "elo": 1478.0,
@@ -10862,8 +11006,8 @@
       "historical_bouts": 4
     },
     "Bruno Silva": {
-      "elo": 1478.38,
-      "historical_bouts": 4
+      "elo": 1467.07,
+      "historical_bouts": 5
     },
     "Bryan Barberena": {
       "elo": 1488.0,
@@ -11422,8 +11566,8 @@
       "historical_bouts": 2
     },
     "Elves Brener": {
-      "elo": 1500.41,
-      "historical_bouts": 2
+      "elo": 1512.08,
+      "historical_bouts": 3
     },
     "Emilio Quissua": {
       "elo": 1488.0,
@@ -11558,8 +11702,8 @@
       "historical_bouts": 2
     },
     "Gabriel Santos": {
-      "elo": 1512.0,
-      "historical_bouts": 1
+      "elo": 1500.8,
+      "historical_bouts": 2
     },
     "Gabriella Fernandes": {
       "elo": 1509.65,
@@ -11666,8 +11810,8 @@
       "historical_bouts": 1
     },
     "Hecher Sosa": {
-      "elo": 1512.4,
-      "historical_bouts": 1
+      "elo": 1500.37,
+      "historical_bouts": 2
     },
     "Hector Santiago": {
       "elo": 1512.41,
@@ -11702,8 +11846,8 @@
       "historical_bouts": 1
     },
     "Ian Machado Garry": {
-      "elo": 1512.0,
-      "historical_bouts": 1
+      "elo": 1524.03,
+      "historical_bouts": 2
     },
     "Iasmin Lucindo": {
       "elo": 1524.02,
@@ -11750,8 +11894,8 @@
       "historical_bouts": 1
     },
     "Ion Cutelaba": {
-      "elo": 1513.21,
-      "historical_bouts": 3
+      "elo": 1501.16,
+      "historical_bouts": 4
     },
     "Irina Alekseeva": {
       "elo": 1476.0,
@@ -11766,8 +11910,8 @@
       "historical_bouts": 1
     },
     "Islam Dulatov": {
-      "elo": 1512.0,
-      "historical_bouts": 1
+      "elo": 1500.0,
+      "historical_bouts": 2
     },
     "Ismael Bonfim": {
       "elo": 1487.21,
@@ -11778,8 +11922,8 @@
       "historical_bouts": 4
     },
     "Israel Adesanya": {
-      "elo": 1488.43,
-      "historical_bouts": 1
+      "elo": 1477.27,
+      "historical_bouts": 2
     },
     "Istela Nunes": {
       "elo": 1488.41,
@@ -11788,6 +11932,10 @@
     "Ivan Erslan": {
       "elo": 1499.6,
       "historical_bouts": 2
+    },
+    "Ivan Gnizditskiy": {
+      "elo": 1488.01,
+      "historical_bouts": 1
     },
     "Ivana Petrovic": {
       "elo": 1487.6,
@@ -11838,8 +11986,8 @@
       "historical_bouts": 1
     },
     "Jafel Filho": {
-      "elo": 1498.35,
-      "historical_bouts": 4
+      "elo": 1509.66,
+      "historical_bouts": 5
     },
     "Jai Herbert": {
       "elo": 1500.4,
@@ -12226,8 +12374,8 @@
       "historical_bouts": 3
     },
     "JunYong Park": {
-      "elo": 1510.76,
-      "historical_bouts": 3
+      "elo": 1522.77,
+      "historical_bouts": 4
     },
     "Junior Tafa": {
       "elo": 1523.19,
@@ -12426,8 +12574,8 @@
       "historical_bouts": 1
     },
     "Levan Chokheli": {
-      "elo": 1512.0,
-      "historical_bouts": 1
+      "elo": 1524.0,
+      "historical_bouts": 2
     },
     "Levi Rodrigues Jr.": {
       "elo": 1476.04,
@@ -12558,8 +12706,8 @@
       "historical_bouts": 1
     },
     "Luke Riley": {
-      "elo": 1535.17,
-      "historical_bouts": 3
+      "elo": 1546.37,
+      "historical_bouts": 4
     },
     "Mackenzie Dern": {
       "elo": 1523.6,
@@ -12582,8 +12730,8 @@
       "historical_bouts": 2
     },
     "Magomed Tuchalov": {
-      "elo": 1511.63,
-      "historical_bouts": 1
+      "elo": 1523.68,
+      "historical_bouts": 2
     },
     "Magomed Zaynukov": {
       "elo": 1512.0,
@@ -12598,8 +12746,8 @@
       "historical_bouts": 3
     },
     "Mairon Santos": {
-      "elo": 1524.03,
-      "historical_bouts": 2
+      "elo": 1535.61,
+      "historical_bouts": 3
     },
     "Malcolm Gordon": {
       "elo": 1488.0,
@@ -12650,8 +12798,8 @@
       "historical_bouts": 2
     },
     "Marco Tulio": {
-      "elo": 1511.16,
-      "historical_bouts": 3
+      "elo": 1499.14,
+      "historical_bouts": 4
     },
     "Marcos Degli": {
       "elo": 1512.0,
@@ -12742,8 +12890,8 @@
       "historical_bouts": 2
     },
     "Mateusz R\u0119becki": {
-      "elo": 1490.7,
-      "historical_bouts": 5
+      "elo": 1479.04,
+      "historical_bouts": 6
     },
     "Matheus Camilo": {
       "elo": 1512.84,
@@ -12770,8 +12918,8 @@
       "historical_bouts": 2
     },
     "Matthieu Letho Duclos": {
-      "elo": 1512.41,
-      "historical_bouts": 1
+      "elo": 1524.4,
+      "historical_bouts": 2
     },
     "Mauricio Ruffy": {
       "elo": 1499.19,
@@ -12795,6 +12943,10 @@
     },
     "Mayton Perea": {
       "elo": 1512.0,
+      "historical_bouts": 1
+    },
+    "Mehemmedeli Osmanli": {
+      "elo": 1488.46,
       "historical_bouts": 1
     },
     "Melissa Croden": {
@@ -12922,8 +13074,8 @@
       "historical_bouts": 4
     },
     "Modestino Rodrigues": {
-      "elo": 1512.0,
-      "historical_bouts": 1
+      "elo": 1500.01,
+      "historical_bouts": 2
     },
     "Mohammad Yahya": {
       "elo": 1476.0,
@@ -13190,8 +13342,8 @@
       "historical_bouts": 1
     },
     "Pavel Andrusca": {
-      "elo": 1513.22,
-      "historical_bouts": 1
+      "elo": 1524.77,
+      "historical_bouts": 2
     },
     "Pedro Falc\u00e3o": {
       "elo": 1476.4,
@@ -13394,8 +13546,8 @@
       "historical_bouts": 4
     },
     "Robert Bryczek": {
-      "elo": 1487.21,
-      "historical_bouts": 3
+      "elo": 1475.65,
+      "historical_bouts": 4
     },
     "Robert Rucha\u0142a": {
       "elo": 1488.41,
@@ -13442,8 +13594,8 @@
       "historical_bouts": 3
     },
     "Roman Kopylov": {
-      "elo": 1512.83,
-      "historical_bouts": 1
+      "elo": 1523.99,
+      "historical_bouts": 2
     },
     "Roman Puga": {
       "elo": 1512.0,
@@ -13870,8 +14022,8 @@
       "historical_bouts": 4
     },
     "Uran Satybaldiev": {
-      "elo": 1500.39,
-      "historical_bouts": 2
+      "elo": 1512.37,
+      "historical_bouts": 3
     },
     "Uro\u0161 Medi\u0107": {
       "elo": 1534.8,
@@ -14014,8 +14166,8 @@
       "historical_bouts": 2
     },
     "Yaroslav Amosov": {
-      "elo": 1512.81,
-      "historical_bouts": 1
+      "elo": 1500.79,
+      "historical_bouts": 2
     },
     "Yazmin Jauregui": {
       "elo": 1511.19,
@@ -14094,9 +14246,9 @@
     "Inactivity adjustment evaluated as research only; no age, weight class, injuries, or style adjustments in live predictions",
     "Chronological holdout is descriptive only; no independent external validation or archived odds"
   ],
-  "input_sha256": "8de438f34add4ab7fc4dfb1bdce47c43704418da95829f5c50fea30e064e55d8",
+  "input_sha256": "e5fbdaf128eaec01801752cbd12013f62651cfd2bbe5f2ebd97d48cf8c9fada0",
   "input_path": "feed/ufc_historical_backfill.json",
-  "input_record_count": 1025,
-  "input_verified_winner_count": 1025,
+  "input_record_count": 1039,
+  "input_verified_winner_count": 1039,
   "input_rejected_count": 0
 }
