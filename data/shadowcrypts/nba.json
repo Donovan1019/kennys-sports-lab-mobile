@@ -1,91 +1,9 @@
 {
   "source": "https://shadowcrypts.com/api/predictions?league=nba",
-  "generated_at": "2026-12-05T22:25:21.825Z",
-  "retrieved_at": "2026-12-05T22:25:21.854135+00:00",
+  "generated_at": "2026-12-06T03:22:17.522Z",
+  "retrieved_at": "2026-12-06T03:22:17.566208+00:00",
   "research_only": true,
   "games": [
-    {
-      "event_id": "401909452",
-      "home": "Detroit Pistons",
-      "away": "Boston Celtics",
-      "tip_utc": "2026-12-06T00:30Z",
-      "home_probability": 0.4625,
-      "home_margin": -1,
-      "total": null,
-      "market_reference": {
-        "provider": "DraftKings",
-        "homeWinProbability": 0.4654,
-        "homeSpread": 1.5,
-        "homeMoneyline": 106,
-        "awayMoneyline": -126,
-        "total": 208.5
-      },
-      "factors": [
-        {
-          "label": "Team rating",
-          "detail": "Elo entering the game; 1500 is league average",
-          "home": 1606.8413090484066,
-          "away": 1632.7614096524262,
-          "kind": "rating"
-        },
-        {
-          "label": "Home field",
-          "detail": "Worth 36 Elo in the NBA",
-          "home": 36,
-          "away": 0,
-          "kind": "adjustment"
-        },
-        {
-          "label": "Lineups",
-          "detail": "BOS: Weaker than its recent lineups \u00b7 DET: Missing Cade Cunningham \u221246, Jalen Duren \u221231, Paul Reed (40% to sit) \u22128 \u00b7 otherwise stronger than recent lineups (from the injury report)",
-          "home": -61.526671551273026,
-          "away": -25.30894334713146,
-          "kind": "adjustment"
-        }
-      ],
-      "basis": "ratingModel"
-    },
-    {
-      "event_id": "401909453",
-      "home": "Portland Trail Blazers",
-      "away": "Memphis Grizzlies",
-      "tip_utc": "2026-12-06T03:00Z",
-      "home_probability": 0.6079,
-      "home_margin": 2.5,
-      "total": null,
-      "market_reference": {
-        "provider": "DraftKings",
-        "homeWinProbability": 0.6571,
-        "homeSpread": -5.5,
-        "homeMoneyline": -217,
-        "awayMoneyline": 180,
-        "total": 224.5
-      },
-      "factors": [
-        {
-          "label": "Team rating",
-          "detail": "Elo entering the game; 1500 is league average",
-          "home": 1549.7512003747836,
-          "away": 1496.9037158685112,
-          "kind": "rating"
-        },
-        {
-          "label": "Home field",
-          "detail": "Worth 36 Elo in the NBA",
-          "home": 36,
-          "away": 0,
-          "kind": "adjustment"
-        },
-        {
-          "label": "Lineups",
-          "detail": "MEM: Missing Cameron Boozer \u221214, Zach Edey (40% to sit) \u22127 \u00b7 otherwise stronger than recent lineups \u00b7 POR: Missing Damian Lillard \u221229, Robert Williams III (40% to sit) \u22125 \u00b7 otherwise stronger than recent lineups (from the injury report)",
-          "home": 16.311332520090485,
-          "away": 28.96700217926485,
-          "kind": "adjustment"
-        }
-      ],
-      "basis": "ratingModel"
-    },
     {
       "event_id": "401937096",
       "home": "Houston Rockets",
