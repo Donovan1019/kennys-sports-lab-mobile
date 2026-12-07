@@ -1,9 +1,9 @@
 {
   "status": "not_bet_eligible",
-  "checked_at": "2026-12-07T03:30:43.548779+00:00",
+  "checked_at": "2026-12-07T15:22:49.134415+00:00",
   "checks": {
-    "odds_fresh": true,
-    "model_fresh_and_calibrated": false,
+    "odds_fresh": false,
+    "model_fresh_and_calibrated": true,
     "schedule_evidence_fresh": true,
     "pregame_odds_archiving_active": false,
     "historical_pregame_odds_backtest": false,
@@ -56,7 +56,7 @@
     }
   },
   "outstanding_checks": [
-    "model_fresh_and_calibrated",
+    "odds_fresh",
     "pregame_odds_archiving_active",
     "historical_pregame_odds_backtest",
     "closing_line_value_verified",
@@ -64,5 +64,5 @@
     "executable_same_book_parlay_quote",
     "correlation_stress_test_verified"
   ],
-  "reason": "Unverified: model_fresh_and_calibrated, pregame_odds_archiving_active, historical_pregame_odds_backtest, closing_line_value_verified, injury_lineup_rest_confirmed, executable_same_book_parlay_quote, correlation_stress_test_verified"
+  "reason": "Unverified: odds_fresh, pregame_odds_archiving_active, historical_pregame_odds_backtest, closing_line_value_verified, injury_lineup_rest_confirmed, executable_same_book_parlay_quote, correlation_stress_test_verified"
 }
