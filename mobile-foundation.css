@@ -30,3 +30,5 @@ body>.ksl-nav:not(.ksl-primary) a,.ksl-unified-sections a,.nba-tabs button,.wnba
 body>.ksl-nav a[aria-current=page],.nba-tabs button[aria-selected=true],.wnba-tabs button[aria-selected=true],.ksl-unified-sections a[aria-current]{background:#214b3c!important;border-color:var(--lab-positive)!important;color:var(--lab-text)!important}
 .ksl-shell .panel,.ksl-shell .game,.ksl-shell .wnba-card,.ksl-shell .ksl-market-catalog,.ksl-shell .ksl-pfl-card,.ksl-shell .ksl-pfl-hero,#ksl-ufc-projection tbody tr{background:var(--lab-card)!important;border-color:var(--lab-border)!important;color:var(--lab-text)!important}
 .ksl-shell .stat,.ksl-ufc-controls select{background:var(--lab-card)!important;border-color:var(--lab-border)!important;color:var(--lab-text)!important}
+
+.ksl-team-identity{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;max-width:100%}.ksl-team-identity img{width:28px;height:28px;object-fit:contain;flex:none}.ksl-matchup-identity{display:flex;align-items:center;flex-wrap:wrap;gap:8px}td .ksl-team-identity img{width:20px;height:20px}
