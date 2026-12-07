@@ -94,23 +94,23 @@ jobs:
             exit 1
           fi
       - name: Rebuild NCAAB independent moneyline research feed
-        if: ${{ env.ODDS_SPORT == 'basketball_ncaab' && (steps.sgo.outputs.fetched == 'true' || steps.quota.outputs.fetch == 'true') }}
+        if: ${{ env.ODDS_SPORT == 'basketball_ncaab' }}
         run: python scripts/build_ncaab_ml_predictions.py
       - name: Rebuild NHL independent moneyline research feed
-        if: ${{ env.ODDS_SPORT == 'icehockey_nhl' && (steps.sgo.outputs.fetched == 'true' || steps.quota.outputs.fetch == 'true') }}
+        if: ${{ env.ODDS_SPORT == 'icehockey_nhl' }}
         run: |
           python scripts/build_nhl_goal_rates.py
           python scripts/build_nhl_ml_predictions.py
       - name: Rebuild NBA moneyline model and research simulations
-        if: ${{ env.ODDS_SPORT == 'basketball_nba' && (steps.sgo.outputs.fetched == 'true' || steps.quota.outputs.fetch == 'true') }}
+        if: ${{ env.ODDS_SPORT == 'basketball_nba' }}
         run: |
           python scripts/build_nba_ml_predictions.py
           python scripts/refresh_nba_ml_research_audit.py
       - name: Refresh independent NFL ESPN pregame history
-        if: ${{ env.ODDS_SPORT == 'americanfootball_nfl' && (steps.sgo.outputs.fetched == 'true' || steps.quota.outputs.fetch == 'true') }}
+        if: ${{ env.ODDS_SPORT == 'americanfootball_nfl' }}
         run: python scripts/refresh_nfl_moneyline_inputs.py
       - name: Rebuild NFL independent moneyline research feed
-        if: ${{ env.ODDS_SPORT == 'americanfootball_nfl' && (steps.sgo.outputs.fetched == 'true' || steps.quota.outputs.fetch == 'true') }}
+        if: ${{ env.ODDS_SPORT == 'americanfootball_nfl' }}
         run: python scripts/build_nfl_ml_predictions.py
       - name: Archive pre-kickoff NFL moneyline prices
         if: ${{ env.ODDS_SPORT == 'americanfootball_nfl' && (steps.sgo.outputs.fetched == 'true' || steps.quota.outputs.fetch == 'true') }}
