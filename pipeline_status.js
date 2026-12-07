@@ -22,7 +22,7 @@ function mount(){
   const fmt=iso=>iso?new Date(iso).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):'—';
   async function load(){
     refresh.disabled=true;list.textContent='Checking GitHub Actions…';
-    const cards=await Promise.all(workflows.map(async w=>{
+    const counts={success:0,failed:0,pending:0,unavailable:0};const cards=await Promise.all(workflows.map(async w=>{
       const card=document.createElement('div');card.className='ksl-status-card';
       const heading=document.createElement('strong');heading.textContent=w.label;card.append(heading);
       const schedule=document.createElement('small');schedule.textContent=w.schedule;card.append(schedule);
@@ -32,7 +32,7 @@ function mount(){
         if(!response.ok)throw Error('GitHub status unavailable ('+response.status+')');
         const data=await response.json();const runs=Array.isArray(data.workflow_runs)?data.workflow_runs:[];
         const latest=runs[0],scheduled=runs.find(r=>r.event==='schedule');
-        const state=document.createElement('p');
+        counts[!latest?'unavailable':latest.status!=='completed'?'pending':latest.conclusion==='success'?'success':latest.conclusion==='failure'?'failed':'unavailable']++;const state=document.createElement('p');
         const status=r=>r.status!=='completed'?'IN PROGRESS':r.conclusion==='success'?'SUCCESS':r.conclusion==='failure'?'FAILED':String(r.conclusion||'UNKNOWN').toUpperCase();
         state.className='ksl-run-state '+(latest?.conclusion==='success'?'ksl-run-ok':latest?.conclusion==='failure'?'ksl-run-fail':'');
         state.textContent=latest?status(latest)+' · '+fmt(latest.updated_at||latest.created_at):'NO RUNS FOUND';
@@ -61,11 +61,11 @@ function mount(){
           const caveat=document.createElement('small');caveat.textContent='Today’s scheduled runs only. A missing run may be delayed; manual runs do not count.';card.append(caveat);
         }
         const link=document.createElement('a');link.href=latest?.html_url||'https://github.com/'+repo+'/actions/workflows/'+w.id;link.target='_blank';link.rel='noopener noreferrer';link.textContent='View GitHub logs ↗';card.append(link);
-      }catch(err){const warning=document.createElement('p');warning.className='ksl-run-state';warning.textContent='STATUS UNAVAILABLE — '+err.message;card.append(warning);
+      }catch(err){counts.unavailable++;const warning=document.createElement('p');warning.className='ksl-run-state';warning.textContent='STATUS UNAVAILABLE — '+err.message;card.append(warning);
         const link=document.createElement('a');link.href='https://github.com/'+repo+'/actions/workflows/'+w.id;link.textContent='Open workflow ↗';card.append(link)}
       return card;
     }));
-    list.replaceChildren(...cards);refresh.disabled=false;
+    const summary=document.createElement('div');summary.className='ksl-health-summary';for(const [key,label] of [['success','Successful'],['failed','Failed'],['pending','In progress'],['unavailable','Other / unavailable']]){const item=document.createElement('div');item.dataset.state=key;const number=document.createElement('strong');number.textContent=String(counts[key]);const name=document.createElement('small');name.textContent=label;item.append(number,name);summary.append(item)}const note=document.createElement('p');note.className='ksl-health-note';note.textContent='Latest workflow runs only · checked '+fmt(new Date().toISOString())+' · success does not verify feed freshness or completeness.';list.replaceChildren(summary,note,...cards);refresh.disabled=false;
   }
   refresh.addEventListener('click',load);load();
 }
