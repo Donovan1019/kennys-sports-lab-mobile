@@ -1,8 +1,24 @@
 {
   "status": "unavailable",
-  "generated_at": "2026-12-07T01:56:31.141706+00:00",
+  "generated_at": "2026-12-07T03:30:43.592698+00:00",
   "draws": 10000,
   "games": [],
   "parlays": [],
-  "reason": "Odds or independent model unavailable"
+  "betting_eligible": false,
+  "blockers": [
+    "model_fresh_and_calibrated",
+    "pregame_odds_archiving_active",
+    "historical_pregame_odds_backtest",
+    "closing_line_value_verified",
+    "injury_lineup_rest_confirmed",
+    "executable_same_book_parlay_quote",
+    "correlation_stress_test_verified",
+    "negative_historical_paper_roi",
+    "validated_model_or_odds_missing"
+  ],
+  "historical_research": {
+    "status": "research_only",
+    "paper_roi": -0.008381,
+    "paper_selected_events": 164
+  }
 }
