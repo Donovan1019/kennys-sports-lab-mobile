@@ -1,5 +1,11 @@
 name: UFC style and weigh-in intelligence
 on:
+  schedule:
+    - cron: '15 15 * * 5'
+  push:
+    paths:
+      - 'scripts/ufcalendar_new_intelligence.cjs'
+      - '.github/workflows/ufc-new-intelligence.yml'
   workflow_dispatch:
     inputs:
       event_slug:
