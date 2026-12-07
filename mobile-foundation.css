@@ -32,3 +32,5 @@ body>.ksl-nav a[aria-current=page],.nba-tabs button[aria-selected=true],.wnba-ta
 .ksl-shell .stat,.ksl-ufc-controls select{background:var(--lab-card)!important;border-color:var(--lab-border)!important;color:var(--lab-text)!important}
 
 .ksl-team-identity{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;max-width:100%}.ksl-team-identity img{width:28px;height:28px;object-fit:contain;flex:none}.ksl-matchup-identity{display:flex;align-items:center;flex-wrap:wrap;gap:8px}td .ksl-team-identity img{width:20px;height:20px}
+
+.ksl-agreement{padding:10px 0}.ksl-agreement p{font-size:12px;color:var(--lab-muted);margin:0 0 6px}.ksl-agreement-meter{display:flex;height:9px;border-radius:8px;overflow:hidden;background:var(--lab-border)}.ksl-agreement-meter span:first-child{background:#e9ad49}.ksl-agreement-meter span:last-child{background:#54d59a}#nba-full-comparison article,#games article,#picks article{background:var(--lab-card)!important;border-color:var(--lab-border)!important;color:var(--lab-text)!important}
