@@ -1,0 +1,8 @@
+'use strict';
+const fs=require('node:fs');
+const key=process.env.ufccal_key;
+const base='https://api.ufcalendar.com/v1';
+const out={generated_at:new Date().toISOString(),source:'UFCalendar',research_only:true,model_weight:0,requests:[],styles:[],weigh_ins:[]};
+async function get(path){if(!key)throw Error('Missing existing API secret');const r=await fetch(base+path,{headers:{Authorization:'Bearer '+key,Accept:'application/json'},signal:AbortSignal.timeout(15000)});out.requests.push({path,http:r.status});if(!r.ok)return null;const p=await r.json();return p.data??null}
+async function main(){const event=process.env.UFCAL_EVENT_SLUG||'';const ids=[...new Set((process.env.UFCAL_FIGHTER_IDS||'').split(',').map(x=>x.trim()).filter(Boolean))].slice(0,30);if(!/^[a-z0-9-]+$/i.test(event)&&!ids.length)throw Error('Supply provider event slug or fighter IDs; ESPN IDs are not interchangeable');if(event&&/^[a-z0-9-]+$/i.test(event)){const data=await get('/events/'+encodeURIComponent(event)+'/weigh-ins');out.weigh_ins.push({event,data,status:data===null?'UNAVAILABLE':'RETRIEVED'})}for(const id of ids){if(!/^[a-z0-9-]+$/i.test(id))continue;const data=await get('/fighters/'+encodeURIComponent(id)+'/style');out.styles.push({id,data,status:data===null?'UNAVAILABLE':'RETRIEVED'})}out.coverage={styles:out.styles.filter(x=>x.data!==null).length,weigh_ins:out.weigh_ins.filter(x=>x.data!==null).length};out.live_webhooks={status:'UNAVAILABLE',reason:'Requires Pro/Business and external HTTPS receiver'};fs.writeFileSync('feed/ufc_new_intelligence.json',JSON.stringify(out,null,2)+'\n');console.log(JSON.stringify({coverage:out.coverage,requests:out.requests,live:out.live_webhooks}));}
+main().catch(e=>{console.error(e.message);process.exitCode=1});
