@@ -1,0 +1,22 @@
+{
+  "status": "RESEARCH_ONLY",
+  "source": "data/ncaab_espn_history.json",
+  "method": "Independent JavaScript reproduction of prior-day same-season paired efficiency evaluation; not CI execution",
+  "paired_games": 5674,
+  "decay": 0.9,
+  "baseline": {
+    "margin_mae": 10.448994864021648,
+    "total_mae": 13.950921118679881,
+    "total_rmse": 17.459938477723785,
+    "total_bias": 1.5668351140179406
+  },
+  "challenger": {
+    "margin_mae": 10.49354579038293,
+    "total_mae": 13.94393470169806,
+    "total_rmse": 17.4785113567204,
+    "total_bias": 1.2999781205985317
+  },
+  "promotion_allowed": false,
+  "decision": "RETAIN_BASELINE",
+  "paid_api_calls": 0
+}
