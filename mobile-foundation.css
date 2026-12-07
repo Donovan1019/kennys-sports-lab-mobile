@@ -14,3 +14,12 @@ body>.ksl-primary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap
 #ksl-best-ml-parlay .kml-head h2,#ksl-market-edge h2,#ksl-pipeline-status h2{color:var(--lab-text)!important}
 #ksl-best-ml-parlay .kml-summary strong,#ksl-market-edge .me-positive{color:var(--lab-positive)!important}
 @media(max-width:380px){.ksl-primary summary:after{display:none}}
+
+.ksl-dashboard-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.ksl-dashboard-shortcuts a{display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:76px;padding:12px;background:var(--lab-card);border:1px solid var(--lab-border);border-radius:12px;color:var(--lab-text);text-decoration:none;overflow-wrap:anywhere}
+.ksl-dashboard-shortcuts a span{font-size:12px;color:var(--lab-muted)}
+.ksl-dashboard-shortcuts a:focus-visible{outline:2px solid var(--lab-positive);outline-offset:2px}
+#ksl-market-edge,#ksl-pipeline-status{scroll-margin-top:76px}
+.ksl-primary details:nth-child(2) .ksl-menu{left:0;transform:none}
+.ksl-primary details:nth-child(4) .ksl-menu{left:auto;right:0;transform:none}
+@media(max-width:650px){.ksl-dashboard-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
