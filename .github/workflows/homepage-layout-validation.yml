@@ -3,6 +3,11 @@ on:
   pull_request:
     paths:
       - 'index.html'
+      - 'analysis-schedule.js'
+      - 'matchup-first.js'
+      - 'matchup-detail.js'
+      - 'matchup.html'
+      - 'ev-picks.html'
       - 'pipeline_status.js'
       - 'market_edge_scanner.js'
       - 'home_refresh_all.js'
@@ -36,7 +41,13 @@ jobs:
               def handle_starttag(self,tag,attrs):
                   if tag=='section':self.sections.append(dict(attrs).get('id'))
           p=Check();p.feed(page)
-          assert p.sections==['ksl-refresh-all','ksl-best-ml-parlay','ksl-market-edge'],p.sections
+          assert p.sections==['lab-schedule','ksl-market-edge','ksl-best-ml-parlay','ksl-refresh-all'],p.sections
+          for marker in ('lab-search','lab-sports','lab-dates','lab-league','lab-match-count','analysis-schedule.js','matchup-first.js'):
+              assert marker in page, marker
+          for target in ('index.html','top-3-consensus.html','ev-picks.html','strategy.html','results.html','matchup.html'):
+              assert Path(target).is_file(), target
+          assert 'class="lab-bottom"' in page
+          assert page.index('id="lab-tools"') < page.index('id="ksl-refresh-all"')
           assert 'home_refresh_all.js' in page
           assert 'home_refresh_all.js?v=20261117-ncaab-verified-snapshot' in page
           refresh=Path('home_refresh_all.js').read_text()
@@ -44,10 +55,14 @@ jobs:
           assert "results.style.display=expanded?'grid':'none'" in refresh
           assert 'refreshPublishedFeeds();' in refresh
           assert "button.textContent='↻ Check Published Sports Feeds'" in refresh
-          print('Homepage scanner-first + pipeline status dynamic mount verified')
+          print('Homepage schedule-first + preserved modules and pipeline status verified')
           PY
       - name: Check JavaScript syntax
         run: |
           node --check pipeline_status.js
           node --check market_edge_scanner.js
           node --check home_refresh_all.js
+          node --check analysis-schedule.js
+          node --check matchup-first.js
+          node --check matchup-detail.js
+          node --check home_model_decisions.js
