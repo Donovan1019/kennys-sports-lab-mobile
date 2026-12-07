@@ -1,0 +1,41 @@
+{
+  "status": "RESEARCH_ONLY",
+  "baseline": {
+    "status": "RESEARCH_BASELINE",
+    "games": 5674,
+    "total_mae": 13.951,
+    "total_rmse": 17.46,
+    "total_bias": 1.567,
+    "margin_mae": 10.449,
+    "season_evaluations": {
+      "2026": 4919,
+      "2027": 755
+    },
+    "sample_sufficient": true,
+    "minimum_evaluations_for_research": 200,
+    "minimum_prior_games_per_team": 5
+  },
+  "challenger": {
+    "status": "RESEARCH_BASELINE",
+    "games": 5674,
+    "total_mae": 13.944,
+    "total_rmse": 17.479,
+    "total_bias": 1.3,
+    "margin_mae": 10.494,
+    "season_evaluations": {
+      "2026": 4919,
+      "2027": 755
+    },
+    "sample_sufficient": true,
+    "minimum_evaluations_for_research": 200,
+    "minimum_prior_games_per_team": 5
+  },
+  "paired_games": 5674,
+  "decay": 0.9,
+  "promotion_allowed": false,
+  "limitations": [
+    "Fixed recency challenger only; no opponent adjustment or probability calibration",
+    "Historical comparison is not a prospective holdout"
+  ],
+  "paid_api_calls": 0
+}
