@@ -1,0 +1,24 @@
+name: Publish team directories and rosters
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 10 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: team-directory-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/publish_team_directories.py
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add feed/team_directory_*.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh team directories and roster snapshots"
+          git pull --rebase
+          git push
