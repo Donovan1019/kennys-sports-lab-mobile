@@ -1,92 +1,91 @@
 {
-  "generated_at": "2026-12-06T22:44:36.544Z",
+  "generated_at": "2026-12-07T04:09:26.033Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
   "source": "verified historical player logs + timestamped published DK/FD quotes",
-  "games_examined": 4,
+  "games_examined": 3,
   "combinations_examined": 200,
-  "simulated": 65,
-  "blocked": 135,
+  "simulated": 91,
+  "blocked": 109,
   "reasons": {
-    "Fewer than five complete same-game samples": 113,
-    "Player not uniquely matched: Michael Pittman Jr.": 22
+    "Fewer than five complete same-game samples": 109
   },
   "samples": [
     {
-      "event_id": "26bf8e165d2d273ed0772a355f07ab16",
-      "event": "Houston Texans @ Pittsburgh Steelers",
-      "kickoff": "2026-12-07T01:20:00Z",
+      "event_id": "0db4646c964ecdff19957373fe707546",
+      "event": "Dallas Cowboys @ Seattle Seahawks",
+      "kickoff": "2026-12-08T01:15:00Z",
       "bookmaker": "draftkings",
       "legs": [
         {
-          "player": "Pat Freiermuth",
+          "player": "Cooper Kupp",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 15.5
+          "point": 25.5
         },
         {
-          "player": "Darnell Washington",
+          "player": "Tory Horton",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 11.5
+          "point": 3.5
         }
       ],
-      "joint_rate": 0.611,
+      "joint_rate": 0.533,
       "trials": 2000,
       "simulation_status": "EXPERIMENTAL",
-      "paired_events": 21,
+      "paired_events": 13,
       "betting_eligible": false,
       "official_combined_price_available": false
     },
     {
-      "event_id": "26bf8e165d2d273ed0772a355f07ab16",
-      "event": "Houston Texans @ Pittsburgh Steelers",
-      "kickoff": "2026-12-07T01:20:00Z",
+      "event_id": "0db4646c964ecdff19957373fe707546",
+      "event": "Dallas Cowboys @ Seattle Seahawks",
+      "kickoff": "2026-12-08T01:15:00Z",
       "bookmaker": "draftkings",
       "legs": [
         {
-          "player": "C.J. Stroud",
+          "player": "Sam Darnold",
           "market": "player_pass_tds",
           "selection": "Over",
           "point": 1.5
         },
         {
-          "player": "Tank Dell",
+          "player": "Tory Horton",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 29.5
+          "point": 3.5
         }
       ],
-      "joint_rate": 0.5955,
+      "joint_rate": 0.5245,
       "trials": 2000,
       "simulation_status": "EXPERIMENTAL",
-      "paired_events": 5,
+      "paired_events": 13,
       "betting_eligible": false,
       "official_combined_price_available": false
     },
     {
-      "event_id": "26bf8e165d2d273ed0772a355f07ab16",
-      "event": "Houston Texans @ Pittsburgh Steelers",
-      "kickoff": "2026-12-07T01:20:00Z",
-      "bookmaker": "draftkings",
+      "event_id": "0db4646c964ecdff19957373fe707546",
+      "event": "Dallas Cowboys @ Seattle Seahawks",
+      "kickoff": "2026-12-08T01:15:00Z",
+      "bookmaker": "fanduel",
       "legs": [
         {
-          "player": "Tank Dell",
-          "market": "player_reception_yds",
+          "player": "Dak Prescott",
+          "market": "player_pass_yds",
           "selection": "Over",
-          "point": 29.5
+          "point": 257.5
         },
         {
-          "player": "Dalton Schultz",
+          "player": "George Pickens",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 24.5
+          "point": 63.5
         }
       ],
-      "joint_rate": 0.5895,
+      "joint_rate": 0.509,
       "trials": 2000,
       "simulation_status": "EXPERIMENTAL",
-      "paired_events": 5,
+      "paired_events": 24,
       "betting_eligible": false,
       "official_combined_price_available": false
     }
