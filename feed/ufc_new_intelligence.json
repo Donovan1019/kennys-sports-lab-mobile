@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-12-07T14:38:57.880Z",
+  "source": "UFCalendar",
+  "research_only": true,
+  "model_weight": 0,
+  "requests": [
+    {
+      "path": "/events?org=ufc",
+      "http": 200
+    },
+    {
+      "path": "/events/ufc-335-2026-12-13",
+      "http": 200
+    },
+    {
+      "path": "/events/ufc-335-2026-12-13/weigh-ins",
+      "http": 403
+    }
+  ],
+  "styles": [],
+  "weigh_ins": [
+    {
+      "event": "ufc-335-2026-12-13",
+      "data": null,
+      "status": "UNAVAILABLE"
+    }
+  ],
+  "discovery": {
+    "upcoming": 9,
+    "event": "ufc-335-2026-12-13"
+  },
+  "coverage": {
+    "styles": 0,
+    "weigh_ins": 0
+  },
+  "live_webhooks": {
+    "status": "UNAVAILABLE",
+    "reason": "Requires Pro/Business and external HTTPS receiver"
+  }
+}
