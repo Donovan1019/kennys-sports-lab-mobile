@@ -1,0 +1,23 @@
+{
+  "status": "RESEARCH_ONLY",
+  "paired_games": 5674,
+  "order": [
+    "baseline",
+    "opponent_adjusted",
+    "opponent_plus_home_residual"
+  ],
+  "margin_mae": [
+    10.448994864021643,
+    10.296048430392073,
+    9.926193815271434
+  ],
+  "season_2027_games": 755,
+  "season_2027_margin_mae": [
+    11.493012651329924,
+    11.239481268855716,
+    10.916016046611519
+  ],
+  "method": "Prior-day season-reset residual home advantage, shrinkage denominator count+100; venue designation proxy, neutral sites not verified",
+  "promotion_allowed": false,
+  "paid_api_calls": 0
+}
