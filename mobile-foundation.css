@@ -23,3 +23,10 @@ body>.ksl-primary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap
 .ksl-primary details:nth-child(2) .ksl-menu{left:0;transform:none}
 .ksl-primary details:nth-child(4) .ksl-menu{left:auto;right:0;transform:none}
 @media(max-width:650px){.ksl-dashboard-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Shared sports surfaces: preserve semantic status and team-specific colors. */
+body>.ksl-nav:not(.ksl-primary),.ksl-unified-sections,.nba-tabs,.wnba-tabs{background:var(--lab-bg)!important;border-color:var(--lab-border)!important}
+body>.ksl-nav:not(.ksl-primary) a,.ksl-unified-sections a,.nba-tabs button,.wnba-tabs button,#nfl-module-navigation a{background:var(--lab-card)!important;border-color:var(--lab-border)!important;color:var(--lab-text)!important;min-height:44px}
+body>.ksl-nav a[aria-current=page],.nba-tabs button[aria-selected=true],.wnba-tabs button[aria-selected=true],.ksl-unified-sections a[aria-current]{background:#214b3c!important;border-color:var(--lab-positive)!important;color:var(--lab-text)!important}
+.ksl-shell .panel,.ksl-shell .game,.ksl-shell .wnba-card,.ksl-shell .ksl-market-catalog,.ksl-shell .ksl-pfl-card,.ksl-shell .ksl-pfl-hero,#ksl-ufc-projection tbody tr{background:var(--lab-card)!important;border-color:var(--lab-border)!important;color:var(--lab-text)!important}
+.ksl-shell .stat,.ksl-ufc-controls select{background:var(--lab-card)!important;border-color:var(--lab-border)!important;color:var(--lab-text)!important}
