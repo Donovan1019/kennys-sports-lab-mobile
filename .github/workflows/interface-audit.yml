@@ -1,0 +1,27 @@
+name: 2036 interface audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '**.html'
+      - '**.css'
+      - '**.js'
+      - '.github/workflows/interface-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/interface-audit.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: interface-audit
+          path: interface-audit/
