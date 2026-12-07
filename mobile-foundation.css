@@ -1,0 +1,42 @@
+:root{--lab-bg:#101419;--lab-card:#1d252e;--lab-border:#39434d;--lab-text:#f1f5f9;--lab-muted:#b7c0cb;--lab-positive:#54d59a;--lab-warning:#e9ad49;--lab-negative:#e97878}
+html,body{background:var(--lab-bg)!important;color:var(--lab-text)!important}
+body>.ksl-primary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;overflow:visible;white-space:normal;background:var(--lab-bg)!important;border-color:var(--lab-border)!important;padding:8px;align-items:start}
+.ksl-primary details{min-width:0;position:relative}
+.ksl-primary>a,.ksl-primary summary{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 2px;border:1px solid var(--lab-border);border-radius:8px;color:var(--lab-text);font-size:clamp(11px,2.8vw,14px);font-weight:700;text-decoration:none;cursor:pointer;list-style:none}
+.ksl-primary summary::-webkit-details-marker{display:none}
+.ksl-primary summary:after{content:" ▾";margin-left:3px}
+.ksl-primary a[aria-current=page]{background:#214b3c;border-color:var(--lab-positive)}
+.ksl-primary .ksl-menu{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:min(210px,75vw);max-height:65vh;overflow:auto;background:var(--lab-card);border:1px solid var(--lab-border);border-radius:12px;padding:6px;box-shadow:0 8px 24px #0008}
+.ksl-primary .ksl-menu a{display:block;white-space:normal;padding:12px;margin:3px 0;border-color:var(--lab-border);font-size:14px}
+.ksl-primary summary:focus-visible{outline:2px solid var(--lab-positive);outline-offset:2px}
+.ksl-home-hero,#ksl-best-ml-parlay,#ksl-market-edge,#ksl-pipeline-status,#ksl-refresh-all{background:var(--lab-card)!important;border-color:var(--lab-border)!important;color:var(--lab-text)!important}
+.ksl-home-eyebrow{color:var(--lab-muted)}
+#ksl-best-ml-parlay .kml-head h2,#ksl-market-edge h2,#ksl-pipeline-status h2{color:var(--lab-text)!important}
+#ksl-best-ml-parlay .kml-summary strong,#ksl-market-edge .me-positive{color:var(--lab-positive)!important}
+@media(max-width:380px){.ksl-primary summary:after{display:none}}
+
+.ksl-dashboard-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.ksl-dashboard-shortcuts a{display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:76px;padding:12px;background:var(--lab-card);border:1px solid var(--lab-border);border-radius:12px;color:var(--lab-text);text-decoration:none;overflow-wrap:anywhere}
+.ksl-dashboard-shortcuts a span{font-size:12px;color:var(--lab-muted)}
+.ksl-dashboard-shortcuts a:focus-visible{outline:2px solid var(--lab-positive);outline-offset:2px}
+#ksl-market-edge,#ksl-pipeline-status{scroll-margin-top:76px}
+.ksl-primary details:nth-child(2) .ksl-menu{left:0;transform:none}
+.ksl-primary details:nth-child(4) .ksl-menu{left:auto;right:0;transform:none}
+@media(max-width:650px){.ksl-dashboard-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Shared sports surfaces: preserve semantic status and team-specific colors. */
+body>.ksl-nav:not(.ksl-primary),.ksl-unified-sections,.nba-tabs,.wnba-tabs{background:var(--lab-bg)!important;border-color:var(--lab-border)!important}
+body>.ksl-nav:not(.ksl-primary) a,.ksl-unified-sections a,.nba-tabs button,.wnba-tabs button,#nfl-module-navigation a{background:var(--lab-card)!important;border-color:var(--lab-border)!important;color:var(--lab-text)!important;min-height:44px}
+body>.ksl-nav a[aria-current=page],.nba-tabs button[aria-selected=true],.wnba-tabs button[aria-selected=true],.ksl-unified-sections a[aria-current]{background:#214b3c!important;border-color:var(--lab-positive)!important;color:var(--lab-text)!important}
+.ksl-shell .panel,.ksl-shell .game,.ksl-shell .wnba-card,.ksl-shell .ksl-market-catalog,.ksl-shell .ksl-pfl-card,.ksl-shell .ksl-pfl-hero,#ksl-ufc-projection tbody tr{background:var(--lab-card)!important;border-color:var(--lab-border)!important;color:var(--lab-text)!important}
+.ksl-shell .stat,.ksl-ufc-controls select{background:var(--lab-card)!important;border-color:var(--lab-border)!important;color:var(--lab-text)!important}
+
+.ksl-team-identity{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;max-width:100%}.ksl-team-identity img{width:28px;height:28px;object-fit:contain;flex:none}.ksl-matchup-identity{display:flex;align-items:center;flex-wrap:wrap;gap:8px}td .ksl-team-identity img{width:20px;height:20px}
+
+.ksl-agreement{padding:10px 0}.ksl-agreement p{font-size:12px;color:var(--lab-muted);margin:0 0 6px}.ksl-agreement-meter{display:flex;height:9px;border-radius:8px;overflow:hidden;background:var(--lab-border)}.ksl-agreement-meter span:first-child{background:#e9ad49}.ksl-agreement-meter span:last-child{background:#54d59a}#nba-full-comparison article,#games article,#picks article{background:var(--lab-card)!important;border-color:var(--lab-border)!important;color:var(--lab-text)!important}
+
+.ksl-player-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}.ksl-player-summary>div{background:var(--lab-bg);border:1px solid var(--lab-border);border-radius:9px;padding:9px 5px;text-align:center}.ksl-player-summary small,.ksl-player-summary strong{display:block}.ksl-player-summary strong{font-size:19px}.ksl-featured-player,.ksl-stats-results>div,.shell .card{background:var(--lab-card)!important;border-color:var(--lab-border)!important}.ksl-stats-controls input,.ksl-stats-controls select,.ksl-stats-player,.ksl-featured-player input{background:var(--lab-bg)!important;color:var(--lab-text)!important;border:1px solid var(--lab-border)!important;border-radius:8px;padding:10px;max-width:100%;min-height:44px}.ksl-stats-results td,.ksl-stats-results th{border-color:var(--lab-border)!important}
+
+.ksl-game-log-bar[data-threshold-state=above]{background:var(--lab-positive)!important}.ksl-game-log-bar[data-threshold-state=below]{background:var(--lab-negative)!important}.ksl-game-log-bar[data-threshold-state=equal]{background:var(--lab-warning)!important}.ksl-game-log-bar[data-threshold-state=neutral]{background:#87939e!important}
+
+.ksl-health-summary{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ksl-health-summary>div{background:var(--lab-bg);border:1px solid var(--lab-border);border-radius:10px;padding:10px 5px;text-align:center}.ksl-health-summary strong,.ksl-health-summary small{display:block}.ksl-health-summary strong{font-size:24px}.ksl-health-summary small,.ksl-health-note{color:var(--lab-muted);font-size:12px}.ksl-health-summary [data-state=success] strong{color:var(--lab-positive)}.ksl-health-summary [data-state=failed] strong{color:var(--lab-negative)}.ksl-health-summary [data-state=pending] strong{color:var(--lab-warning)}.ksl-health-note{grid-column:1/-1;margin:0}.ksl-status-card,.ksl-status-slot{background:var(--lab-bg)!important;border-color:var(--lab-border)!important}.ksl-status-card a{color:var(--lab-positive)!important}@media(max-width:420px){.ksl-health-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}

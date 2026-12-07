@@ -45,7 +45,7 @@ jobs:
           name: ufc-joined-stats
           path: feed/ufc_joined_stats.json
       - name: Commit joined stats to main
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

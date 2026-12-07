@@ -12,6 +12,8 @@ on:
       - '.github/workflows/kalshi-snapshot.yml'
       - 'kalshi.js'
       - 'kalshi.html'
+      - 'kalshi-research.html'
+      - 'kalshi-main.js'
       - '.github/workflows/kalshi-check.yml'
   push:
     paths:
@@ -25,6 +27,8 @@ on:
       - 'tests/test_kalshi_integrity.py'
       - 'kalshi.js'
       - 'kalshi.html'
+      - 'kalshi-research.html'
+      - 'kalshi-main.js'
       - '.github/workflows/kalshi-check.yml'
 jobs:
   static-check:
@@ -35,7 +39,7 @@ jobs:
         with:
           node-version: '22'
       - name: JavaScript syntax
-        run: node --check kalshi.js
+        run: node --check kalshi.js && node --check kalshi-main.js
       - name: Snapshot collector syntax
         run: python3 -m py_compile scripts/collect_kalshi.py scripts/audit_kalshi_integrity.py scripts/archive_kalshi_forecasts.py scripts/collect_kalshi_game_results.py scripts/collect_kalshi_settlements.py scripts/join_kalshi_settlements.py
       - name: Calibration evidence regression tests
@@ -71,7 +75,11 @@ jobs:
           node - <<'NODE'
           const fs = require('fs');
           const assert = require('assert');
-          const html = fs.readFileSync('kalshi.html','utf8');
+          const main = fs.readFileSync('kalshi.html','utf8');
+          const html = fs.readFileSync('kalshi-research.html','utf8');
+          for(const id of ['sport','refresh','status','ticker','reviewStatus','reviewCandidates']) assert(main.includes('id="'+id+'"'), 'Missing winners control '+id);
+          assert(main.includes('kalshi-main.js'), 'Winners script missing');
+          assert(main.includes('kalshi-research.html'), 'Research navigation missing');
           const js = fs.readFileSync('kalshi.js','utf8');
           for (const id of ['sport','refresh','status','markets','ticker','search','sort','favoritesOnly','count']) assert(html.includes('id="'+id+'"'), 'Missing '+id);
           assert(js.includes('external-api.kalshi.com'), 'Kalshi feed missing');
