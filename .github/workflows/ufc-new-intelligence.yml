@@ -1,0 +1,33 @@
+name: UFC style and weigh-in intelligence
+on:
+  workflow_dispatch:
+    inputs:
+      event_slug:
+        description: UFCalendar event slug (not ESPN ID)
+        required: false
+      fighter_ids:
+        description: Comma-separated UFCalendar fighter IDs or slugs (max 30)
+        required: false
+permissions:
+  contents: write
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/ufcalendar_new_intelligence.cjs
+        env:
+          ufccal_key: ${{ secrets.ufccal_key }}
+          UFCAL_EVENT_SLUG: ${{ inputs.event_slug }}
+          UFCAL_FIGHTER_IDS: ${{ inputs.fighter_ids }}
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add feed/ufc_new_intelligence.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh UFC style and weigh-in research"
+          git pull --rebase
+          git push
