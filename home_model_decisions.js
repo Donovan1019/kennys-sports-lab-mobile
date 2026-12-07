@@ -12,7 +12,7 @@ root.querySelector('#kmd-status').textContent=rows.length?rows.length+' independ
 const games=new Map();
 for(const r of rows){
   const key=[r.sport,r.event_id||r.event,r.start_time].join('|');
-  if(!games.has(key))games.set(key,{sport:r.sport,event:r.event,start:r.start_time,rows:[]});
+  if(!games.has(key))games.set(key,{sport:r.sport,event:r.event,id:r.event_id||r.event,start:r.start_time,rows:[]});
   games.get(key).rows.push(r);
 }
 const priority=r=>r.bet_status==='BETTING_READY'?0:r.bet_status==='PROVISIONAL'?1:r.bet_status==='NO_VALUE'?2:3;
@@ -30,7 +30,7 @@ const renderGame=g=>{
     const bookPrices=quotes.map(q=>'<span class="kmd-book">'+esc(q.bookmaker==='draftkings'?'DK':q.bookmaker==='fanduel'?'FD':q.bookmaker)+' <b>'+esc(q.offered_odds??'—')+'</b> <small>'+esc(status(q.bet_status))+'</small></span>').join('');
     return '<div class="kmd-team"><div class="kmd-team-info"><strong>'+esc(team)+'</strong><span>Model '+pct(base.model_probability)+' · Fair '+esc(base.fair_odds??'—')+'</span></div><div class="kmd-books">'+bookPrices+'</div></div>';
   }).join('');
-  return '<article class="kmd-game" data-sport="'+esc(shortSport(g.sport))+'" data-start="'+Date.parse(g.start)+'"><div class="kmd-game-header"><strong>'+esc(league)+' · '+esc(g.event)+'</strong><span>'+esc(new Date(g.start).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+'</span></div>'+teamRows+'</article>';
+  return '<article class="kmd-game" data-sport="'+esc(shortSport(g.sport))+'" data-start="'+Date.parse(g.start)+'"><div class="kmd-game-header"><strong>'+esc(league)+' · '+'<a href="./matchup.html?'+esc(new URLSearchParams({sport:g.sport,event:g.id,start:g.start}).toString())+'">'+esc(g.event)+'</a></strong><span>'+esc(new Date(g.start).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+'</span></div>'+teamRows+'</article>';
 };
 root.querySelector('#kmd-rows').innerHTML=sportOrder.map(([sport,label])=>{
   const sportGames=gameList.filter(g=>g.sport===sport);
