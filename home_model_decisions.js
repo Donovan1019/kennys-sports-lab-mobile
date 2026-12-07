@@ -19,6 +19,7 @@ const priority=r=>r.bet_status==='BETTING_READY'?0:r.bet_status==='PROVISIONAL'?
 const gameList=[...games.values()].sort((a,b)=>Date.parse(a.start)-Date.parse(b.start)||Math.min(...a.rows.map(priority))-Math.min(...b.rows.map(priority)));
 root.querySelector('#kmd-status').textContent=gameList.length?gameList.length+' games · '+rows.length+' sportsbook comparisons · feed '+new Date(stamp).toLocaleString():'No upcoming verified model projections in the published feed.';
 const sportOrder=[['americanfootball_nfl','NFL'],['basketball_nba','NBA'],['icehockey_nhl','NHL'],['basketball_ncaab','NCAA Basketball']];
+const shortSport=s=>({americanfootball_nfl:'NFL',basketball_nba:'NBA',icehockey_nhl:'NHL',basketball_ncaab:'NCAAB'}[s]||s);
 const renderGame=g=>{
   const teams=new Map();
   for(const r of g.rows){if(!teams.has(r.selection))teams.set(r.selection,[]);teams.get(r.selection).push(r);}
@@ -29,13 +30,13 @@ const renderGame=g=>{
     const bookPrices=quotes.map(q=>'<span class="kmd-book">'+esc(q.bookmaker==='draftkings'?'DK':q.bookmaker==='fanduel'?'FD':q.bookmaker)+' <b>'+esc(q.offered_odds??'—')+'</b> <small>'+esc(status(q.bet_status))+'</small></span>').join('');
     return '<div class="kmd-team"><div class="kmd-team-info"><strong>'+esc(team)+'</strong><span>Model '+pct(base.model_probability)+' · Fair '+esc(base.fair_odds??'—')+'</span></div><div class="kmd-books">'+bookPrices+'</div></div>';
   }).join('');
-  return '<article class="kmd-game"><div class="kmd-game-header"><strong>'+esc(league)+' · '+esc(g.event)+'</strong><span>'+esc(new Date(g.start).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+'</span></div>'+teamRows+'</article>';
+  return '<article class="kmd-game" data-sport="'+esc(shortSport(g.sport))+'" data-start="'+Date.parse(g.start)+'"><div class="kmd-game-header"><strong>'+esc(league)+' · '+esc(g.event)+'</strong><span>'+esc(new Date(g.start).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+'</span></div>'+teamRows+'</article>';
 };
 root.querySelector('#kmd-rows').innerHTML=sportOrder.map(([sport,label])=>{
   const sportGames=gameList.filter(g=>g.sport===sport);
   if(!sportGames.length&&sport!=='americanfootball_nfl')return '';
-  if(!sportGames.length)return '<section class="kmd-sport-section" aria-label="NFL market comparisons"><h3 class="kmd-sport-heading">NFL <span>0 verified games</span></h3><p class="kmd-empty">No fresh, independently verified NFL moneyline comparisons. NFL picks are withheld until the odds and model feeds are current.</p></section>';
-  return '<section class="kmd-sport-section" aria-label="'+esc(label)+' market comparisons"><h3 class="kmd-sport-heading">'+esc(label)+' <span>'+sportGames.length+' games</span></h3>'+sportGames.map(renderGame).join('')+'</section>';
+  if(!sportGames.length)return '<section class="kmd-sport-section" data-sport="NFL" aria-label="NFL market comparisons"><h3 class="kmd-sport-heading">NFL <span>0 verified games</span></h3><p class="kmd-empty">No fresh, independently verified NFL moneyline comparisons. NFL picks are withheld until the odds and model feeds are current.</p></section>';
+  return '<section class="kmd-sport-section" data-sport="'+esc(shortSport(sport))+'" aria-label="'+esc(label)+' market comparisons"><h3 class="kmd-sport-heading">'+esc(label)+' <span>'+sportGames.length+' games</span></h3>'+sportGames.map(renderGame).join('')+'</section>';
 }).join('');
 
 }).catch(()=>{root.querySelector('#kmd-status').textContent='Decision feed unavailable; no picks can be verified.'});
