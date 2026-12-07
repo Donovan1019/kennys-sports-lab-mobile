@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T14:38:57.880Z",
+  "generated_at": "2026-12-07T14:41:11.921Z",
   "source": "UFCalendar",
   "research_only": true,
   "model_weight": 0,
@@ -15,9 +15,19 @@
     {
       "path": "/events/ufc-335-2026-12-13/weigh-ins",
       "http": 403
+    },
+    {
+      "path": "/fighters/387/style",
+      "http": 403
     }
   ],
-  "styles": [],
+  "styles": [
+    {
+      "id": "387",
+      "data": null,
+      "status": "UNAVAILABLE"
+    }
+  ],
   "weigh_ins": [
     {
       "event": "ufc-335-2026-12-13",
@@ -29,10 +39,38 @@
     "upcoming": 9,
     "event": "ufc-335-2026-12-13"
   },
+  "event_schema": {
+    "keys": [
+      "id",
+      "slug",
+      "title",
+      "short_title",
+      "numbering",
+      "org",
+      "sport",
+      "starts_at",
+      "main_card_at",
+      "prelims_at",
+      "early_prelims_at",
+      "tz",
+      "status",
+      "is_ppv",
+      "is_title_card",
+      "venue",
+      "card",
+      "broadcasts"
+    ],
+    "fight_keys": []
+  },
+  "style_probe": {
+    "id": "387",
+    "reason": "Provider email example; not asserted to be on upcoming card"
+  },
   "coverage": {
     "styles": 0,
     "weigh_ins": 0
   },
+  "status": "UNAVAILABLE",
   "live_webhooks": {
     "status": "UNAVAILABLE",
     "reason": "Requires Pro/Business and external HTTPS receiver"
