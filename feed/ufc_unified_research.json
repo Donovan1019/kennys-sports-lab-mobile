@@ -4,188 +4,1741 @@
   "research_only": true,
   "bet_eligible": false,
   "coverage": {
-    "fights": 12,
-    "matched_existing_research": 0
+    "fights": 13,
+    "scheduled_rounds_verified": 0,
+    "fighter_status_verified": 0,
+    "odds_verified": 0,
+    "paired_historical_round_rows": 9,
+    "paired_elo_available": 10,
+    "count_simulations_available": 0,
+    "historical_per_round_available": 21,
+    "point_in_time_calibration_certified": false,
+    "model_ev_verified": 0,
+    "bet_eligible": false
   },
   "fights": [
     {
       "fight_id": "401936140",
-      "red": "Roque Conceição",
+      "red": "Roque Concei\u00e7\u00e3o",
       "blue": "Nilson Rojas",
-      "sparse_data_probability": null,
-      "count_simulation": {},
+      "opponent_adjustment": {
+        "elo_available": false,
+        "verified_strength_of_schedule": false
+      },
+      "sparse_data_probability": {
+        "red": 0.5,
+        "blue": 0.5,
+        "red_uncertainty_interval": [
+          0.01,
+          0.99
+        ],
+        "status": "NEUTRAL_PRIOR"
+      },
+      "count_simulation": {
+        "Roque Concei\u00e7\u00e3o": {
+          "status": "UNAVAILABLE",
+          "reason": "Verified scheduled rounds or historical count rates missing"
+        },
+        "Nilson Rojas": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 16.5,
+            "sig_attempted": 33.0,
+            "td_landed": 0.0,
+            "td_attempted": 0.0
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 40.51,
+                "sig_attempted": 80.75,
+                "takedowns_landed": 0.0,
+                "takedowns_attempted": 0.0
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  35.87,
+                  45.17
+                ],
+                "takedowns_landed_mean_range": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 56.8,
+                "sig_attempted": 112.6,
+                "takedowns_landed": 0.0,
+                "takedowns_attempted": 0.0
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  44.58,
+                  69.21
+                ],
+                "takedowns_landed_mean_range": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        }
+      },
+      "input_evidence": {
+        "scheduled_rounds_verified": false,
+        "fighter_status_verified": false,
+        "odds_verified": false,
+        "paired_historical_round_rows": 0,
+        "opponent_quality_verified": false
+      },
       "calibration": {
-        "status": "UNVERIFIED"
+        "status": "UNVERIFIED",
+        "point_in_time_validated": false,
+        "evaluated_fights": 0,
+        "brier": null,
+        "log_loss": null
       },
       "betting": {
         "status": "NOT_ELIGIBLE",
         "model_ev": null,
-        "reason": "Current fight research unavailable"
+        "reason": "No calibrated independent live probability and verified executable price"
       }
     },
     {
       "fight_id": "401936998",
       "red": "Jacqueline Cavalcanti",
       "blue": "Michelle Montague",
-      "sparse_data_probability": null,
-      "count_simulation": {},
+      "opponent_adjustment": {
+        "elo_available": true,
+        "verified_strength_of_schedule": false
+      },
+      "sparse_data_probability": {
+        "red": 0.5102,
+        "blue": 0.4898,
+        "red_uncertainty_interval": [
+          0.1722,
+          0.8482
+        ],
+        "status": "UNCALIBRATED_RESEARCH"
+      },
+      "count_simulation": {
+        "Jacqueline Cavalcanti": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 26.5,
+            "sig_attempted": 56.61,
+            "td_landed": 0.0,
+            "td_attempted": 0.11
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 65.93,
+                "sig_attempted": 140.39,
+                "takedowns_landed": 0.0,
+                "takedowns_attempted": 0.28
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  58.94,
+                  73.35
+                ],
+                "takedowns_landed_mean_range": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 91.71,
+                "sig_attempted": 195.19,
+                "takedowns_landed": 0.0,
+                "takedowns_attempted": 0.39
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  72.82,
+                  113.5
+                ],
+                "takedowns_landed_mean_range": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        },
+        "Michelle Montague": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 13.83,
+            "sig_attempted": 28.5,
+            "td_landed": 1.17,
+            "td_attempted": 2.17
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 33.87,
+                "sig_attempted": 69.73,
+                "takedowns_landed": 2.87,
+                "takedowns_attempted": 5.28
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  30.1,
+                  38.38
+                ],
+                "takedowns_landed_mean_range": [
+                  2.48,
+                  3.2
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 47.92,
+                "sig_attempted": 98.24,
+                "takedowns_landed": 4.04,
+                "takedowns_attempted": 7.55
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  37.6,
+                  58.94
+                ],
+                "takedowns_landed_mean_range": [
+                  3.05,
+                  5.07
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        }
+      },
+      "input_evidence": {
+        "scheduled_rounds_verified": false,
+        "fighter_status_verified": false,
+        "odds_verified": false,
+        "paired_historical_round_rows": 6,
+        "opponent_quality_verified": false
+      },
       "calibration": {
-        "status": "UNVERIFIED"
+        "status": "UNVERIFIED",
+        "point_in_time_validated": false,
+        "evaluated_fights": 0,
+        "brier": null,
+        "log_loss": null
       },
       "betting": {
         "status": "NOT_ELIGIBLE",
         "model_ev": null,
-        "reason": "Current fight research unavailable"
+        "reason": "No calibrated independent live probability and verified executable price"
+      }
+    },
+    {
+      "fight_id": "401938970",
+      "red": "John Yannis",
+      "blue": "Malcolm Wellmaker",
+      "opponent_adjustment": {
+        "elo_available": true,
+        "verified_strength_of_schedule": false
+      },
+      "sparse_data_probability": {
+        "red": 0.4989,
+        "blue": 0.5011,
+        "red_uncertainty_interval": [
+          0.0849,
+          0.9129
+        ],
+        "status": "UNCALIBRATED_RESEARCH"
+      },
+      "count_simulation": {
+        "John Yannis": {
+          "status": "UNAVAILABLE",
+          "reason": "Verified scheduled rounds or historical count rates missing"
+        },
+        "Malcolm Wellmaker": {
+          "status": "UNAVAILABLE",
+          "reason": "Verified scheduled rounds or historical count rates missing"
+        }
+      },
+      "input_evidence": {
+        "scheduled_rounds_verified": false,
+        "fighter_status_verified": false,
+        "odds_verified": false,
+        "paired_historical_round_rows": 0,
+        "opponent_quality_verified": false
+      },
+      "calibration": {
+        "status": "UNVERIFIED",
+        "point_in_time_validated": false,
+        "evaluated_fights": 0,
+        "brier": null,
+        "log_loss": null
+      },
+      "betting": {
+        "status": "NOT_ELIGIBLE",
+        "model_ev": null,
+        "reason": "No calibrated independent live probability and verified executable price"
       }
     },
     {
       "fight_id": "401938971",
       "red": "Angela Hill",
       "blue": "Shanelle Dyer",
-      "sparse_data_probability": null,
-      "count_simulation": {},
+      "opponent_adjustment": {
+        "elo_available": true,
+        "verified_strength_of_schedule": false
+      },
+      "sparse_data_probability": {
+        "red": 0.484,
+        "blue": 0.516,
+        "red_uncertainty_interval": [
+          0.1356,
+          0.8325
+        ],
+        "status": "UNCALIBRATED_RESEARCH"
+      },
+      "count_simulation": {
+        "Angela Hill": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 26.86,
+            "sig_attempted": 52.99,
+            "td_landed": 0.25,
+            "td_attempted": 0.83
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 67.88,
+                "sig_attempted": 133.08,
+                "takedowns_landed": 0.64,
+                "takedowns_attempted": 2.11
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  58.32,
+                  74.38
+                ],
+                "takedowns_landed_mean_range": [
+                  0.55,
+                  0.67
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 93.06,
+                "sig_attempted": 182.97,
+                "takedowns_landed": 0.85,
+                "takedowns_attempted": 2.82
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  74.32,
+                  115.27
+                ],
+                "takedowns_landed_mean_range": [
+                  0.67,
+                  1.09
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        },
+        "Shanelle Dyer": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 37.0,
+            "sig_attempted": 59.0,
+            "td_landed": 0.4,
+            "td_attempted": 0.4
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 92.28,
+                "sig_attempted": 146.84,
+                "takedowns_landed": 0.92,
+                "takedowns_attempted": 0.92
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  82.68,
+                  102.38
+                ],
+                "takedowns_landed_mean_range": [
+                  0.88,
+                  1.1
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 127.74,
+                "sig_attempted": 203.37,
+                "takedowns_landed": 1.4,
+                "takedowns_attempted": 1.4
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  101.31,
+                  156.2
+                ],
+                "takedowns_landed_mean_range": [
+                  1.06,
+                  1.75
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        }
+      },
+      "input_evidence": {
+        "scheduled_rounds_verified": false,
+        "fighter_status_verified": false,
+        "odds_verified": false,
+        "paired_historical_round_rows": 5,
+        "opponent_quality_verified": false
+      },
       "calibration": {
-        "status": "UNVERIFIED"
+        "status": "UNVERIFIED",
+        "point_in_time_validated": false,
+        "evaluated_fights": 0,
+        "brier": null,
+        "log_loss": null
       },
       "betting": {
         "status": "NOT_ELIGIBLE",
         "model_ev": null,
-        "reason": "Current fight research unavailable"
+        "reason": "No calibrated independent live probability and verified executable price"
       }
     },
     {
       "fight_id": "401930356",
       "red": "Junior Tafa",
       "blue": "Quentin Pasley",
-      "sparse_data_probability": null,
-      "count_simulation": {},
+      "opponent_adjustment": {
+        "elo_available": false,
+        "verified_strength_of_schedule": false
+      },
+      "sparse_data_probability": {
+        "red": 0.5,
+        "blue": 0.5,
+        "red_uncertainty_interval": [
+          0.01,
+          0.99
+        ],
+        "status": "NEUTRAL_PRIOR"
+      },
+      "count_simulation": {
+        "Junior Tafa": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 13.33,
+            "sig_attempted": 25.6,
+            "td_landed": 0.0,
+            "td_attempted": 0.0
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 33.82,
+                "sig_attempted": 64.11,
+                "takedowns_landed": 0.0,
+                "takedowns_attempted": 0.0
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  28.59,
+                  37.15
+                ],
+                "takedowns_landed_mean_range": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 45.69,
+                "sig_attempted": 87.67,
+                "takedowns_landed": 0.0,
+                "takedowns_attempted": 0.0
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  37.47,
+                  57.18
+                ],
+                "takedowns_landed_mean_range": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        },
+        "Quentin Pasley": {
+          "status": "UNAVAILABLE",
+          "reason": "Verified scheduled rounds or historical count rates missing"
+        }
+      },
+      "input_evidence": {
+        "scheduled_rounds_verified": false,
+        "fighter_status_verified": false,
+        "odds_verified": false,
+        "paired_historical_round_rows": 0,
+        "opponent_quality_verified": false
+      },
       "calibration": {
-        "status": "UNVERIFIED"
+        "status": "UNVERIFIED",
+        "point_in_time_validated": false,
+        "evaluated_fights": 0,
+        "brier": null,
+        "log_loss": null
       },
       "betting": {
         "status": "NOT_ELIGIBLE",
         "model_ev": null,
-        "reason": "Current fight research unavailable"
+        "reason": "No calibrated independent live probability and verified executable price"
       }
     },
     {
       "fight_id": "401936138",
       "red": "Kyler Phillips",
       "blue": "Ethyn Ewing",
-      "sparse_data_probability": null,
-      "count_simulation": {},
+      "opponent_adjustment": {
+        "elo_available": true,
+        "verified_strength_of_schedule": false
+      },
+      "sparse_data_probability": {
+        "red": 0.486,
+        "blue": 0.514,
+        "red_uncertainty_interval": [
+          0.148,
+          0.824
+        ],
+        "status": "UNCALIBRATED_RESEARCH"
+      },
+      "count_simulation": {
+        "Kyler Phillips": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 22.17,
+            "sig_attempted": 51.69,
+            "td_landed": 0.9,
+            "td_attempted": 1.9
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 53.99,
+                "sig_attempted": 125.26,
+                "takedowns_landed": 2.22,
+                "takedowns_attempted": 4.63
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  48.53,
+                  61.7
+                ],
+                "takedowns_landed_mean_range": [
+                  1.9,
+                  2.49
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 76.41,
+                "sig_attempted": 176.82,
+                "takedowns_landed": 3.0,
+                "takedowns_attempted": 6.36
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  62.66,
+                  96.06
+                ],
+                "takedowns_landed_mean_range": [
+                  2.44,
+                  3.8
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        },
+        "Ethyn Ewing": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 33.17,
+            "sig_attempted": 60.0,
+            "td_landed": 0.5,
+            "td_attempted": 0.83
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 81.89,
+                "sig_attempted": 147.5,
+                "takedowns_landed": 1.27,
+                "takedowns_attempted": 2.13
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  71.33,
+                  91.0
+                ],
+                "takedowns_landed_mean_range": [
+                  1.07,
+                  1.39
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 114.01,
+                "sig_attempted": 205.9,
+                "takedowns_landed": 1.76,
+                "takedowns_attempted": 2.92
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  91.65,
+                  139.92
+                ],
+                "takedowns_landed_mean_range": [
+                  1.36,
+                  2.08
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        }
+      },
+      "input_evidence": {
+        "scheduled_rounds_verified": false,
+        "fighter_status_verified": false,
+        "odds_verified": false,
+        "paired_historical_round_rows": 6,
+        "opponent_quality_verified": false
+      },
       "calibration": {
-        "status": "UNVERIFIED"
+        "status": "UNVERIFIED",
+        "point_in_time_validated": false,
+        "evaluated_fights": 0,
+        "brier": null,
+        "log_loss": null
       },
       "betting": {
         "status": "NOT_ELIGIBLE",
         "model_ev": null,
-        "reason": "Current fight research unavailable"
+        "reason": "No calibrated independent live probability and verified executable price"
       }
     },
     {
       "fight_id": "401937587",
       "red": "Chris Padilla",
       "blue": "Chase Hooper",
-      "sparse_data_probability": null,
-      "count_simulation": {},
+      "opponent_adjustment": {
+        "elo_available": true,
+        "verified_strength_of_schedule": false
+      },
+      "sparse_data_probability": {
+        "red": 0.5315,
+        "blue": 0.4685,
+        "red_uncertainty_interval": [
+          0.2575,
+          0.8055
+        ],
+        "status": "UNCALIBRATED_RESEARCH"
+      },
+      "count_simulation": {
+        "Chris Padilla": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 32.5,
+            "sig_attempted": 59.71,
+            "td_landed": 0.36,
+            "td_attempted": 1.21
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 80.11,
+                "sig_attempted": 147.12,
+                "takedowns_landed": 0.89,
+                "takedowns_attempted": 2.94
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  71.12,
+                  90.89
+                ],
+                "takedowns_landed_mean_range": [
+                  0.78,
+                  1.05
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 108.83,
+                "sig_attempted": 199.83,
+                "takedowns_landed": 1.19,
+                "takedowns_attempted": 4.01
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  89.36,
+                  138.07
+                ],
+                "takedowns_landed_mean_range": [
+                  0.96,
+                  1.48
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        },
+        "Chase Hooper": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 18.7,
+            "sig_attempted": 39.3,
+            "td_landed": 0.81,
+            "td_attempted": 2.37
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 47.27,
+                "sig_attempted": 98.94,
+                "takedowns_landed": 2.06,
+                "takedowns_attempted": 6.05
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  40.51,
+                  52.59
+                ],
+                "takedowns_landed_mean_range": [
+                  1.7,
+                  2.21
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 65.31,
+                "sig_attempted": 136.98,
+                "takedowns_landed": 2.86,
+                "takedowns_attempted": 8.26
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  52.47,
+                  78.55
+                ],
+                "takedowns_landed_mean_range": [
+                  2.31,
+                  3.3
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        }
+      },
+      "input_evidence": {
+        "scheduled_rounds_verified": false,
+        "fighter_status_verified": false,
+        "odds_verified": false,
+        "paired_historical_round_rows": 14,
+        "opponent_quality_verified": false
+      },
       "calibration": {
-        "status": "UNVERIFIED"
+        "status": "UNVERIFIED",
+        "point_in_time_validated": false,
+        "evaluated_fights": 0,
+        "brier": null,
+        "log_loss": null
       },
       "betting": {
         "status": "NOT_ELIGIBLE",
         "model_ev": null,
-        "reason": "Current fight research unavailable"
+        "reason": "No calibrated independent live probability and verified executable price"
       }
     },
     {
       "fight_id": "401937588",
       "red": "Chris Gutierrez",
       "blue": "Cody Haddon",
-      "sparse_data_probability": null,
-      "count_simulation": {},
+      "opponent_adjustment": {
+        "elo_available": true,
+        "verified_strength_of_schedule": false
+      },
+      "sparse_data_probability": {
+        "red": 0.4765,
+        "blue": 0.5235,
+        "red_uncertainty_interval": [
+          0.128,
+          0.825
+        ],
+        "status": "UNCALIBRATED_RESEARCH"
+      },
+      "count_simulation": {
+        "Chris Gutierrez": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 21.31,
+            "sig_attempted": 37.02,
+            "td_landed": 0.1,
+            "td_attempted": 0.31
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 53.0,
+                "sig_attempted": 92.08,
+                "takedowns_landed": 0.23,
+                "takedowns_attempted": 0.73
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  46.49,
+                  59.0
+                ],
+                "takedowns_landed_mean_range": [
+                  0.21,
+                  0.26
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 73.52,
+                "sig_attempted": 127.21,
+                "takedowns_landed": 0.36,
+                "takedowns_attempted": 1.1
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  58.94,
+                  88.58
+                ],
+                "takedowns_landed_mean_range": [
+                  0.25,
+                  0.41
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        },
+        "Cody Haddon": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 39.4,
+            "sig_attempted": 70.0,
+            "td_landed": 0.8,
+            "td_attempted": 2.0
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 99.35,
+                "sig_attempted": 175.82,
+                "takedowns_landed": 2.01,
+                "takedowns_attempted": 4.97
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  84.74,
+                  109.31
+                ],
+                "takedowns_landed_mean_range": [
+                  1.7,
+                  2.21
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 136.82,
+                "sig_attempted": 242.63,
+                "takedowns_landed": 2.87,
+                "takedowns_attempted": 7.09
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  107.64,
+                  164.61
+                ],
+                "takedowns_landed_mean_range": [
+                  2.16,
+                  3.44
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        }
+      },
+      "input_evidence": {
+        "scheduled_rounds_verified": false,
+        "fighter_status_verified": false,
+        "odds_verified": false,
+        "paired_historical_round_rows": 5,
+        "opponent_quality_verified": false
+      },
       "calibration": {
-        "status": "UNVERIFIED"
+        "status": "UNVERIFIED",
+        "point_in_time_validated": false,
+        "evaluated_fights": 0,
+        "brier": null,
+        "log_loss": null
       },
       "betting": {
         "status": "NOT_ELIGIBLE",
         "model_ev": null,
-        "reason": "Current fight research unavailable"
+        "reason": "No calibrated independent live probability and verified executable price"
       }
     },
     {
       "fight_id": "401913649",
       "red": "Charles Oliveira",
       "blue": "Diego Lopes",
-      "sparse_data_probability": null,
-      "count_simulation": {},
+      "opponent_adjustment": {
+        "elo_available": true,
+        "verified_strength_of_schedule": false
+      },
+      "sparse_data_probability": {
+        "red": 0.5278,
+        "blue": 0.4722,
+        "red_uncertainty_interval": [
+          0.3184,
+          0.7372
+        ],
+        "status": "UNCALIBRATED_RESEARCH"
+      },
+      "count_simulation": {
+        "Charles Oliveira": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 12.55,
+            "sig_attempted": 22.57,
+            "td_landed": 0.59,
+            "td_attempted": 1.49
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 31.63,
+                "sig_attempted": 56.86,
+                "takedowns_landed": 1.55,
+                "takedowns_attempted": 3.78
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  27.33,
+                  34.56
+                ],
+                "takedowns_landed_mean_range": [
+                  1.32,
+                  1.65
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 42.7,
+                "sig_attempted": 76.52,
+                "takedowns_landed": 2.05,
+                "takedowns_attempted": 5.08
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  34.39,
+                  53.62
+                ],
+                "takedowns_landed_mean_range": [
+                  1.59,
+                  2.54
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        },
+        "Diego Lopes": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 19.14,
+            "sig_attempted": 39.89,
+            "td_landed": 0.36,
+            "td_attempted": 0.68
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 47.32,
+                "sig_attempted": 98.19,
+                "takedowns_landed": 0.87,
+                "takedowns_attempted": 1.67
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  40.97,
+                  52.51
+                ],
+                "takedowns_landed_mean_range": [
+                  0.8,
+                  1.02
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 66.16,
+                "sig_attempted": 137.08,
+                "takedowns_landed": 1.21,
+                "takedowns_attempted": 2.29
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  52.7,
+                  83.73
+                ],
+                "takedowns_landed_mean_range": [
+                  1.04,
+                  1.58
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        }
+      },
+      "input_evidence": {
+        "scheduled_rounds_verified": false,
+        "fighter_status_verified": false,
+        "odds_verified": false,
+        "paired_historical_round_rows": 28,
+        "opponent_quality_verified": false
+      },
       "calibration": {
-        "status": "UNVERIFIED"
+        "status": "UNVERIFIED",
+        "point_in_time_validated": false,
+        "evaluated_fights": 0,
+        "brier": null,
+        "log_loss": null
       },
       "betting": {
         "status": "NOT_ELIGIBLE",
         "model_ev": null,
-        "reason": "Current fight research unavailable"
+        "reason": "No calibrated independent live probability and verified executable price"
       }
     },
     {
       "fight_id": "401913651",
       "red": "Brandon Moreno",
       "blue": "Charles Johnson",
-      "sparse_data_probability": null,
-      "count_simulation": {},
+      "opponent_adjustment": {
+        "elo_available": true,
+        "verified_strength_of_schedule": false
+      },
+      "sparse_data_probability": {
+        "red": 0.5276,
+        "blue": 0.4724,
+        "red_uncertainty_interval": [
+          0.3416,
+          0.7136
+        ],
+        "status": "UNCALIBRATED_RESEARCH"
+      },
+      "count_simulation": {
+        "Brandon Moreno": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 18.84,
+            "sig_attempted": 42.82,
+            "td_landed": 0.45,
+            "td_attempted": 1.1
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 47.59,
+                "sig_attempted": 107.85,
+                "takedowns_landed": 1.12,
+                "takedowns_attempted": 2.73
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  41.11,
+                  52.3
+                ],
+                "takedowns_landed_mean_range": [
+                  0.98,
+                  1.27
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 65.64,
+                "sig_attempted": 148.44,
+                "takedowns_landed": 1.54,
+                "takedowns_attempted": 3.78
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  51.73,
+                  80.87
+                ],
+                "takedowns_landed_mean_range": [
+                  1.27,
+                  1.96
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        },
+        "Charles Johnson": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 21.72,
+            "sig_attempted": 43.84,
+            "td_landed": 0.14,
+            "td_attempted": 0.95
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 53.76,
+                "sig_attempted": 107.96,
+                "takedowns_landed": 0.35,
+                "takedowns_attempted": 2.34
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  48.53,
+                  60.08
+                ],
+                "takedowns_landed_mean_range": [
+                  0.34,
+                  0.37
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 74.18,
+                "sig_attempted": 149.2,
+                "takedowns_landed": 0.49,
+                "takedowns_attempted": 3.18
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  61.38,
+                  92.93
+                ],
+                "takedowns_landed_mean_range": [
+                  0.41,
+                  0.55
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        }
+      },
+      "input_evidence": {
+        "scheduled_rounds_verified": false,
+        "fighter_status_verified": false,
+        "odds_verified": false,
+        "paired_historical_round_rows": 43,
+        "opponent_quality_verified": false
+      },
       "calibration": {
-        "status": "UNVERIFIED"
+        "status": "UNVERIFIED",
+        "point_in_time_validated": false,
+        "evaluated_fights": 0,
+        "brier": null,
+        "log_loss": null
       },
       "betting": {
         "status": "NOT_ELIGIBLE",
         "model_ev": null,
-        "reason": "Current fight research unavailable"
+        "reason": "No calibrated independent live probability and verified executable price"
       }
     },
     {
       "fight_id": "401928327",
       "red": "Sergei Pavlovich",
       "blue": "Alex Pereira",
-      "sparse_data_probability": null,
-      "count_simulation": {},
+      "opponent_adjustment": {
+        "elo_available": true,
+        "verified_strength_of_schedule": false
+      },
+      "sparse_data_probability": {
+        "red": 0.4778,
+        "blue": 0.5222,
+        "red_uncertainty_interval": [
+          0.2267,
+          0.7289
+        ],
+        "status": "UNCALIBRATED_RESEARCH"
+      },
+      "count_simulation": {
+        "Sergei Pavlovich": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 15.83,
+            "sig_attempted": 35.44,
+            "td_landed": 0.11,
+            "td_attempted": 0.44
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 38.42,
+                "sig_attempted": 85.74,
+                "takedowns_landed": 0.28,
+                "takedowns_attempted": 1.1
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  35.34,
+                  43.48
+                ],
+                "takedowns_landed_mean_range": [
+                  0.22,
+                  0.33
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 55.73,
+                "sig_attempted": 123.77,
+                "takedowns_landed": 0.4,
+                "takedowns_attempted": 1.47
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  43.17,
+                  67.4
+                ],
+                "takedowns_landed_mean_range": [
+                  0.28,
+                  0.46
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        },
+        "Alex Pereira": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 21.12,
+            "sig_attempted": 34.42,
+            "td_landed": 0.03,
+            "td_attempted": 0.06
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 52.3,
+                "sig_attempted": 84.97,
+                "takedowns_landed": 0.08,
+                "takedowns_attempted": 0.15
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  47.33,
+                  58.15
+                ],
+                "takedowns_landed_mean_range": [
+                  0.06,
+                  0.09
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 74.1,
+                "sig_attempted": 120.22,
+                "takedowns_landed": 0.11,
+                "takedowns_attempted": 0.2
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  58.7,
+                  89.47
+                ],
+                "takedowns_landed_mean_range": [
+                  0.1,
+                  0.14
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        }
+      },
+      "input_evidence": {
+        "scheduled_rounds_verified": false,
+        "fighter_status_verified": false,
+        "odds_verified": false,
+        "paired_historical_round_rows": 18,
+        "opponent_quality_verified": false
+      },
       "calibration": {
-        "status": "UNVERIFIED"
+        "status": "UNVERIFIED",
+        "point_in_time_validated": false,
+        "evaluated_fights": 0,
+        "brier": null,
+        "log_loss": null
       },
       "betting": {
         "status": "NOT_ELIGIBLE",
         "model_ev": null,
-        "reason": "Current fight research unavailable"
+        "reason": "No calibrated independent live probability and verified executable price"
       }
     },
     {
       "fight_id": "401938150",
       "red": "Chris Ewert",
       "blue": "Damian Pinas",
-      "sparse_data_probability": null,
-      "count_simulation": {},
+      "opponent_adjustment": {
+        "elo_available": false,
+        "verified_strength_of_schedule": false
+      },
+      "sparse_data_probability": {
+        "red": 0.5,
+        "blue": 0.5,
+        "red_uncertainty_interval": [
+          0.01,
+          0.99
+        ],
+        "status": "NEUTRAL_PRIOR"
+      },
+      "count_simulation": {
+        "Chris Ewert": {
+          "status": "UNAVAILABLE",
+          "reason": "Verified scheduled rounds or historical count rates missing"
+        },
+        "Damian Pinas": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 15.0,
+            "sig_attempted": 21.0,
+            "td_landed": 0.0,
+            "td_attempted": 0.33
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 36.92,
+                "sig_attempted": 51.63,
+                "takedowns_landed": 0.0,
+                "takedowns_attempted": 0.81
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  31.81,
+                  41.5
+                ],
+                "takedowns_landed_mean_range": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 53.5,
+                "sig_attempted": 74.63,
+                "takedowns_landed": 0.0,
+                "takedowns_attempted": 1.23
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  41.31,
+                  63.57
+                ],
+                "takedowns_landed_mean_range": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        }
+      },
+      "input_evidence": {
+        "scheduled_rounds_verified": false,
+        "fighter_status_verified": false,
+        "odds_verified": false,
+        "paired_historical_round_rows": 0,
+        "opponent_quality_verified": false
+      },
       "calibration": {
-        "status": "UNVERIFIED"
+        "status": "UNVERIFIED",
+        "point_in_time_validated": false,
+        "evaluated_fights": 0,
+        "brier": null,
+        "log_loss": null
       },
       "betting": {
         "status": "NOT_ELIGIBLE",
         "model_ev": null,
-        "reason": "Current fight research unavailable"
+        "reason": "No calibrated independent live probability and verified executable price"
       }
     },
     {
       "fight_id": "401938585",
       "red": "King Green",
       "blue": "Jared Gordon",
-      "sparse_data_probability": null,
-      "count_simulation": {},
+      "opponent_adjustment": {
+        "elo_available": true,
+        "verified_strength_of_schedule": false
+      },
+      "sparse_data_probability": {
+        "red": 0.5408,
+        "blue": 0.4592,
+        "red_uncertainty_interval": [
+          0.3548,
+          0.7268
+        ],
+        "status": "UNCALIBRATED_RESEARCH"
+      },
+      "count_simulation": {
+        "King Green": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 30.73,
+            "sig_attempted": 57.29,
+            "td_landed": 0.39,
+            "td_attempted": 0.86
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 76.55,
+                "sig_attempted": 142.13,
+                "takedowns_landed": 0.89,
+                "takedowns_attempted": 2.04
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  66.7,
+                  84.06
+                ],
+                "takedowns_landed_mean_range": [
+                  0.84,
+                  1.15
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 106.59,
+                "sig_attempted": 198.82,
+                "takedowns_landed": 1.33,
+                "takedowns_attempted": 2.95
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  86.0,
+                  130.08
+                ],
+                "takedowns_landed_mean_range": [
+                  1.04,
+                  1.64
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        },
+        "Jared Gordon": {
+          "status": "UNAVAILABLE",
+          "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+          "historical_per_round": {
+            "sig_landed": 24.15,
+            "sig_attempted": 46.55,
+            "td_landed": 0.62,
+            "td_attempted": 1.79
+          },
+          "duration_scenarios": {
+            "3": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 59.67,
+                "sig_attempted": 114.53,
+                "takedowns_landed": 1.48,
+                "takedowns_attempted": 4.39
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  52.03,
+                  67.36
+                ],
+                "takedowns_landed_mean_range": [
+                  1.28,
+                  1.71
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            },
+            "5": {
+              "status": "HYPOTHETICAL_RESEARCH_ONLY",
+              "count_means": {
+                "sig_landed": 83.31,
+                "sig_attempted": 160.07,
+                "takedowns_landed": 2.02,
+                "takedowns_attempted": 6.07
+              },
+              "hazard_sensitivity": {
+                "low_finish_hazard": 0.08,
+                "high_finish_hazard": 0.3,
+                "sig_landed_mean_range": [
+                  65.48,
+                  102.1
+                ],
+                "takedowns_landed_mean_range": [
+                  1.66,
+                  2.65
+                ]
+              },
+              "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+            }
+          },
+          "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+        }
+      },
+      "input_evidence": {
+        "scheduled_rounds_verified": false,
+        "fighter_status_verified": false,
+        "odds_verified": false,
+        "paired_historical_round_rows": 47,
+        "opponent_quality_verified": false
+      },
       "calibration": {
-        "status": "UNVERIFIED"
+        "status": "UNVERIFIED",
+        "point_in_time_validated": false,
+        "evaluated_fights": 0,
+        "brier": null,
+        "log_loss": null
       },
       "betting": {
         "status": "NOT_ELIGIBLE",
         "model_ev": null,
-        "reason": "Current fight research unavailable"
+        "reason": "No calibrated independent live probability and verified executable price"
       }
     }
   ],
