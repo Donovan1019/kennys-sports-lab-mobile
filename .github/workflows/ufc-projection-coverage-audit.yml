@@ -85,5 +85,12 @@ jobs:
           git add feed/ufc_unified_research.json
           if ! git diff --cached --quiet; then
             git commit -m "data(ufc): refresh unified research-only card feed [skip ci]"
-            git push
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git rebase origin/main || { git rebase --abort; exit 1; }
+              git diff --quiet HEAD origin/main -- feed/ufc_research.json feed/ufc_fighter_stats_mirror.json feed/ufc_elo_projections.json feed/ufc_joined_stats.json feed/ufc_simulations.json || { echo "UFC inputs changed; regenerate instead of publishing stale output"; exit 1; }
+              if git push origin HEAD:main; then exit 0; fi
+              sleep "$((attempt * 5))"
+            done
+            exit 1
           fi
