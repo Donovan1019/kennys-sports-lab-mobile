@@ -1,8 +1,141 @@
 {
-  "status": "unavailable",
-  "generated_at": "2026-12-08T06:44:15.977754+00:00",
+  "status": "simulated_not_bet_eligible",
+  "generated_at": "2026-12-08T06:47:38.174376+00:00",
   "draws": 10000,
-  "games": [],
+  "games": [
+    {
+      "event_id": "d227a4aed470de9d15141e0e5fd3191e",
+      "bookmaker": "draftkings",
+      "team": "Atlanta Hawks",
+      "price": 165.0,
+      "model_probability": 0.518093,
+      "mc_probability": 0.516,
+      "single_leg_ev": 0.37294644999999993,
+      "stress_ev_minus_3pp": 0.29344645,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "d227a4aed470de9d15141e0e5fd3191e",
+      "bookmaker": "draftkings",
+      "team": "Boston Celtics",
+      "price": -197.0,
+      "model_probability": 0.481907,
+      "mc_probability": 0.4781,
+      "single_leg_ev": -0.27347015736040614,
+      "stress_ev_minus_3pp": -0.3186985837563453,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "d227a4aed470de9d15141e0e5fd3191e",
+      "bookmaker": "fanduel",
+      "team": "Atlanta Hawks",
+      "price": 176.0,
+      "model_probability": 0.518093,
+      "mc_probability": 0.5177,
+      "single_leg_ev": 0.42993667999999996,
+      "stress_ev_minus_3pp": 0.34713668,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "d227a4aed470de9d15141e0e5fd3191e",
+      "bookmaker": "fanduel",
+      "team": "Boston Celtics",
+      "price": -210.0,
+      "model_probability": 0.481907,
+      "mc_probability": 0.4728,
+      "single_leg_ev": -0.28861347619047617,
+      "stress_ev_minus_3pp": -0.33289919047619054,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "d227a4aed470de9d15141e0e5fd3191e",
+      "bookmaker": "betmgm",
+      "team": "Atlanta Hawks",
+      "price": 170.0,
+      "model_probability": 0.518093,
+      "mc_probability": 0.5187,
+      "single_leg_ev": 0.3988511000000001,
+      "stress_ev_minus_3pp": 0.31785110000000016,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "d227a4aed470de9d15141e0e5fd3191e",
+      "bookmaker": "betmgm",
+      "team": "Boston Celtics",
+      "price": -210.0,
+      "model_probability": 0.481907,
+      "mc_probability": 0.4704,
+      "single_leg_ev": -0.28861347619047617,
+      "stress_ev_minus_3pp": -0.33289919047619054,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "c3b57d1696c9a70238a581ec77f73205",
+      "bookmaker": "draftkings",
+      "team": "Memphis Grizzlies",
+      "price": 283.0,
+      "model_probability": 0.250762,
+      "mc_probability": 0.2581,
+      "single_leg_ev": -0.039581540000000026,
+      "stress_ev_minus_3pp": -0.15448154000000003,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "c3b57d1696c9a70238a581ec77f73205",
+      "bookmaker": "draftkings",
+      "team": "San Antonio Spurs",
+      "price": -354.0,
+      "model_probability": 0.749238,
+      "mc_probability": 0.747,
+      "single_leg_ev": -0.03911284745762711,
+      "stress_ev_minus_3pp": -0.07758742372881355,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "c3b57d1696c9a70238a581ec77f73205",
+      "bookmaker": "fanduel",
+      "team": "Memphis Grizzlies",
+      "price": 280.0,
+      "model_probability": 0.250762,
+      "mc_probability": 0.2501,
+      "single_leg_ev": -0.04710440000000016,
+      "stress_ev_minus_3pp": -0.16110440000000015,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "c3b57d1696c9a70238a581ec77f73205",
+      "bookmaker": "fanduel",
+      "team": "San Antonio Spurs",
+      "price": -350.0,
+      "model_probability": 0.749238,
+      "mc_probability": 0.7458,
+      "single_leg_ev": -0.036694000000000115,
+      "stress_ev_minus_3pp": -0.0752654285714287,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "c3b57d1696c9a70238a581ec77f73205",
+      "bookmaker": "betmgm",
+      "team": "Memphis Grizzlies",
+      "price": 270.0,
+      "model_probability": 0.250762,
+      "mc_probability": 0.2525,
+      "single_leg_ev": -0.07218060000000004,
+      "stress_ev_minus_3pp": -0.18318060000000003,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "c3b57d1696c9a70238a581ec77f73205",
+      "bookmaker": "betmgm",
+      "team": "San Antonio Spurs",
+      "price": -325.0,
+      "model_probability": 0.749238,
+      "mc_probability": 0.7495,
+      "single_leg_ev": -0.02022723076923083,
+      "stress_ev_minus_3pp": -0.05945800000000012,
+      "market_divergence_flag": false
+    }
+  ],
   "parlays": [],
-  "reason": "Odds and model snapshot timestamps do not match"
+  "reason": "Independent-game research simulations only; lineup, correlation, executable parlay quote and CLV unverified"
 }
