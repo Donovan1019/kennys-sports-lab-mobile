@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -79,6 +81,7 @@ jobs:
       - name: Publish research feed on main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
+          input_revision=$(git rev-parse HEAD)
           cp ufc_unified_research.json feed/ufc_unified_research.json
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -87,8 +90,8 @@ jobs:
             git commit -m "data(ufc): refresh unified research-only card feed [skip ci]"
             for attempt in 1 2 3; do
               git fetch origin main
+              git diff --quiet "$input_revision" origin/main -- scripts feed ":!feed/ufc_unified_research.json" || { echo "Inputs changed; regenerate instead of publishing stale output"; exit 1; }
               git rebase origin/main || { git rebase --abort; exit 1; }
-              git diff --quiet HEAD origin/main -- feed/ufc_research.json feed/ufc_fighter_stats_mirror.json feed/ufc_elo_projections.json feed/ufc_joined_stats.json feed/ufc_simulations.json || { echo "UFC inputs changed; regenerate instead of publishing stale output"; exit 1; }
               if git push origin HEAD:main; then exit 0; fi
               sleep "$((attempt * 5))"
             done
