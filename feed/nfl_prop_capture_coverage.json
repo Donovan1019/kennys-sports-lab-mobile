@@ -1,11 +1,6 @@
 {
   "schedule_games": [
     {
-      "event_id": "0db4646c964ecdff19957373fe707546",
-      "event": "Dallas Cowboys @ Seattle Seahawks",
-      "commence_time": "2026-12-08T01:15:00Z"
-    },
-    {
       "event_id": "01548e41e7ba5318bb25c9bc2a32f73d",
       "event": "Minnesota Vikings @ New England Patriots",
       "commence_time": "2026-12-11T01:15:00Z"
@@ -46,6 +41,11 @@
       "commence_time": "2026-12-13T18:00:00Z"
     },
     {
+      "event_id": "5dc9cb8fba610d682dc670ae4e7d59f3",
+      "event": "Houston Texans @ Washington Commanders",
+      "commence_time": "2026-12-13T18:00:00Z"
+    },
+    {
       "event_id": "45203f985f8d1567ad19b0617dd267f8",
       "event": "Indianapolis Colts @ Philadelphia Eagles",
       "commence_time": "2026-12-13T18:00:00Z"
@@ -69,18 +69,22 @@
       "event_id": "c4877c048defcb80e0ab37c0688f37f6",
       "event": "Buffalo Bills @ Green Bay Packers",
       "commence_time": "2026-12-14T01:20:00Z"
+    },
+    {
+      "event_id": "690e2ee2ed5f0875f7cbaecdc51373f5",
+      "event": "Pittsburgh Steelers @ Jacksonville Jaguars",
+      "commence_time": "2026-12-15T01:15:00Z"
     }
   ],
-  "generated_at": "2026-12-07T04:09:25.704798+00:00",
+  "generated_at": "2026-12-08T04:24:34.379230+00:00",
   "target_date": null,
-  "expected_upcoming_events": 14,
-  "requested_events": 14,
+  "expected_upcoming_events": 15,
+  "requested_events": 2,
   "cached_complete_events": 0,
   "captured_event_ids": [
-    "0db4646c964ecdff19957373fe707546",
     "01548e41e7ba5318bb25c9bc2a32f73d"
   ],
-  "captured_events": 2,
+  "captured_events": 1,
   "missing_event_ids": [
     "f7fba6b1804e02292ee0ce4738484258",
     "bec99e2f2b4c80e345731d69ee38d831",
@@ -89,62 +93,20 @@
     "180b5fa7ea6bd0d2d9ddb9ba5ee38cc0",
     "5185ace33aebc87d39074147940f2fa5",
     "a31f461ccd92e1072f23ccfae281ae9a",
+    "5dc9cb8fba610d682dc670ae4e7d59f3",
     "45203f985f8d1567ad19b0617dd267f8",
     "484c491dc1dee090d740ba077b7d9709",
     "6174916c7e2df8d1b80a88cfbd259d44",
     "f5ab9d8455daf9e2a6c4c443fe0cd19f",
-    "c4877c048defcb80e0ab37c0688f37f6"
+    "c4877c048defcb80e0ab37c0688f37f6",
+    "690e2ee2ed5f0875f7cbaecdc51373f5"
   ],
-  "unrequested_events": 0,
+  "unrequested_events": 13,
   "complete": false,
   "requested_scope_complete": false,
   "errors": [
     {
       "event_id": "f7fba6b1804e02292ee0ce4738484258",
-      "error": "no_supported_bookmaker_props"
-    },
-    {
-      "event_id": "bec99e2f2b4c80e345731d69ee38d831",
-      "error": "no_supported_bookmaker_props"
-    },
-    {
-      "event_id": "dcc7b377d3b3ec990304612bbef47d3d",
-      "error": "no_supported_bookmaker_props"
-    },
-    {
-      "event_id": "2c6added7199a59f1e9dae8492c29da4",
-      "error": "no_supported_bookmaker_props"
-    },
-    {
-      "event_id": "180b5fa7ea6bd0d2d9ddb9ba5ee38cc0",
-      "error": "no_supported_bookmaker_props"
-    },
-    {
-      "event_id": "5185ace33aebc87d39074147940f2fa5",
-      "error": "no_supported_bookmaker_props"
-    },
-    {
-      "event_id": "a31f461ccd92e1072f23ccfae281ae9a",
-      "error": "no_supported_bookmaker_props"
-    },
-    {
-      "event_id": "45203f985f8d1567ad19b0617dd267f8",
-      "error": "no_supported_bookmaker_props"
-    },
-    {
-      "event_id": "484c491dc1dee090d740ba077b7d9709",
-      "error": "no_supported_bookmaker_props"
-    },
-    {
-      "event_id": "6174916c7e2df8d1b80a88cfbd259d44",
-      "error": "no_supported_bookmaker_props"
-    },
-    {
-      "event_id": "f5ab9d8455daf9e2a6c4c443fe0cd19f",
-      "error": "no_supported_bookmaker_props"
-    },
-    {
-      "event_id": "c4877c048defcb80e0ab37c0688f37f6",
       "error": "no_supported_bookmaker_props"
     }
   ],
@@ -152,19 +114,7 @@
   "requested_scope_status": "PARTIAL",
   "retry_missing_only": false,
   "attempted_event_ids": [
-    "0db4646c964ecdff19957373fe707546",
     "01548e41e7ba5318bb25c9bc2a32f73d",
-    "f7fba6b1804e02292ee0ce4738484258",
-    "bec99e2f2b4c80e345731d69ee38d831",
-    "dcc7b377d3b3ec990304612bbef47d3d",
-    "2c6added7199a59f1e9dae8492c29da4",
-    "180b5fa7ea6bd0d2d9ddb9ba5ee38cc0",
-    "5185ace33aebc87d39074147940f2fa5",
-    "a31f461ccd92e1072f23ccfae281ae9a",
-    "45203f985f8d1567ad19b0617dd267f8",
-    "484c491dc1dee090d740ba077b7d9709",
-    "6174916c7e2df8d1b80a88cfbd259d44",
-    "f5ab9d8455daf9e2a6c4c443fe0cd19f",
-    "c4877c048defcb80e0ab37c0688f37f6"
+    "f7fba6b1804e02292ee0ce4738484258"
   ]
 }
