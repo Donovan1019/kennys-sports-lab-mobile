@@ -1,5 +1,5 @@
 {
-  "last_update": "2026-12-07T08:15:05.351Z",
+  "last_update": "2026-12-08T02:00:05.349Z",
   "games": [
     {
       "id": "2026_08_CAR_GB",
@@ -4098,8 +4098,8 @@
         "locked_at": "2026-12-03T19:09:53.090Z",
         "components": []
       },
-      "away_final": null,
-      "home_final": null
+      "away_final": 10,
+      "home_final": 13
     },
     {
       "id": "2026_13_DAL_SEA",
@@ -4118,61 +4118,18 @@
         "margin": 3.9999999999999996,
         "total": 46.800000000000004,
         "winner": "SEA",
-        "status": "limited",
+        "status": "pick",
         "call": "SEA by 4.0",
-        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. Older or unavailable inputs reduce conviction, but a winner is still selected. A selected winner is not a guaranteed result.",
+        "reason": "Pregame projection retained at its original kickoff lock.",
         "split": false,
         "stale": true,
         "base": {
-          "away_score": 21.3,
-          "home_score": 25.3,
-          "margin": 4,
-          "total": 46.6
+          "away_score": 21.400000000000002,
+          "home_score": 25.400000000000002,
+          "margin": 3.9999999999999996,
+          "total": 46.800000000000004
         },
-        "adjustments": [
-          {
-            "type": "market",
-            "label": "Market comparison only",
-            "margin": 0,
-            "total": 0,
-            "note": "The betting line has zero score weight. Market movement is shown for comparison and never changes the projected scores.",
-            "checked_at": null
-          },
-          {
-            "type": "score_adjustment",
-            "label": "Fixed score adjustment",
-            "margin": 0,
-            "total": 0.2,
-            "away_delta": 0.1,
-            "home_delta": 0.1,
-            "note": "Small fixed owner-requested offsets; cosmetic adjustments, not a fitted accuracy improvement."
-          },
-          {
-            "type": "quarterback",
-            "label": "Quarterback availability",
-            "margin": 0,
-            "total": 0,
-            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
-            "checked_at": "2026-12-03T18:55:55.165Z"
-          },
-          {
-            "type": "injury",
-            "label": "Injury / roster news",
-            "margin": 0,
-            "total": 0,
-            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
-            "checked_at": "2026-12-03T18:55:55.165Z"
-          },
-          {
-            "type": "weather",
-            "label": "Kickoff weather",
-            "margin": 0,
-            "total": 0,
-            "note": "Weather has not been verified; no weather adjustment assigned.",
-            "checked_at": null,
-            "error": null
-          }
-        ],
+        "adjustments": [],
         "lineup": {
           "away_qb": "Dak Prescott (projected)",
           "home_qb": "Sam Darnold (projected)",
@@ -4180,6 +4137,7 @@
         },
         "news": [],
         "context_checked_at": "2026-12-03T18:55:55.165Z",
+        "locked_at": "2026-12-03T19:09:53.090Z",
         "components": []
       },
       "away_final": null,
