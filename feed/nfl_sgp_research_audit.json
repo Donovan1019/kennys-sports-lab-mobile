@@ -1,12 +1,79 @@
 {
-  "generated_at": "2026-12-08T03:28:24.044Z",
+  "generated_at": "2026-12-08T03:52:43.930Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "source": "verified historical player logs + timestamped published DK/FD quotes",
-  "games_examined": 0,
-  "combinations_examined": 0,
-  "simulated": 0,
-  "blocked": 0,
-  "reasons": {},
-  "samples": []
+  "games_examined": 5,
+  "combinations_examined": 200,
+  "simulated": 44,
+  "blocked": 156,
+  "reasons": {
+    "Fewer than five complete same-game samples": 112,
+    "Player not uniquely matched: Justin Jefferson": 44
+  },
+  "source": "PropLine private processing + existing NFL joint simulator",
+  "samples": [
+    {
+      "event": "Minnesota Vikings @ New England Patriots",
+      "kickoff": "2026-12-11T01:15:00Z",
+      "legs": [
+        {
+          "player": "Tommy DeVito",
+          "market": "player_pass_tds",
+          "selection": "Over",
+          "point": 0.5
+        },
+        {
+          "player": "Rhamondre Stevenson",
+          "market": "player_rush_yds",
+          "selection": "Over",
+          "point": 52.5
+        }
+      ],
+      "joint_rate": 0.4215,
+      "trials": 2000,
+      "paired_events": 5
+    },
+    {
+      "event": "Minnesota Vikings @ New England Patriots",
+      "kickoff": "2026-12-11T01:15:00Z",
+      "legs": [
+        {
+          "player": "Tommy DeVito",
+          "market": "player_pass_yds",
+          "selection": "Over",
+          "point": 182.5
+        },
+        {
+          "player": "Rhamondre Stevenson",
+          "market": "player_rush_yds",
+          "selection": "Over",
+          "point": 54.5
+        }
+      ],
+      "joint_rate": 0.42,
+      "trials": 2000,
+      "paired_events": 5
+    },
+    {
+      "event": "Minnesota Vikings @ New England Patriots",
+      "kickoff": "2026-12-11T01:15:00Z",
+      "legs": [
+        {
+          "player": "Tommy DeVito",
+          "market": "player_pass_tds",
+          "selection": "Over",
+          "point": 0.5
+        },
+        {
+          "player": "Corey Kiner",
+          "market": "player_rush_yds",
+          "selection": "Over",
+          "point": 19.5
+        }
+      ],
+      "joint_rate": 0.3925,
+      "trials": 2000,
+      "paired_events": 5
+    }
+  ]
 }
