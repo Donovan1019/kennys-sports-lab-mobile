@@ -44,8 +44,8 @@ def build(card,details,tott,stats):
    v[prefix+"_landed"]+=made
    if prefix!="total":v[prefix+"_attempted"]+=attempted
   for col,dest in [("SUB.ATT","submission_attempts"),("KD","knockdowns")]:
-   try:v[dest]+=int(row.get(col) or 0)
-   except ValueError:pass
+   raw=(row.get(col) or "").strip()
+   if re.fullmatch(r"\d+(?:\.0+)?",raw):v[dest]+=int(raw.split(".")[0])
   v["control_seconds"]+=secs(row.get("CTRL"))
  names=sorted({f.get(side,"").strip() for f in card.get("fights",[]) for side in ("red","blue") if f.get(side)})
  output=[]
