@@ -2,16 +2,63 @@
   "schema": 1,
   "sport": "UFC",
   "source": "Greco1899/scrape_ufc_stats public CSV mirror",
-  "retrieved_at": "2026-12-08T04:18:22.868258+00:00",
+  "retrieved_at": "2026-12-08T10:58:19.097562+00:00",
   "source_files": [
     "ufc_fighter_details.csv",
     "ufc_fighter_tott.csv",
     "ufc_fight_stats.csv"
   ],
+  "source_diagnostics": {
+    "profile_rows": 4629,
+    "attribute_rows": 4630,
+    "fight_stat_rows": 42492,
+    "profile_columns": [
+      "FIRST",
+      "LAST",
+      "NICKNAME",
+      "URL"
+    ],
+    "attribute_columns": [
+      "DOB",
+      "FIGHTER",
+      "HEIGHT",
+      "REACH",
+      "STANCE",
+      "URL",
+      "WEIGHT"
+    ],
+    "fight_stat_columns": [
+      "BODY",
+      "BOUT",
+      "CLINCH",
+      "CTRL",
+      "DISTANCE",
+      "EVENT",
+      "FIGHTER",
+      "GROUND",
+      "HEAD",
+      "KD",
+      "LEG",
+      "REV.",
+      "ROUND",
+      "SIG.STR.",
+      "SIG.STR. %",
+      "SUB.ATT",
+      "TD",
+      "TD %",
+      "TOTAL STR."
+    ]
+  },
   "fighters": [
     {
       "name": "Alex Pereira",
       "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 33,
+        "reasons": []
+      },
       "source_profile": "http://ufcstats.com/fighter-details/e5549c82bfb5582d",
       "height": "6' 4\"",
       "weight": "205 lbs.",
@@ -24,8 +71,8 @@
         "total_landed": 904,
         "td_landed": 1,
         "td_attempted": 2,
-        "submission_attempts": 0,
-        "knockdowns": 0,
+        "submission_attempts": 2,
+        "knockdowns": 7,
         "control_seconds": 158
       },
       "fighter_status_verified": false,
@@ -35,6 +82,12 @@
     {
       "name": "Angela Hill",
       "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 88,
+        "reasons": []
+      },
       "source_profile": "http://ufcstats.com/fighter-details/f0feeb2192937424",
       "height": "5' 3\"",
       "weight": "115 lbs.",
@@ -47,8 +100,8 @@
         "total_landed": 2763,
         "td_landed": 22,
         "td_attempted": 73,
-        "submission_attempts": 0,
-        "knockdowns": 0,
+        "submission_attempts": 5,
+        "knockdowns": 3,
         "control_seconds": 3730
       },
       "fighter_status_verified": false,
@@ -58,6 +111,12 @@
     {
       "name": "Brandon Moreno",
       "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 73,
+        "reasons": []
+      },
       "source_profile": "http://ufcstats.com/fighter-details/792be9a24df82ed6",
       "height": "5' 7\"",
       "weight": "125 lbs.",
@@ -70,8 +129,8 @@
         "total_landed": 1748,
         "td_landed": 33,
         "td_attempted": 80,
-        "submission_attempts": 0,
-        "knockdowns": 0,
+        "submission_attempts": 9,
+        "knockdowns": 4,
         "control_seconds": 3855
       },
       "fighter_status_verified": false,
@@ -81,6 +140,12 @@
     {
       "name": "Charles Johnson",
       "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 43,
+        "reasons": []
+      },
       "source_profile": "http://ufcstats.com/fighter-details/814e5233e2acf2ee",
       "height": "5' 9\"",
       "weight": "125 lbs.",
@@ -93,8 +158,8 @@
         "total_landed": 1208,
         "td_landed": 6,
         "td_attempted": 41,
-        "submission_attempts": 0,
-        "knockdowns": 0,
+        "submission_attempts": 6,
+        "knockdowns": 4,
         "control_seconds": 719
       },
       "fighter_status_verified": false,
@@ -104,6 +169,12 @@
     {
       "name": "Charles Oliveira",
       "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 76,
+        "reasons": []
+      },
       "source_profile": "http://ufcstats.com/fighter-details/07225ba28ae309b6",
       "height": "5' 10\"",
       "weight": "155 lbs.",
@@ -116,8 +187,8 @@
         "total_landed": 1417,
         "td_landed": 45,
         "td_attempted": 113,
-        "submission_attempts": 0,
-        "knockdowns": 0,
+        "submission_attempts": 51,
+        "knockdowns": 8,
         "control_seconds": 6123
       },
       "fighter_status_verified": false,
@@ -127,6 +198,12 @@
     {
       "name": "Chase Hooper",
       "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 27,
+        "reasons": []
+      },
       "source_profile": "http://ufcstats.com/fighter-details/971246648e162f0d",
       "height": "6' 1\"",
       "weight": "155 lbs.",
@@ -139,8 +216,8 @@
         "total_landed": 895,
         "td_landed": 22,
         "td_attempted": 64,
-        "submission_attempts": 0,
-        "knockdowns": 0,
+        "submission_attempts": 16,
+        "knockdowns": 1,
         "control_seconds": 2500
       },
       "fighter_status_verified": false,
@@ -150,6 +227,14 @@
     {
       "name": "Chris Ewert",
       "status": "INSUFFICIENT_OR_AMBIGUOUS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 0,
+        "reasons": [
+          "NO_USABLE_ROUND_ROWS"
+        ]
+      },
       "source_profile": "http://ufcstats.com/fighter-details/54c2576b7f2f1f57",
       "height": "6' 0\"",
       "weight": "185 lbs.",
@@ -163,6 +248,12 @@
     {
       "name": "Chris Gutierrez",
       "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 42,
+        "reasons": []
+      },
       "source_profile": "http://ufcstats.com/fighter-details/45f0cc9d18f35137",
       "height": "5' 9\"",
       "weight": "135 lbs.",
@@ -175,8 +266,8 @@
         "total_landed": 1017,
         "td_landed": 4,
         "td_attempted": 13,
-        "submission_attempts": 0,
-        "knockdowns": 0,
+        "submission_attempts": 1,
+        "knockdowns": 6,
         "control_seconds": 539
       },
       "fighter_status_verified": false,
@@ -186,6 +277,12 @@
     {
       "name": "Chris Padilla",
       "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 14,
+        "reasons": []
+      },
       "source_profile": "http://ufcstats.com/fighter-details/06626b6287e1ae1e",
       "height": "5' 9\"",
       "weight": "155 lbs.",
@@ -198,8 +295,8 @@
         "total_landed": 552,
         "td_landed": 5,
         "td_attempted": 17,
-        "submission_attempts": 0,
-        "knockdowns": 0,
+        "submission_attempts": 2,
+        "knockdowns": 1,
         "control_seconds": 676
       },
       "fighter_status_verified": false,
@@ -209,6 +306,12 @@
     {
       "name": "Cody Haddon",
       "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 5,
+        "reasons": []
+      },
       "source_profile": "http://ufcstats.com/fighter-details/8e6654e9f0461b8f",
       "height": "5' 7\"",
       "weight": "135 lbs.",
@@ -222,7 +325,7 @@
         "td_landed": 4,
         "td_attempted": 10,
         "submission_attempts": 0,
-        "knockdowns": 0,
+        "knockdowns": 1,
         "control_seconds": 421
       },
       "fighter_status_verified": false,
@@ -232,6 +335,12 @@
     {
       "name": "Damian Pinas",
       "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 3,
+        "reasons": []
+      },
       "source_profile": "http://ufcstats.com/fighter-details/fdd22e895a70e4a8",
       "height": "6' 1\"",
       "weight": "185 lbs.",
@@ -245,7 +354,7 @@
         "td_landed": 0,
         "td_attempted": 1,
         "submission_attempts": 0,
-        "knockdowns": 0,
+        "knockdowns": 4,
         "control_seconds": 55
       },
       "fighter_status_verified": false,
@@ -255,6 +364,12 @@
     {
       "name": "Diego Lopes",
       "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 28,
+        "reasons": []
+      },
       "source_profile": "http://ufcstats.com/fighter-details/f166e93d04a8c274",
       "height": "5' 11\"",
       "weight": "145 lbs.",
@@ -267,8 +382,8 @@
         "total_landed": 634,
         "td_landed": 10,
         "td_attempted": 19,
-        "submission_attempts": 0,
-        "knockdowns": 0,
+        "submission_attempts": 8,
+        "knockdowns": 7,
         "control_seconds": 928
       },
       "fighter_status_verified": false,
@@ -278,6 +393,12 @@
     {
       "name": "Ethyn Ewing",
       "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 6,
+        "reasons": []
+      },
       "source_profile": "http://ufcstats.com/fighter-details/d776b5814f2400b4",
       "height": "--",
       "weight": "145 lbs.",
@@ -291,7 +412,7 @@
         "td_landed": 3,
         "td_attempted": 5,
         "submission_attempts": 0,
-        "knockdowns": 0,
+        "knockdowns": 1,
         "control_seconds": 101
       },
       "fighter_status_verified": false,
@@ -301,6 +422,12 @@
     {
       "name": "Jacqueline Cavalcanti",
       "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 18,
+        "reasons": []
+      },
       "source_profile": "http://ufcstats.com/fighter-details/e3964ece586e0635",
       "height": "5' 8\"",
       "weight": "135 lbs.",
@@ -324,6 +451,12 @@
     {
       "name": "Jared Gordon",
       "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 47,
+        "reasons": []
+      },
       "source_profile": "http://ufcstats.com/fighter-details/7026eca45f65377b",
       "height": "5' 9\"",
       "weight": "155 lbs.",
@@ -337,8 +470,37 @@
         "td_landed": 29,
         "td_attempted": 84,
         "submission_attempts": 0,
-        "knockdowns": 0,
+        "knockdowns": 2,
         "control_seconds": 4276
+      },
+      "fighter_status_verified": false,
+      "stats_asof_verified": false,
+      "bet_eligible": false
+    },
+    {
+      "name": "John Yannis",
+      "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 5,
+        "reasons": []
+      },
+      "source_profile": "http://ufcstats.com/fighter-details/450bcab0968562c4",
+      "height": "5' 7\"",
+      "weight": "145 lbs.",
+      "reach": "70\"",
+      "stance": "Southpaw",
+      "career_round_totals": {
+        "round_rows": 5,
+        "sig_landed": 76,
+        "sig_attempted": 154,
+        "total_landed": 78,
+        "td_landed": 0,
+        "td_attempted": 0,
+        "submission_attempts": 0,
+        "knockdowns": 1,
+        "control_seconds": 9
       },
       "fighter_status_verified": false,
       "stats_asof_verified": false,
@@ -347,6 +509,12 @@
     {
       "name": "Junior Tafa",
       "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 15,
+        "reasons": []
+      },
       "source_profile": "http://ufcstats.com/fighter-details/c15fa95b9a12fde4",
       "height": "6' 3\"",
       "weight": "205 lbs.",
@@ -360,7 +528,7 @@
         "td_landed": 0,
         "td_attempted": 0,
         "submission_attempts": 0,
-        "knockdowns": 0,
+        "knockdowns": 2,
         "control_seconds": 49
       },
       "fighter_status_verified": false,
@@ -370,6 +538,12 @@
     {
       "name": "King Green",
       "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 70,
+        "reasons": []
+      },
       "source_profile": "http://ufcstats.com/fighter-details/887961364be5ceb3",
       "height": "5' 10\"",
       "weight": "155 lbs.",
@@ -382,8 +556,8 @@
         "total_landed": 2426,
         "td_landed": 27,
         "td_attempted": 60,
-        "submission_attempts": 0,
-        "knockdowns": 0,
+        "submission_attempts": 6,
+        "knockdowns": 7,
         "control_seconds": 2775
       },
       "fighter_status_verified": false,
@@ -393,6 +567,12 @@
     {
       "name": "Kyler Phillips",
       "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 29,
+        "reasons": []
+      },
       "source_profile": "http://ufcstats.com/fighter-details/60425d07ef4b91a7",
       "height": "5' 8\"",
       "weight": "135 lbs.",
@@ -405,9 +585,38 @@
         "total_landed": 747,
         "td_landed": 26,
         "td_attempted": 55,
-        "submission_attempts": 0,
-        "knockdowns": 0,
+        "submission_attempts": 3,
+        "knockdowns": 2,
         "control_seconds": 1701
+      },
+      "fighter_status_verified": false,
+      "stats_asof_verified": false,
+      "bet_eligible": false
+    },
+    {
+      "name": "Malcolm Wellmaker",
+      "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 9,
+        "reasons": []
+      },
+      "source_profile": "http://ufcstats.com/fighter-details/2e45d08b3f2f02c8",
+      "height": "5' 10\"",
+      "weight": "135 lbs.",
+      "reach": "71\"",
+      "stance": "Switch",
+      "career_round_totals": {
+        "round_rows": 9,
+        "sig_landed": 140,
+        "sig_attempted": 288,
+        "total_landed": 173,
+        "td_landed": 0,
+        "td_attempted": 3,
+        "submission_attempts": 0,
+        "knockdowns": 3,
+        "control_seconds": 113
       },
       "fighter_status_verified": false,
       "stats_asof_verified": false,
@@ -416,6 +625,12 @@
     {
       "name": "Michelle Montague",
       "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 6,
+        "reasons": []
+      },
       "source_profile": "http://ufcstats.com/fighter-details/ca80d72da81d7224",
       "height": "5' 9\"",
       "weight": "135 lbs.",
@@ -439,6 +654,12 @@
     {
       "name": "Nilson Rojas",
       "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 2,
+        "reasons": []
+      },
       "source_profile": "http://ufcstats.com/fighter-details/bf60dd3256801649",
       "height": "--",
       "weight": "125 lbs.",
@@ -462,6 +683,14 @@
     {
       "name": "Quentin Pasley",
       "status": "INSUFFICIENT_OR_AMBIGUOUS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 0,
+        "reasons": [
+          "NO_USABLE_ROUND_ROWS"
+        ]
+      },
       "source_profile": "http://ufcstats.com/fighter-details/15b1f83a90302adf",
       "height": "--",
       "weight": "205 lbs.",
@@ -475,6 +704,14 @@
     {
       "name": "Roque Concei\u00e7\u00e3o",
       "status": "INSUFFICIENT_OR_AMBIGUOUS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 0,
+        "reasons": [
+          "NO_USABLE_ROUND_ROWS"
+        ]
+      },
       "source_profile": "http://ufcstats.com/fighter-details/b4ebc1539a08054b",
       "height": "--",
       "weight": "125 lbs.",
@@ -488,6 +725,12 @@
     {
       "name": "Sergei Pavlovich",
       "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 18,
+        "reasons": []
+      },
       "source_profile": "http://ufcstats.com/fighter-details/f14cf73e51b29254",
       "height": "6' 3\"",
       "weight": "257 lbs.",
@@ -501,7 +744,7 @@
         "td_landed": 2,
         "td_attempted": 8,
         "submission_attempts": 0,
-        "knockdowns": 0,
+        "knockdowns": 8,
         "control_seconds": 458
       },
       "fighter_status_verified": false,
@@ -511,6 +754,12 @@
     {
       "name": "Shanelle Dyer",
       "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 5,
+        "reasons": []
+      },
       "source_profile": "http://ufcstats.com/fighter-details/cfbb3edab781dfd2",
       "height": "5' 6\"",
       "weight": "115 lbs.",
