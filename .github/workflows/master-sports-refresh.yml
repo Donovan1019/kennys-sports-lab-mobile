@@ -1,0 +1,47 @@
+name: Master Sports Refresh
+on:
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: master-sports-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Run comparison refreshes sequentially
+        shell: bash
+        run: |
+          set -euo pipefail
+          failed=0
+          run_child() {
+            local workflow="$1" id="" before
+            before=$(gh run list --workflow "$workflow" --branch main --limit 100 --json databaseId --jq '.[].databaseId')
+            gh workflow run "$workflow" --ref main || return 1
+            for attempt in $(seq 1 30); do
+              id=$(gh run list --workflow "$workflow" --branch main --event workflow_dispatch --limit 20 --json databaseId --jq '.[].databaseId' | while read -r candidate; do
+                if ! grep -Fxq "$candidate" <<< "$before"; then echo "$candidate"; break; fi
+              done)
+              if [[ -n "$id" ]]; then break; fi
+              sleep 5
+            done
+            [[ -n "$id" ]] || return 1
+            echo "Watching $workflow run $id"
+            gh run watch "$id" --exit-status
+          }
+          for workflow in nba-model-batch.yml nhl-comparison-batch.yml nfl-nfelo-import.yml nfl-consensus-build.yml ufc-card-refresh.yml kalshi-snapshot.yml; do
+            if run_child "$workflow"; then
+              echo "$workflow: PASS" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "$workflow: UNAVAILABLE" >> "$GITHUB_STEP_SUMMARY"
+              failed=1
+            fi
+          done
+          if ! run_child publish-gameday-pages.yml; then failed=1; fi
+          exit "$failed"
