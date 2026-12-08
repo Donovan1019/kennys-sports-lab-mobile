@@ -3,94 +3,296 @@
   "sport": "UFC",
   "research_only": true,
   "bet_eligible": false,
-  "card_generated_at": "2026-12-08T00:42:44.470148+00:00",
+  "card_generated_at": "2026-12-08T06:53:46.925816+00:00",
   "trials_per_fight": 10000,
-  "scenario_count": 0,
+  "scenario_count": 13,
   "validated_full_fight_simulations": 0,
   "fights": [
     {
       "fight_id": "401936140",
       "red": "Roque Concei\u00e7\u00e3o",
       "blue": "Nilson Rojas",
-      "status": "UNAVAILABLE",
-      "reason": "No existing research probability and uncertainty interval"
+      "status": "HYPOTHETICAL_RESEARCH_ONLY",
+      "trials": 10000,
+      "red_scenario_win_fraction": 0.501,
+      "blue_scenario_win_fraction": 0.499,
+      "red_input_probability": 0.5,
+      "red_input_uncertainty_interval": [
+        0.01,
+        0.99
+      ],
+      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
+      "bet_eligible": false,
+      "model_ev": null,
+      "limitations": [
+        "Not calibrated or backtested; results are NOT predictive win probabilities",
+        "Fighter identity, injury, lineup and scheduled rounds not verified",
+        "This is an uncertainty scenario, not a round-by-round fight simulator"
+      ]
     },
     {
       "fight_id": "401936998",
       "red": "Jacqueline Cavalcanti",
       "blue": "Michelle Montague",
-      "status": "UNAVAILABLE",
-      "reason": "No existing research probability and uncertainty interval"
+      "status": "HYPOTHETICAL_RESEARCH_ONLY",
+      "trials": 10000,
+      "red_scenario_win_fraction": 0.5054,
+      "blue_scenario_win_fraction": 0.4946,
+      "red_input_probability": 0.5102,
+      "red_input_uncertainty_interval": [
+        0.1722,
+        0.8482
+      ],
+      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
+      "bet_eligible": false,
+      "model_ev": null,
+      "limitations": [
+        "Not calibrated or backtested; results are NOT predictive win probabilities",
+        "Fighter identity, injury, lineup and scheduled rounds not verified",
+        "This is an uncertainty scenario, not a round-by-round fight simulator"
+      ]
+    },
+    {
+      "fight_id": "401938970",
+      "red": "John Yannis",
+      "blue": "Malcolm Wellmaker",
+      "status": "HYPOTHETICAL_RESEARCH_ONLY",
+      "trials": 10000,
+      "red_scenario_win_fraction": 0.5049,
+      "blue_scenario_win_fraction": 0.4951,
+      "red_input_probability": 0.4989,
+      "red_input_uncertainty_interval": [
+        0.0849,
+        0.9129
+      ],
+      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
+      "bet_eligible": false,
+      "model_ev": null,
+      "limitations": [
+        "Not calibrated or backtested; results are NOT predictive win probabilities",
+        "Fighter identity, injury, lineup and scheduled rounds not verified",
+        "This is an uncertainty scenario, not a round-by-round fight simulator"
+      ]
     },
     {
       "fight_id": "401938971",
       "red": "Angela Hill",
       "blue": "Shanelle Dyer",
-      "status": "UNAVAILABLE",
-      "reason": "No existing research probability and uncertainty interval"
+      "status": "HYPOTHETICAL_RESEARCH_ONLY",
+      "trials": 10000,
+      "red_scenario_win_fraction": 0.4919,
+      "blue_scenario_win_fraction": 0.5081,
+      "red_input_probability": 0.484,
+      "red_input_uncertainty_interval": [
+        0.1356,
+        0.8325
+      ],
+      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
+      "bet_eligible": false,
+      "model_ev": null,
+      "limitations": [
+        "Not calibrated or backtested; results are NOT predictive win probabilities",
+        "Fighter identity, injury, lineup and scheduled rounds not verified",
+        "This is an uncertainty scenario, not a round-by-round fight simulator"
+      ]
     },
     {
       "fight_id": "401930356",
       "red": "Junior Tafa",
       "blue": "Quentin Pasley",
-      "status": "UNAVAILABLE",
-      "reason": "No existing research probability and uncertainty interval"
+      "status": "HYPOTHETICAL_RESEARCH_ONLY",
+      "trials": 10000,
+      "red_scenario_win_fraction": 0.5017,
+      "blue_scenario_win_fraction": 0.4983,
+      "red_input_probability": 0.5,
+      "red_input_uncertainty_interval": [
+        0.01,
+        0.99
+      ],
+      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
+      "bet_eligible": false,
+      "model_ev": null,
+      "limitations": [
+        "Not calibrated or backtested; results are NOT predictive win probabilities",
+        "Fighter identity, injury, lineup and scheduled rounds not verified",
+        "This is an uncertainty scenario, not a round-by-round fight simulator"
+      ]
     },
     {
       "fight_id": "401936138",
       "red": "Kyler Phillips",
       "blue": "Ethyn Ewing",
-      "status": "UNAVAILABLE",
-      "reason": "No existing research probability and uncertainty interval"
+      "status": "HYPOTHETICAL_RESEARCH_ONLY",
+      "trials": 10000,
+      "red_scenario_win_fraction": 0.4809,
+      "blue_scenario_win_fraction": 0.5191,
+      "red_input_probability": 0.486,
+      "red_input_uncertainty_interval": [
+        0.148,
+        0.824
+      ],
+      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
+      "bet_eligible": false,
+      "model_ev": null,
+      "limitations": [
+        "Not calibrated or backtested; results are NOT predictive win probabilities",
+        "Fighter identity, injury, lineup and scheduled rounds not verified",
+        "This is an uncertainty scenario, not a round-by-round fight simulator"
+      ]
     },
     {
       "fight_id": "401937587",
       "red": "Chris Padilla",
       "blue": "Chase Hooper",
-      "status": "UNAVAILABLE",
-      "reason": "No existing research probability and uncertainty interval"
+      "status": "HYPOTHETICAL_RESEARCH_ONLY",
+      "trials": 10000,
+      "red_scenario_win_fraction": 0.5208,
+      "blue_scenario_win_fraction": 0.4792,
+      "red_input_probability": 0.5315,
+      "red_input_uncertainty_interval": [
+        0.2575,
+        0.8055
+      ],
+      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
+      "bet_eligible": false,
+      "model_ev": null,
+      "limitations": [
+        "Not calibrated or backtested; results are NOT predictive win probabilities",
+        "Fighter identity, injury, lineup and scheduled rounds not verified",
+        "This is an uncertainty scenario, not a round-by-round fight simulator"
+      ]
     },
     {
       "fight_id": "401937588",
       "red": "Chris Gutierrez",
       "blue": "Cody Haddon",
-      "status": "UNAVAILABLE",
-      "reason": "No existing research probability and uncertainty interval"
+      "status": "HYPOTHETICAL_RESEARCH_ONLY",
+      "trials": 10000,
+      "red_scenario_win_fraction": 0.4856,
+      "blue_scenario_win_fraction": 0.5144,
+      "red_input_probability": 0.4765,
+      "red_input_uncertainty_interval": [
+        0.128,
+        0.825
+      ],
+      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
+      "bet_eligible": false,
+      "model_ev": null,
+      "limitations": [
+        "Not calibrated or backtested; results are NOT predictive win probabilities",
+        "Fighter identity, injury, lineup and scheduled rounds not verified",
+        "This is an uncertainty scenario, not a round-by-round fight simulator"
+      ]
     },
     {
       "fight_id": "401913649",
       "red": "Charles Oliveira",
       "blue": "Diego Lopes",
-      "status": "UNAVAILABLE",
-      "reason": "No existing research probability and uncertainty interval"
+      "status": "HYPOTHETICAL_RESEARCH_ONLY",
+      "trials": 10000,
+      "red_scenario_win_fraction": 0.5284,
+      "blue_scenario_win_fraction": 0.4716,
+      "red_input_probability": 0.5278,
+      "red_input_uncertainty_interval": [
+        0.3184,
+        0.7372
+      ],
+      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
+      "bet_eligible": false,
+      "model_ev": null,
+      "limitations": [
+        "Not calibrated or backtested; results are NOT predictive win probabilities",
+        "Fighter identity, injury, lineup and scheduled rounds not verified",
+        "This is an uncertainty scenario, not a round-by-round fight simulator"
+      ]
     },
     {
       "fight_id": "401913651",
       "red": "Brandon Moreno",
       "blue": "Charles Johnson",
-      "status": "UNAVAILABLE",
-      "reason": "No existing research probability and uncertainty interval"
+      "status": "HYPOTHETICAL_RESEARCH_ONLY",
+      "trials": 10000,
+      "red_scenario_win_fraction": 0.5311,
+      "blue_scenario_win_fraction": 0.4689,
+      "red_input_probability": 0.5276,
+      "red_input_uncertainty_interval": [
+        0.3416,
+        0.7136
+      ],
+      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
+      "bet_eligible": false,
+      "model_ev": null,
+      "limitations": [
+        "Not calibrated or backtested; results are NOT predictive win probabilities",
+        "Fighter identity, injury, lineup and scheduled rounds not verified",
+        "This is an uncertainty scenario, not a round-by-round fight simulator"
+      ]
     },
     {
       "fight_id": "401928327",
       "red": "Sergei Pavlovich",
       "blue": "Alex Pereira",
-      "status": "UNAVAILABLE",
-      "reason": "No existing research probability and uncertainty interval"
+      "status": "HYPOTHETICAL_RESEARCH_ONLY",
+      "trials": 10000,
+      "red_scenario_win_fraction": 0.4793,
+      "blue_scenario_win_fraction": 0.5207,
+      "red_input_probability": 0.4778,
+      "red_input_uncertainty_interval": [
+        0.2267,
+        0.7289
+      ],
+      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
+      "bet_eligible": false,
+      "model_ev": null,
+      "limitations": [
+        "Not calibrated or backtested; results are NOT predictive win probabilities",
+        "Fighter identity, injury, lineup and scheduled rounds not verified",
+        "This is an uncertainty scenario, not a round-by-round fight simulator"
+      ]
     },
     {
       "fight_id": "401938150",
       "red": "Chris Ewert",
       "blue": "Damian Pinas",
-      "status": "UNAVAILABLE",
-      "reason": "No existing research probability and uncertainty interval"
+      "status": "HYPOTHETICAL_RESEARCH_ONLY",
+      "trials": 10000,
+      "red_scenario_win_fraction": 0.5061,
+      "blue_scenario_win_fraction": 0.4939,
+      "red_input_probability": 0.5,
+      "red_input_uncertainty_interval": [
+        0.01,
+        0.99
+      ],
+      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
+      "bet_eligible": false,
+      "model_ev": null,
+      "limitations": [
+        "Not calibrated or backtested; results are NOT predictive win probabilities",
+        "Fighter identity, injury, lineup and scheduled rounds not verified",
+        "This is an uncertainty scenario, not a round-by-round fight simulator"
+      ]
     },
     {
       "fight_id": "401938585",
       "red": "King Green",
       "blue": "Jared Gordon",
-      "status": "UNAVAILABLE",
-      "reason": "No existing research probability and uncertainty interval"
+      "status": "HYPOTHETICAL_RESEARCH_ONLY",
+      "trials": 10000,
+      "red_scenario_win_fraction": 0.5432,
+      "blue_scenario_win_fraction": 0.4568,
+      "red_input_probability": 0.5408,
+      "red_input_uncertainty_interval": [
+        0.3548,
+        0.7268
+      ],
+      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
+      "bet_eligible": false,
+      "model_ev": null,
+      "limitations": [
+        "Not calibrated or backtested; results are NOT predictive win probabilities",
+        "Fighter identity, injury, lineup and scheduled rounds not verified",
+        "This is an uncertainty scenario, not a round-by-round fight simulator"
+      ]
     }
   ]
 }
