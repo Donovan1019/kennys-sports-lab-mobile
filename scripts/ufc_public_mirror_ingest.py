@@ -54,7 +54,12 @@ def build(card,details,tott,stats):
   attr=attrs.get(key(name),[])
   stat=totals.get(key(name))
   unique=len(ident)==1 and len(attr)==1
+  reasons=[]
+  if len(ident)!=1:reasons.append("PROFILE_MISSING" if not ident else "PROFILE_AMBIGUOUS")
+  if len(attr)!=1:reasons.append("ATTRIBUTES_MISSING" if not attr else "ATTRIBUTES_AMBIGUOUS")
+  if not stat or not stat["round_rows"]:reasons.append("NO_USABLE_ROUND_ROWS")
   output.append({"name":name,"status":"MATCHED_HISTORICAL_STATS" if unique and stat and stat["round_rows"]>=1 else "INSUFFICIENT_OR_AMBIGUOUS",
+                 "match_diagnostics":{"profile_matches":len(ident),"attribute_matches":len(attr),"usable_round_rows":stat["round_rows"] if stat else 0,"reasons":reasons},
                  "source_profile":ident[0]["url"] if unique else None,
                  "height":attr[0].get("HEIGHT") if unique else None,
                  "weight":attr[0].get("WEIGHT") if unique else None,
@@ -63,7 +68,7 @@ def build(card,details,tott,stats):
                  "career_round_totals":stat if unique else None,
                  "fighter_status_verified":False,"stats_asof_verified":False,"bet_eligible":False})
  return {"schema":1,"sport":"UFC","source":"Greco1899/scrape_ufc_stats public CSV mirror","retrieved_at":dt.datetime.now(dt.timezone.utc).isoformat(),
-         "source_files":list(FILES),"fighters":output,"bet_eligible":False,"research_only":True,
+         "source_files":list(FILES),"source_diagnostics":{"profile_rows":len(details),"attribute_rows":len(tott),"fight_stat_rows":len(stats),"profile_columns":sorted(details[0]) if details else [],"attribute_columns":sorted(tott[0]) if tott else [],"fight_stat_columns":sorted(stats[0]) if stats else []},"fighters":output,"bet_eligible":False,"research_only":True,
          "limitations":["Historical snapshot is not point-in-time safe for backtesting","Round rows are not full five-minute exposure denominators","No verified current fighter availability or sportsbook prices"]}
 def main():
  ap=argparse.ArgumentParser();ap.add_argument("--card",default="feed/ufc_research.json");ap.add_argument("--output",default="feed/ufc_fighter_stats_mirror.json")
