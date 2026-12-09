@@ -1,0 +1,18 @@
+name: Joint event research tests
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'joint_event_research*.js'
+      - '.github/workflows/joint-event-research-test.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node joint_event_research.test.js
