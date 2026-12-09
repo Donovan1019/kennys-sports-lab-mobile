@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict');
+const {analyze,grade}=require('./joint_event_research.js');
+const n=10000;
+const a=Array.from({length:n},(_,i)=>i%2);
+const b=Array.from({length:n},(_,i)=>Math.floor(i/2)%2);
+const event=(id,outcomes,scenarioId='test')=>({id,outcomes,scenarioId});
+let r=analyze([event('a',a),event('b',b)]);
+assert.equal(r.status,'COMPLETE');assert.equal(r.jointProbability,.25);assert.equal(r.pairs[0].correlation,0);
+r=analyze([event('a',a),event('b',a)]);
+assert.equal(r.jointProbability,.5);assert.equal(r.pairs[0].correlation,1);
+r=analyze([event('a',a),event('b',a.map(x=>1-x))]);
+assert.equal(r.jointProbability,0);assert.equal(r.pairs[0].correlation,-1);
+assert.equal(analyze([event('a',a),event('b',b,'other')]).status,'UNVERIFIED');
+assert.equal(analyze([event('a',a),event('a',b)]).status,'UNVERIFIED');
+assert.equal(analyze([event('a',[1]),event('b',[1])]).status,'UNAVAILABLE');
+assert.equal(grade([{probability:.5,outcome:1}]).brier,.25);
+console.log('Joint event research tests passed');
