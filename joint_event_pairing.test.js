@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');
+const {evaluatePair}=require('./joint_event_pairing.js');
+const outcomes=Array.from({length:10000},(_,i)=>i%2);
+const team={id:'team',gameId:'game',teamId:'home',market:'moneyline',scenarioId:'test',outcomes};
+const player={id:'player',playerId:'p',gameId:'game',teamId:'home',market:'milestone',scenarioId:'test',outcomes,history:Array(20).fill(1)};
+const r=evaluatePair(team,player);
+assert.equal(r.status,'COMPLETE');
+assert.equal(r.jointProbability,.5);
+assert.deepEqual(r.hitRates,{last5:1,last10:1,last20:1});
+assert.equal(evaluatePair(team,{...player,teamId:'away'}).status,'UNAVAILABLE');
+assert.equal(evaluatePair(team,{...player,scenarioId:'other'}).status,'UNVERIFIED');
+assert.equal(evaluatePair(team,{...player,history:[]}).hitRates.last5,null);
+console.log('Pairing tests passed');
