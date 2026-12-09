@@ -2,12 +2,25 @@
 """Build observed NFL opponent defensive splits from ESPN completed-game box scores.
 No inferred ranks or fake player targets. Missing categories stay absent.
 """
-import json, re, urllib.request, statistics
+import json, re, urllib.request, statistics, time, http.client, urllib.error
 from datetime import datetime, timezone
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event='
 FIELDS=['pass_attempts_allowed','completions_allowed','passing_yards_allowed','passing_tds_allowed','rush_attempts_allowed','rushing_yards_allowed','rushing_tds_allowed','targets_allowed','receptions_allowed','receiving_yards_allowed','receiving_tds_allowed']
+def fetch_json(url):
+    """Retry transient transport and truncated JSON failures; never suppress final failure."""
+    for attempt in range(4):
+        try:
+            req=urllib.request.Request(url,headers={'User-Agent':'KennysSportsLab/1.0'})
+            with urllib.request.urlopen(req,timeout=30) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (408,429,500,502,503,504) or attempt==3:raise
+        except (http.client.IncompleteRead, urllib.error.URLError, TimeoutError, ConnectionError, json.JSONDecodeError, UnicodeDecodeError):
+            if attempt==3:raise
+        time.sleep(2**attempt)
+
 def number(v):
     try:return float(str(v).replace(',',''))
     except (TypeError,ValueError):return None
@@ -105,8 +118,7 @@ def season_of(dt):
 def fetch_team_roster(team_id, year):
     """Resolve positions from ESPN season-specific team roster using stable athlete IDs."""
     url=f'https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{team_id}/roster?season={year}'
-    req=urllib.request.Request(url,headers={'User-Agent':'KennysSportsLab/1.0'})
-    with urllib.request.urlopen(req,timeout=18) as response: data=json.load(response)
+    data=fetch_json(url)
     positions={}
     def visit(value):
         if isinstance(value,list):
@@ -136,8 +148,7 @@ def build():
         eid=game.get('event_id')
         if not eid:continue
         try:
-            req=urllib.request.Request(BASE+str(eid),headers={'User-Agent':'KennysSportsLab/1.0'})
-            with urllib.request.urlopen(req,timeout=18) as response:payload=json.load(response)
+            payload=fetch_json(BASE+str(eid))
             calls+=1
             team_rosters={}
             for side in (payload.get('boxscore') or {}).get('players') or []:
