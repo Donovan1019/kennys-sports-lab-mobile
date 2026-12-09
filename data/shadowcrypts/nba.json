@@ -1,7 +1,7 @@
 {
   "source": "https://shadowcrypts.com/api/predictions?league=nba",
-  "generated_at": "2026-12-08T21:36:27.314Z",
-  "retrieved_at": "2026-12-08T21:36:27.330784+00:00",
+  "generated_at": "2026-12-09T01:22:13.968Z",
+  "retrieved_at": "2026-12-09T01:22:13.978432+00:00",
   "research_only": true,
   "games": [
     {
@@ -387,6 +387,149 @@
           "detail": "HOU: Stronger than its recent lineups \u00b7 LAC: Missing Jordan Miller \u22121 \u00b7 otherwise weaker than recent lineups (from the injury report)",
           "home": -36.05762528560922,
           "away": 22.580254249855294,
+          "kind": "adjustment"
+        }
+      ],
+      "basis": "ratingModel"
+    },
+    {
+      "event_id": "401910090",
+      "home": "Memphis Grizzlies",
+      "away": "Milwaukee Bucks",
+      "tip_utc": "2026-12-12T22:00Z",
+      "home_probability": 0.7597,
+      "home_margin": 7,
+      "total": null,
+      "market_reference": null,
+      "factors": [
+        {
+          "label": "Team rating",
+          "detail": "Elo entering the game; 1500 is league average",
+          "home": 1496.9037158685112,
+          "away": 1370.981748164579,
+          "kind": "rating"
+        },
+        {
+          "label": "Home field",
+          "detail": "Worth 36 Elo in the NBA",
+          "home": 36,
+          "away": 0,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Lineups",
+          "detail": "MIL: Missing Jaime Jaquez Jr. (40% to sit) \u22124, Cormac Ryan (40% to sit) \u22122, Myles Turner \u22122 \u00b7 MEM: Missing Cameron Boozer \u221214, Zach Edey (40% to sit) \u22127 \u00b7 otherwise stronger than recent lineups (from the injury report)",
+          "home": 28.96700217926485,
+          "away": -9.105356858050246,
+          "kind": "adjustment"
+        }
+      ],
+      "basis": "ratingModel"
+    },
+    {
+      "event_id": "401910091",
+      "home": "Washington Wizards",
+      "away": "Charlotte Hornets",
+      "tip_utc": "2026-12-13T00:00Z",
+      "home_probability": 0.441,
+      "home_margin": -1.5,
+      "total": null,
+      "market_reference": null,
+      "factors": [
+        {
+          "label": "Team rating",
+          "detail": "Elo entering the game; 1500 is league average",
+          "home": 1307.8695250203616,
+          "away": 1452.8788389577726,
+          "kind": "rating"
+        },
+        {
+          "label": "Home field",
+          "detail": "Worth 36 Elo in the NBA",
+          "home": 36,
+          "away": 0,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Lineups",
+          "detail": "CHA: Missing Kon Knueppel \u221222 \u00b7 WSH: Missing Tristan Vukcevic \u22121, Justin Champagnie \u22121 \u00b7 otherwise stronger than recent lineups (from the injury report)",
+          "home": 46.056438945819416,
+          "away": -21.779667741427584,
+          "kind": "adjustment"
+        }
+      ],
+      "basis": "ratingModel"
+    },
+    {
+      "event_id": "401910092",
+      "home": "Philadelphia 76ers",
+      "away": "Orlando Magic",
+      "tip_utc": "2026-12-13T00:30Z",
+      "home_probability": 0.6396,
+      "home_margin": 3.5,
+      "total": null,
+      "market_reference": null,
+      "factors": [
+        {
+          "label": "Team rating",
+          "detail": "Elo entering the game; 1500 is league average",
+          "home": 1543.4783289803597,
+          "away": 1493.0458215882613,
+          "kind": "rating"
+        },
+        {
+          "label": "Home field",
+          "detail": "Worth 36 Elo in the NBA",
+          "home": 36,
+          "away": 0,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Lineups",
+          "detail": "ORL: Missing Paolo Banchero \u221221 \u00b7 otherwise stronger than recent lineups \u00b7 PHI: Missing Jaylen Brown \u221233 \u00b7 otherwise stronger than recent lineups (from the injury report)",
+          "home": 11.849667672302093,
+          "away": -1.4045320484164492,
+          "kind": "adjustment"
+        }
+      ],
+      "basis": "ratingModel"
+    },
+    {
+      "event_id": "401910093",
+      "home": "Cleveland Cavaliers",
+      "away": "Golden State Warriors",
+      "tip_utc": "2026-12-13T01:00Z",
+      "home_probability": 0.6403,
+      "home_margin": 3.5,
+      "total": null,
+      "market_reference": null,
+      "factors": [
+        {
+          "label": "Team rating",
+          "detail": "Elo entering the game; 1500 is league average",
+          "home": 1513.2300829843168,
+          "away": 1480.2803524352612,
+          "kind": "rating"
+        },
+        {
+          "label": "Home field",
+          "detail": "Worth 36 Elo in the NBA",
+          "home": 36,
+          "away": 0,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Lineups",
+          "detail": "GS: Missing Jimmy Butler III \u221246, Stephen Curry \u221244, Kristaps Porzingis \u221232 \u00b7 otherwise stronger than recent lineups \u00b7 CLE: Missing Evan Mobley \u221224, James Harden (40% to sit) \u221210 \u00b7 otherwise weaker than recent lineups (from the injury report)",
+          "home": -50.85252752709941,
+          "away": -46.11640530449888,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Travel",
+          "detail": "GS crossed 3 time zones heading east to this game: 12 Elo per zone for body-clock lag",
+          "home": 0,
+          "away": -36,
           "kind": "adjustment"
         }
       ],
