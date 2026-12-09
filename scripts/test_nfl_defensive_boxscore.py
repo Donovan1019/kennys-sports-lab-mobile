@@ -3,6 +3,8 @@
 import importlib.util
 from pathlib import Path
 import unittest
+from unittest.mock import patch, MagicMock
+from http.client import IncompleteRead
 
 spec=importlib.util.spec_from_file_location('defensive',Path(__file__).with_name('build_nfl_defensive_comparison.py'))
 mod=importlib.util.module_from_spec(spec)
@@ -29,5 +31,24 @@ class BoxscoreValidation(unittest.TestCase):
         data['Baltimore Ravens']['qb']['pass_attempts_allowed']=-1
         with self.assertRaisesRegex(ValueError,'Invalid'):
             mod.validate_box(data)
+
+class DownloadRetry(unittest.TestCase):
+    @patch.object(mod.time,'sleep')
+    @patch.object(mod.urllib.request,'urlopen')
+    def test_truncated_download_recovers(self, opener, sleep):
+        response=MagicMock()
+        response.__enter__.return_value.read.return_value=b'{"ok":true}'
+        opener.side_effect=[IncompleteRead(b'partial'),response]
+        self.assertEqual(mod.fetch_json('https://example.com'),{'ok':True})
+        self.assertEqual(opener.call_count,2)
+        sleep.assert_called_once_with(1)
+
+    @patch.object(mod.time,'sleep')
+    @patch.object(mod.urllib.request,'urlopen')
+    def test_persistent_truncation_fails(self, opener, sleep):
+        opener.side_effect=IncompleteRead(b'partial')
+        with self.assertRaises(IncompleteRead):
+            mod.fetch_json('https://example.com')
+        self.assertEqual(opener.call_count,4)
 
 if __name__=='__main__':unittest.main()
