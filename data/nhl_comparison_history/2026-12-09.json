@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-09",
+  "updated_at": "2026-12-09T22:37:49.600637+00:00",
+  "providers": {
+    "puckcast": {
+      "status": "PASS",
+      "matched": 3,
+      "scheduled": 3
+    },
+    "puckpreview": {
+      "status": "PASS",
+      "matched": 3,
+      "scheduled": 3
+    },
+    "valuepuck": {
+      "status": "PASS",
+      "matched": 3,
+      "scheduled": 3
+    },
+    "moneypuck": {
+      "status": "UNAVAILABLE",
+      "reason": "[Errno 2] No such file or directory: 'data/moneypuck/nhl.json'"
+    },
+    "dimers": {
+      "status": "PASS",
+      "matched": 3,
+      "scheduled": 3
+    },
+    "kennys": {
+      "status": "UNVERIFIED",
+      "matched": 0,
+      "scheduled": 3
+    }
+  },
+  "games": [
+    {
+      "id": "2026020496",
+      "away": "DET",
+      "home": "NJD",
+      "start": "2026-12-10T00:00:00Z",
+      "state": "FUT",
+      "away_score": null,
+      "home_score": null,
+      "models": {
+        "puckcast": {
+          "home_probability": 0.6378,
+          "away_probability": 0.36219999999999997,
+          "updated_at": "2026-12-09T19:17:37.598343+00:00"
+        },
+        "puckpreview": {
+          "home_probability": 0.609,
+          "away_probability": 0.391,
+          "updated_at": "2026-12-09T22:37:49.600637+00:00"
+        },
+        "valuepuck": {
+          "home_probability": 0.62,
+          "away_probability": 0.38,
+          "updated_at": "2026-12-09T22:37:49.600637+00:00"
+        },
+        "dimers": {
+          "home_probability": 0.619,
+          "away_probability": 0.381,
+          "updated_at": "2026-12-09T22:37:49.600637+00:00"
+        }
+      },
+      "consensus": {
+        "home_probability": 0.6214500000000001,
+        "home_votes": 4,
+        "away_votes": 0,
+        "models": 4
+      }
+    },
+    {
+      "id": "2026020497",
+      "away": "TOR",
+      "home": "DAL",
+      "start": "2026-12-10T00:30:00Z",
+      "state": "FUT",
+      "away_score": null,
+      "home_score": null,
+      "models": {
+        "puckcast": {
+          "home_probability": 0.7202,
+          "away_probability": 0.27980000000000005,
+          "updated_at": "2026-12-09T19:17:37.598343+00:00"
+        },
+        "puckpreview": {
+          "home_probability": 0.669,
+          "away_probability": 0.33099999999999996,
+          "updated_at": "2026-12-09T22:37:49.600637+00:00"
+        },
+        "valuepuck": {
+          "home_probability": 0.62,
+          "away_probability": 0.38,
+          "updated_at": "2026-12-09T22:37:49.600637+00:00"
+        },
+        "dimers": {
+          "home_probability": 0.61,
+          "away_probability": 0.39,
+          "updated_at": "2026-12-09T22:37:49.600637+00:00"
+        }
+      },
+      "consensus": {
+        "home_probability": 0.6548,
+        "home_votes": 4,
+        "away_votes": 0,
+        "models": 4
+      }
+    },
+    {
+      "id": "2026020498",
+      "away": "SJS",
+      "home": "LAK",
+      "start": "2026-12-10T02:30:00Z",
+      "state": "FUT",
+      "away_score": null,
+      "home_score": null,
+      "models": {
+        "puckcast": {
+          "home_probability": 0.6312,
+          "away_probability": 0.3688,
+          "updated_at": "2026-12-09T19:17:37.598343+00:00"
+        },
+        "puckpreview": {
+          "home_probability": 0.612,
+          "away_probability": 0.388,
+          "updated_at": "2026-12-09T22:37:49.600637+00:00"
+        },
+        "valuepuck": {
+          "home_probability": 0.66,
+          "away_probability": 0.33999999999999997,
+          "updated_at": "2026-12-09T22:37:49.600637+00:00"
+        },
+        "dimers": {
+          "home_probability": 0.639,
+          "away_probability": 0.361,
+          "updated_at": "2026-12-09T22:37:49.600637+00:00"
+        }
+      },
+      "consensus": {
+        "home_probability": 0.6355500000000001,
+        "home_votes": 4,
+        "away_votes": 0,
+        "models": 4
+      }
+    }
+  ]
+}
