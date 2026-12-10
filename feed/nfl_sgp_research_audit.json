@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-09T01:02:17.541Z",
+  "generated_at": "2026-12-10T05:21:17.964Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "games_examined": 15,
+  "games_examined": 30,
   "combinations_examined": 200,
   "simulated": 44,
   "blocked": 156,
@@ -18,6 +18,27 @@
       "legs": [
         {
           "player": "Tommy DeVito",
+          "market": "player_pass_yds",
+          "selection": "Over",
+          "point": 174.5
+        },
+        {
+          "player": "Rhamondre Stevenson",
+          "market": "player_rush_yds",
+          "selection": "Over",
+          "point": 53.5
+        }
+      ],
+      "joint_rate": 0.418,
+      "trials": 2000,
+      "paired_events": 5
+    },
+    {
+      "event": "Minnesota Vikings @ New England Patriots",
+      "kickoff": "2026-12-11T01:15:00Z",
+      "legs": [
+        {
+          "player": "Tommy DeVito",
           "market": "player_pass_tds",
           "selection": "Over",
           "point": 0.5
@@ -26,10 +47,10 @@
           "player": "Rhamondre Stevenson",
           "market": "player_rush_yds",
           "selection": "Over",
-          "point": 52.5
+          "point": 55.5
         }
       ],
-      "joint_rate": 0.4215,
+      "joint_rate": 0.4105,
       "trials": 2000,
       "paired_events": 5
     },
@@ -39,39 +60,18 @@
       "legs": [
         {
           "player": "Tommy DeVito",
-          "market": "player_pass_yds",
+          "market": "player_pass_tds",
           "selection": "Over",
-          "point": 179.5
+          "point": 0.5
         },
         {
           "player": "Rhamondre Stevenson",
           "market": "player_rush_yds",
           "selection": "Over",
-          "point": 52.5
+          "point": 53.5
         }
       ],
-      "joint_rate": 0.4065,
-      "trials": 2000,
-      "paired_events": 5
-    },
-    {
-      "event": "Minnesota Vikings @ New England Patriots",
-      "kickoff": "2026-12-11T01:15:00Z",
-      "legs": [
-        {
-          "player": "Tommy DeVito",
-          "market": "player_pass_yds",
-          "selection": "Over",
-          "point": 181.5
-        },
-        {
-          "player": "Rhamondre Stevenson",
-          "market": "player_rush_yds",
-          "selection": "Over",
-          "point": 51.5
-        }
-      ],
-      "joint_rate": 0.4015,
+      "joint_rate": 0.405,
       "trials": 2000,
       "paired_events": 5
     }
