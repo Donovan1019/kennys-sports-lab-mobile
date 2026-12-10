@@ -1,7 +1,7 @@
 {
   "source": "https://shadowcrypts.com/api/predictions?league=nba",
-  "generated_at": "2026-12-09T01:22:33.813Z",
-  "retrieved_at": "2026-12-09T01:22:33.851845+00:00",
+  "generated_at": "2026-12-10T05:51:22.632Z",
+  "retrieved_at": "2026-12-10T05:51:23.172462+00:00",
   "research_only": true,
   "games": [
     {
@@ -530,6 +530,381 @@
           "detail": "GS crossed 3 time zones heading east to this game: 12 Elo per zone for body-clock lag",
           "home": 0,
           "away": -36,
+          "kind": "adjustment"
+        }
+      ],
+      "basis": "ratingModel"
+    },
+    {
+      "event_id": "401910094",
+      "home": "Miami Heat",
+      "away": "New York Knicks",
+      "tip_utc": "2026-12-13T01:30Z",
+      "home_probability": 0.5011,
+      "home_margin": 0,
+      "total": null,
+      "market_reference": null,
+      "factors": [
+        {
+          "label": "Team rating",
+          "detail": "Elo entering the game; 1500 is league average",
+          "home": 1533.5716265130557,
+          "away": 1613.7396949559468,
+          "kind": "rating"
+        },
+        {
+          "label": "Home field",
+          "detail": "Worth 36 Elo in the NBA",
+          "home": 36,
+          "away": 0,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Lineups",
+          "detail": "NY: Weaker than its recent lineups \u00b7 MIA: Stronger than its recent lineups (from the injury report)",
+          "home": 32.44459928184342,
+          "away": -12.502212906233332,
+          "kind": "adjustment"
+        }
+      ],
+      "basis": "ratingModel"
+    },
+    {
+      "event_id": "401910095",
+      "home": "Phoenix Suns",
+      "away": "Minnesota Timberwolves",
+      "tip_utc": "2026-12-13T02:00Z",
+      "home_probability": 0.3693,
+      "home_margin": -3.5,
+      "total": null,
+      "market_reference": null,
+      "factors": [
+        {
+          "label": "Team rating",
+          "detail": "Elo entering the game; 1500 is league average",
+          "home": 1483.411700796617,
+          "away": 1656.0635549247577,
+          "kind": "rating"
+        },
+        {
+          "label": "Home field",
+          "detail": "Worth 36 Elo in the NBA",
+          "home": 36,
+          "away": 0,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Lineups",
+          "detail": "MIN: Missing Anthony Edwards \u221246, LaMelo Ball \u221237, Donte DiVincenzo \u22122 \u00b7 otherwise stronger than recent lineups \u00b7 PHX: Missing Mark Williams \u221214 \u00b7 otherwise stronger than recent lineups (from the injury report)",
+          "home": -4.0519688053688085,
+          "away": -35.70290052969881,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Travel",
+          "detail": "MIN crossed 1 time zone heading east to this game: 12 Elo per zone for body-clock lag",
+          "home": 0,
+          "away": -12,
+          "kind": "adjustment"
+        }
+      ],
+      "basis": "ratingModel"
+    },
+    {
+      "event_id": "401910096",
+      "home": "Utah Jazz",
+      "away": "Denver Nuggets",
+      "tip_utc": "2026-12-13T02:30Z",
+      "home_probability": 0.3492,
+      "home_margin": -4,
+      "total": null,
+      "market_reference": null,
+      "factors": [
+        {
+          "label": "Team rating",
+          "detail": "Elo entering the game; 1500 is league average",
+          "home": 1364.6215950573894,
+          "away": 1515.4922123426159,
+          "kind": "rating"
+        },
+        {
+          "label": "Home field",
+          "detail": "Worth 36 Elo in the NBA",
+          "home": 36,
+          "away": 0,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Lineups",
+          "detail": "DEN: Stronger than its recent lineups \u00b7 UTAH: Missing Lauri Markkanen \u221229, Jaren Jackson Jr. \u221220 \u00b7 otherwise stronger than recent lineups (from the injury report)",
+          "home": 19.664248830541815,
+          "away": 12.927547781228572,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Travel",
+          "detail": "DEN crossed 1 time zone and UTAH crossed 1 time zone heading east to this game: 12 Elo per zone for body-clock lag",
+          "home": -12,
+          "away": -12,
+          "kind": "adjustment"
+        }
+      ],
+      "basis": "ratingModel"
+    },
+    {
+      "event_id": "401910097",
+      "home": "Portland Trail Blazers",
+      "away": "Atlanta Hawks",
+      "tip_utc": "2026-12-13T03:00Z",
+      "home_probability": 0.5709,
+      "home_margin": 2,
+      "total": null,
+      "market_reference": null,
+      "factors": [
+        {
+          "label": "Team rating",
+          "detail": "Elo entering the game; 1500 is league average",
+          "home": 1549.7512003747836,
+          "away": 1572.5927078723455,
+          "kind": "rating"
+        },
+        {
+          "label": "Home field",
+          "detail": "Worth 36 Elo in the NBA",
+          "home": 36,
+          "away": 0,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Lineups",
+          "detail": "ATL: Missing CJ McCollum \u221211, Jock Landale \u22122 \u00b7 otherwise weaker than recent lineups \u00b7 POR: Missing Damian Lillard \u221229, Robert Williams III (40% to sit) \u22125 \u00b7 otherwise stronger than recent lineups (from the injury report)",
+          "home": 16.311332520090485,
+          "away": -20.11823180376073,
+          "kind": "adjustment"
+        }
+      ],
+      "basis": "ratingModel"
+    },
+    {
+      "event_id": "401910098",
+      "home": "Brooklyn Nets",
+      "away": "Boston Celtics",
+      "tip_utc": "2026-12-13T20:00Z",
+      "home_probability": 0.2044,
+      "home_margin": -8.5,
+      "total": null,
+      "market_reference": null,
+      "factors": [
+        {
+          "label": "Team rating",
+          "detail": "Elo entering the game; 1500 is league average",
+          "home": 1315.8656843917956,
+          "away": 1632.7614096524262,
+          "kind": "rating"
+        },
+        {
+          "label": "Home field",
+          "detail": "Worth 36 Elo in the NBA",
+          "home": 36,
+          "away": 0,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Lineups",
+          "detail": "BOS: Weaker than its recent lineups \u00b7 BKN: Missing Moritz Wagner \u221210 \u00b7 otherwise stronger than recent lineups (from the injury report)",
+          "home": 19.515088715137665,
+          "away": -25.30894334713146,
+          "kind": "adjustment"
+        }
+      ],
+      "basis": "ratingModel"
+    },
+    {
+      "event_id": "401910099",
+      "home": "Oklahoma City Thunder",
+      "away": "Toronto Raptors",
+      "tip_utc": "2026-12-13T20:30Z",
+      "home_probability": 0.6171,
+      "home_margin": 3,
+      "total": null,
+      "market_reference": null,
+      "factors": [
+        {
+          "label": "Team rating",
+          "detail": "Elo entering the game; 1500 is league average",
+          "home": 1601.4337077823961,
+          "away": 1506.5234625958806,
+          "kind": "rating"
+        },
+        {
+          "label": "Home field",
+          "detail": "Worth 36 Elo in the NBA",
+          "home": 36,
+          "away": 0,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Lineups",
+          "detail": "TOR: Missing Kawhi Leonard \u221264, RJ Barrett \u221217 \u00b7 otherwise stronger than recent lineups \u00b7 OKC: Missing Chet Holmgren \u221236, Jalen Williams \u221228 \u00b7 otherwise stronger than recent lineups (from the injury report)",
+          "home": -48.08802851551835,
+          "away": -12.062338170562956,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Travel",
+          "detail": "OKC crossed 1 time zone heading east to this game: 12 Elo per zone for body-clock lag",
+          "home": -12,
+          "away": 0,
+          "kind": "adjustment"
+        }
+      ],
+      "basis": "ratingModel"
+    },
+    {
+      "event_id": "401910100",
+      "home": "Indiana Pacers",
+      "away": "Detroit Pistons",
+      "tip_utc": "2026-12-13T22:00Z",
+      "home_probability": 0.3649,
+      "home_margin": -3.5,
+      "total": null,
+      "market_reference": null,
+      "factors": [
+        {
+          "label": "Team rating",
+          "detail": "Elo entering the game; 1500 is league average",
+          "home": 1392.4188273085886,
+          "away": 1606.8413090484066,
+          "kind": "rating"
+        },
+        {
+          "label": "Home field",
+          "detail": "Worth 36 Elo in the NBA",
+          "home": 36,
+          "away": 0,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Lineups",
+          "detail": "DET: Missing Cade Cunningham \u221246, Jalen Duren \u221231, Paul Reed (40% to sit) \u22128 \u00b7 otherwise stronger than recent lineups \u00b7 IND: Missing Tyrese Haliburton \u221242 \u00b7 otherwise stronger than recent lineups (from the injury report)",
+          "home": 20.61565479490106,
+          "away": -61.526671551273026,
+          "kind": "adjustment"
+        }
+      ],
+      "basis": "ratingModel"
+    },
+    {
+      "event_id": "401910101",
+      "home": "Chicago Bulls",
+      "away": "Houston Rockets",
+      "tip_utc": "2026-12-13T23:00Z",
+      "home_probability": 0.2946,
+      "home_margin": -5.5,
+      "total": null,
+      "market_reference": null,
+      "factors": [
+        {
+          "label": "Team rating",
+          "detail": "Elo entering the game; 1500 is league average",
+          "home": 1461.6279838840583,
+          "away": 1628.6949539441744,
+          "kind": "rating"
+        },
+        {
+          "label": "Home field",
+          "detail": "Worth 36 Elo in the NBA",
+          "home": 36,
+          "away": 0,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Lineups",
+          "detail": "HOU: Stronger than its recent lineups \u00b7 CHI: Missing Norman Powell \u221224 (from the injury report)",
+          "home": -22.003242443851416,
+          "away": 22.580254249855294,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Travel",
+          "detail": "HOU crossed 2 time zones heading east to this game: 12 Elo per zone for body-clock lag",
+          "home": 0,
+          "away": -24,
+          "kind": "adjustment"
+        }
+      ],
+      "basis": "ratingModel"
+    },
+    {
+      "event_id": "401910102",
+      "home": "San Antonio Spurs",
+      "away": "LA Clippers",
+      "tip_utc": "2026-12-14T00:00Z",
+      "home_probability": 0.8635,
+      "home_margin": 11.5,
+      "total": null,
+      "market_reference": null,
+      "factors": [
+        {
+          "label": "Team rating",
+          "detail": "Elo entering the game; 1500 is league average",
+          "home": 1670.4828585479906,
+          "away": 1455.7317940190749,
+          "kind": "rating"
+        },
+        {
+          "label": "Home field",
+          "detail": "Worth 36 Elo in the NBA",
+          "home": 36,
+          "away": 0,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Lineups",
+          "detail": "LAC: Missing Jordan Miller \u22121 \u00b7 otherwise weaker than recent lineups \u00b7 SA: Missing Stephon Castle \u221214 \u00b7 otherwise stronger than recent lineups (from the injury report)",
+          "home": 9.578863945019762,
+          "away": -36.05762528560922,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Travel",
+          "detail": "LAC crossed 2 time zones heading east to this game: 12 Elo per zone for body-clock lag",
+          "home": 0,
+          "away": -24,
+          "kind": "adjustment"
+        }
+      ],
+      "basis": "ratingModel"
+    },
+    {
+      "event_id": "401910103",
+      "home": "Sacramento Kings",
+      "away": "New Orleans Pelicans",
+      "tip_utc": "2026-12-14T02:00Z",
+      "home_probability": 0.4002,
+      "home_margin": -2.5,
+      "total": null,
+      "market_reference": null,
+      "factors": [
+        {
+          "label": "Team rating",
+          "detail": "Elo entering the game; 1500 is league average",
+          "home": 1307.4299654823221,
+          "away": 1388.9337095250291,
+          "kind": "rating"
+        },
+        {
+          "label": "Home field",
+          "detail": "Worth 36 Elo in the NBA",
+          "home": 36,
+          "away": 0,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Lineups",
+          "detail": "NO: Missing Dejounte Murray \u221211, Trey Murphy III (40% to sit) \u22126 \u00b7 otherwise stronger than recent lineups \u00b7 SAC: Missing Zach LaVine \u221212 \u00b7 otherwise weaker than recent lineups (from the injury report)",
+          "home": -33.16039750682894,
+          "away": -8.34066924808507,
           "kind": "adjustment"
         }
       ],
