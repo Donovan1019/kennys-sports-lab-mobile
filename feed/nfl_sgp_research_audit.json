@@ -1,79 +1,79 @@
 {
-  "generated_at": "2026-12-10T05:21:17.964Z",
+  "generated_at": "2026-12-11T07:22:35.467Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "games_examined": 30,
+  "games_examined": 28,
   "combinations_examined": 200,
-  "simulated": 44,
-  "blocked": 156,
+  "simulated": 133,
+  "blocked": 67,
   "reasons": {
-    "Fewer than five complete same-game samples": 112,
-    "Player not uniquely matched: Justin Jefferson": 44
+    "Fewer than five complete same-game samples": 43,
+    "Player not uniquely matched: Chigoziem Okonkwo": 24
   },
   "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
     {
-      "event": "Minnesota Vikings @ New England Patriots",
-      "kickoff": "2026-12-11T01:15:00Z",
+      "event": "Houston Texans @ Washington Commanders",
+      "kickoff": "2026-12-13T18:00:00Z",
       "legs": [
         {
-          "player": "Tommy DeVito",
-          "market": "player_pass_yds",
-          "selection": "Over",
-          "point": 174.5
-        },
-        {
-          "player": "Rhamondre Stevenson",
+          "player": "C.J. Stroud",
           "market": "player_rush_yds",
           "selection": "Over",
-          "point": 53.5
+          "point": 12.5
+        },
+        {
+          "player": "Tank Dell",
+          "market": "player_receptions",
+          "selection": "Over",
+          "point": 2.5
         }
       ],
-      "joint_rate": 0.418,
+      "joint_rate": 0.6695,
       "trials": 2000,
-      "paired_events": 5
+      "paired_events": 6
     },
     {
-      "event": "Minnesota Vikings @ New England Patriots",
-      "kickoff": "2026-12-11T01:15:00Z",
+      "event": "Houston Texans @ Washington Commanders",
+      "kickoff": "2026-12-13T18:00:00Z",
       "legs": [
         {
-          "player": "Tommy DeVito",
+          "player": "C.J. Stroud",
           "market": "player_pass_tds",
           "selection": "Over",
-          "point": 0.5
+          "point": 1.5
         },
         {
-          "player": "Rhamondre Stevenson",
-          "market": "player_rush_yds",
+          "player": "Tank Dell",
+          "market": "player_receptions",
           "selection": "Over",
-          "point": 55.5
+          "point": 2.5
         }
       ],
-      "joint_rate": 0.4105,
+      "joint_rate": 0.659,
       "trials": 2000,
-      "paired_events": 5
+      "paired_events": 6
     },
     {
-      "event": "Minnesota Vikings @ New England Patriots",
-      "kickoff": "2026-12-11T01:15:00Z",
+      "event": "Houston Texans @ Washington Commanders",
+      "kickoff": "2026-12-13T18:00:00Z",
       "legs": [
         {
-          "player": "Tommy DeVito",
+          "player": "C.J. Stroud",
           "market": "player_pass_tds",
           "selection": "Over",
-          "point": 0.5
+          "point": 1.5
         },
         {
-          "player": "Rhamondre Stevenson",
-          "market": "player_rush_yds",
+          "player": "Tank Dell",
+          "market": "player_reception_yds",
           "selection": "Over",
-          "point": 53.5
+          "point": 35.5
         }
       ],
-      "joint_rate": 0.405,
+      "joint_rate": 0.5175,
       "trials": 2000,
-      "paired_events": 5
+      "paired_events": 6
     }
   ]
 }
