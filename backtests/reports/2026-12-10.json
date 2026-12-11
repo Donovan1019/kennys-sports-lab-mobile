@@ -1,17 +1,30 @@
 {
   "date": "2026-12-10",
-  "generated_at": "2026-12-10T02:56:39.280650+00:00",
+  "generated_at": "2026-12-11T05:49:12.656172+00:00",
   "sports": {
     "NFL": {
-      "status": "OUTCOMES_UNVERIFIED",
+      "status": "PARTIALLY_SETTLED_MONEYLINES",
       "saved_quotes": 0,
       "eligible_predictions": 94,
       "research_only_predictions": 94,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 0,
-      "settled": [],
-      "pending": 94
+      "graded": 2,
+      "settled": [
+        {
+          "event": "Minnesota Vikings @ New England Patriots",
+          "market": "h2h",
+          "selection": "New England Patriots",
+          "outcome": "loss"
+        },
+        {
+          "event": "Minnesota Vikings @ New England Patriots",
+          "market": "h2h",
+          "selection": "Minnesota Vikings",
+          "outcome": "win"
+        }
+      ],
+      "pending": 92
     },
     "NBA": {
       "status": "OUTCOMES_UNVERIFIED",
@@ -25,23 +38,156 @@
       "pending": 10
     },
     "NHL": {
-      "status": "OUTCOMES_UNVERIFIED",
+      "status": "PARTIALLY_SETTLED_MONEYLINES",
       "saved_quotes": 0,
       "eligible_predictions": 120,
       "research_only_predictions": 120,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 0,
-      "settled": [],
-      "pending": 120
+      "graded": 22,
+      "settled": [
+        {
+          "event": "Edmonton Oilers @ Buffalo Sabres",
+          "market": "h2h",
+          "selection": "Buffalo Sabres",
+          "outcome": "loss"
+        },
+        {
+          "event": "Edmonton Oilers @ Buffalo Sabres",
+          "market": "h2h",
+          "selection": "Edmonton Oilers",
+          "outcome": "win"
+        },
+        {
+          "event": "Anaheim Ducks @ Montreal Canadiens",
+          "market": "h2h",
+          "selection": "Montreal Canadiens",
+          "outcome": "loss"
+        },
+        {
+          "event": "Anaheim Ducks @ Montreal Canadiens",
+          "market": "h2h",
+          "selection": "Anaheim Ducks",
+          "outcome": "win"
+        },
+        {
+          "event": "Vegas Golden Knights @ Ottawa Senators",
+          "market": "h2h",
+          "selection": "Ottawa Senators",
+          "outcome": "win"
+        },
+        {
+          "event": "Vegas Golden Knights @ Ottawa Senators",
+          "market": "h2h",
+          "selection": "Vegas Golden Knights",
+          "outcome": "loss"
+        },
+        {
+          "event": "Boston Bruins @ Tampa Bay Lightning",
+          "market": "h2h",
+          "selection": "Tampa Bay Lightning",
+          "outcome": "loss"
+        },
+        {
+          "event": "Boston Bruins @ Tampa Bay Lightning",
+          "market": "h2h",
+          "selection": "Boston Bruins",
+          "outcome": "win"
+        },
+        {
+          "event": "Pittsburgh Penguins @ Florida Panthers",
+          "market": "h2h",
+          "selection": "Florida Panthers",
+          "outcome": "win"
+        },
+        {
+          "event": "Pittsburgh Penguins @ Florida Panthers",
+          "market": "h2h",
+          "selection": "Pittsburgh Penguins",
+          "outcome": "loss"
+        },
+        {
+          "event": "Calgary Flames @ New York Islanders",
+          "market": "h2h",
+          "selection": "New York Islanders",
+          "outcome": "loss"
+        },
+        {
+          "event": "Calgary Flames @ New York Islanders",
+          "market": "h2h",
+          "selection": "Calgary Flames",
+          "outcome": "win"
+        },
+        {
+          "event": "Minnesota Wild @ Columbus Blue Jackets",
+          "market": "h2h",
+          "selection": "Columbus Blue Jackets",
+          "outcome": "win"
+        },
+        {
+          "event": "Minnesota Wild @ Columbus Blue Jackets",
+          "market": "h2h",
+          "selection": "Minnesota Wild",
+          "outcome": "loss"
+        },
+        {
+          "event": "Chicago Blackhawks @ Winnipeg Jets",
+          "market": "h2h",
+          "selection": "Winnipeg Jets",
+          "outcome": "win"
+        },
+        {
+          "event": "Chicago Blackhawks @ Winnipeg Jets",
+          "market": "h2h",
+          "selection": "Chicago Blackhawks",
+          "outcome": "loss"
+        },
+        {
+          "event": "St. Louis Blues @ Utah Mammoth",
+          "market": "h2h",
+          "selection": "Utah Mammoth",
+          "outcome": "win"
+        },
+        {
+          "event": "St. Louis Blues @ Utah Mammoth",
+          "market": "h2h",
+          "selection": "St. Louis Blues",
+          "outcome": "loss"
+        },
+        {
+          "event": "Nashville Predators @ Vancouver Canucks",
+          "market": "h2h",
+          "selection": "Vancouver Canucks",
+          "outcome": "loss"
+        },
+        {
+          "event": "Nashville Predators @ Vancouver Canucks",
+          "market": "h2h",
+          "selection": "Nashville Predators",
+          "outcome": "win"
+        },
+        {
+          "event": "Washington Capitals @ Seattle Kraken",
+          "market": "h2h",
+          "selection": "Seattle Kraken",
+          "outcome": "loss"
+        },
+        {
+          "event": "Washington Capitals @ Seattle Kraken",
+          "market": "h2h",
+          "selection": "Washington Capitals",
+          "outcome": "win"
+        }
+      ],
+      "pending": 98
     }
   },
   "summary": {
-    "verified_picks": 0,
-    "wins": 0,
-    "losses": 0,
+    "verified_picks": 24,
+    "wins": 12,
+    "losses": 12,
     "pushes": 0,
     "roi": null,
-    "hit_rate": null
+    "hit_rate": 0.5
   }
 }
