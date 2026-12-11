@@ -1,8 +1,47 @@
 {
-  "status": "unavailable",
+  "status": "validated",
   "sport": "basketball_nba",
-  "generated_at": "2026-12-11T10:09:03.605791+00:00",
-  "calibration_passed": false,
-  "predictions": [],
-  "reason": "ESPN schedule stale"
+  "generated_at": "2026-12-11T23:32:09.999970+00:00",
+  "calibration_passed": true,
+  "model_version": "elo-walkforward-v1-holdout-audit",
+  "validation_report": {
+    "walk_forward_games": 1424,
+    "brier": 0.21568,
+    "ece": 0.03654,
+    "method": "chronological Elo, 200-game burn-in, no odds inputs",
+    "holdout": {
+      "games": 325,
+      "start": "2026-10-23T23:00Z",
+      "end": "2026-12-11T03:00Z",
+      "brier": 0.23451,
+      "ece": 0.083848,
+      "constant_baseline_brier": 0.249884,
+      "beats_constant_baseline": true,
+      "method": "untouched chronological final 20%; pregame Elo; descriptive only"
+    },
+    "holdout_promotion_approved": false,
+    "holdout_review_reason": "Holdout metrics are descriptive; independent sportsbook price validation and injury availability remain unverified"
+  },
+  "training_cutoff": "2026-12-11T03:00Z",
+  "predictions": [
+    {
+      "event_id": "espn:401909456",
+      "team": "Boston Celtics",
+      "date_et": "2026-12-11",
+      "win_probability": 0.493053,
+      "event": "San Antonio Spurs @ Boston Celtics",
+      "commence_time": "2026-12-12T01:00:00+00:00",
+      "prediction_created_at": "2026-12-11T23:32:09.999970+00:00"
+    },
+    {
+      "event_id": "espn:401909456",
+      "team": "San Antonio Spurs",
+      "date_et": "2026-12-11",
+      "win_probability": 0.506947,
+      "event": "San Antonio Spurs @ Boston Celtics",
+      "commence_time": "2026-12-12T01:00:00+00:00",
+      "prediction_created_at": "2026-12-11T23:32:09.999970+00:00"
+    }
+  ],
+  "schedule_source": "espn-public-scoreboard"
 }
