@@ -1,7 +1,7 @@
 {
   "source": "https://shadowcrypts.com/api/predictions?league=nba",
-  "generated_at": "2026-12-11T07:43:43.952Z",
-  "retrieved_at": "2026-12-11T07:43:43.997321+00:00",
+  "generated_at": "2026-12-12T07:46:54.613Z",
+  "retrieved_at": "2026-12-12T07:46:54.626977+00:00",
   "research_only": true,
   "games": [
     {
@@ -947,6 +947,81 @@
           "detail": "NO: Missing Dejounte Murray \u221211, Trey Murphy III (40% to sit) \u22126 \u00b7 otherwise stronger than recent lineups \u00b7 LAL: Stronger than its recent lineups (from the injury report)",
           "home": 23.929167256989707,
           "away": -8.34066924808507,
+          "kind": "adjustment"
+        }
+      ],
+      "basis": "ratingModel"
+    },
+    {
+      "event_id": "401910115",
+      "home": "Cleveland Cavaliers",
+      "away": "San Antonio Spurs",
+      "tip_utc": "2026-12-16T01:00Z",
+      "home_probability": 0.2735,
+      "home_margin": -6,
+      "total": null,
+      "market_reference": null,
+      "factors": [
+        {
+          "label": "Team rating",
+          "detail": "Elo entering the game; 1500 is league average",
+          "home": 1513.2300829843168,
+          "away": 1670.4828585479906,
+          "kind": "rating"
+        },
+        {
+          "label": "Home field",
+          "detail": "Worth 36 Elo in the NBA",
+          "home": 36,
+          "away": 0,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Lineups",
+          "detail": "SA: Missing Stephon Castle \u221214 \u00b7 otherwise stronger than recent lineups \u00b7 CLE: Missing Evan Mobley \u221224, James Harden (40% to sit) \u221210 \u00b7 otherwise weaker than recent lineups (from the injury report)",
+          "home": -50.85252752709941,
+          "away": 9.578863945019762,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Travel",
+          "detail": "SA crossed 1 time zone heading east to this game: 12 Elo per zone for body-clock lag",
+          "home": 0,
+          "away": -12,
+          "kind": "adjustment"
+        }
+      ],
+      "basis": "ratingModel"
+    },
+    {
+      "event_id": "401910116",
+      "home": "Portland Trail Blazers",
+      "away": "Denver Nuggets",
+      "tip_utc": "2026-12-16T04:00Z",
+      "home_probability": 0.6044,
+      "home_margin": 2.5,
+      "total": null,
+      "market_reference": null,
+      "factors": [
+        {
+          "label": "Team rating",
+          "detail": "Elo entering the game; 1500 is league average",
+          "home": 1549.7512003747836,
+          "away": 1515.4922123426159,
+          "kind": "rating"
+        },
+        {
+          "label": "Home field",
+          "detail": "Worth 36 Elo in the NBA",
+          "home": 36,
+          "away": 0,
+          "kind": "adjustment"
+        },
+        {
+          "label": "Lineups",
+          "detail": "DEN: Stronger than its recent lineups \u00b7 POR: Missing Damian Lillard \u221229, Robert Williams III (40% to sit) \u22125 \u00b7 otherwise stronger than recent lineups (from the injury report)",
+          "home": 16.311332520090485,
+          "away": 12.927547781228572,
           "kind": "adjustment"
         }
       ],
