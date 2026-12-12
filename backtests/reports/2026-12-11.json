@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "generated_at": "2026-12-11T05:49:12.752533+00:00",
+  "generated_at": "2026-12-12T05:48:23.232003+00:00",
   "sports": {
     "NFL": {
       "status": "OUTCOMES_UNVERIFIED",
@@ -25,23 +25,60 @@
       "pending": 10
     },
     "NHL": {
-      "status": "OUTCOMES_UNVERIFIED",
+      "status": "PARTIALLY_SETTLED_MONEYLINES",
       "saved_quotes": 0,
       "eligible_predictions": 114,
       "research_only_predictions": 114,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 0,
-      "settled": [],
-      "pending": 114
+      "graded": 6,
+      "settled": [
+        {
+          "event": "New York Rangers @ Detroit Red Wings",
+          "market": "h2h",
+          "selection": "Detroit Red Wings",
+          "outcome": "loss"
+        },
+        {
+          "event": "New York Rangers @ Detroit Red Wings",
+          "market": "h2h",
+          "selection": "New York Rangers",
+          "outcome": "win"
+        },
+        {
+          "event": "Calgary Flames @ Philadelphia Flyers",
+          "market": "h2h",
+          "selection": "Philadelphia Flyers",
+          "outcome": "win"
+        },
+        {
+          "event": "Calgary Flames @ Philadelphia Flyers",
+          "market": "h2h",
+          "selection": "Calgary Flames",
+          "outcome": "loss"
+        },
+        {
+          "event": "New York Islanders @ Carolina Hurricanes",
+          "market": "h2h",
+          "selection": "Carolina Hurricanes",
+          "outcome": "win"
+        },
+        {
+          "event": "New York Islanders @ Carolina Hurricanes",
+          "market": "h2h",
+          "selection": "New York Islanders",
+          "outcome": "loss"
+        }
+      ],
+      "pending": 108
     }
   },
   "summary": {
-    "verified_picks": 0,
-    "wins": 0,
-    "losses": 0,
+    "verified_picks": 6,
+    "wins": 3,
+    "losses": 3,
     "pushes": 0,
     "roi": null,
-    "hit_rate": null
+    "hit_rate": 0.5
   }
 }
