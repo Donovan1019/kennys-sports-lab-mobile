@@ -1,8 +1,65 @@
 {
-  "status": "unavailable",
+  "status": "validated",
   "sport": "basketball_nba",
-  "generated_at": "2026-12-13T08:31:13.939765+00:00",
-  "calibration_passed": false,
-  "predictions": [],
-  "reason": "ESPN schedule stale"
+  "generated_at": "2026-12-13T23:48:24.811153+00:00",
+  "calibration_passed": true,
+  "model_version": "elo-walkforward-v1-holdout-audit",
+  "validation_report": {
+    "walk_forward_games": 1433,
+    "brier": 0.21581,
+    "ece": 0.03755,
+    "method": "chronological Elo, 200-game burn-in, no odds inputs",
+    "holdout": {
+      "games": 327,
+      "start": "2026-10-24T02:00Z",
+      "end": "2026-12-13T03:00Z",
+      "brier": 0.233772,
+      "ece": 0.08315,
+      "constant_baseline_brier": 0.249885,
+      "beats_constant_baseline": true,
+      "method": "untouched chronological final 20%; pregame Elo; descriptive only"
+    },
+    "holdout_promotion_approved": false,
+    "holdout_review_reason": "Holdout metrics are descriptive; independent sportsbook price validation and injury availability remain unverified"
+  },
+  "training_cutoff": "2026-12-13T03:00Z",
+  "predictions": [
+    {
+      "event_id": "espn:401910102",
+      "team": "San Antonio Spurs",
+      "date_et": "2026-12-13",
+      "win_probability": 0.854699,
+      "event": "LA Clippers @ San Antonio Spurs",
+      "commence_time": "2026-12-14T00:00:00+00:00",
+      "prediction_created_at": "2026-12-13T23:48:24.811153+00:00"
+    },
+    {
+      "event_id": "espn:401910102",
+      "team": "LA Clippers",
+      "date_et": "2026-12-13",
+      "win_probability": 0.145301,
+      "event": "LA Clippers @ San Antonio Spurs",
+      "commence_time": "2026-12-14T00:00:00+00:00",
+      "prediction_created_at": "2026-12-13T23:48:24.811153+00:00"
+    },
+    {
+      "event_id": "espn:401910103",
+      "team": "Sacramento Kings",
+      "date_et": "2026-12-13",
+      "win_probability": 0.521655,
+      "event": "New Orleans Pelicans @ Sacramento Kings",
+      "commence_time": "2026-12-14T02:00:00+00:00",
+      "prediction_created_at": "2026-12-13T23:48:24.811153+00:00"
+    },
+    {
+      "event_id": "espn:401910103",
+      "team": "New Orleans Pelicans",
+      "date_et": "2026-12-13",
+      "win_probability": 0.478345,
+      "event": "New Orleans Pelicans @ Sacramento Kings",
+      "commence_time": "2026-12-14T02:00:00+00:00",
+      "prediction_created_at": "2026-12-13T23:48:24.811153+00:00"
+    }
+  ],
+  "schedule_source": "espn-public-scoreboard"
 }
