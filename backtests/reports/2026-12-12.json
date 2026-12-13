@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "generated_at": "2026-12-12T05:48:23.294953+00:00",
+  "generated_at": "2026-12-13T04:20:36.857331+00:00",
   "sports": {
     "NFL": {
       "status": "OUTCOMES_UNVERIFIED",
@@ -25,23 +25,144 @@
       "pending": 10
     },
     "NHL": {
-      "status": "OUTCOMES_UNVERIFIED",
+      "status": "PARTIALLY_SETTLED_MONEYLINES",
       "saved_quotes": 0,
       "eligible_predictions": 124,
       "research_only_predictions": 124,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 0,
-      "settled": [],
-      "pending": 124
+      "graded": 20,
+      "settled": [
+        {
+          "event": "New Jersey Devils @ Boston Bruins",
+          "market": "h2h",
+          "selection": "Boston Bruins",
+          "outcome": "loss"
+        },
+        {
+          "event": "New Jersey Devils @ Boston Bruins",
+          "market": "h2h",
+          "selection": "New Jersey Devils",
+          "outcome": "win"
+        },
+        {
+          "event": "Montreal Canadiens @ Columbus Blue Jackets",
+          "market": "h2h",
+          "selection": "Columbus Blue Jackets",
+          "outcome": "loss"
+        },
+        {
+          "event": "Montreal Canadiens @ Columbus Blue Jackets",
+          "market": "h2h",
+          "selection": "Montreal Canadiens",
+          "outcome": "win"
+        },
+        {
+          "event": "Pittsburgh Penguins @ Tampa Bay Lightning",
+          "market": "h2h",
+          "selection": "Tampa Bay Lightning",
+          "outcome": "loss"
+        },
+        {
+          "event": "Pittsburgh Penguins @ Tampa Bay Lightning",
+          "market": "h2h",
+          "selection": "Pittsburgh Penguins",
+          "outcome": "win"
+        },
+        {
+          "event": "Winnipeg Jets @ Minnesota Wild",
+          "market": "h2h",
+          "selection": "Minnesota Wild",
+          "outcome": "win"
+        },
+        {
+          "event": "Winnipeg Jets @ Minnesota Wild",
+          "market": "h2h",
+          "selection": "Winnipeg Jets",
+          "outcome": "loss"
+        },
+        {
+          "event": "Anaheim Ducks @ Buffalo Sabres",
+          "market": "h2h",
+          "selection": "Buffalo Sabres",
+          "outcome": "win"
+        },
+        {
+          "event": "Anaheim Ducks @ Buffalo Sabres",
+          "market": "h2h",
+          "selection": "Anaheim Ducks",
+          "outcome": "loss"
+        },
+        {
+          "event": "Vegas Golden Knights @ Toronto Maple Leafs",
+          "market": "h2h",
+          "selection": "Toronto Maple Leafs",
+          "outcome": "win"
+        },
+        {
+          "event": "Vegas Golden Knights @ Toronto Maple Leafs",
+          "market": "h2h",
+          "selection": "Vegas Golden Knights",
+          "outcome": "loss"
+        },
+        {
+          "event": "Edmonton Oilers @ Ottawa Senators",
+          "market": "h2h",
+          "selection": "Ottawa Senators",
+          "outcome": "loss"
+        },
+        {
+          "event": "Edmonton Oilers @ Ottawa Senators",
+          "market": "h2h",
+          "selection": "Edmonton Oilers",
+          "outcome": "win"
+        },
+        {
+          "event": "Florida Panthers @ Detroit Red Wings",
+          "market": "h2h",
+          "selection": "Detroit Red Wings",
+          "outcome": "loss"
+        },
+        {
+          "event": "Florida Panthers @ Detroit Red Wings",
+          "market": "h2h",
+          "selection": "Florida Panthers",
+          "outcome": "win"
+        },
+        {
+          "event": "Utah Mammoth @ Chicago Blackhawks",
+          "market": "h2h",
+          "selection": "Chicago Blackhawks",
+          "outcome": "loss"
+        },
+        {
+          "event": "Utah Mammoth @ Chicago Blackhawks",
+          "market": "h2h",
+          "selection": "Utah Mammoth",
+          "outcome": "win"
+        },
+        {
+          "event": "St. Louis Blues @ Dallas Stars",
+          "market": "h2h",
+          "selection": "Dallas Stars",
+          "outcome": "win"
+        },
+        {
+          "event": "St. Louis Blues @ Dallas Stars",
+          "market": "h2h",
+          "selection": "St. Louis Blues",
+          "outcome": "loss"
+        }
+      ],
+      "pending": 104
     }
   },
   "summary": {
-    "verified_picks": 0,
-    "wins": 0,
-    "losses": 0,
+    "verified_picks": 20,
+    "wins": 10,
+    "losses": 10,
     "pushes": 0,
     "roi": null,
-    "hit_rate": null
+    "hit_rate": 0.5
   }
 }
