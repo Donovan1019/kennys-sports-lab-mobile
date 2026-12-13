@@ -2,13 +2,13 @@
   "schema": 1,
   "sport": "UFC",
   "model_version": "ufc-elo-baseline-v1",
-  "historical_bouts_used": 1039,
+  "historical_bouts_used": 1043,
   "excluded_ambiguous_date_events": 0,
   "pre_update_evaluated_fights": 0,
-  "all_pre_update_evaluated_fights": 1039,
-  "all_pre_update_brier": 0.24801902644968937,
-  "all_pre_update_log_loss": 0.689178095029202,
-  "all_pre_update_brier_skill_vs_50pct": 0.00792389420124251,
+  "all_pre_update_evaluated_fights": 1043,
+  "all_pre_update_brier": 0.24807346134034802,
+  "all_pre_update_log_loss": 0.6892872698300752,
+  "all_pre_update_brier_skill_vs_50pct": 0.007706154638607909,
   "brier": null,
   "log_loss": null,
   "baseline_brier": null,
@@ -10486,6 +10486,46 @@
       "loser_prior_bouts": 1,
       "winner_days_since_last_fight": 209,
       "loser_days_since_last_fight": 672
+    },
+    {
+      "fight_id": "401936140",
+      "event_id": "600061401",
+      "start_time": "2026-12-12T22:00:00+00:00",
+      "winner_probability": 0.5338905057245472,
+      "winner_prior_bouts": 1,
+      "loser_prior_bouts": 1,
+      "winner_days_since_last_fight": 66,
+      "loser_days_since_last_fight": 105
+    },
+    {
+      "fight_id": "401936998",
+      "event_id": "600061401",
+      "start_time": "2026-12-12T22:00:00+00:00",
+      "winner_probability": 0.489014339047363,
+      "winner_prior_bouts": 2,
+      "loser_prior_bouts": 5,
+      "winner_days_since_last_fight": 231,
+      "loser_days_since_last_fight": 210
+    },
+    {
+      "fight_id": "401938970",
+      "event_id": "600061401",
+      "start_time": "2026-12-12T22:00:00+00:00",
+      "winner_probability": 0.44953748135233124,
+      "winner_prior_bouts": 3,
+      "loser_prior_bouts": 2,
+      "winner_days_since_last_fight": 189,
+      "loser_days_since_last_fight": 545
+    },
+    {
+      "fight_id": "401938971",
+      "event_id": "600061401",
+      "start_time": "2026-12-12T22:00:00+00:00",
+      "winner_probability": 0.4828169511992368,
+      "winner_prior_bouts": 5,
+      "loser_prior_bouts": 2,
+      "winner_days_since_last_fight": 196,
+      "loser_days_since_last_fight": 112
     }
   ],
   "ratings": {
@@ -10738,8 +10778,8 @@
       "historical_bouts": 1
     },
     "Angela Hill": {
-      "elo": 1511.25,
-      "historical_bouts": 5
+      "elo": 1523.67,
+      "historical_bouts": 6
     },
     "Anna Melisano": {
       "elo": 1488.42,
@@ -11978,8 +12018,8 @@
       "historical_bouts": 3
     },
     "Jacqueline Cavalcanti": {
-      "elo": 1531.26,
-      "historical_bouts": 5
+      "elo": 1519.0,
+      "historical_bouts": 6
     },
     "Jaden Ortega": {
       "elo": 1488.0,
@@ -12218,8 +12258,8 @@
       "historical_bouts": 1
     },
     "John Yannis": {
-      "elo": 1488.4,
-      "historical_bouts": 3
+      "elo": 1501.61,
+      "historical_bouts": 4
     },
     "Johnny Walker": {
       "elo": 1513.18,
@@ -12754,8 +12794,8 @@
       "historical_bouts": 1
     },
     "Malcolm Wellmaker": {
-      "elo": 1523.59,
-      "historical_bouts": 2
+      "elo": 1510.37,
+      "historical_bouts": 3
     },
     "Manoel Sousa": {
       "elo": 1523.56,
@@ -13014,8 +13054,8 @@
       "historical_bouts": 4
     },
     "Michelle Montague": {
-      "elo": 1523.63,
-      "historical_bouts": 2
+      "elo": 1535.89,
+      "historical_bouts": 3
     },
     "Michelle Waterson-Gomez": {
       "elo": 1488.0,
@@ -13242,8 +13282,8 @@
       "historical_bouts": 4
     },
     "Nilson Rojas": {
-      "elo": 1488.41,
-      "historical_bouts": 1
+      "elo": 1477.23,
+      "historical_bouts": 2
     },
     "Nina Milo\u0161evi\u0107": {
       "elo": 1511.17,
@@ -13618,8 +13658,8 @@
       "historical_bouts": 1
     },
     "Roque Concei\u00e7\u00e3o": {
-      "elo": 1512.0,
-      "historical_bouts": 1
+      "elo": 1523.19,
+      "historical_bouts": 2
     },
     "Ryan Gandra": {
       "elo": 1533.64,
@@ -13742,8 +13782,8 @@
       "historical_bouts": 1
     },
     "Shanelle Dyer": {
-      "elo": 1523.2,
-      "historical_bouts": 2
+      "elo": 1510.79,
+      "historical_bouts": 3
     },
     "Shara Magomedov": {
       "elo": 1543.3,
@@ -14246,9 +14286,9 @@
     "Inactivity adjustment evaluated as research only; no age, weight class, injuries, or style adjustments in live predictions",
     "Chronological holdout is descriptive only; no independent external validation or archived odds"
   ],
-  "input_sha256": "d9655d8d702c95a64db7a7943f09cfe6d16e03d0fce89e14652c7f91c96e242b",
+  "input_sha256": "132188c2223346db806a997bf668cae8eae06b3a234885a9c17816f67bbccb2e",
   "input_path": "feed/ufc_historical_backfill.json",
-  "input_record_count": 1039,
-  "input_verified_winner_count": 1039,
+  "input_record_count": 1043,
+  "input_verified_winner_count": 1043,
   "input_rejected_count": 0
 }
