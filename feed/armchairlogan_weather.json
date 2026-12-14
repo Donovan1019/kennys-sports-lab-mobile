@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-14T03:51:58.618185+00:00",
+  "fetched_at": "2026-12-14T21:05:31.624022+00:00",
   "games": [
     {
       "event_id": "401873123",
@@ -10,80 +10,12 @@
         "home": "JAX",
         "away": "PIT"
       },
-      "status": "reported",
+      "status": "unavailable",
       "roof_status": "unconfirmed",
       "latitude": 30.3239811,
       "longitude": -81.6373046,
       "indoor_designation": false,
-      "hourly": [
-        {
-          "time_utc": "2026-12-15T01:00Z",
-          "temperature_2m": 66.9,
-          "relative_humidity_2m": 95,
-          "precipitation_probability": 85,
-          "precipitation": 0.028,
-          "wind_speed_10m": 6.3,
-          "wind_gusts_10m": 10.7,
-          "wind_direction_10m": 190,
-          "weather_code": 53
-        },
-        {
-          "time_utc": "2026-12-15T02:00Z",
-          "temperature_2m": 66.7,
-          "relative_humidity_2m": 96,
-          "precipitation_probability": 83,
-          "precipitation": 0.016,
-          "wind_speed_10m": 6.6,
-          "wind_gusts_10m": 11.4,
-          "wind_direction_10m": 200,
-          "weather_code": 51
-        },
-        {
-          "time_utc": "2026-12-15T03:00Z",
-          "temperature_2m": 65.7,
-          "relative_humidity_2m": 93,
-          "precipitation_probability": 59,
-          "precipitation": 0.0,
-          "wind_speed_10m": 4.7,
-          "wind_gusts_10m": 8.5,
-          "wind_direction_10m": 245,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-15T04:00Z",
-          "temperature_2m": 65.1,
-          "relative_humidity_2m": 92,
-          "precipitation_probability": 45,
-          "precipitation": 0.028,
-          "wind_speed_10m": 3.5,
-          "wind_gusts_10m": 8.7,
-          "wind_direction_10m": 235,
-          "weather_code": 53
-        },
-        {
-          "time_utc": "2026-12-15T05:00Z",
-          "temperature_2m": 64.7,
-          "relative_humidity_2m": 95,
-          "precipitation_probability": 58,
-          "precipitation": 0.055,
-          "wind_speed_10m": 2.7,
-          "wind_gusts_10m": 7.8,
-          "wind_direction_10m": 238,
-          "weather_code": 61
-        }
-      ],
-      "source": "Open-Meteo",
-      "units": {
-        "time": "iso8601",
-        "temperature_2m": "\u00b0F",
-        "relative_humidity_2m": "%",
-        "precipitation_probability": "%",
-        "precipitation": "inch",
-        "wind_speed_10m": "mp/h",
-        "wind_gusts_10m": "mp/h",
-        "wind_direction_10m": "\u00b0",
-        "weather_code": "wmo code"
-      }
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "event_id": "401873124",
@@ -94,80 +26,12 @@
         "home": "LAC",
         "away": "SF"
       },
-      "status": "reported",
+      "status": "unavailable",
       "roof_status": "unconfirmed",
       "latitude": 33.9534074,
       "longitude": -118.3390098,
       "indoor_designation": false,
-      "hourly": [
-        {
-          "time_utc": "2026-12-18T01:00Z",
-          "temperature_2m": 67.3,
-          "relative_humidity_2m": 32,
-          "precipitation_probability": 0,
-          "precipitation": 0.0,
-          "wind_speed_10m": 6.5,
-          "wind_gusts_10m": 7.4,
-          "wind_direction_10m": 256,
-          "weather_code": 0
-        },
-        {
-          "time_utc": "2026-12-18T02:00Z",
-          "temperature_2m": 66.6,
-          "relative_humidity_2m": 37,
-          "precipitation_probability": 0,
-          "precipitation": 0.0,
-          "wind_speed_10m": 6.0,
-          "wind_gusts_10m": 7.2,
-          "wind_direction_10m": 268,
-          "weather_code": 1
-        },
-        {
-          "time_utc": "2026-12-18T03:00Z",
-          "temperature_2m": 66.2,
-          "relative_humidity_2m": 41,
-          "precipitation_probability": 0,
-          "precipitation": 0.0,
-          "wind_speed_10m": 5.2,
-          "wind_gusts_10m": 5.8,
-          "wind_direction_10m": 265,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-18T04:00Z",
-          "temperature_2m": 65.6,
-          "relative_humidity_2m": 45,
-          "precipitation_probability": 0,
-          "precipitation": 0.0,
-          "wind_speed_10m": 3.4,
-          "wind_gusts_10m": 2.2,
-          "wind_direction_10m": 262,
-          "weather_code": 0
-        },
-        {
-          "time_utc": "2026-12-18T05:00Z",
-          "temperature_2m": 65.1,
-          "relative_humidity_2m": 46,
-          "precipitation_probability": 0,
-          "precipitation": 0.0,
-          "wind_speed_10m": 2.6,
-          "wind_gusts_10m": 2.9,
-          "wind_direction_10m": 290,
-          "weather_code": 0
-        }
-      ],
-      "source": "Open-Meteo",
-      "units": {
-        "time": "iso8601",
-        "temperature_2m": "\u00b0F",
-        "relative_humidity_2m": "%",
-        "precipitation_probability": "%",
-        "precipitation": "inch",
-        "wind_speed_10m": "mp/h",
-        "wind_gusts_10m": "mp/h",
-        "wind_direction_10m": "\u00b0",
-        "weather_code": "wmo code"
-      }
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "event_id": "401873125",
@@ -178,91 +42,12 @@
         "home": "PHI",
         "away": "SEA"
       },
-      "status": "reported",
+      "status": "unavailable",
       "roof_status": "unconfirmed",
       "latitude": 39.9009099,
       "longitude": -75.1674892,
       "indoor_designation": false,
-      "hourly": [
-        {
-          "time_utc": "2026-12-19T21:00Z",
-          "temperature_2m": 42.8,
-          "relative_humidity_2m": 44,
-          "precipitation_probability": 1,
-          "precipitation": 0.0,
-          "wind_speed_10m": 6.9,
-          "wind_gusts_10m": 9.4,
-          "wind_direction_10m": 306,
-          "weather_code": 1
-        },
-        {
-          "time_utc": "2026-12-19T22:00Z",
-          "temperature_2m": 42.4,
-          "relative_humidity_2m": 45,
-          "precipitation_probability": 1,
-          "precipitation": 0.0,
-          "wind_speed_10m": 6.6,
-          "wind_gusts_10m": 10.7,
-          "wind_direction_10m": 305,
-          "weather_code": 1
-        },
-        {
-          "time_utc": "2026-12-19T23:00Z",
-          "temperature_2m": 41.6,
-          "relative_humidity_2m": 47,
-          "precipitation_probability": 1,
-          "precipitation": 0.0,
-          "wind_speed_10m": 6.0,
-          "wind_gusts_10m": 12.5,
-          "wind_direction_10m": 301,
-          "weather_code": 2
-        },
-        {
-          "time_utc": "2026-12-20T00:00Z",
-          "temperature_2m": 40.9,
-          "relative_humidity_2m": 48,
-          "precipitation_probability": 1,
-          "precipitation": 0.0,
-          "wind_speed_10m": 5.5,
-          "wind_gusts_10m": 13.9,
-          "wind_direction_10m": 302,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-20T01:00Z",
-          "temperature_2m": 40.1,
-          "relative_humidity_2m": 49,
-          "precipitation_probability": 1,
-          "precipitation": 0.0,
-          "wind_speed_10m": 5.1,
-          "wind_gusts_10m": 14.8,
-          "wind_direction_10m": 315,
-          "weather_code": 2
-        },
-        {
-          "time_utc": "2026-12-20T02:00Z",
-          "temperature_2m": 39.1,
-          "relative_humidity_2m": 51,
-          "precipitation_probability": 1,
-          "precipitation": 0.0,
-          "wind_speed_10m": 4.9,
-          "wind_gusts_10m": 15.2,
-          "wind_direction_10m": 336,
-          "weather_code": 2
-        }
-      ],
-      "source": "Open-Meteo",
-      "units": {
-        "time": "iso8601",
-        "temperature_2m": "\u00b0F",
-        "relative_humidity_2m": "%",
-        "precipitation_probability": "%",
-        "precipitation": "inch",
-        "wind_speed_10m": "mp/h",
-        "wind_gusts_10m": "mp/h",
-        "wind_direction_10m": "\u00b0",
-        "weather_code": "wmo code"
-      }
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "event_id": "401873126",
@@ -273,80 +58,12 @@
         "home": "BUF",
         "away": "CHI"
       },
-      "status": "reported",
+      "status": "unavailable",
       "roof_status": "unconfirmed",
       "latitude": 42.7730357,
       "longitude": -78.7912031,
       "indoor_designation": false,
-      "hourly": [
-        {
-          "time_utc": "2026-12-20T01:00Z",
-          "temperature_2m": 26.3,
-          "relative_humidity_2m": 85,
-          "precipitation_probability": 8,
-          "precipitation": 0.0,
-          "wind_speed_10m": 4.3,
-          "wind_gusts_10m": 3.6,
-          "wind_direction_10m": 180,
-          "weather_code": 0
-        },
-        {
-          "time_utc": "2026-12-20T02:00Z",
-          "temperature_2m": 25.4,
-          "relative_humidity_2m": 87,
-          "precipitation_probability": 8,
-          "precipitation": 0.0,
-          "wind_speed_10m": 4.7,
-          "wind_gusts_10m": 4.7,
-          "wind_direction_10m": 172,
-          "weather_code": 0
-        },
-        {
-          "time_utc": "2026-12-20T03:00Z",
-          "temperature_2m": 25.3,
-          "relative_humidity_2m": 88,
-          "precipitation_probability": 8,
-          "precipitation": 0.0,
-          "wind_speed_10m": 5.0,
-          "wind_gusts_10m": 5.4,
-          "wind_direction_10m": 167,
-          "weather_code": 0
-        },
-        {
-          "time_utc": "2026-12-20T04:00Z",
-          "temperature_2m": 26.4,
-          "relative_humidity_2m": 87,
-          "precipitation_probability": 8,
-          "precipitation": 0.0,
-          "wind_speed_10m": 4.7,
-          "wind_gusts_10m": 5.1,
-          "wind_direction_10m": 163,
-          "weather_code": 1
-        },
-        {
-          "time_utc": "2026-12-20T05:00Z",
-          "temperature_2m": 28.4,
-          "relative_humidity_2m": 85,
-          "precipitation_probability": 8,
-          "precipitation": 0.0,
-          "wind_speed_10m": 3.8,
-          "wind_gusts_10m": 4.5,
-          "wind_direction_10m": 159,
-          "weather_code": 2
-        }
-      ],
-      "source": "Open-Meteo",
-      "units": {
-        "time": "iso8601",
-        "temperature_2m": "\u00b0F",
-        "relative_humidity_2m": "%",
-        "precipitation_probability": "%",
-        "precipitation": "inch",
-        "wind_speed_10m": "mp/h",
-        "wind_gusts_10m": "mp/h",
-        "wind_direction_10m": "\u00b0",
-        "weather_code": "wmo code"
-      }
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "event_id": "401873133",
@@ -362,7 +79,7 @@
       "latitude": 44.5009705,
       "longitude": -88.0619681,
       "indoor_designation": false,
-      "reason": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "event_id": "401873131",
@@ -373,91 +90,12 @@
         "home": "TEN",
         "away": "IND"
       },
-      "status": "reported",
+      "status": "unavailable",
       "roof_status": "unconfirmed",
       "latitude": 36.1665236,
       "longitude": -86.7713148,
       "indoor_designation": false,
-      "hourly": [
-        {
-          "time_utc": "2026-12-20T17:00Z",
-          "temperature_2m": 38.5,
-          "relative_humidity_2m": 76,
-          "precipitation_probability": 1,
-          "precipitation": 0.0,
-          "wind_speed_10m": 8.2,
-          "wind_gusts_10m": 12.8,
-          "wind_direction_10m": 338,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-20T18:00Z",
-          "temperature_2m": 39.3,
-          "relative_humidity_2m": 73,
-          "precipitation_probability": 1,
-          "precipitation": 0.0,
-          "wind_speed_10m": 7.9,
-          "wind_gusts_10m": 12.1,
-          "wind_direction_10m": 335,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-20T19:00Z",
-          "temperature_2m": 40.7,
-          "relative_humidity_2m": 68,
-          "precipitation_probability": 1,
-          "precipitation": 0.0,
-          "wind_speed_10m": 7.8,
-          "wind_gusts_10m": 11.9,
-          "wind_direction_10m": 333,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-20T20:00Z",
-          "temperature_2m": 42.5,
-          "relative_humidity_2m": 63,
-          "precipitation_probability": 1,
-          "precipitation": 0.0,
-          "wind_speed_10m": 7.4,
-          "wind_gusts_10m": 11.9,
-          "wind_direction_10m": 331,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-20T21:00Z",
-          "temperature_2m": 43.4,
-          "relative_humidity_2m": 60,
-          "precipitation_probability": 1,
-          "precipitation": 0.0,
-          "wind_speed_10m": 7.0,
-          "wind_gusts_10m": 11.9,
-          "wind_direction_10m": 329,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-20T22:00Z",
-          "temperature_2m": 42.9,
-          "relative_humidity_2m": 61,
-          "precipitation_probability": 1,
-          "precipitation": 0.0,
-          "wind_speed_10m": 6.0,
-          "wind_gusts_10m": 11.6,
-          "wind_direction_10m": 329,
-          "weather_code": 2
-        }
-      ],
-      "source": "Open-Meteo",
-      "units": {
-        "time": "iso8601",
-        "temperature_2m": "\u00b0F",
-        "relative_humidity_2m": "%",
-        "precipitation_probability": "%",
-        "precipitation": "inch",
-        "wind_speed_10m": "mp/h",
-        "wind_gusts_10m": "mp/h",
-        "wind_direction_10m": "\u00b0",
-        "weather_code": "wmo code"
-      }
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "event_id": "401873130",
@@ -468,91 +106,12 @@
         "home": "NYG",
         "away": "CLE"
       },
-      "status": "reported",
+      "status": "unavailable",
       "roof_status": "unconfirmed",
       "latitude": 40.8135071,
       "longitude": -74.0743442,
       "indoor_designation": false,
-      "hourly": [
-        {
-          "time_utc": "2026-12-20T17:00Z",
-          "temperature_2m": 41.2,
-          "relative_humidity_2m": 45,
-          "precipitation_probability": 3,
-          "precipitation": 0.0,
-          "wind_speed_10m": 8.4,
-          "wind_gusts_10m": 12.8,
-          "wind_direction_10m": 58,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-20T18:00Z",
-          "temperature_2m": 42.5,
-          "relative_humidity_2m": 42,
-          "precipitation_probability": 3,
-          "precipitation": 0.0,
-          "wind_speed_10m": 8.6,
-          "wind_gusts_10m": 12.8,
-          "wind_direction_10m": 69,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-20T19:00Z",
-          "temperature_2m": 42.8,
-          "relative_humidity_2m": 44,
-          "precipitation_probability": 3,
-          "precipitation": 0.0,
-          "wind_speed_10m": 8.6,
-          "wind_gusts_10m": 13.2,
-          "wind_direction_10m": 73,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-20T20:00Z",
-          "temperature_2m": 42.4,
-          "relative_humidity_2m": 48,
-          "precipitation_probability": 3,
-          "precipitation": 0.0,
-          "wind_speed_10m": 8.4,
-          "wind_gusts_10m": 13.9,
-          "wind_direction_10m": 73,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-20T21:00Z",
-          "temperature_2m": 42.1,
-          "relative_humidity_2m": 51,
-          "precipitation_probability": 3,
-          "precipitation": 0.0,
-          "wind_speed_10m": 8.1,
-          "wind_gusts_10m": 15.0,
-          "wind_direction_10m": 69,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-20T22:00Z",
-          "temperature_2m": 42.1,
-          "relative_humidity_2m": 52,
-          "precipitation_probability": 3,
-          "precipitation": 0.0,
-          "wind_speed_10m": 8.1,
-          "wind_gusts_10m": 16.6,
-          "wind_direction_10m": 56,
-          "weather_code": 3
-        }
-      ],
-      "source": "Open-Meteo",
-      "units": {
-        "time": "iso8601",
-        "temperature_2m": "\u00b0F",
-        "relative_humidity_2m": "%",
-        "precipitation_probability": "%",
-        "precipitation": "inch",
-        "wind_speed_10m": "mp/h",
-        "wind_gusts_10m": "mp/h",
-        "wind_direction_10m": "\u00b0",
-        "weather_code": "wmo code"
-      }
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "event_id": "401873128",
@@ -563,91 +122,12 @@
         "home": "PIT",
         "away": "BAL"
       },
-      "status": "reported",
+      "status": "unavailable",
       "roof_status": "unconfirmed",
       "latitude": 40.4467166,
       "longitude": -80.0157199,
       "indoor_designation": false,
-      "hourly": [
-        {
-          "time_utc": "2026-12-20T17:00Z",
-          "temperature_2m": 34.8,
-          "relative_humidity_2m": 54,
-          "precipitation_probability": 3,
-          "precipitation": 0.0,
-          "wind_speed_10m": 2.2,
-          "wind_gusts_10m": 2.9,
-          "wind_direction_10m": 315,
-          "weather_code": 2
-        },
-        {
-          "time_utc": "2026-12-20T18:00Z",
-          "temperature_2m": 36.1,
-          "relative_humidity_2m": 52,
-          "precipitation_probability": 3,
-          "precipitation": 0.0,
-          "wind_speed_10m": 2.8,
-          "wind_gusts_10m": 3.8,
-          "wind_direction_10m": 299,
-          "weather_code": 2
-        },
-        {
-          "time_utc": "2026-12-20T19:00Z",
-          "temperature_2m": 36.9,
-          "relative_humidity_2m": 50,
-          "precipitation_probability": 4,
-          "precipitation": 0.0,
-          "wind_speed_10m": 3.4,
-          "wind_gusts_10m": 4.7,
-          "wind_direction_10m": 307,
-          "weather_code": 2
-        },
-        {
-          "time_utc": "2026-12-20T20:00Z",
-          "temperature_2m": 37.2,
-          "relative_humidity_2m": 50,
-          "precipitation_probability": 4,
-          "precipitation": 0.0,
-          "wind_speed_10m": 4.1,
-          "wind_gusts_10m": 5.6,
-          "wind_direction_10m": 315,
-          "weather_code": 1
-        },
-        {
-          "time_utc": "2026-12-20T21:00Z",
-          "temperature_2m": 37.1,
-          "relative_humidity_2m": 51,
-          "precipitation_probability": 4,
-          "precipitation": 0.0,
-          "wind_speed_10m": 4.6,
-          "wind_gusts_10m": 7.2,
-          "wind_direction_10m": 321,
-          "weather_code": 1
-        },
-        {
-          "time_utc": "2026-12-20T22:00Z",
-          "temperature_2m": 35.8,
-          "relative_humidity_2m": 56,
-          "precipitation_probability": 4,
-          "precipitation": 0.0,
-          "wind_speed_10m": 4.9,
-          "wind_gusts_10m": 9.6,
-          "wind_direction_10m": 317,
-          "weather_code": 1
-        }
-      ],
-      "source": "Open-Meteo",
-      "units": {
-        "time": "iso8601",
-        "temperature_2m": "\u00b0F",
-        "relative_humidity_2m": "%",
-        "precipitation_probability": "%",
-        "precipitation": "inch",
-        "wind_speed_10m": "mp/h",
-        "wind_gusts_10m": "mp/h",
-        "wind_direction_10m": "\u00b0",
-        "weather_code": "wmo code"
-      }
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "event_id": "401873134",
@@ -663,7 +143,7 @@
       "latitude": 27.9759793,
       "longitude": -82.5033545,
       "indoor_designation": false,
-      "reason": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "event_id": "401873127",
@@ -674,91 +154,12 @@
         "home": "WSH",
         "away": "ATL"
       },
-      "status": "reported",
+      "status": "unavailable",
       "roof_status": "unconfirmed",
       "latitude": 38.9076694,
       "longitude": -76.864533,
       "indoor_designation": false,
-      "hourly": [
-        {
-          "time_utc": "2026-12-20T17:00Z",
-          "temperature_2m": 38.0,
-          "relative_humidity_2m": 52,
-          "precipitation_probability": 3,
-          "precipitation": 0.0,
-          "wind_speed_10m": 7.4,
-          "wind_gusts_10m": 12.8,
-          "wind_direction_10m": 29,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-20T18:00Z",
-          "temperature_2m": 38.2,
-          "relative_humidity_2m": 49,
-          "precipitation_probability": 3,
-          "precipitation": 0.0,
-          "wind_speed_10m": 7.3,
-          "wind_gusts_10m": 12.1,
-          "wind_direction_10m": 27,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-20T19:00Z",
-          "temperature_2m": 38.6,
-          "relative_humidity_2m": 47,
-          "precipitation_probability": 3,
-          "precipitation": 0.0,
-          "wind_speed_10m": 6.7,
-          "wind_gusts_10m": 11.6,
-          "wind_direction_10m": 26,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-20T20:00Z",
-          "temperature_2m": 38.9,
-          "relative_humidity_2m": 47,
-          "precipitation_probability": 3,
-          "precipitation": 0.0,
-          "wind_speed_10m": 6.0,
-          "wind_gusts_10m": 11.4,
-          "wind_direction_10m": 22,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-20T21:00Z",
-          "temperature_2m": 39.0,
-          "relative_humidity_2m": 47,
-          "precipitation_probability": 3,
-          "precipitation": 0.0,
-          "wind_speed_10m": 5.7,
-          "wind_gusts_10m": 11.6,
-          "wind_direction_10m": 18,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-20T22:00Z",
-          "temperature_2m": 38.6,
-          "relative_humidity_2m": 49,
-          "precipitation_probability": 3,
-          "precipitation": 0.0,
-          "wind_speed_10m": 5.6,
-          "wind_gusts_10m": 12.5,
-          "wind_direction_10m": 16,
-          "weather_code": 3
-        }
-      ],
-      "source": "Open-Meteo",
-      "units": {
-        "time": "iso8601",
-        "temperature_2m": "\u00b0F",
-        "relative_humidity_2m": "%",
-        "precipitation_probability": "%",
-        "precipitation": "inch",
-        "wind_speed_10m": "mp/h",
-        "wind_gusts_10m": "mp/h",
-        "wind_direction_10m": "\u00b0",
-        "weather_code": "wmo code"
-      }
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "event_id": "401873129",
@@ -769,91 +170,12 @@
         "home": "CAR",
         "away": "CIN"
       },
-      "status": "reported",
+      "status": "unavailable",
       "roof_status": "unconfirmed",
       "latitude": 35.225774,
       "longitude": -80.8528276,
       "indoor_designation": false,
-      "hourly": [
-        {
-          "time_utc": "2026-12-20T17:00Z",
-          "temperature_2m": 39.9,
-          "relative_humidity_2m": 76,
-          "precipitation_probability": 8,
-          "precipitation": 0.0,
-          "wind_speed_10m": 12.8,
-          "wind_gusts_10m": 27.3,
-          "wind_direction_10m": 16,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-20T18:00Z",
-          "temperature_2m": 40.9,
-          "relative_humidity_2m": 70,
-          "precipitation_probability": 8,
-          "precipitation": 0.0,
-          "wind_speed_10m": 12.4,
-          "wind_gusts_10m": 26.8,
-          "wind_direction_10m": 14,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-20T19:00Z",
-          "temperature_2m": 42.1,
-          "relative_humidity_2m": 64,
-          "precipitation_probability": 5,
-          "precipitation": 0.0,
-          "wind_speed_10m": 11.8,
-          "wind_gusts_10m": 27.1,
-          "wind_direction_10m": 11,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-20T20:00Z",
-          "temperature_2m": 43.3,
-          "relative_humidity_2m": 60,
-          "precipitation_probability": 5,
-          "precipitation": 0.0,
-          "wind_speed_10m": 11.3,
-          "wind_gusts_10m": 27.5,
-          "wind_direction_10m": 9,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-20T21:00Z",
-          "temperature_2m": 43.7,
-          "relative_humidity_2m": 57,
-          "precipitation_probability": 5,
-          "precipitation": 0.0,
-          "wind_speed_10m": 10.1,
-          "wind_gusts_10m": 27.5,
-          "wind_direction_10m": 6,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-20T22:00Z",
-          "temperature_2m": 42.8,
-          "relative_humidity_2m": 59,
-          "precipitation_probability": 5,
-          "precipitation": 0.0,
-          "wind_speed_10m": 7.8,
-          "wind_gusts_10m": 26.8,
-          "wind_direction_10m": 2,
-          "weather_code": 3
-        }
-      ],
-      "source": "Open-Meteo",
-      "units": {
-        "time": "iso8601",
-        "temperature_2m": "\u00b0F",
-        "relative_humidity_2m": "%",
-        "precipitation_probability": "%",
-        "precipitation": "inch",
-        "wind_speed_10m": "mp/h",
-        "wind_gusts_10m": "mp/h",
-        "wind_direction_10m": "\u00b0",
-        "weather_code": "wmo code"
-      }
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "event_id": "401873132",
@@ -864,91 +186,12 @@
         "home": "HOU",
         "away": "JAX"
       },
-      "status": "reported",
+      "status": "unavailable",
       "roof_status": "unconfirmed",
       "latitude": 29.6848581,
       "longitude": -95.4108015,
       "indoor_designation": true,
-      "hourly": [
-        {
-          "time_utc": "2026-12-20T17:00Z",
-          "temperature_2m": 51.4,
-          "relative_humidity_2m": 52,
-          "precipitation_probability": 16,
-          "precipitation": 0.0,
-          "wind_speed_10m": 6.4,
-          "wind_gusts_10m": 8.5,
-          "wind_direction_10m": 20,
-          "weather_code": 0
-        },
-        {
-          "time_utc": "2026-12-20T18:00Z",
-          "temperature_2m": 53.9,
-          "relative_humidity_2m": 46,
-          "precipitation_probability": 16,
-          "precipitation": 0.0,
-          "wind_speed_10m": 5.7,
-          "wind_gusts_10m": 7.2,
-          "wind_direction_10m": 18,
-          "weather_code": 0
-        },
-        {
-          "time_utc": "2026-12-20T19:00Z",
-          "temperature_2m": 55.9,
-          "relative_humidity_2m": 42,
-          "precipitation_probability": 10,
-          "precipitation": 0.0,
-          "wind_speed_10m": 4.4,
-          "wind_gusts_10m": 5.4,
-          "wind_direction_10m": 15,
-          "weather_code": 0
-        },
-        {
-          "time_utc": "2026-12-20T20:00Z",
-          "temperature_2m": 57.7,
-          "relative_humidity_2m": 39,
-          "precipitation_probability": 10,
-          "precipitation": 0.0,
-          "wind_speed_10m": 2.7,
-          "wind_gusts_10m": 3.1,
-          "wind_direction_10m": 5,
-          "weather_code": 0
-        },
-        {
-          "time_utc": "2026-12-20T21:00Z",
-          "temperature_2m": 58.7,
-          "relative_humidity_2m": 37,
-          "precipitation_probability": 10,
-          "precipitation": 0.0,
-          "wind_speed_10m": 1.4,
-          "wind_gusts_10m": 1.8,
-          "wind_direction_10m": 351,
-          "weather_code": 0
-        },
-        {
-          "time_utc": "2026-12-20T22:00Z",
-          "temperature_2m": 58.6,
-          "relative_humidity_2m": 37,
-          "precipitation_probability": 10,
-          "precipitation": 0.0,
-          "wind_speed_10m": 0.3,
-          "wind_gusts_10m": 1.1,
-          "wind_direction_10m": 45,
-          "weather_code": 0
-        }
-      ],
-      "source": "Open-Meteo",
-      "units": {
-        "time": "iso8601",
-        "temperature_2m": "\u00b0F",
-        "relative_humidity_2m": "%",
-        "precipitation_probability": "%",
-        "precipitation": "inch",
-        "wind_speed_10m": "mp/h",
-        "wind_gusts_10m": "mp/h",
-        "wind_direction_10m": "\u00b0",
-        "weather_code": "wmo code"
-      }
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "event_id": "401873135",
@@ -959,80 +202,12 @@
         "home": "ARI",
         "away": "NYJ"
       },
-      "status": "reported",
+      "status": "unavailable",
       "roof_status": "unconfirmed",
       "latitude": 33.5270393,
       "longitude": -112.2617088,
       "indoor_designation": true,
-      "hourly": [
-        {
-          "time_utc": "2026-12-20T21:00Z",
-          "temperature_2m": 68.5,
-          "relative_humidity_2m": 15,
-          "precipitation_probability": 0,
-          "precipitation": 0.0,
-          "wind_speed_10m": 2.5,
-          "wind_gusts_10m": 3.6,
-          "wind_direction_10m": 100,
-          "weather_code": 0
-        },
-        {
-          "time_utc": "2026-12-20T22:00Z",
-          "temperature_2m": 69.1,
-          "relative_humidity_2m": 15,
-          "precipitation_probability": 0,
-          "precipitation": 0.0,
-          "wind_speed_10m": 1.6,
-          "wind_gusts_10m": 2.7,
-          "wind_direction_10m": 106,
-          "weather_code": 0
-        },
-        {
-          "time_utc": "2026-12-20T23:00Z",
-          "temperature_2m": 69.3,
-          "relative_humidity_2m": 15,
-          "precipitation_probability": 0,
-          "precipitation": 0.0,
-          "wind_speed_10m": 0.6,
-          "wind_gusts_10m": 1.6,
-          "wind_direction_10m": 135,
-          "weather_code": 0
-        },
-        {
-          "time_utc": "2026-12-21T00:00Z",
-          "temperature_2m": 69.0,
-          "relative_humidity_2m": 15,
-          "precipitation_probability": 0,
-          "precipitation": 0.0,
-          "wind_speed_10m": 0.5,
-          "wind_gusts_10m": 0.7,
-          "wind_direction_10m": 243,
-          "weather_code": 0
-        },
-        {
-          "time_utc": "2026-12-21T01:00Z",
-          "temperature_2m": 68.2,
-          "relative_humidity_2m": 15,
-          "precipitation_probability": 0,
-          "precipitation": 0.0,
-          "wind_speed_10m": 0.8,
-          "wind_gusts_10m": 0.4,
-          "wind_direction_10m": 304,
-          "weather_code": 0
-        }
-      ],
-      "source": "Open-Meteo",
-      "units": {
-        "time": "iso8601",
-        "temperature_2m": "\u00b0F",
-        "relative_humidity_2m": "%",
-        "precipitation_probability": "%",
-        "precipitation": "inch",
-        "wind_speed_10m": "mp/h",
-        "wind_gusts_10m": "mp/h",
-        "wind_direction_10m": "\u00b0",
-        "weather_code": "wmo code"
-      }
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "event_id": "401873137",
@@ -1048,7 +223,7 @@
       "latitude": 36.0907359,
       "longitude": -115.1833303,
       "indoor_designation": true,
-      "reason": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "event_id": "401873136",
@@ -1059,80 +234,12 @@
         "home": "LAR",
         "away": "DAL"
       },
-      "status": "reported",
+      "status": "unavailable",
       "roof_status": "unconfirmed",
       "latitude": 33.9534074,
       "longitude": -118.3390098,
       "indoor_designation": false,
-      "hourly": [
-        {
-          "time_utc": "2026-12-20T21:00Z",
-          "temperature_2m": 72.3,
-          "relative_humidity_2m": 20,
-          "precipitation_probability": 0,
-          "precipitation": 0.0,
-          "wind_speed_10m": 5.4,
-          "wind_gusts_10m": 4.7,
-          "wind_direction_10m": 253,
-          "weather_code": 0
-        },
-        {
-          "time_utc": "2026-12-20T22:00Z",
-          "temperature_2m": 72.0,
-          "relative_humidity_2m": 23,
-          "precipitation_probability": 0,
-          "precipitation": 0.0,
-          "wind_speed_10m": 6.2,
-          "wind_gusts_10m": 5.4,
-          "wind_direction_10m": 249,
-          "weather_code": 0
-        },
-        {
-          "time_utc": "2026-12-20T23:00Z",
-          "temperature_2m": 71.2,
-          "relative_humidity_2m": 27,
-          "precipitation_probability": 0,
-          "precipitation": 0.0,
-          "wind_speed_10m": 6.7,
-          "wind_gusts_10m": 6.0,
-          "wind_direction_10m": 244,
-          "weather_code": 0
-        },
-        {
-          "time_utc": "2026-12-21T00:00Z",
-          "temperature_2m": 70.2,
-          "relative_humidity_2m": 32,
-          "precipitation_probability": 0,
-          "precipitation": 0.0,
-          "wind_speed_10m": 6.7,
-          "wind_gusts_10m": 6.0,
-          "wind_direction_10m": 240,
-          "weather_code": 0
-        },
-        {
-          "time_utc": "2026-12-21T01:00Z",
-          "temperature_2m": 69.3,
-          "relative_humidity_2m": 37,
-          "precipitation_probability": 0,
-          "precipitation": 0.0,
-          "wind_speed_10m": 6.3,
-          "wind_gusts_10m": 5.6,
-          "wind_direction_10m": 238,
-          "weather_code": 0
-        }
-      ],
-      "source": "Open-Meteo",
-      "units": {
-        "time": "iso8601",
-        "temperature_2m": "\u00b0F",
-        "relative_humidity_2m": "%",
-        "precipitation_probability": "%",
-        "precipitation": "inch",
-        "wind_speed_10m": "mp/h",
-        "wind_gusts_10m": "mp/h",
-        "wind_direction_10m": "\u00b0",
-        "weather_code": "wmo code"
-      }
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "event_id": "401873138",
@@ -1143,83 +250,15 @@
         "home": "MIN",
         "away": "DET"
       },
-      "status": "reported",
+      "status": "unavailable",
       "roof_status": "fixed",
       "coordinate_source": "OpenStreetMap stadium footprint",
       "latitude": 44.97355,
       "longitude": -93.25745,
       "indoor_designation": true,
-      "hourly": [
-        {
-          "time_utc": "2026-12-21T01:00Z",
-          "temperature_2m": 35.5,
-          "relative_humidity_2m": 64,
-          "precipitation_probability": 2,
-          "precipitation": 0.0,
-          "wind_speed_10m": 11.7,
-          "wind_gusts_10m": 37.8,
-          "wind_direction_10m": 188,
-          "weather_code": 2
-        },
-        {
-          "time_utc": "2026-12-21T02:00Z",
-          "temperature_2m": 35.7,
-          "relative_humidity_2m": 67,
-          "precipitation_probability": 2,
-          "precipitation": 0.0,
-          "wind_speed_10m": 11.6,
-          "wind_gusts_10m": 37.1,
-          "wind_direction_10m": 190,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-21T03:00Z",
-          "temperature_2m": 35.8,
-          "relative_humidity_2m": 70,
-          "precipitation_probability": 2,
-          "precipitation": 0.0,
-          "wind_speed_10m": 11.6,
-          "wind_gusts_10m": 36.5,
-          "wind_direction_10m": 191,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-21T04:00Z",
-          "temperature_2m": 35.7,
-          "relative_humidity_2m": 72,
-          "precipitation_probability": 2,
-          "precipitation": 0.0,
-          "wind_speed_10m": 11.5,
-          "wind_gusts_10m": 35.8,
-          "wind_direction_10m": 189,
-          "weather_code": 3
-        },
-        {
-          "time_utc": "2026-12-21T05:00Z",
-          "temperature_2m": 35.5,
-          "relative_humidity_2m": 74,
-          "precipitation_probability": 2,
-          "precipitation": 0.0,
-          "wind_speed_10m": 11.4,
-          "wind_gusts_10m": 35.1,
-          "wind_direction_10m": 183,
-          "weather_code": 3
-        }
-      ],
-      "source": "Open-Meteo",
-      "units": {
-        "time": "iso8601",
-        "temperature_2m": "\u00b0F",
-        "relative_humidity_2m": "%",
-        "precipitation_probability": "%",
-        "precipitation": "inch",
-        "wind_speed_10m": "mp/h",
-        "wind_gusts_10m": "mp/h",
-        "wind_direction_10m": "\u00b0",
-        "weather_code": "wmo code"
-      }
+      "reason": "HTTP Error 429: Too Many Requests"
     }
   ],
-  "coverage": 13,
+  "coverage": 0,
   "expected": 1
 }
