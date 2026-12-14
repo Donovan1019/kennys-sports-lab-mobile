@@ -1,79 +1,79 @@
 {
-  "generated_at": "2026-12-13T05:45:04.512Z",
+  "generated_at": "2026-12-14T05:22:33.619Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "games_examined": 28,
+  "games_examined": 4,
   "combinations_examined": 200,
-  "simulated": 133,
-  "blocked": 67,
+  "simulated": 80,
+  "blocked": 120,
   "reasons": {
-    "Fewer than five complete same-game samples": 43,
-    "Player not uniquely matched: Chigoziem Okonkwo": 24
+    "Fewer than five complete same-game samples": 74,
+    "Player not uniquely matched: Michael Pittman Jr.": 46
   },
   "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
     {
-      "event": "Houston Texans @ Washington Commanders",
-      "kickoff": "2026-12-13T18:00:00Z",
+      "event": "Pittsburgh Steelers @ Jacksonville Jaguars",
+      "kickoff": "2026-12-15T01:15:00Z",
       "legs": [
         {
-          "player": "C.J. Stroud",
-          "market": "player_rush_yds",
-          "selection": "Over",
-          "point": 11.5
-        },
-        {
-          "player": "Tank Dell",
+          "player": "Pat Freiermuth",
           "market": "player_receptions",
           "selection": "Over",
           "point": 2.5
+        },
+        {
+          "player": "Darnell Washington",
+          "market": "player_reception_yds",
+          "selection": "Over",
+          "point": 12.5
         }
       ],
-      "joint_rate": 0.6685,
+      "joint_rate": 0.464,
       "trials": 2000,
-      "paired_events": 6
+      "paired_events": 22
     },
     {
-      "event": "Houston Texans @ Washington Commanders",
-      "kickoff": "2026-12-13T18:00:00Z",
+      "event": "Pittsburgh Steelers @ Jacksonville Jaguars",
+      "kickoff": "2026-12-15T01:15:00Z",
       "legs": [
         {
-          "player": "C.J. Stroud",
-          "market": "player_pass_tds",
+          "player": "Darnell Washington",
+          "market": "player_receptions",
           "selection": "Over",
           "point": 1.5
         },
         {
-          "player": "Tank Dell",
+          "player": "Pat Freiermuth",
           "market": "player_receptions",
           "selection": "Over",
           "point": 2.5
         }
       ],
-      "joint_rate": 0.659,
+      "joint_rate": 0.4635,
       "trials": 2000,
-      "paired_events": 6
+      "paired_events": 22
     },
     {
-      "event": "Houston Texans @ Washington Commanders",
-      "kickoff": "2026-12-13T18:00:00Z",
+      "event": "Pittsburgh Steelers @ Jacksonville Jaguars",
+      "kickoff": "2026-12-15T01:15:00Z",
       "legs": [
         {
-          "player": "Tank Dell",
-          "market": "player_receptions",
+          "player": "Darnell Washington",
+          "market": "player_reception_yds",
           "selection": "Over",
-          "point": 2.5
+          "point": 12.5
         },
         {
-          "player": "Xavier Hutchinson",
+          "player": "Pat Freiermuth",
           "market": "player_receptions",
           "selection": "Over",
           "point": 2.5
         }
       ],
-      "joint_rate": 0.5155,
+      "joint_rate": 0.46,
       "trials": 2000,
-      "paired_events": 6
+      "paired_events": 22
     }
   ]
 }
