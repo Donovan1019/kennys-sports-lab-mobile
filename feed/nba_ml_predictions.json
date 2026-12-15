@@ -1,65 +1,8 @@
 {
-  "status": "validated",
+  "status": "unavailable",
   "sport": "basketball_nba",
-  "generated_at": "2026-12-15T11:27:24.386864+00:00",
-  "calibration_passed": true,
-  "model_version": "elo-walkforward-v1-holdout-audit",
-  "validation_report": {
-    "walk_forward_games": 1450,
-    "brier": 0.21605,
-    "ece": 0.03576,
-    "method": "chronological Elo, 200-game burn-in, no odds inputs",
-    "holdout": {
-      "games": 330,
-      "start": "2026-10-25T23:30Z",
-      "end": "2026-12-15T03:00Z",
-      "brier": 0.237318,
-      "ece": 0.091328,
-      "constant_baseline_brier": 0.249669,
-      "beats_constant_baseline": true,
-      "method": "untouched chronological final 20%; pregame Elo; descriptive only"
-    },
-    "holdout_promotion_approved": false,
-    "holdout_review_reason": "Holdout metrics are descriptive; independent sportsbook price validation and injury availability remain unverified"
-  },
-  "training_cutoff": "2026-12-15T03:00Z",
-  "predictions": [
-    {
-      "event_id": "espn:401910115",
-      "team": "Cleveland Cavaliers",
-      "date_et": "2026-12-15",
-      "win_probability": 0.310878,
-      "event": "San Antonio Spurs @ Cleveland Cavaliers",
-      "commence_time": "2026-12-16T01:00:00+00:00",
-      "prediction_created_at": "2026-12-15T11:27:24.386864+00:00"
-    },
-    {
-      "event_id": "espn:401910115",
-      "team": "San Antonio Spurs",
-      "date_et": "2026-12-15",
-      "win_probability": 0.689122,
-      "event": "San Antonio Spurs @ Cleveland Cavaliers",
-      "commence_time": "2026-12-16T01:00:00+00:00",
-      "prediction_created_at": "2026-12-15T11:27:24.386864+00:00"
-    },
-    {
-      "event_id": "espn:401910116",
-      "team": "Portland Trail Blazers",
-      "date_et": "2026-12-15",
-      "win_probability": 0.566558,
-      "event": "Denver Nuggets @ Portland Trail Blazers",
-      "commence_time": "2026-12-16T04:00:00+00:00",
-      "prediction_created_at": "2026-12-15T11:27:24.386864+00:00"
-    },
-    {
-      "event_id": "espn:401910116",
-      "team": "Denver Nuggets",
-      "date_et": "2026-12-15",
-      "win_probability": 0.433442,
-      "event": "Denver Nuggets @ Portland Trail Blazers",
-      "commence_time": "2026-12-16T04:00:00+00:00",
-      "prediction_created_at": "2026-12-15T11:27:24.386864+00:00"
-    }
-  ],
-  "schedule_source": "espn-public-scoreboard"
+  "generated_at": "2026-12-15T14:57:38.342887+00:00",
+  "calibration_passed": false,
+  "predictions": [],
+  "reason": "ESPN schedule stale"
 }
