@@ -1,79 +1,79 @@
 {
-  "generated_at": "2026-12-14T05:22:33.619Z",
+  "generated_at": "2026-12-15T11:45:01.396Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "games_examined": 4,
+  "games_examined": 10,
   "combinations_examined": 200,
-  "simulated": 80,
-  "blocked": 120,
+  "simulated": 82,
+  "blocked": 118,
   "reasons": {
-    "Fewer than five complete same-game samples": 74,
-    "Player not uniquely matched: Michael Pittman Jr.": 46
+    "Fewer than five complete same-game samples": 94,
+    "Player not uniquely matched: Deebo Samuel": 24
   },
   "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
     {
-      "event": "Pittsburgh Steelers @ Jacksonville Jaguars",
-      "kickoff": "2026-12-15T01:15:00Z",
+      "event": "San Francisco 49ers @ Los Angeles Chargers",
+      "kickoff": "2026-12-18T01:15:00Z",
       "legs": [
         {
-          "player": "Pat Freiermuth",
-          "market": "player_receptions",
+          "player": "Omarion Hampton",
+          "market": "player_rush_yds",
           "selection": "Over",
-          "point": 2.5
+          "point": 60.5
         },
         {
-          "player": "Darnell Washington",
+          "player": "Keenan Allen",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 12.5
+          "point": 29.5
         }
       ],
-      "joint_rate": 0.464,
+      "joint_rate": 0.469,
       "trials": 2000,
-      "paired_events": 22
+      "paired_events": 9
     },
     {
-      "event": "Pittsburgh Steelers @ Jacksonville Jaguars",
-      "kickoff": "2026-12-15T01:15:00Z",
+      "event": "San Francisco 49ers @ Los Angeles Chargers",
+      "kickoff": "2026-12-18T01:15:00Z",
       "legs": [
         {
-          "player": "Darnell Washington",
-          "market": "player_receptions",
+          "player": "Brock Purdy",
+          "market": "player_pass_yds",
           "selection": "Over",
-          "point": 1.5
+          "point": 258.5
         },
         {
-          "player": "Pat Freiermuth",
-          "market": "player_receptions",
-          "selection": "Over",
-          "point": 2.5
-        }
-      ],
-      "joint_rate": 0.4635,
-      "trials": 2000,
-      "paired_events": 22
-    },
-    {
-      "event": "Pittsburgh Steelers @ Jacksonville Jaguars",
-      "kickoff": "2026-12-15T01:15:00Z",
-      "legs": [
-        {
-          "player": "Darnell Washington",
+          "player": "George Kittle",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 12.5
-        },
-        {
-          "player": "Pat Freiermuth",
-          "market": "player_receptions",
-          "selection": "Over",
-          "point": 2.5
+          "point": 53.5
         }
       ],
-      "joint_rate": 0.46,
+      "joint_rate": 0.4515,
       "trials": 2000,
-      "paired_events": 22
+      "paired_events": 18
+    },
+    {
+      "event": "San Francisco 49ers @ Los Angeles Chargers",
+      "kickoff": "2026-12-18T01:15:00Z",
+      "legs": [
+        {
+          "player": "Justin Herbert",
+          "market": "player_pass_yds",
+          "selection": "Over",
+          "point": 213.5
+        },
+        {
+          "player": "Keenan Allen",
+          "market": "player_reception_yds",
+          "selection": "Over",
+          "point": 29.5
+        }
+      ],
+      "joint_rate": 0.45,
+      "trials": 2000,
+      "paired_events": 16
     }
   ]
 }
