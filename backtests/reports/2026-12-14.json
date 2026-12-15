@@ -1,17 +1,30 @@
 {
   "date": "2026-12-14",
-  "generated_at": "2026-12-14T03:44:51.698064+00:00",
+  "generated_at": "2026-12-15T10:00:15.747760+00:00",
   "sports": {
     "NFL": {
-      "status": "OUTCOMES_UNVERIFIED",
+      "status": "PARTIALLY_SETTLED_MONEYLINES",
       "saved_quotes": 0,
       "eligible_predictions": 76,
       "research_only_predictions": 76,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 0,
-      "settled": [],
-      "pending": 76
+      "graded": 2,
+      "settled": [
+        {
+          "event": "Pittsburgh Steelers @ Jacksonville Jaguars",
+          "market": "h2h",
+          "selection": "Jacksonville Jaguars",
+          "outcome": "win"
+        },
+        {
+          "event": "Pittsburgh Steelers @ Jacksonville Jaguars",
+          "market": "h2h",
+          "selection": "Pittsburgh Steelers",
+          "outcome": "loss"
+        }
+      ],
+      "pending": 74
     },
     "NBA": {
       "status": "OUTCOMES_UNVERIFIED",
@@ -25,23 +38,84 @@
       "pending": 10
     },
     "NHL": {
-      "status": "OUTCOMES_UNVERIFIED",
+      "status": "PARTIALLY_SETTLED_MONEYLINES",
       "saved_quotes": 0,
       "eligible_predictions": 118,
       "research_only_predictions": 118,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 0,
-      "settled": [],
-      "pending": 118
+      "graded": 10,
+      "settled": [
+        {
+          "event": "Buffalo Sabres @ Ottawa Senators",
+          "market": "h2h",
+          "selection": "Ottawa Senators",
+          "outcome": "loss"
+        },
+        {
+          "event": "Buffalo Sabres @ Ottawa Senators",
+          "market": "h2h",
+          "selection": "Buffalo Sabres",
+          "outcome": "win"
+        },
+        {
+          "event": "Florida Panthers @ Philadelphia Flyers",
+          "market": "h2h",
+          "selection": "Philadelphia Flyers",
+          "outcome": "win"
+        },
+        {
+          "event": "Florida Panthers @ Philadelphia Flyers",
+          "market": "h2h",
+          "selection": "Florida Panthers",
+          "outcome": "loss"
+        },
+        {
+          "event": "Edmonton Oilers @ Montreal Canadiens",
+          "market": "h2h",
+          "selection": "Montreal Canadiens",
+          "outcome": "win"
+        },
+        {
+          "event": "Edmonton Oilers @ Montreal Canadiens",
+          "market": "h2h",
+          "selection": "Edmonton Oilers",
+          "outcome": "loss"
+        },
+        {
+          "event": "Utah Mammoth @ Colorado Avalanche",
+          "market": "h2h",
+          "selection": "Colorado Avalanche",
+          "outcome": "loss"
+        },
+        {
+          "event": "Utah Mammoth @ Colorado Avalanche",
+          "market": "h2h",
+          "selection": "Utah Mammoth",
+          "outcome": "win"
+        },
+        {
+          "event": "Vancouver Canucks @ San Jose Sharks",
+          "market": "h2h",
+          "selection": "San Jose Sharks",
+          "outcome": "win"
+        },
+        {
+          "event": "Vancouver Canucks @ San Jose Sharks",
+          "market": "h2h",
+          "selection": "Vancouver Canucks",
+          "outcome": "loss"
+        }
+      ],
+      "pending": 108
     }
   },
   "summary": {
-    "verified_picks": 0,
-    "wins": 0,
-    "losses": 0,
+    "verified_picks": 12,
+    "wins": 6,
+    "losses": 6,
     "pushes": 0,
     "roi": null,
-    "hit_rate": null
+    "hit_rate": 0.5
   }
 }
