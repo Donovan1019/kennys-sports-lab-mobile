@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-16T07:14:08.934Z",
+  "generated_at": "2026-12-16T22:26:11.742Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "games_examined": 27,
+  "games_examined": 32,
   "combinations_examined": 200,
   "simulated": 82,
   "blocked": 118,
@@ -26,12 +26,33 @@
           "player": "David Njoku",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 21.5
+          "point": 22.5
         }
       ],
-      "joint_rate": 0.4875,
+      "joint_rate": 0.507,
       "trials": 2000,
       "paired_events": 6
+    },
+    {
+      "event": "San Francisco 49ers @ Los Angeles Chargers",
+      "kickoff": "2026-12-18T01:15:00Z",
+      "legs": [
+        {
+          "player": "Brock Purdy",
+          "market": "player_pass_yds",
+          "selection": "Over",
+          "point": 263.5
+        },
+        {
+          "player": "George Kittle",
+          "market": "player_reception_yds",
+          "selection": "Over",
+          "point": 53.5
+        }
+      ],
+      "joint_rate": 0.446,
+      "trials": 2000,
+      "paired_events": 18
     },
     {
       "event": "San Francisco 49ers @ Los Angeles Chargers",
@@ -53,27 +74,6 @@
       "joint_rate": 0.444,
       "trials": 2000,
       "paired_events": 11
-    },
-    {
-      "event": "San Francisco 49ers @ Los Angeles Chargers",
-      "kickoff": "2026-12-18T01:15:00Z",
-      "legs": [
-        {
-          "player": "Justin Herbert",
-          "market": "player_rush_yds",
-          "selection": "Over",
-          "point": 26.5
-        },
-        {
-          "player": "Keenan Allen",
-          "market": "player_reception_yds",
-          "selection": "Over",
-          "point": 29.5
-        }
-      ],
-      "joint_rate": 0.4415,
-      "trials": 2000,
-      "paired_events": 16
     }
   ]
 }
