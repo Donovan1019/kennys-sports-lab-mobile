@@ -10,7 +10,7 @@ const dark=mat('metal','#14251e'),green=mat('emerald','#40ff98',.65),silver=mat(
 const box=(n,w,h,d,x,y,z,m)=>{const a=B.MeshBuilder.CreateBox(n,{width:w,height:h,depth:d},scene);a.position.set(x,y,z);a.material=m;return a};
 const line=(pts)=>{const a=B.MeshBuilder.CreateLines('marking',{points:pts.map(([x,z])=>new B.Vector3(x,.12,z))},scene);a.color=B.Color3.FromHexString('#85e9b4');return a};
 const circle=(x,z,r)=>line(Array.from({length:65},(_,i)=>[x+r*Math.cos(i*Math.PI/32),z+r*Math.sin(i*Math.PI/32)]));
-const sport=new URLSearchParams(location.search).get('sport')||'';const hockey=sport.includes('hockey'),football=sport.includes('football'),combat=/mma|ufc|pfl/.test(sport);
+const sport=String(context.sport||new URLSearchParams(location.search).get('sport')||'').toLowerCase();const hockey=/hockey|nhl/.test(sport),football=/football|nfl/.test(sport),combat=/mma|ufc|pfl/.test(sport);
 box('arena foundation',12,.45,7.5,0,-.3,0,dark);box('playing surface',11,.18,6,0,0,0,floor);
 if(combat){line(Array.from({length:9},(_,i)=>[3*Math.cos(i*Math.PI/4),3*Math.sin(i*Math.PI/4)]));circle(0,0,1)}
 else{line([[-5.4,-2.9],[5.4,-2.9],[5.4,2.9],[-5.4,2.9],[-5.4,-2.9]]);line([[0,-2.9],[0,2.9]]);
@@ -29,7 +29,7 @@ function emblem(name,x){
  const identity=window.kslTeamIdentity.team(league,name),img=identity.querySelector('img');if(!img)return;
  const pedestal=B.MeshBuilder.CreateCylinder('team emblem pedestal',{diameter:1.55,height:.24,tessellation:48},scene);pedestal.position.set(x,.25,-2);pedestal.material=dark;
  const rim=B.MeshBuilder.CreateTorus('emblem rim',{diameter:1.4,thickness:.045,tessellation:48},scene);rim.position.set(x,.39,-2);rim.material=green;
- let applied=false;const apply=()=>{if(applied||!img.getAttribute('src')||scene.isDisposed)return;applied=true;const tex=new B.Texture(img.src,scene,false,true,undefined,undefined,()=>{mesh.setEnabled(false)});tex.hasAlpha=true;const m=new B.StandardMaterial('team logo',scene);m.diffuseTexture=tex;m.emissiveTexture=tex;m.useAlphaFromDiffuseTexture=true;m.backFaceCulling=false;m.disableLighting=true;const mesh=B.MeshBuilder.CreatePlane('team identity display',{size:1.45},scene);mesh.position.set(x,1.1,-2);mesh.billboardMode=B.Mesh.BILLBOARDMODE_Y;mesh.material=m;};
+ let applied=false;const apply=()=>{if(applied||!img.getAttribute('src')||scene.isDisposed)return;applied=true;let mesh;const tex=new B.Texture(img.src,scene,false,true,undefined,undefined,()=>{mesh?.setEnabled(false)});tex.hasAlpha=true;const m=new B.StandardMaterial('team logo',scene);m.diffuseTexture=tex;m.emissiveTexture=tex;m.useAlphaFromDiffuseTexture=true;m.backFaceCulling=false;m.disableLighting=true;mesh=B.MeshBuilder.CreatePlane('team identity display',{size:1.45},scene);mesh.position.set(x,1.1,-2);mesh.billboardMode=B.Mesh.BILLBOARDMODE_Y;mesh.material=m;};
  if(img.getAttribute('src'))apply();else{const observer=new MutationObserver(()=>{if(img.getAttribute('src')){observer.disconnect();apply()}});observer.observe(img,{attributes:true,attributeFilter:['src']});scene.onDisposeObservable.add(()=>observer.disconnect())}
 }
 emblem(context.away,-3.7);emblem(context.home,3.7);
