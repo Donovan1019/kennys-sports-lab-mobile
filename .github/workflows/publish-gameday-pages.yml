@@ -26,6 +26,13 @@ jobs:
           test -s gameday.html
           test -s nfl_matchup_advanced.js
           test -s nfl_prediction_engine.js
+      - name: Validate 3D matchup renderer
+        run: |
+          node --check spatial-engine.js
+          node --check fusion-intelligence.js
+          node --check model-space.js
+          node --check market-space.js
+          grep -q 'spatial-engine.js' matchup.html
       - name: Validate NFL GameDay data and prediction pipeline
         run: |
           node scripts/audit_nfl_defensive_feed.cjs
@@ -55,11 +62,11 @@ jobs:
         uses: actions/deploy-pages@v4
       - name: Verify published GameDay URL
         env:
-          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          PAGE_URL: ${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}
         run: |
           set -euo pipefail
           base="${PAGE_URL%/}"
-          for path in index.html nfl.html gameday.html nfl_matchup_advanced.js nfl_prediction_engine.js; do
+          for path in index.html nfl.html gameday.html nfl_matchup_advanced.js nfl_prediction_engine.js matchup.html spatial-engine.js fusion-intelligence.js model-space.js market-space.js; do
             url="$base/$path"
             echo "Checking $url"
             curl --fail --location --silent --show-error --retry 5 --retry-delay 5 --retry-all-errors --max-time 30 --output /dev/null "$url"
