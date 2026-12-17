@@ -138,6 +138,10 @@ function target(sport) {
     await click('Previous matchup');
     await click('Overhead');
     assert.equal(await one('.stage-actions [aria-pressed=true]').innerText(), 'Overhead');
+    const cameraColors = await page
+      .locator('.stage-actions button')
+      .evaluateAll((buttons) => buttons.map((button) => getComputedStyle(button).borderTopColor));
+    assert.notEqual(cameraColors[0], cameraColors[1], 'Selected camera must be visibly distinct');
     await one('#lab-sports').getByText('NHL', { exact: true }).click();
     await page.waitForFunction(() => document.querySelector('#arena-link').href.includes('icehockey_nhl'));
     await rendered('.preview-stage canvas');
@@ -146,6 +150,15 @@ function target(sport) {
     await one('#lab-search').fill('');
     await page.getByRole('link', { name: 'All tools' }).click();
     await rendered('.launch-stage canvas');
+    assert.equal(
+      await one('.launch-stage canvas').evaluate((canvas) => {
+        const engine = BABYLON.EngineStore.Instances.find((e) => e.getRenderingCanvas() === canvas);
+        const scene = engine.scenes[0];
+        return scene.pick(canvas.clientWidth / 2, canvas.clientHeight / 2).pickedMesh?.metadata?.i;
+      }),
+      0,
+      'The active card must be unobstructed at the center of the screen',
+    );
     await click('Next module');
     assert.match(await one('.launch-enter').getAttribute('href'), /wnba.html/);
     await one('.launch-select').selectOption('2');
@@ -203,6 +216,12 @@ function target(sport) {
     await page.setViewportSize({ width: 320, height: 720 });
     await page.goto(origin + '/index.html');
     await one('#arena-preview .ksl-arena').waitFor();
+    assert.ok(
+      await one('.lab-app-header strong').evaluate(
+        (title) => title.getBoundingClientRect().bottom <= title.parentElement.getBoundingClientRect().bottom,
+      ),
+      'The home title must fit inside the narrow header',
+    );
     await fits();
     await page.getByRole('link', { name: 'All tools' }).click();
     await one('.lab-directory').waitFor();
