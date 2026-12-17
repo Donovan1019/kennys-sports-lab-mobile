@@ -12,6 +12,10 @@ on:
       - 'matchup-rosters.js'
       - 'fusion-intelligence.js'
       - 'scripts/test_spatial_mobile.cjs'
+      - 'player-jersey.js'
+      - 'player-view.css'
+      - 'nba-game-report.js'
+      - 'matchup-deep-dive.js'
       - 'player-exhibit.js'
       - 'spatial-engine.js'
       - 'portrait-depth.js'
@@ -30,7 +34,7 @@ jobs:
           node-version: '22'
       - name: Check renderer syntax and install the browser
         run: |
-          for file in player-exhibit.js arena-preview.js module-launcher.js matchup-rosters.js fusion-intelligence.js team_identity.js scripts/test_spatial_mobile.cjs; do node --check "$file"; done
+          for file in player-jersey.js nba-game-report.js matchup-deep-dive.js player-exhibit.js arena-preview.js module-launcher.js matchup-rosters.js fusion-intelligence.js team_identity.js scripts/test_spatial_mobile.cjs; do node --check "$file"; done
           node --check spatial-engine.js
           node --check portrait-depth.js
           npm install --prefix /tmp/ksl-spatial playwright@1.56.1 babylonjs@8.32.0

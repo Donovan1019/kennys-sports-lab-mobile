@@ -1,0 +1,213 @@
+.cockpit .availability-panel,
+#match-rosters .ksl-roster-deck,
+#match-rosters .ksl-player-focus {
+  margin: 12px 0;
+  border: 1px solid #425339;
+  border-radius: 16px;
+  background: linear-gradient(125deg, #1b2717, #090e09 55%, #10170e);
+  box-shadow:
+    inset 0 1px #beed7529,
+    0 7px 16px #0007;
+  color: #eff8e7;
+  overflow-wrap: anywhere;
+}
+.cockpit .availability-panel summary {
+  cursor: pointer;
+  padding: 14px 12px;
+  color: #c0ff64;
+  font-weight: 750;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.cockpit .availability-panel > div {
+  padding: 0 12px 10px;
+  font-size: 13px;
+  color: #cdd8c7;
+}
+.cockpit .availability-panel h4 {
+  font-size: 15px;
+  color: #f4ffe3;
+  margin: 16px 0 5px;
+}
+.cockpit .availability-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid #3a4835;
+}
+.cockpit .availability-row small {
+  grid-column: 1/-1;
+  font-size: 12px !important;
+  line-height: 1.4;
+  color: #c5cfbc;
+}
+.cockpit .availability-source {
+  display: block;
+  width: fit-content;
+  padding: 6px 0;
+  color: #d5efb5 !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 12px;
+}
+.cockpit .availability-badge {
+  border-radius: 6px;
+  padding: 4px 7px;
+  font: 800 11px/1.2 system-ui;
+  background: #f3d283;
+  color: #221604;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.cockpit .availability-badge[data-status='Out'] {
+  background: #ffad96;
+  color: #390e05;
+}
+.cockpit .availability-badge[data-status='Available'] {
+  background: #baff55;
+  color: #101907;
+}
+.cockpit .availability-badge[data-status='Probable'] {
+  background: #b9e7cf;
+  color: #122c23;
+}
+#match-rosters .roster-search {
+  width: 100%;
+  box-sizing: border-box;
+  background: #0b1109;
+  color: #f3faef;
+  border-radius: 12px;
+  border: 1px solid #68834c;
+  padding: 13px;
+  font-size: 16px;
+}
+#match-rosters .roster-search::placeholder {
+  color: #bcccb7;
+}
+#match-rosters :is(input, button):focus-visible,
+.cockpit .availability-panel summary:focus-visible {
+  outline: 2px solid #baff55;
+  outline-offset: 2px;
+}
+#match-rosters .ksl-roster-deck h3 {
+  margin: 4px 0 0;
+  font-size: 15px;
+}
+#match-rosters .ksl-player-tile {
+  position: relative;
+  border: 1px solid #668454;
+  box-shadow:
+    inset 0 1px #dcffac40,
+    0 5px 0 #273821,
+    0 12px 10px #0009;
+  background: linear-gradient(135deg, #2c4024, #0a1009 80%);
+  padding-bottom: 14px;
+}
+#match-rosters .ksl-player-tile .availability-badge {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  box-shadow: 0 2px 8px #02070285;
+}
+#match-rosters .ksl-player-tile .ksl-player-portrait {
+  background: radial-gradient(ellipse at 50% 65%, #648049, #202f18 53%, #0c120a 80%);
+  border-bottom: 1px solid #9dc564;
+}
+#match-rosters .ksl-player-focus {
+  padding: 10px;
+}
+#match-rosters .ksl-player-focus > button {
+  background: none;
+  border: 0;
+  color: #baff55;
+  min-height: 44px;
+  padding: 0 8px;
+  font-weight: 700;
+}
+#match-rosters .ksl-holo-hero h2 {
+  margin: 0;
+  color: #fff;
+}
+#match-rosters .ksl-holo-hero > p {
+  margin: 5px 0;
+  color: #d0dac9;
+  font-size: 13px;
+}
+#match-rosters .player-listing {
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  color: #e4eccc;
+  font-size: 12px;
+}
+#match-rosters .player-listing a {
+  flex-basis: 100%;
+  padding: 2px;
+}
+#match-rosters .exhibit-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 10px 0 6px;
+  padding: 3px;
+  background: #060b05;
+  border-radius: 12px;
+}
+#match-rosters .exhibit-modes button {
+  font: 700 14px system-ui;
+  border-radius: 9px;
+  min-height: 44px;
+  color: #d3e3c2;
+  background: #182413;
+  border: 1px solid #364626;
+}
+#match-rosters .exhibit-modes button[aria-pressed='true'] {
+  color: #121b0a;
+  background: linear-gradient(#d2ff89, #a1e54a);
+  border-color: #c4fa83;
+}
+#match-rosters .exhibit-stage {
+  margin: 0 0 14px;
+}
+#match-rosters .exhibit-stage canvas {
+  border-radius: 12px;
+}
+#match-rosters .exhibit-stage[data-view='jersey'] canvas {
+  height: clamp(260px, 76vw, 390px);
+}
+#match-rosters .ksl-holo-stats {
+  margin: 12px 0 0;
+  padding: 8px;
+  background: #101a0d;
+  border-color: #354a2d;
+  box-shadow: none;
+}
+#match-rosters .ksl-holo-stats div {
+  border-radius: 10px;
+  background: linear-gradient(120deg, #22331a, #10170e);
+  border: 1px solid #465d36;
+}
+#match-rosters .ksl-holo-stats :is(h3, p) {
+  margin: 4px 0;
+}
+#match-rosters .ksl-holo-stats :is(small, p) {
+  color: #d6e3cb;
+  font-size: 12px;
+}
+@media (min-width: 760px) {
+  #match-rosters .ksl-player-focus {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    align-items: start;
+    gap: 0 18px;
+  }
+  #match-rosters .ksl-player-focus > button {
+    grid-column: 1/-1;
+    justify-self: start;
+  }
+}
