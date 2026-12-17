@@ -47,7 +47,7 @@ const hits=values.filter(v=>over?v>r.line:v<r.line).length,pushes=values.filter(
 const pie=$('div');pie.className='pra-pie-wrap';const donut=$('div');donut.className='pra-donut';const h=hits/values.length*100,p=pushes/values.length*100;
 donut.style.background='conic-gradient(#18b75c 0% '+h+'%,#f3c621 '+h+'% '+(h+p)+'%,#e5474c '+(h+p)+'% 100%)';
 const inner=$('div');inner.className='pra-donut-inner';inner.append($('strong',Math.round(h)+'%'),$('small','HIT RATE'));donut.append(inner);pie.append(donut);
-const legend=$('div');legend.className='pra-legend';for(const [color,label,count] of [['#18b75c','Hits',hits],['#e5474c','Misses',misses],['#baff55','Pushes',pushes]]){const line=$('div');const dot=$('span');dot.className='pra-dot';dot.style.background=color;line.append(dot,document.createTextNode(label+' · '+count));legend.append(line)}pie.append(legend);right.append(pie,$('p','Hit rate uses the currently selected sportsbook line, not past closing lines.'));viz.append(left,right);
+const legend=$('div');legend.className='pra-legend';for(const [color,label,count] of [['#18b75c','Hits',hits],['#e5474c','Misses',misses],['#f3c621','Pushes',pushes]]){const line=$('div');const dot=$('span');dot.className='pra-dot';dot.style.background=color;line.append(dot,document.createTextNode(label+' · '+count));legend.append(line)}pie.append(legend);right.append(pie,$('p','Hit rate uses the currently selected sportsbook line, not past closing lines.'));viz.append(left,right);
 };render();return holder;
 }
 
