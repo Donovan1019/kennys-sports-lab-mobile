@@ -1,0 +1,41 @@
+name: Spatial rendering validation
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'matchup.html'
+      - 'arena.css'
+      - 'team_identity.js'
+      - 'arena-preview.js'
+      - 'analysis-schedule.js'
+      - 'module-launcher.js'
+      - 'matchup-rosters.js'
+      - 'fusion-intelligence.js'
+      - 'scripts/test_spatial_mobile.cjs'
+      - 'player-exhibit.js'
+      - 'spatial-engine.js'
+      - 'portrait-depth.js'
+      - '.github/workflows/spatial-rendering-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check renderer syntax and install the browser
+        run: |
+          for file in player-exhibit.js arena-preview.js module-launcher.js matchup-rosters.js fusion-intelligence.js team_identity.js scripts/test_spatial_mobile.cjs; do node --check "$file"; done
+          node --check spatial-engine.js
+          node --check portrait-depth.js
+          npm install --prefix /tmp/ksl-spatial playwright@1.56.1 babylonjs@8.32.0
+          /tmp/ksl-spatial/node_modules/.bin/playwright install --with-deps chromium
+      - name: Exercise mobile pages, WebGL pixels and fallback views
+        env:
+          NODE_PATH: /tmp/ksl-spatial/node_modules
+        run: node scripts/test_spatial_mobile.cjs

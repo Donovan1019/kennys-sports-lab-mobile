@@ -1,17 +1,174 @@
-/* Interactive portrait exhibit: source photograph, not a reconstructed athlete mesh. */
-window.KSLPlayerExhibit=(host,player)=>{
-const B=window.BABYLON;if(!B||!player?.headshot?.href)return false;
-const canvas=document.createElement('canvas');canvas.style.cssText='width:100%;height:300px;display:block;touch-action:none';canvas.setAttribute('aria-label','Interactive 3D portrait exhibit for '+player.displayName);
-let engine,ro,io;try{host.append(canvas);engine=new B.Engine(canvas,true);engine.setHardwareScalingLevel(Math.max(1,devicePixelRatio/1.5));const s=new B.Scene(engine);s.clearColor=new B.Color4(.008,.018,.013,1);const cam=new B.ArcRotateCamera('portrait',-Math.PI/2,1.25,6,new B.Vector3(0,1.4,0),s);cam.lowerRadiusLimit=4;cam.upperRadiusLimit=9;cam.lowerBetaLimit=.65;cam.upperBetaLimit=1.5;cam.attachControl(canvas,false);new B.HemisphericLight('ambient',new B.Vector3(0,1,0),s).intensity=.9;
-const mat=(n,c,e)=>{const m=new B.StandardMaterial(n,s);m.diffuseColor=B.Color3.FromHexString(c);m.emissiveColor=m.diffuseColor.scale(e);return m};const green=mat('emerald','#40ff98',.7),dark=mat('base','#17372b',.1);
-for(let i=0;i<3;i++){const b=B.MeshBuilder.CreateCylinder('pedestal',{diameter:2.8-i*.25,height:.14,tessellation:48},s);b.position.y=i*.14;b.material=dark;const r=B.MeshBuilder.CreateTorus('trim',{diameter:2.75-i*.25,thickness:.025,tessellation:48},s);r.position.y=i*.14+.08;r.material=green}
-const plane=B.MeshBuilder.CreatePlane('source portrait',{width:2.6,height:2.2},s);plane.position.y=1.65;plane.billboardMode=B.Mesh.BILLBOARDMODE_Y;const m=new B.StandardMaterial('portrait',s);const tex=new B.Texture(player.headshot.href,s,false,true,undefined,undefined,()=>{canvas.remove();host.dispatchEvent(new Event('portraiterror'))});tex.hasAlpha=true;m.diffuseTexture=tex;m.emissiveTexture=tex;m.useAlphaFromDiffuseTexture=true;m.disableLighting=true;m.backFaceCulling=false;plane.material=m;
-const status=document.createElement('p');status.textContent='Preparing AI depth portrait…';host.append(status);
-Promise.resolve().then(()=>{if(!window.KSLPortraitDepth)throw Error('Depth engine unavailable');return window.KSLPortraitDepth(player.headshot.href)}).then(depth=>{
-if(!canvas.isConnected||!depth)return;if(depth.data.length<depth.width*depth.height*depth.channels)throw Error('Incomplete depth map');
-const mesh=B.MeshBuilder.CreateGround('AI depth portrait',{width:2.6,height:2.2,subdivisions:80,updatable:true},s);
-const pos=mesh.getVerticesData(B.VertexBuffer.PositionKind),uv=mesh.getVerticesData(B.VertexBuffer.UVKind);
-for(let i=0;i<pos.length/3;i++){const x=Math.min(depth.width-1,Math.max(0,Math.round(uv[i*2]*(depth.width-1)))),y=Math.min(depth.height-1,Math.max(0,Math.round((1-uv[i*2+1])*(depth.height-1))));pos[i*3+1]=(depth.data[(y*depth.width+x)*depth.channels]/255-.5)*.42}
-mesh.updateVerticesData(B.VertexBuffer.PositionKind,pos);const normals=[];B.VertexData.ComputeNormals(pos,mesh.getIndices(),normals);mesh.updateVerticesData(B.VertexBuffer.NormalKind,normals);mesh.rotation.x=Math.PI/2;mesh.position.y=1.65;mesh.material=m;plane.dispose();cam.lowerAlphaLimit=-Math.PI/2-.32;cam.upperAlphaLimit=-Math.PI/2+.32;status.textContent='AI-estimated portrait relief · limited-angle view';
-}).catch(()=>{status.textContent='AI depth unavailable · original portrait displayed'});
-let visible=true;io=new IntersectionObserver(([v])=>visible=v.isIntersecting);io.observe(canvas);ro=new ResizeObserver(()=>engine.resize());ro.observe(canvas);engine.runRenderLoop(()=>{if(!canvas.isConnected){io.disconnect();ro.disconnect();engine.dispose();return}if(visible&&!document.hidden) s.render()});return true}catch(e){io?.disconnect();ro?.disconnect();engine?.dispose();canvas.remove();return false}};
+/* An on-device depth estimate of one photo, with the original aspect ratio. */
+window.KSLPlayerExhibit = (host, player) => {
+  const url = player?.headshot?.href;
+  if (!url || !window.KSLStage) return false;
+  return window.KSLStage.mount(
+    host,
+    'Interactive 3D portrait exhibit for ' + player.displayName,
+    ({ B, scene, canvas, button, controls, fail, alive, wake }) => {
+      const M = B.MeshBuilder,
+        pi = Math.PI;
+      const camera = new B.ArcRotateCamera('portrait', -pi / 2, 1.41, 5.3, new B.Vector3(0, 1.52, 0), scene);
+      camera.lowerAlphaLimit = -pi / 2 - 0.46;
+      camera.upperAlphaLimit = -pi / 2 + 0.46;
+      camera.lowerBetaLimit = 1.05;
+      camera.upperBetaLimit = 1.62;
+      camera.panningSensibility = 0;
+      camera.attachControl(canvas, false);
+      const status = document.createElement('p');
+      status.textContent = 'Loading player photo…';
+      status.setAttribute('role', 'status');
+      status.className = 'portrait-status';
+      host.insertBefore(status, controls);
+      const light = new B.HemisphericLight('studio', new B.Vector3(0, 1, -1), scene);
+      light.intensity = 0.9;
+      const material = (name, color, brightness = 0) => {
+        const m = new B.StandardMaterial(name, scene);
+        m.diffuseColor = B.Color3.FromHexString(color);
+        m.emissiveColor = m.diffuseColor.scale(brightness);
+        return m;
+      };
+      const metal = material('base', '#233931'),
+        lime = material('rim', '#b6ff51', 0.6);
+      for (let i = 0; i < 3; i++) {
+        const step = M.CreateCylinder(
+          'podium',
+          { diameter: 3.56 - i * 0.25, height: 0.14, tessellation: 60 },
+          scene,
+        );
+        step.position.y = i * 0.14;
+        step.material = metal;
+        const halo = M.CreateTorus(
+          'trim',
+          { diameter: 3.52 - i * 0.25, thickness: 0.024, tessellation: 60 },
+          scene,
+        );
+        halo.position.y = step.position.y + 0.07;
+        halo.material = lime;
+      }
+      for (const radius of [1.52, 1.62]) {
+        const ring = M.CreateTorus(
+          'backlight',
+          { diameter: radius * 2, thickness: radius < 1.6 ? 0.023 : 0.009, tessellation: 90 },
+          scene,
+        );
+        ring.position.set(0, 1.78, 0.9);
+        ring.rotation.x = Math.PI / 2;
+        ring.material = radius < 1.6 ? lime : metal;
+      }
+      let distance = 5.3,
+        ratio = 1,
+        photoWidth = 3.25,
+        photoHeight = 2.36;
+      function fit(aspect) {
+        ratio = aspect;
+        distance = Math.max(5.08, Math.max(3.55, photoWidth + 0.24) / ratio / 0.83 + 0.2);
+        camera.lowerRadiusLimit = distance * 0.77;
+        camera.upperRadiusLimit = distance * 1.38;
+        camera.radius = distance;
+      }
+      function rotate(amt) {
+        camera.inertialAlphaOffset = 0;
+        camera.alpha = Math.min(camera.upperAlphaLimit, Math.max(camera.lowerAlphaLimit, camera.alpha + amt));
+      }
+      button('Rotate left', () => rotate(-0.22));
+      button('Rotate right', () => rotate(0.22));
+      button('Reset view', () => {
+        camera.inertialAlphaOffset = camera.inertialBetaOffset = camera.inertialRadiusOffset = 0;
+        camera.alpha = -pi / 2;
+        camera.beta = 1.41;
+        camera.radius = distance;
+      });
+      const photo = material('photo', '#ffffff');
+      photo.backFaceCulling = false;
+      photo.disableLighting = true;
+      photo.emissiveColor = B.Color3.White();
+      photo.useAlphaFromDiffuseTexture = true;
+      let deadline = setTimeout(fail, 18000);
+      scene.onDisposeObservable.add(() => {
+        clearTimeout(deadline);
+        status.remove();
+      });
+      const loaded = async () => {
+        if (!alive()) return;
+        clearTimeout(deadline);
+        const { width, height } = texture.getSize();
+        if (!width || !height) {
+          fail();
+          return;
+        }
+        photoHeight = Math.min(2.61, (3.75 * height) / width);
+        photoWidth = (photoHeight * width) / height;
+        fit(ratio);
+        const source = M.CreatePlane('source portrait', { width: photoWidth, height: photoHeight }, scene);
+        source.material = photo;
+        source.position.y = 0.44 + photoHeight / 2;
+        wake();
+        status.textContent = 'Estimating depth on this device…';
+        const fallback = () => {
+          if (alive()) status.textContent = 'Depth unavailable · original photo';
+        };
+        deadline = setTimeout(fallback, 35000);
+        try {
+          const depth = await window.KSLPortraitDepth(url);
+          if (!alive()) return;
+          const { width: w, height: h, channels, data } = depth || {};
+          if (
+            ![w, h, channels].every((n) => Number.isInteger(n) && n > 0) ||
+            !data ||
+            data.length < w * h * channels
+          )
+            throw Error('Invalid depth');
+          // UV origin is bottom left. Place near samples toward the camera at negative Z.
+          const positions = [],
+            uvs = [],
+            indices = [],
+            normals = [];
+          const nx = 88,
+            ny = 64;
+          for (let row = 0; row <= ny; row++) {
+            for (let col = 0; col <= nx; col++) {
+              const u = col / nx,
+                v = row / ny;
+              const x = Math.round(u * (w - 1)),
+                y = Math.round(v * (h - 1));
+              const sample = data[(y * w + x) * channels];
+              if (!Number.isFinite(sample) || sample < 0 || sample > 255) throw Error('Invalid sample');
+              positions.push((u - 0.5) * photoWidth, (0.5 - v) * photoHeight, (0.5 - sample / 255) * 0.64);
+              uvs.push(u, 1 - v);
+              const i = row * (nx + 1) + col;
+              if (col < nx && row < ny) indices.push(i, i + 1, i + nx + 1, i + 1, i + nx + 2, i + nx + 1);
+            }
+          }
+          B.VertexData.ComputeNormals(positions, indices, normals);
+          const mesh = new B.Mesh('AI depth portrait', scene);
+          const geometry = new B.VertexData();
+          Object.assign(geometry, { positions, uvs, indices, normals });
+          geometry.applyToMesh(mesh);
+          mesh.position.y = source.position.y;
+          mesh.material = photo;
+          source.dispose();
+          status.textContent = 'AI-estimated portrait relief · limited-angle view';
+          wake();
+        } catch {
+          fallback();
+        } finally {
+          clearTimeout(deadline);
+        }
+      };
+      const texture = new B.Texture(
+        url,
+        scene,
+        false,
+        true,
+        undefined,
+        () => queueMicrotask(() => loaded().catch(fail)),
+        () => queueMicrotask(fail),
+      );
+      texture.hasAlpha = true;
+      photo.diffuseTexture = texture;
+      return fit;
+    },
+    'portraiterror',
+  );
+};
