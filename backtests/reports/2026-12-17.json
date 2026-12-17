@@ -1,6 +1,6 @@
 {
   "date": "2026-12-17",
-  "generated_at": "2026-12-17T02:20:09.364612+00:00",
+  "generated_at": "2026-12-17T17:54:05.585480+00:00",
   "sports": {
     "NFL": {
       "status": "OUTCOMES_UNVERIFIED",
@@ -25,23 +25,36 @@
       "pending": 10
     },
     "NHL": {
-      "status": "OUTCOMES_UNVERIFIED",
+      "status": "PARTIALLY_SETTLED_MONEYLINES",
       "saved_quotes": 0,
-      "eligible_predictions": 102,
-      "research_only_predictions": 102,
+      "eligible_predictions": 136,
+      "research_only_predictions": 136,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 0,
-      "settled": [],
-      "pending": 102
+      "graded": 2,
+      "settled": [
+        {
+          "event": "San Jose Sharks @ Vegas Golden Knights",
+          "market": "h2h",
+          "selection": "Vegas Golden Knights",
+          "outcome": "loss"
+        },
+        {
+          "event": "San Jose Sharks @ Vegas Golden Knights",
+          "market": "h2h",
+          "selection": "San Jose Sharks",
+          "outcome": "win"
+        }
+      ],
+      "pending": 134
     }
   },
   "summary": {
-    "verified_picks": 0,
-    "wins": 0,
-    "losses": 0,
+    "verified_picks": 2,
+    "wins": 1,
+    "losses": 1,
     "pushes": 0,
     "roi": null,
-    "hit_rate": null
+    "hit_rate": 0.5
   }
 }
