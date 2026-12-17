@@ -102,3 +102,39 @@ class PlayerGameLogs(unittest.TestCase):
             self.output()
         self.directory["rosters"]["8"] = {"players": [self.player]}
         self.assertEqual(self.output(), [])
+
+
+class CollegeOpponents(unittest.TestCase):
+    def test_extra_teams_are_unique_and_schedule_scoped(self):
+        opponent = dict(GAME, away="North Stars", espn_team_ids={"away": "80", "home": "7"})
+        def extras(*games):
+            return dirs.other_opponents(TEAMS, {"current_slate": games}, NOW)
+        self.assertEqual([r["id"] for r in extras(opponent)], ["80"])
+        self.assertEqual(extras(opponent, dict(opponent, away="Other Team")), [])
+        self.assertEqual(extras(opponent, dict(opponent, espn_team_ids={"away": "81"})), [])
+        self.assertEqual(extras(dict(opponent, away="South Bears")), [])
+        self.assertEqual(extras(dict(opponent, schedule_source="unknown")), [])
+        self.assertEqual(extras(dict(opponent, event_start="2026-12-15T12:00:00Z")), [])
+        self.assertEqual(extras(dict(opponent, espn_team_ids={"away": "../untrusted"})), [])
+
+    def test_extra_rosters_require_identity_and_season(self):
+        from zoneinfo import ZoneInfo
+        now = datetime.now(ZoneInfo("America/New_York"))
+        season = now.year + int(now.month >= 7)
+        team = {"id": "80", "displayName": "North Stars", "from_schedule": True}
+        body = {"team": dict(team, abbreviation="NS"), "season": {"year": season},
+                "athletes": [{"id": "300", "displayName": "Example Player", "jersey": "02"}]}
+        with patch.object(dirs, "get", return_value=body):
+            self.assertEqual(dirs.roster("test", team)["players"][0]["jersey"], "02")
+            self.assertEqual(team["abbreviation"], "NS")
+            with patch.dict(body["season"], year=season-1), self.assertRaises(ValueError):
+                dirs.roster("test", team)
+            with patch.dict(body["team"], displayName="Other"), self.assertRaises(ValueError):
+                dirs.roster("test", team)
+
+    def test_odds_join_keeps_espn_identifiers(self):
+        from scripts.line_movement_schedule import join_schedule
+        fixture = dict(GAME, espn_team_ids={"away": "8", "home": "7"})
+        rows = join_schedule([dict(GAME, event_id="provider")], [fixture], lambda *args: {}, SPORT, [], NOW)
+        self.assertEqual(rows[0]["event_id"], "provider")
+        self.assertEqual(rows[0]["espn_team_ids"], fixture["espn_team_ids"])

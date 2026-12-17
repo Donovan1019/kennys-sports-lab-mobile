@@ -62,6 +62,13 @@ def schedule(sport,now):
         sides={c.get("homeAway"):c.get("team",{}).get("displayName") for c in cs[0].get("competitors",[])}
         if not sides.get("home") or not sides.get("away"):continue
         out.append(dict(event_id="espn-"+str(e["id"]),home=sides["home"],away=sides["away"],event_start=t.isoformat(),bookmakers=0,median_change_pp=None,schedule_source="ESPN scoreboard",team_aliases={c["homeAway"]:[c.get("team",{}).get("abbreviation"),c.get("team",{}).get("shortDisplayName"),c.get("team",{}).get("location")] for c in cs[0].get("competitors",[]) if c.get("homeAway") in ("home","away")}))
+        if sport == "basketball_ncaab":
+            # Opponents outside Division I are absent from the main team directory.
+            out[-1]["espn_team_ids"] = {
+                c["homeAway"]: str(c["team"]["id"])
+                for c in cs[0].get("competitors", [])
+                if c.get("homeAway") in ("home", "away") and str(c.get("team", {}).get("id", "")).isdigit()
+            }
     return out,"OK"
 def join_schedule(rows,fixtures,simulate,sport,games,now):
     out=[]
@@ -79,6 +86,8 @@ def join_schedule(rows,fixtures,simulate,sport,games,now):
         matches=[r for r in rows if all(same(r,f,k) for k in ("home","away")) and abs((parse(r["event_start"])-parse(f["event_start"])).total_seconds())<=1800]
         if len(matches)==1:
             matched=dict(matches[0],home=f["home"],away=f["away"],schedule_source=f["schedule_source"],odds_status="AVAILABLE")
+            if "espn_team_ids" in f:
+                matched["espn_team_ids"] = f["espn_team_ids"]
             matched["score_simulation"]=simulate(sport,matched,games,now)
             out.append(matched)
         else:

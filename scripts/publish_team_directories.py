@@ -6,6 +6,7 @@ import time
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path("feed")
 PATHS = {
@@ -46,12 +47,51 @@ def college_teams(teams, schedule, now):
     return [team for team in teams if norm(team["displayName"]) in names]
 
 
+def other_opponents(teams, schedule, now):
+    """Admit only unambiguous schedule IDs outside the primary directory."""
+    from collections import defaultdict
+    by_name, by_id = defaultdict(set), defaultdict(set)
+    for team in teams:
+        ident, name = str(team["id"]), norm(team["displayName"])
+        by_id[ident].add(name)
+        by_name[name].add(ident)
+    extra = {}
+    for game in schedule.get("current_slate", []):
+        if game.get("schedule_source") != "ESPN scoreboard" or not game.get("event_id"):
+            continue
+        if datetime.fromisoformat(game["event_start"].replace("Z", "+00:00")) <= now:
+            continue
+        for side in ("home", "away"):
+            ident = str(game.get("espn_team_ids", {}).get(side, ""))
+            name = norm(game.get(side, ""))
+            if not ident.isdigit() or not name or name in ("tbd", "tba"):
+                continue
+            by_id[ident].add(name)
+            by_name[name].add(ident)
+            extra[ident] = {"id": ident, "displayName": game[side], "from_schedule": True}
+    known = {str(t["id"]) for t in teams}
+    return [team for ident, team in extra.items() if ident not in known and len(by_id[ident]) == 1
+            and len(by_name[norm(team["displayName"])]) == 1]
+
+
 def roster(path, team):
     ident = str(team["id"])
     data = get(path + "/teams/" + ident + "/roster")
     returned = data.get("team") or {}
     if str(returned.get("id")) != ident:
         raise ValueError("Unexpected team ID for " + ident)
+    if team.get("from_schedule"):
+        current = datetime.now(timezone.utc).astimezone(ZoneInfo("America/New_York"))
+        season = current.year + int(current.month >= 7)
+        if (norm(returned.get("displayName", "")) != norm(team["displayName"])
+                or data.get("season", {}).get("year") != season):
+            raise ValueError("Unverified college opponent or season for " + ident)
+        for key in ("abbreviation", "location", "shortDisplayName", "color", "alternateColor"):
+            if returned.get(key):
+                team[key] = returned[key]
+        logo = returned.get("logo") or ""
+        if logo.startswith("https://a.espncdn.com/"):
+            team["logos"] = [{"href": logo}]
     players = {}
     for group in data["athletes"]:
         for player in group.get("items", [group]):
@@ -76,6 +116,7 @@ def publish(league):
     selected = teams
     if league == "NCAAB":
         schedule = json.loads((ROOT / "basketball_ncaab_line_movement.json").read_text())
+        teams.extend(other_opponents(teams, schedule, now))
         selected = college_teams(teams, schedule, now)
         if not selected:
             if schedule.get("current_slate"):
