@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - 'three_sport_*.js'
+      - 'scripts/fetch_sportsgameodds.py'
+      - 'tests/test_sportsgameodds_adapter.py'
+      - 'tests/test_line_movement_research.py'
       - 'matchup_market_audit.js'
       - 'tests/three_sport_research.test.cjs'
       - '.github/workflows/market-tests.yml'
