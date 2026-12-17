@@ -73,6 +73,10 @@
     list.append(title, note);
     root.replaceChildren(list);
     const lineup = [];
+    const browse = el('a', 'All ' + league + ' players');
+    browse.className = 'all-players';
+    browse.href = './players.html?league=' + league;
+
     const search = el('input', '');
     search.placeholder = 'Find a player on either team';
     search.type = 'search';
@@ -80,7 +84,7 @@
     search.className = 'roster-search';
     const count = el('p', '');
     count.setAttribute('role', 'status');
-    list.append(search, count);
+    list.append(browse, search, count);
     const clean = (s) =>
       s
         .normalize('NFD')
@@ -163,7 +167,7 @@
         tile.dataset.key = clean(p.displayName);
         const featured = !!window.KSLPlayerExhibit?.featured(league, teamRecord, p);
         if (featured) {
-          const label = el('small', 'Court');
+          const label = el('small', 'Full body');
           label.className = 'court-tag';
           tile.append(label);
         }
@@ -236,25 +240,18 @@
       const hero = el('div', '');
       hero.className = 'ksl-holo-hero';
       const court = el('div', '');
-      const exhibit = el('div', '');
-      exhibit.className = 'exhibit-stage';
-      exhibit.hidden = true;
       const switcher = el('div', '');
       switcher.className = 'player-toolbar';
       const prev = button('‹', 'Previous player'),
         next = button('›', 'Next player');
       const rosterButton = button('Roster', 'Back to rosters');
-      const uniform = button('360° jersey');
-      uniform.hidden = !window.KSLJersey || !window.BABYLON || !window.KSLStage;
       prev.disabled = next.disabled = lineup.length < 2;
-      switcher.append(prev, rosterButton, uniform, next);
-      const warning = el('small', '3D jersey unavailable on this device.');
-      warning.hidden = true;
+      switcher.append(prev, rosterButton, next);
       const hud = el('div', 'Loading verified statistics…');
       hud.className = 'ksl-holo-stats';
       const details = el('div', '');
       details.className = 'player-details';
-      hero.append(court, exhibit, switcher, warning);
+      hero.append(court, switcher);
       view.append(hero, details);
       const listing = el('div', '');
       listing.className = 'player-listing';
@@ -287,36 +284,10 @@
       }
 
       details.append(listing, hud);
-      const meta = window.KSLUniformDetails?.(league, teamRecord, p);
+      const meta = window.KSLPlayerExhibit?.metadata?.(league, teamRecord, p);
       const dispose = window.KSLPlayerExhibit?.(court, league, teamRecord, p, meta);
       if (!dispose) court.append(el('h2', p.displayName), el('p', team));
-      release = () => {
-        dispose?.();
-        window.KSLStage?.unmount(exhibit);
-      };
-      const restore = () => {
-        window.KSLStage?.unmount(exhibit);
-        exhibit.replaceChildren();
-        court.hidden = false;
-        exhibit.hidden = true;
-        uniform.textContent = '360° jersey';
-      };
-      const fallback = () => {
-        restore();
-        warning.hidden = false;
-      };
-      exhibit.addEventListener('portraiterror', fallback);
-      uniform.onclick = () => {
-        warning.hidden = true;
-        if (exhibit.hidden) {
-          court.hidden = true;
-          exhibit.hidden = false;
-          exhibit.append(el('h2', p.displayName));
-          uniform.textContent = 'Player view';
-          if (!window.KSLJersey(exhibit, league, teamRecord, p)) fallback();
-        } else restore();
-        scroll();
-      };
+      release = dispose || null;
       rosterButton.onclick = () => {
         teardown();
         list.hidden = false;

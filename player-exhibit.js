@@ -1,18 +1,39 @@
 /* Full-screen player photography and original, still court renders.
    A team change or a new uniform number invalidates a previously matched render. */
 (() => {
+  // Keep league IDs separate. The same numeric ID can be used in different sports.
   const court = new Map([
-    ['4396993', ['11', 'Tyrese Haliburton', '0', '#ffc537']],
-    ['6450', ['28', 'Kawhi Leonard', '2', '#ff3457']],
-    ['3975', ['9', 'Stephen Curry', '30', '#ffc94b']],
-    ['3112335', ['7', 'Nikola Jokic', '15', '#ffc643']],
-    ['6606', ['22', 'Damian Lillard', '0', '#ff4153']],
-    ['4431678', ['20', 'Tyrese Maxey', '0', '#ff4153']],
-    ['4701230', ['1', 'Jalen Johnson', '1', '#ff4848']],
-    ['3945274', ['13', 'Luka Doncic', '77', '#ffc040']],
+    ['NBA/4396993', ['11', 'Tyrese Haliburton', '0', '#ffc537']],
+    ['NBA/6450', ['28', 'Kawhi Leonard', '2', '#ff3457']],
+    ['NBA/3975', ['9', 'Stephen Curry', '30', '#ffc94b']],
+    ['NBA/3112335', ['7', 'Nikola Jokic', '15', '#ffc643']],
+    ['NBA/6606', ['22', 'Damian Lillard', '0', '#ff4153']],
+    ['NBA/4431678', ['20', 'Tyrese Maxey', '0', '#ff4153']],
+    ['NBA/4701230', ['1', 'Jalen Johnson', '1', '#ff4848']],
+    ['NBA/3945274', ['13', 'Luka Doncic', '77', '#ffc040']],
+    ['NBA/4065648', ['2', 'Jayson Tatum', '0', '#71ec95']],
+    ['NBA/4278073', ['25', 'Shai Gilgeous-Alexander', '2', '#ff924e']],
+    ['NBA/4594268', ['16', 'Anthony Edwards', '5', '#c1ed63']],
+    ['NFL/4431452', ['17', 'Drake Maye', '10', '#ff5366']],
+    ['NFL/3139477', ['12', 'Patrick Mahomes', '15', '#ffbf46']],
+    ['NFL/3916387', ['33', 'Lamar Jackson', '8', '#cc9afe']],
+    ['NFL/3117251', ['25', 'Christian McCaffrey', '23', '#ff6959']],
+    ['NFL/3918298', ['2', 'Josh Allen', '17', '#ff6165']],
+    ['NFL/4040715', ['21', 'Jalen Hurts', '1', '#6de2c6']],
+    ['WNBA/4433403', ['5', 'Caitlin Clark', '22', '#ffc345']],
+    ['WNBA/3149391', ['17', "A'ja Wilson", '22', '#ffd490']],
+    ['WNBA/4433730', ['3', 'Paige Bueckers', '5', '#c4fe62']],
+    ['NHL/3114778', ['1', 'David Pastrnak', '88', '#ffd54c']],
+    ['NHL/3114', ['16', 'Sidney Crosby', '87', '#ffcc32']],
+    ['NHL/3895074', ['6', 'Connor McDavid', '97', '#fe8c46']],
+    ['NHL/3041969', ['17', 'Nathan MacKinnon', '29', '#ff7a9a']],
+    ['NCAAB/5142731', ['2305', 'Tyran Stokes', '4', '#ff735d']],
+    ['NCAAB/5142729', ['8', 'Jordan Smith Jr.', '23', '#ff586c']],
+    ['NCAAB/5142722', ['12', 'Caleb Holt', '3', '#ff5759']],
   ]);
   const sports = {
     NBA: 'basketball/nba',
+    WNBA: 'basketball/wnba',
     NFL: 'football/nfl',
     NHL: 'hockey/nhl',
     NCAAB: 'basketball/mens-college-basketball',
@@ -23,10 +44,59 @@
       .normalize('NFD')
       .toLowerCase()
       .replace(/[^a-z0-9]/g, '');
+  const rosters = new Map();
+  function lookup(url) {
+    if (!rosters.has(url)) {
+      rosters.set(
+        url,
+        fetch(url, { signal: AbortSignal.timeout(8000) })
+          .then((r) => (r.ok ? r.json() : null))
+          .catch(() => null),
+      );
+    }
+    return rosters.get(url);
+  }
+  const safeColor = (value) => (/^[0-9a-f]{6}$/i.test(value) ? '#' + value : null);
+  const number = (value) => (/^\d{1,3}$/.test(String(value ?? '')) ? String(value) : '');
+  async function details(league, team, p) {
+    const base = {
+      color: safeColor(team.color),
+      accent: safeColor(team.alternateColor),
+      number: number(p.jersey),
+      name: p.lastName || p.displayName,
+      team: team.shortDisplayName || team.displayName,
+      abbr: team.abbreviation || league,
+    };
+    if (!sports[league] || !/^\d+$/.test(team.id) || !p.id) return base;
+    if (base.color && base.accent && base.number) return base;
+    const url = 'https://site.api.espn.com/apis/site/v2/sports/' + sports[league] + '/teams/' + team.id;
+    const matches = (remote) =>
+      String(remote?.id) === String(team.id) && norm(remote.displayName) === norm(team.displayName);
+    const [data, style] = await Promise.all([
+      base.number ? null : lookup(url + '/roster'),
+      base.color && base.accent ? null : lookup(url),
+    ]);
+    if (matches(style?.team)) {
+      base.color = safeColor(style.team.color) || base.color;
+      base.accent = safeColor(style.team.alternateColor) || base.accent;
+    }
+    if (!matches(data?.team)) return base;
+    const entries = (data.athletes || [])
+      .flatMap((x) => x.items || [x])
+      .filter((x) => String(x.id) === String(p.id) && norm(x.displayName) === norm(p.displayName));
+    const entry = entries.length === 1 ? entries[0] : null;
+    return {
+      ...base,
+      color: safeColor(data.team.color) || base.color,
+      number: number(entry?.jersey),
+      name: entry?.lastName || base.name,
+      headshot: entry?.headshot?.href,
+      rosterMismatch: Array.isArray(data.athletes) && data.athletes.length > 0 && !entry,
+    };
+  }
   function renderFor(league, t, p, number = p.jersey) {
-    const entry = court.get(String(p.id));
-    return league === 'NBA' &&
-      entry &&
+    const entry = court.get(league + '/' + p.id);
+    return entry &&
       String(t?.id) === entry[0] &&
       norm(p.displayName) === norm(entry[1]) &&
       (number == null || number === '' || String(number) === entry[2])
@@ -103,9 +173,13 @@
   function exhibit(host, league, t, p, meta) {
     const identity = renderFor(league, t, p);
     const team = t.displayName;
+    const combat = league === 'UFC' || league === 'PFL';
     const name = p.displayName;
     const scene = el('div', 'court-scene');
     scene.dataset.media = 'team';
+    const venue = { NFL: 'field', NHL: 'ice', UFC: 'cage', PFL: 'cage' }[league] || 'court';
+    scene.dataset.venue = venue;
+    host.dataset.venue = venue;
     const media = el('div', 'court-media');
     const logo = t.logos?.[0]?.href;
     const mark = el('img', 'court-mark');
@@ -130,7 +204,7 @@
     const surname = el('span', 'court-last', last);
     heading.append(first, document.createTextNode(' '), surname);
     word.append(el('div', 'court-team', team), heading);
-    const credit = el('small', 'court-source', 'Team profile');
+    const credit = el('small', 'court-source', 'Photo unavailable');
     const expand = el('button', 'court-expand', '⛶');
     expand.type = 'button';
     expand.setAttribute('aria-label', 'Full screen player view');
@@ -186,6 +260,7 @@
         if (!scene.isConnected || priority < Number(media.dataset.priority || 0)) return;
         if (kind === 'render' && !renderAllowed) return;
         media.dataset.priority = String(priority);
+        if (kind === 'render' && img.naturalHeight > img.naturalWidth * 1.8) scene.dataset.narrow = 'true';
         media.replaceChildren(img);
         activeImage = img;
         scene.dataset.media = kind;
@@ -207,7 +282,14 @@
     }
     function fallback() {
       if (logo) show(logo, 'team', 'Team logo', 0);
-      show(p.headshot?.href, 'portrait', 'Roster photo', 1);
+      if (combat) {
+        if (p.body && /^https:\/\/(?:[\w.-]+\.)?(?:ufc\.com|amazonaws\.com)\//.test(p.body))
+          show(p.body, 'fighter', league + ' photo', 3);
+        return;
+      }
+      const src = p.headshot?.href;
+      if (src && (!p.headshot.alt || norm(p.headshot.alt) === norm(name)))
+        show(src, 'portrait', 'Roster photo', 1);
       requestPhoto();
     }
     if (identity) show('./assets/court/' + p.id + '.webp', 'render', 'AI render', 3);
@@ -216,16 +298,19 @@
       ?.then((m) => {
         if (!m || !scene.isConnected) return;
         setMeta(m);
+        if (!m.rosterMismatch && m.headshot && m.headshot !== p.headshot?.href && !identity)
+          show(m.headshot, 'portrait', 'Roster photo', 1);
         if (identity && (m.rosterMismatch || !renderFor(league, t, p, m.number))) {
           renderAllowed = false;
           if (scene.dataset.media === 'render') {
             if (dialog.open) dialog.close();
+            delete scene.dataset.narrow;
             media.replaceChildren();
             activeImage = null;
             expand.hidden = true;
             scene.dataset.media = 'team';
             media.dataset.priority = '0';
-            credit.textContent = 'Team profile';
+            credit.textContent = 'Photo unavailable';
           }
           fallback();
         }
@@ -234,6 +319,7 @@
     return dispose;
   }
   window.KSLPlayerExhibit = exhibit;
+  exhibit.metadata = details;
   window.KSLPlayerExhibit.featured = (league, t, p) => !!renderFor(league, t, p);
   window.KSLPlayerExhibit.editorial = editorial;
 })();
