@@ -1,12 +1,64 @@
-name: Refresh NBA coaches news
+name: Refresh NBA reports and coaches news
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/update-nba-coaches-news.yml'
+      - 'scripts/nba_game_reports.py'
+      - 'tests/test_nba_game_reports.py'
+      - 'feed/nba_injury_reports.json'
   schedule:
     - cron: '20 */6 * * *'
+    - cron: '12 * * * *'
 permissions:
-  contents: write
+  contents: read
 jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate official NBA report parsing
+        run: python3 -m unittest discover -s tests -p test_nba_game_reports.py -v
+  reports:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.schedule == '12 * * * *')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    concurrency:
+      group: nba-official-report-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test PDF normalization and reject mismatched game records
+        run: python3 -m unittest discover -s tests -p test_nba_game_reports.py -v
+      - name: Collect official game reports
+        run: |
+          set -euo pipefail
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            python3 scripts/nba_game_reports.py
+            git add feed/nba_injury_reports.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Publish dated NBA injury report"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$((attempt * 2))"
+            git fetch --no-tags origin main
+            git checkout --detach FETCH_HEAD
+          done
+          exit 1
   update:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.schedule == '20 */6 * * *')
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

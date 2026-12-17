@@ -33,6 +33,33 @@ const fixtures = {
   icehockey_nhl: [{ ...game('c', 50), away: 'New York Islanders', home: 'Colorado Avalanche' }],
   basketball_ncaab: [{ ...game('d', 60), score_simulation: null }],
 };
+const nba = fixtures.basketball_nba[0];
+const et = { timeZone: 'America/New_York' };
+const tip = new Date(nba.event_start);
+const report = {
+  schema: 1,
+  published_at: new Date(now - 600000).toISOString(),
+  source: 'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_09_00PM.pdf',
+  games: [
+    {
+      date_et: tip.toLocaleDateString('sv-SE', et),
+      clock_et: tip
+        .toLocaleTimeString('en-US', { ...et, hour: '2-digit', minute: '2-digit', hour12: true })
+        .slice(0, 5),
+      away: nba.away,
+      home: nba.home,
+      teams: {
+        [nba.away]: {
+          submitted: true,
+          players: [
+            { player_id: '111', player: 'Test Player', status: 'Questionable', reason: 'Test listing' },
+          ],
+        },
+        [nba.home]: { submitted: false, players: [] },
+      },
+    },
+  ],
+};
 function target(sport) {
   const g = fixtures[sport][0];
   return origin + '/matchup.html?' + new URLSearchParams({ sport, event: g.event_id, start: g.event_start });
@@ -68,6 +95,8 @@ function target(sport) {
     const player = {
       id: '111',
       displayName: 'Test Player',
+      jersey: '23',
+      lastName: 'Player',
       headshot: { href: picture },
       position: { abbreviation: 'G' },
     };
@@ -78,11 +107,12 @@ function target(sport) {
       if (site !== origin) return route.abort();
       const league = pathname.match(/^\/feed\/(.+)_line_movement\.json$/)?.[1];
       if (league) return route.fulfill({ json: { current_slate: fixtures[league] || [] } });
+      if (pathname === '/feed/nba_injury_reports.json') return route.fulfill({ json: report });
       if (pathname === '/feed/team_directory_nba.json')
         return route.fulfill({
           json: {
             teams: [
-              { id: '1', displayName: 'Utah Jazz' },
+              { id: '1', displayName: 'Utah Jazz', color: '442280', alternateColor: 'ffbc55' },
               { id: '2', displayName: 'Chicago Bulls' },
             ],
             rosters: { 1: { players: [player] }, 2: { players: [] } },
@@ -184,7 +214,45 @@ function target(sport) {
     await click('Model');
     assert.equal(await one('.fusion-orbit canvas').count(), 1);
     console.log('PASS venues, missing model, ties, market fields and coverage');
+    const summary = one('[data-mode="Overview"] .availability-panel summary');
+    await summary.filter({ hasText: /1 uncertain/ }).waitFor();
+    assert.match(await summary.innerText(), /1 team pending/);
+    assert.deepEqual(
+      await page.evaluate(
+        ({ nba, report }) => {
+          const { select, player } = KSLNBAReport;
+          const g = report.games[0];
+          const result = select(nba, report);
+          const wrong = [{ home: 'Utah Jazz' }, { date_et: '2020-01-01' }, { clock_et: '99:99' }];
+          const empty = [
+            ...wrong.map((change) => ({ ...report, games: [{ ...g, ...change }] })),
+            { ...report, games: [g, g] },
+            { ...report, published_at: new Date(Date.now() - 5 * 3600000).toISOString() },
+            { ...report, published_at: new Date(Date.now() + 3600000).toISOString() },
+            { ...report, source: 'https://example.org/file.pdf' },
+          ];
+          return [
+            result.teams.length,
+            empty.every((d) => !select(nba, d).teams.length),
+            !select(nba, report, Date.parse(nba.event_start)).teams.length,
+            player(result, nba.away, { id: '111', displayName: 'Wrong Player' }),
+            player(result, nba.away, { id: '999', displayName: 'Test Player' }),
+          ];
+        },
+        { nba, report },
+      ),
+      [2, true, true, null, null],
+    );
+    await page.getByRole('tab', { name: 'Deep dive', exact: true }).click();
+    await one('#game-deep-dive .availability-row').waitFor();
+    assert.match(await one('#game-deep-dive .availability-panel').innerText(), /Report not yet submitted/);
     await page.getByRole('tab', { name: 'Player', exact: true }).click();
+    await one('.ksl-player-tile .availability-badge[data-status="Questionable"]').waitFor();
+    await one('.roster-search').fill('missing');
+    assert.equal(await one('.ksl-player-tile:visible').count(), 0);
+    await one('.roster-search').fill('playér');
+    assert.equal(await one('.ksl-player-tile:visible').count(), 1);
+    console.log('PASS report matching, timing, unsubmitted teams, roster badges and search');
     await page.evaluate(() => {
       window.KSLPortraitDepth = async () => ({
         data: new Uint8Array([50, 80, 240, 90]),
@@ -198,6 +266,35 @@ function target(sport) {
     await rendered('.exhibit-stage canvas', true);
     for (const action of ['Rotate left', 'Rotate right', 'Reset view']) await click(action);
     await fits();
+    assert.match(await one('.player-listing').innerText(), /Test listing/);
+    await click('360° jersey');
+    await rendered('.exhibit-stage canvas');
+    assert.match(await one('.exhibit-stage .portrait-status').innerText(), /Roster #23/);
+    for (const label of ['Front', 'Side', 'Back']) {
+      await click(label);
+      assert.equal(await one('.exhibit-stage [aria-pressed=true]').innerText(), label);
+      await rendered('.exhibit-stage canvas');
+    }
+    assert.equal(
+      await one('.exhibit-stage canvas').evaluate((canvas) => {
+        const scene = BABYLON.EngineStore.Instances.find((e) => e.getRenderingCanvas() === canvas).scenes[0];
+        const back = scene.getMeshByName('jersey back');
+        const front = scene.getMeshByName('jersey front');
+        return (
+          Math.abs(scene.activeCamera.alpha - Math.PI / 2) < 0.001 &&
+          back.getTotalVertices() > 1000 &&
+          front.material.diffuseTexture !== back.material.diffuseTexture &&
+          back.getBoundingInfo().boundingBox.maximum.z > 0.4 &&
+          front.getBoundingInfo().boundingBox.minimum.z < -0.4
+        );
+      }),
+      true,
+    );
+    await fits();
+    await click('Portrait');
+    await rendered('.exhibit-stage canvas', true);
+    assert.equal(await one('.exhibit-stage canvas').count(), 1);
+    console.log('PASS 360° jersey geometry, controls, independent front/back textures and portrait switch');
     await click('Back to rosters');
     assert.equal(await one('.exhibit-stage canvas').count(), 0);
     await page.evaluate(() => {

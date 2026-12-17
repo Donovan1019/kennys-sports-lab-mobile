@@ -32,7 +32,12 @@
     );
     const t = matches.length === 1 ? matches[0] : null;
     const players = t ? d.rosters?.[t.id]?.players || [] : [];
-    return [...new Map(players.filter((p) => p.id && p.displayName).map((p) => [String(p.id), p])).values()];
+    return {
+      teamRecord: t,
+      players: [
+        ...new Map(players.filter((p) => p.id && p.displayName).map((p) => [String(p.id), p])).values(),
+      ],
+    };
   }
   const q = new URLSearchParams(location.search),
     sport = q.get('sport'),
@@ -65,14 +70,60 @@
     if (matches.length !== 1) throw Error('Ambiguous game');
     const g = matches[0];
     root.replaceChildren(el('h2', 'Team rosters'));
+    const search = el('input', '');
+    search.placeholder = 'Find a player on either team';
+    search.type = 'search';
+    search.setAttribute('aria-label', search.placeholder);
+    search.className = 'roster-search';
+    const count = el('p', '');
+    count.setAttribute('role', 'status');
+    root.append(search, count);
+    const clean = (s) =>
+      s
+        .normalize('NFD')
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, '');
+    const decks = [];
+    const filter = () => {
+      const q = clean(search.value);
+      let found = 0;
+      for (const { panel, strip } of decks) {
+        let visible = 0;
+        for (const tile of strip.querySelectorAll('button')) {
+          tile.hidden = !tile.dataset.key.includes(q);
+          if (!tile.hidden) visible++;
+        }
+        panel.hidden = !!q && !visible;
+        strip.scrollLeft = 0;
+        found += visible;
+      }
+      count.hidden = !q;
+      count.textContent = found === 1 ? '1 player found' : found + ' players found';
+    };
+    count.hidden = true;
+    search.oninput = filter;
+    const report = window.KSLNBAReport;
+    const updates = [];
+    let state = null,
+      refreshFocus = null;
+    if (report) {
+      const overview = document.querySelector('[data-mode="Overview"]');
+      if (overview) report.panel(overview, g, true);
+      report.watch(g, (result) => {
+        state = result;
+        for (const update of updates) update();
+        refreshFocus?.();
+      });
+    }
     for (const team of [g.away, g.home]) {
-      const players = await roster(league, team);
+      const { teamRecord, players } = await roster(league, team);
       const panel = el('section', '');
       panel.className = 'ksl-roster-deck';
       panel.append(el('h3', team + ' · ' + players.length + ' players'));
       const strip = el('div', '');
       strip.className = 'ksl-roster-strip';
       panel.append(strip);
+      decks.push({ panel, strip });
       if (!players.length) strip.append(el('p', 'Roster unavailable'));
       for (const p of players) {
         const tile = el('button', '');
@@ -96,6 +147,16 @@
           el('strong', p.displayName),
           el('small', p.position?.abbreviation || 'Position unavailable'),
         );
+        tile.dataset.key = clean(p.displayName);
+        if (report) {
+          const update = () => {
+            tile.querySelector('.availability-badge')?.remove();
+            const row = state && report.player(state, team, p);
+            if (row) tile.append(report.badge(row));
+          };
+          updates.push(update);
+          update();
+        }
         tile.onclick = async () => {
           let view = root.querySelector('.ksl-player-focus');
           if (!view) {
@@ -109,6 +170,7 @@
           const close = el('button', 'Back to rosters');
           close.onclick = () => {
             window.KSLStage?.unmount(exhibit);
+            refreshFocus = null;
             view.remove();
             tile.focus();
           };
@@ -122,22 +184,82 @@
           }
           const exhibit = el('div', '');
           exhibit.className = 'exhibit-stage';
+          const listing = el('div', '');
+          listing.className = 'player-listing';
+          listing.hidden = !report;
+          if (report) {
+            refreshFocus = () => {
+              listing.replaceChildren();
+              if (!state) {
+                listing.textContent = 'Checking NBA report…';
+                return;
+              }
+              if (state.message) {
+                listing.textContent = state.message;
+                return;
+              }
+              const row = report.player(state, team, p);
+              if (row) listing.append(report.badge(row), el('span', row.reason));
+              else
+                listing.append(
+                  el(
+                    'span',
+                    report.groupFor(state, team)?.submitted
+                      ? 'No matching listing · status unverified'
+                      : 'Team report pending',
+                  ),
+                );
+              listing.append(report.source(state));
+            };
+            refreshFocus();
+          }
+          const modes = el('div', '');
+          modes.className = 'exhibit-modes';
+          const face = el('button', 'Portrait'),
+            jersey = el('button', '360° jersey');
+          modes.append(face, jersey);
+          modes.hidden = !window.KSLJersey || !window.KSLStage || !window.BABYLON;
+          face.disabled = !img;
           hero.append(
             el('h2', p.displayName),
             el('p', team + ' · ' + (p.position?.abbreviation || 'Position unavailable')),
+            listing,
+            modes,
             exhibit,
             photo,
           );
           const hud = el('div', 'Loading verified statistics…');
           hud.className = 'ksl-holo-stats';
           view.append(close, hero, hud);
+          const warning = el('small', 'Interactive view unavailable on this device.');
+          warning.hidden = true;
+          hero.append(warning);
+          const pressed = (uniform) => {
+            face.setAttribute('aria-pressed', String(!uniform));
+            jersey.setAttribute('aria-pressed', String(uniform));
+          };
           const original = () => {
+            pressed(false);
             photo.hidden = false;
             exhibit.hidden = true;
+            warning.hidden = false;
           };
-          exhibit.addEventListener('portraiterror', original, { once: true });
-          if (img && window.KSLPlayerExhibit?.(exhibit, p)) photo.hidden = true;
-          else original();
+          const show = (uniform) => {
+            window.KSLStage?.unmount(exhibit);
+            pressed(uniform);
+            exhibit.hidden = false;
+            photo.hidden = true;
+            warning.hidden = true;
+            exhibit.dataset.view = uniform ? 'jersey' : 'portrait';
+            const success = uniform
+              ? window.KSLJersey?.(exhibit, league, teamRecord, p)
+              : img && window.KSLPlayerExhibit?.(exhibit, p);
+            if (!success) original();
+          };
+          face.onclick = () => show(false);
+          jersey.onclick = () => show(true);
+          exhibit.addEventListener('portraiterror', original);
+          show(!img);
           close.focus({ preventScroll: true });
           view.scrollIntoView({
             block: 'start',
@@ -183,6 +305,7 @@
         strip.append(tile);
       }
       root.append(panel);
+      if (search.value) filter();
     }
   }
   load().catch(() => {

@@ -20,10 +20,10 @@ for league,(path,feed) in paths.items():
             try:
                 data=get(path+'/teams/'+str(t['id'])+'/roster')
                 players=[p for x in data.get('athletes',[]) for p in x.get('items',[x]) if p.get('displayName')]
-                return str(t['id']),{'status':'OK' if players else 'UNAVAILABLE','players':[{k:p[k] for k in ('id','displayName','headshot','position') if k in p} for p in players]}
+                return str(t['id']),{'status':'OK' if players else 'UNAVAILABLE','players':[{k:p[k] for k in ('id','displayName','headshot','position','jersey','lastName') if k in p} for p in players]}
             except Exception: return str(t['id']),{'status':'UNAVAILABLE','players':[]}
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: rosters=dict(pool.map(roster,selected))
-        out={'generated_at':now.isoformat(),'teams':[{k:t[k] for k in ('id','displayName','shortDisplayName','location','abbreviation','logos') if k in t} for t in teams],'rosters':rosters}
+        out={'generated_at':now.isoformat(),'teams':[{k:t[k] for k in ('id','displayName','shortDisplayName','location','abbreviation','logos','color','alternateColor') if k in t} for t in teams],'rosters':rosters}
         (root/('team_directory_'+league.lower()+'.json')).write_text(json.dumps(out,separators=(',',':')))
         print(league,len(teams),sum(v['status']=='OK' for v in rosters.values()))
     except Exception as e: print(league,'UNAVAILABLE',str(e))
