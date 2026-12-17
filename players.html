@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Players | Kenny’s Sports Lab</title>
+    <link rel="stylesheet" href="./player-view.css?v=1217sports" />
+    <script defer src="./player-exhibit.js?v=1217sports"></script>
+    <script defer src="./players.js?v=1217sports"></script>
+  </head>
+  <body class="player-browser">
+    <main class="cockpit">
+      <header class="player-head">
+        <a href="./index.html">‹ Home</a>
+        <h1>Players</h1>
+        <a id="sport-page" href="./nba.html">NBA ›</a>
+      </header>
+      <nav class="sports" aria-label="Choose sport"></nav>
+      <div id="cockpit-stage">
+        <section id="match-rosters" aria-label="Player view">
+          <div id="directory-tools">
+            <input
+              placeholder="Find a player or team"
+              type="search"
+              class="roster-search"
+              aria-label="Find a player or team"
+              autocomplete="off"
+            />
+            <button id="browse" type="button" aria-controls="matches" aria-expanded="false">Browse</button>
+          </div>
+          <section id="matches" hidden>
+            <select id="team" aria-label="Choose team"></select>
+            <p id="result-count" role="status"></p>
+            <div id="results"></div>
+            <button id="more" hidden type="button">Show more</button>
+          </section>
+          <p id="player-message" role="status">Loading rosters…</p>
+          <section class="ksl-player-focus" hidden>
+            <div class="ksl-holo-hero">
+              <div id="spotlight"></div>
+              <div class="player-toolbar">
+                <button id="prev" type="button" aria-label="Previous player">‹</button>
+                <button id="pick" type="button" aria-label="Browse roster"></button>
+                <button id="next" type="button" aria-label="Next player">›</button>
+              </div>
+            </div>
+            <div class="player-details">
+              <p id="identity"></p>
+              <div id="related"></div>
+            </div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

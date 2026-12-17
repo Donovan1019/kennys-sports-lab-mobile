@@ -1,0 +1,335 @@
+// The same one-player view is also mounted inside each matchup.
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const make = (tag, text, cls) => {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  };
+  const sportCodes = {
+    NBA: 'basketball_nba',
+    NFL: 'americanfootball_nfl',
+    NHL: 'icehockey_nhl',
+    WNBA: 'basketball_wnba',
+    NCAAB: 'basketball_ncaab',
+    UFC: null,
+    PFL: null,
+  };
+  const exhibit = window.KSLPlayerExhibit;
+  const q = new URLSearchParams(location.search);
+  const normalize = (v) =>
+    String(v || '')
+      .toLowerCase()
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '');
+  const slug = (v) =>
+    normalize(v)
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '');
+  const clean = (v) => slug(v).replace(/-/g, '');
+  const card = $('.ksl-player-focus'),
+    message = $('#player-message'),
+    search = $('.roster-search'),
+    menu = $('#team'),
+    picker = $('#matches'),
+    browse = $('#browse');
+  let active,
+    league,
+    entries = [],
+    filtered = [],
+    size = 0,
+    cycle = 0,
+    release,
+    selected = null,
+    combat,
+    fixtures;
+  const status = (text) => {
+    message.textContent = text;
+    message.hidden = !text;
+  };
+  function url(id) {
+    const link = new URL(location.href);
+    link.searchParams.set('league', league);
+    if (id) link.searchParams.set('player', id);
+    else link.searchParams.delete('player');
+    history.replaceState(null, '', link);
+  }
+  const get = async (path) => {
+    const r = await fetch(path, { signal: AbortSignal.timeout(30000) });
+    if (!r.ok) throw Error(path);
+    return r.json();
+  };
+  async function fighters(key) {
+    const [data, photos] = await Promise.all([
+      get(key === 'PFL' ? './data/pfl/events.json' : './feed/ufc_research.json'),
+      get('./feed/fighter_photos.json').catch(() => ({})),
+    ]);
+    const records = new Map();
+    function register(id, name, event) {
+      if (!id || !name || !event || records.has(id)) return;
+      const source = photos[key]?.[id];
+      const verified =
+        source?.name === name &&
+        source.profile ===
+          (key === 'UFC' ? 'https://www.ufc.com/athlete/' : 'https://pflmma.com/wt-fighter/') + id;
+      records.set(id, {
+        team: { displayName: key, id: key, color: 'ce3145' },
+        p: {
+          id,
+          displayName: name,
+          body: verified ? source.url : null,
+          profile: verified ? source.profile : null,
+        },
+        event,
+      });
+    }
+    if (key === 'UFC') {
+      for (const bout of data.fights || [])
+        for (const name of [bout.red, bout.blue]) register(slug(name), name, bout.event);
+    } else
+      for (const event of data.events || [])
+        for (const bout of event.bouts || [])
+          for (const person of bout.fighters || []) register(person.slug, person.name, event.name);
+    return Array.from(records.values());
+  }
+  async function teamPlayers(key) {
+    const data = await get('./feed/team_directory_' + key.toLowerCase() + '.json');
+    const result = [];
+    for (const team of data.teams || []) {
+      if (!team?.id || !team.displayName) continue;
+      const ids = new Set();
+      for (const p of data.rosters?.[team.id]?.players || []) {
+        if (!p?.id || !p.displayName || ids.has(String(p.id))) continue;
+        ids.add(String(p.id));
+        result.push({ team, p });
+      }
+    }
+    return result;
+  }
+  function more() {
+    const frag = document.createDocumentFragment();
+    for (const row of filtered.slice(size, size + 36)) {
+      const { p, team } = row;
+      const btn = make('button', '', 'ksl-player-tile');
+      btn.type = 'button';
+      if (selected === row) btn.setAttribute('aria-current', 'true');
+      const col = make('strong', p.displayName);
+      col.append(make('small', row.event || team.displayName));
+      btn.append(col);
+      if (row.featured) btn.append(make('small', combat ? 'Photo' : 'Full body', 'court-tag'));
+      else if (p.position?.abbreviation) btn.append(make('small', p.position.abbreviation));
+      btn.onclick = () => {
+        select(row);
+        $('#pick').focus({ preventScroll: true });
+      };
+      frag.append(btn);
+    }
+    $('#results').append(frag);
+    size += 36;
+    $('#more').hidden = size >= filtered.length;
+  }
+  function filter() {
+    const term = clean(search.value);
+    filtered = entries.filter((x) => (!menu.value || x.group === menu.value) && x.key.includes(term));
+    const count = filtered.length;
+    $('#result-count').textContent = count
+      ? count.toLocaleString('en-US') + ' ' + (combat ? 'fighter' : 'player') + (count === 1 ? '' : 's')
+      : 'No matches. Try a different name or team.';
+    $('#results').replaceChildren();
+    size = 0;
+    more();
+  }
+  function list(show) {
+    picker.hidden = !show;
+    card.hidden = show || !selected;
+    browse.setAttribute('aria-expanded', String(show));
+    browse.textContent = show ? (selected ? 'Close' : 'Clear') : 'Browse';
+    if (show) filter();
+  }
+  function resetFilter() {
+    search.value = '';
+    menu.value = '';
+    filtered = entries;
+  }
+  function showRoster() {
+    resetFilter();
+    list(true);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function clear() {
+    release?.();
+    release = null;
+    selected = null;
+    card.hidden = true;
+    $('#spotlight').replaceChildren();
+    $('#related').replaceChildren();
+  }
+  function gameLink(row, slate) {
+    if (selected !== row || !slate) return;
+    const groups = new Map();
+    for (const game of slate.current_slate || []) {
+      const when = Date.parse(game.event_start);
+      if (!game.event_id || !(when > Date.now()) || game.schedule_source !== 'ESPN scoreboard') continue;
+      const match = ['home', 'away'].some(
+        (side) =>
+          game[side] === row.team.displayName &&
+          (!game.espn_team_ids?.[side] || String(game.espn_team_ids[side]) === String(row.team.id)),
+      );
+      if (match) {
+        const key = game.event_id + '|' + when;
+        groups.set(key, groups.has(key) ? null : game);
+      }
+    }
+    const g = Array.from(groups.values())
+      .filter(Boolean)
+      .sort((a, b) => Date.parse(a.event_start) - Date.parse(b.event_start))[0];
+    if (!g) return;
+    const a = make('a', g.away + ' at ' + g.home + ' ›', 'next-game');
+    a.href =
+      './matchup.html?' +
+      new URLSearchParams({
+        sport: sportCodes[league],
+        event: g.event_id,
+        start: g.event_start,
+        player: row.p.id,
+      });
+    const date = new Date(g.event_start).toLocaleString('en-US', {
+      timeZone: 'America/New_York',
+      month: 'short',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+    });
+    $('#related').replaceChildren(make('small', 'Next matchup · ' + date + ' ET'), a);
+  }
+  function select(row) {
+    clear();
+    selected = row;
+    status('');
+    const { team, p } = row;
+    if (!filtered.includes(row)) resetFilter();
+    list(false);
+    const index = filtered.indexOf(row);
+    const info = make(
+      'span',
+      (index + 1).toLocaleString('en-US') + ' / ' + filtered.length.toLocaleString('en-US'),
+    );
+    $('#pick').replaceChildren(make('b', combat ? 'Fighters' : 'Roster'), info);
+    $('#prev').disabled = $('#next').disabled = filtered.length < 2;
+    release = exhibit($('#spotlight'), league, team, p, exhibit.metadata(league, team, p));
+    $('#identity').textContent = combat
+      ? row.event
+      : [p.displayName, p.position?.displayName, team.displayName].filter(Boolean).join(' · ');
+    if (combat && p.profile) {
+      const link = make('a', 'Official ' + league + ' profile ›', 'next-game');
+      link.href = p.profile;
+      $('#related').append(link);
+    }
+    fixtures?.then((data) => gameLink(row, data));
+    url(p.id);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function step(dir) {
+    if (!selected || !filtered.length) return;
+    const at = filtered.indexOf(selected);
+    select(filtered[(at + dir + filtered.length) % filtered.length]);
+  }
+  async function load(sport, requested) {
+    const token = ++cycle;
+    clear();
+    league = sport;
+    combat = !sportCodes[league];
+    entries = [];
+    menu.replaceChildren();
+    menu.setAttribute('aria-label', combat ? 'Choose event' : 'Choose team');
+    resetFilter();
+    list(false);
+    search.disabled = browse.disabled = true;
+    search.placeholder = combat ? 'Search fighters or events' : 'Search players or teams';
+    search.setAttribute('aria-label', search.placeholder);
+    active?.removeAttribute('aria-current');
+    active = $('.sports [data-league="' + league + '"]');
+    active.setAttribute('aria-current', 'true');
+    active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    $('#sport-page').href = './' + league.toLowerCase() + '.html';
+    $('#sport-page').textContent = league + ' ›';
+    status('Loading ' + league + '…');
+    fixtures =
+      !combat && league !== 'WNBA'
+        ? get('./feed/' + sportCodes[league] + '_line_movement.json').catch(() => null)
+        : null;
+    try {
+      const rows = await (combat ? fighters(league) : teamPlayers(league));
+      if (token !== cycle) return;
+      if (!rows.length) throw Error('Empty roster');
+      const groups = new Map();
+      for (const row of rows) {
+        row.group = row.event || String(row.team.id);
+        row.featured = !!row.p.body || exhibit.featured(league, row.team, row.p);
+        row.key = clean(
+          [row.p.displayName, row.team.displayName, row.team.abbreviation, row.event].join(' '),
+        );
+        groups.set(row.group, row.event || row.team.displayName);
+      }
+      entries = rows.sort((a, b) => Number(b.featured) - Number(a.featured));
+      const option = (value, label) => {
+        const op = make('option', label);
+        op.value = value;
+        menu.append(op);
+      };
+      option('', combat ? 'All events' : 'All teams');
+      for (const [id, label] of Array.from(groups).sort((a, b) => a[1].localeCompare(b[1])))
+        option(id, label);
+      search.disabled = browse.disabled = false;
+      const matches = requested ? entries.filter((x) => String(x.p.id) === requested) : [];
+      if (requested && matches.length !== 1) {
+        status('That player is unavailable in this roster. Choose a name below.');
+        list(true);
+        return;
+      }
+      const opening =
+        matches[0] ||
+        entries.find((x) => x.featured) ||
+        entries.find((x) => x.p.headshot?.href) ||
+        entries[0];
+      select(opening);
+    } catch (e) {
+      if (token === cycle) status('The ' + sport + ' roster is unavailable. Select the sport to retry.');
+    }
+  }
+  for (const key of Object.keys(sportCodes)) {
+    const b = make('button', key);
+    b.type = 'button';
+    b.dataset.league = key;
+    b.onclick = () => {
+      if (key !== league || !entries.length) {
+        load(key);
+        url(null);
+      }
+    };
+    $('.sports').append(b);
+  }
+  search.oninput = () => {
+    list(true);
+  };
+  search.onfocus = () => {
+    if (picker.hidden) list(true);
+  };
+  menu.onchange = filter;
+  browse.onclick = () => {
+    if (picker.hidden || !selected) {
+      status('');
+      showRoster();
+    } else {
+      resetFilter();
+      select(selected);
+    }
+  };
+  $('#pick').onclick = showRoster;
+  $('#more').onclick = more;
+  $('#prev').onclick = () => step(-1);
+  $('#next').onclick = () => step(1);
+  const initial = (q.get('league') || '').toUpperCase();
+  load(Object.hasOwn(sportCodes, initial) ? initial : 'NBA', q.get('player'));
+})();

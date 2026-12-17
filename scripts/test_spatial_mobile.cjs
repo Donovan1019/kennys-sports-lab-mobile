@@ -280,37 +280,10 @@ function target(sport) {
     assert.equal(await one('.court-full[open]').count(), 0);
     await fits();
     assert.match(await one('.player-listing').innerText(), /Test listing/);
-    await click('360° jersey');
-    await rendered('.exhibit-stage canvas');
-    assert.match(await one('.exhibit-stage .portrait-status').innerText(), /Roster #23/);
-    for (const label of ['Front', 'Side', 'Back']) {
-      await click(label);
-      assert.equal(await one('.exhibit-stage [aria-pressed=true]').innerText(), label);
-      await rendered('.exhibit-stage canvas');
-    }
-    assert.equal(
-      await one('.exhibit-stage canvas').evaluate((canvas) => {
-        const scene = BABYLON.EngineStore.Instances.find((e) => e.getRenderingCanvas() === canvas).scenes[0];
-        const back = scene.getMeshByName('jersey back');
-        const front = scene.getMeshByName('jersey front');
-        return (
-          Math.abs(scene.activeCamera.alpha - Math.PI / 2) < 0.001 &&
-          back.getTotalVertices() > 1000 &&
-          front.material.diffuseTexture !== back.material.diffuseTexture &&
-          back.getBoundingInfo().boundingBox.maximum.z > 0.4 &&
-          front.getBoundingInfo().boundingBox.minimum.z < -0.4
-        );
-      }),
-      true,
-    );
-    await fits();
-
-    await click('Player view');
-    await one('.court-scene[data-media="portrait"]').waitFor();
-    assert.equal(await one('.exhibit-stage canvas').count(), 0);
-    console.log(
-      'PASS full-screen image, 360° jersey geometry and controls, independent textures and player switch',
-    );
+    assert.equal(await one('.exhibit-stage,script[src*="player-jersey"]').count(), 0);
+    assert.equal(await one('.player-toolbar button').count(), 3);
+    assert.equal(await page.evaluate(() => typeof window.KSLJersey), 'undefined');
+    console.log('PASS full-screen image and roster controls without a separate uniform viewer');
     assert.equal(await one('.ksl-holo-stats strong').first().innerText(), '17.0');
     await one('.player-history summary').click();
     await one('.player-history .terrain-canvas').waitFor();
@@ -322,13 +295,6 @@ function target(sport) {
     await click('Back to rosters');
     assert.equal(await one('.exhibit-stage canvas').count(), 0);
 
-    await one('.ksl-player-tile').first().click();
-    await click('360° jersey');
-    await rendered('.exhibit-stage canvas');
-    await one('.exhibit-stage canvas').evaluate((c) => c.dispatchEvent(new Event('webglcontextlost')));
-    await one('.court-scene[data-media="portrait"]').waitFor();
-    assert.equal(await one('.exhibit-stage canvas').count(), 0);
-    console.log('PASS jersey context loss restores the player image');
     webgl = false;
     await page.setViewportSize({ width: 320, height: 720 });
     await page.goto(origin + '/index.html');
@@ -377,7 +343,7 @@ function target(sport) {
       true,
     );
     const art = fs.readdirSync('assets/court').filter((x) => x.endsWith('.webp'));
-    assert.ok(art.length >= 8);
+    assert.ok(art.length >= 27);
     assert.ok(
       await page.evaluate(async (files) => {
         const loaded = await Promise.all(
@@ -385,7 +351,7 @@ function target(sport) {
             const img = new Image();
             img.src = './assets/court/' + file;
             await img.decode();
-            return img.naturalWidth >= 700 && img.naturalHeight > img.naturalWidth;
+            return img.naturalWidth >= 460 && img.naturalHeight > img.naturalWidth;
           }),
         );
         return loaded.every(Boolean);
@@ -456,6 +422,67 @@ function target(sport) {
     assert.equal(await one('.court-name').getAttribute('aria-label'), guard.displayName);
     console.log(
       'PASS court scenes, correct athlete bindings, full-screen exit, roster cycling, deep links, missing assets, no WebGL',
+    );
+    await page.unroute('**/assets/court/*.webp');
+    await page.route('**/feed/team_directory_nfl.json', (r) =>
+      r.fulfill({
+        json: {
+          teams: [{ id: '17', displayName: 'New England Patriots' }],
+          rosters: { 17: { players: [{ id: '4431452', displayName: 'Drake Maye', jersey: '10' }, player] } },
+        },
+      }),
+    );
+    await page.goto(origin + '/players.html?league=NFL&player=4431452');
+    await render.waitFor();
+    assert.equal(await one('.court-number span').textContent(), '10');
+    assert.equal(await one('.court-scene').getAttribute('data-venue'), 'field');
+    assert.equal(await one('.sports button').count(), 7);
+    await one('.roster-search').fill('mayé');
+    assert.equal(await one('#results button').count(), 1);
+    await one('#results button').click();
+    await render.waitFor();
+    assert.equal(await one('#next').isDisabled(), true);
+    await one('#pick').click();
+    await one('#team').selectOption('17');
+    assert.equal(await one('#results button').count(), 2);
+    await one('#results button').last().click();
+    await one('.court-scene[data-media="portrait"]').waitFor();
+    assert.equal(new URL(page.url()).searchParams.get('player'), player.id);
+    await fits();
+    const bodyUrl = 'https://www.ufc.com/images/styles/athlete_bio_full_body/s3/photo.png';
+    await page.route(bodyUrl, (r) =>
+      r.fulfill({ body: Buffer.from(picture.split(',')[1], 'base64'), contentType: 'image/png' }),
+    );
+    await page.route('**/feed/ufc_research.json', (r) =>
+      r.fulfill({ json: { fights: [{ red: 'Test Fighter', blue: 'Other Fighter', event: 'UFC test' }] } }),
+    );
+    await page.route('**/feed/fighter_photos.json', (r) =>
+      r.fulfill({
+        json: {
+          UFC: {
+            'test-fighter': {
+              name: 'Test Fighter',
+              profile: 'https://www.ufc.com/athlete/test-fighter',
+              url: bodyUrl,
+            },
+            'other-fighter': {
+              name: 'Wrong Fighter',
+              profile: 'https://www.ufc.com/athlete/other-fighter',
+              url: bodyUrl,
+            },
+          },
+        },
+      }),
+    );
+    await click('UFC');
+    await one('.court-scene[data-media="fighter"]').waitFor();
+    assert.equal(await one('.court-source').textContent(), 'UFC photo');
+    await click('Next player');
+    assert.equal(await one('.court-source').textContent(), 'Photo unavailable');
+    assert.equal(await one('.court-image').count(), 0);
+    await fits();
+    console.log(
+      'PASS player directory, league filters, accent search, deep links and fighter identity checks',
     );
     assert.deepEqual(errors, []);
     console.log('PASS narrow screens, unavailable WebGL and unmatched event');

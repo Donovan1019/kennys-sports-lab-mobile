@@ -17,6 +17,8 @@ on:
       - 'scripts/publish_college_stats.py'
       - 'scripts/line_movement_research.py'
       - 'tests/test_matchup_refresh.py'
+      - 'scripts/player_photos.py'
+      - 'tests/test_player_photos.py'
 permissions:
   contents: read
 concurrency:
@@ -30,6 +32,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -p test_matchup_refresh.py -v
+      - run: python3 -m unittest discover -s tests -p test_player_photos.py -v
       - run: python3 -m unittest scripts.test_line_movement_research
   refresh:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -69,7 +72,8 @@ jobs:
           for league in NBA NFL NHL WNBA; do
             python3 scripts/publish_team_directories.py --league "$league" || echo "::warning::$league directory retained"
           done
-          git add feed/team_directory_{nba,nfl,nhl,wnba}.json
+          python3 scripts/player_photos.py || echo "::warning::Fighter photos retained"
+          git add feed/team_directory_{nba,nfl,nhl,wnba}.json feed/fighter_photos.json
           git diff --cached --quiet && exit 0
           git commit -m "Refresh team directories and roster snapshots"
           git pull --rebase --autostash origin main
