@@ -2,19 +2,20 @@
   "schema_version": 1,
   "status": "UNAVAILABLE",
   "source": "api-web.nhle.com/v1",
-  "generated_at": "2026-12-16T22:14:04.546Z",
+  "generated_at": "2026-12-17T15:18:49.752Z",
   "records": [],
   "diagnostics": {
     "candidateNames": 73,
     "rosterFailures": [
-      "TBL: NHL HTTP 429",
-      "STL: NHL HTTP 429"
+      "TOR: NHL HTTP 429",
+      "UTA: NHL HTTP 429",
+      "VAN: NHL HTTP 429"
     ],
     "gameLogFailures": [],
     "matchedRosterIds": 0,
     "ambiguousRosterNames": [],
     "identityCandidates": [],
     "verifiedMarketRecords": 0,
-    "reason": "incomplete league roster coverage; NHL Stats REST fallback: incomplete NHL Stats REST bios"
+    "reason": "incomplete league roster coverage; NHL Stats REST fallback: NHL HTTP 400"
   }
 }
