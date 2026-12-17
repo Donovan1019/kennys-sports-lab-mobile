@@ -23,8 +23,12 @@ jobs:
         env:
           SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
           ODDS_SPORT: basketball_nba
-          ODDS_MARKETS: h2h
-        run: python scripts/fetch_sportsgameodds.py
+          ODDS_MARKETS: h2h,spreads,totals
+          SGO_SKIP_LATEST: 'true'
+          SGO_PLAYER_PROPS: 'true'
+        run: |
+          python scripts/fetch_sportsgameodds.py
+          python -m scripts.capture_market_batch basketball_nba
       - name: Fetch NBA schedule evidence (free ESPN source)
         run: python scripts/fetch_nba_ml_schedule_evidence.py
       - name: Build historical team ratings
@@ -53,6 +57,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u feed/nba_props.json feed/basketball_nba_*.json
           git add feed/nba_ml_possession_backtest.json data/nba_ml_possession_boxscores.json feed/nba_ml_possession_audit.json feed/nba_ml_simulation_audit.json data/nba_ml_odds_archive/ feed/nba_ml_schedule_evidence.json feed/nba_ml_betting_readiness.json feed/nba_ml_market_evidence.json feed/nba_ml_outcome_market_audit.json feed/basketball_nba.json feed/nba_ml_predictions.json data/nba_ml_historical_games.json data/nba_ml_validated_ratings.json
           if ! git diff --cached --quiet; then
             git commit -m "Update NBA ML prediction feed"

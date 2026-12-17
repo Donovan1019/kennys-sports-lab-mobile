@@ -15,7 +15,7 @@ def normalize(feeds,now=None):
     quotes=[]
     counts={}
     for sport,feed in feeds.items():
-        if sport not in SOURCES or not isinstance(feed,dict) or feed.get("status")!="ok" or feed.get("sport")!=SOURCES[sport] or feed.get("source")!="the-odds-api-v4":
+        if sport not in SOURCES or not isinstance(feed,dict) or feed.get("status")!="ok" or feed.get("sport")!=SOURCES[sport] or feed.get("source") not in ("the-odds-api-v4","sportsgameodds-v2"):
             counts[sport]=0
             continue
         fetched=timestamp(feed.get("fetched_at"))
@@ -44,6 +44,12 @@ def normalize(feeds,now=None):
             selection=r.get("selection")
             eid=r.get("event_id")
             if not all(isinstance(v,str) and v.strip() for v in (event,selection,eid)):
+                continue
+            teams = event.split(" @ ")
+            if (len(teams)!=2 or not all(t.strip() for t in teams) or teams[0]==teams[1]
+                    or selection not in (("Over","Under") if r["market"]=="totals" else teams)
+                    or r.get("sport",feed["sport"])!=feed["sport"] or r.get("player")
+                    or (r["market"]=="h2h" and point is not None) or abs(price)>=100000 or int(price)!=price):
                 continue
             quotes.append({"sport":sport,"event_id":eid,"event":event.strip(),"market":MARKETS[r["market"]],"selection_id":selection.strip() if r["market"]!="totals" else selection.strip().lower(),"point":point if r["market"]!="h2h" else None,"odds":price,"source":r["bookmaker"],"price_verified":True,"odds_timestamp":stamp.isoformat(),"start_time":start.isoformat()})
             count+=1

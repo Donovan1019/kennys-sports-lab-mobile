@@ -13,6 +13,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from fetch_nba_sgo_props import publish_batch
 from fetch_odds import fresh_rows, upcoming_rows, validate_rows, validate_mma_pairs
 
 LEAGUES = {
@@ -29,7 +30,7 @@ BOOKS = ("draftkings", "fanduel")
 
 def american(value):
     try:
-        number = int(str(value).replace("+", "").strip())
+        number = int(str(value).strip())
     except (TypeError, ValueError):
         return None
     return number if (100 <= number < 100000 or -100000 < number <= -100) else None
@@ -123,11 +124,12 @@ def main():
         print("SportsGameOdds: missing key, unsupported league or markets")
         return 2
     now = datetime.now(timezone.utc)
+    batch = os.getenv("SGO_BATCH") == "true" and LEAGUES[sport] in ("NBA", "NFL", "NHL", "NCAAB")
     params = urllib.parse.urlencode({
         "leagueID": LEAGUES[sport], "type": "match", "started": "false",
         "oddsAvailable": "true", "bookmakerID": ",".join(BOOKS),
-        "startsAfter": now.isoformat(), "startsBefore": (now + timedelta(days=7)).isoformat(),
-        "limit": "100", "includeAltLines": "false",
+        "startsAfter": now.isoformat(), "startsBefore": (now + timedelta(days=1 if batch else 7)).isoformat(),
+        "limit": "24" if batch else "100", "includeAltLines": "false",
     })
     req = urllib.request.Request(
         "https://api.sportsgameodds.com/v2/events?" + params,
@@ -142,6 +144,15 @@ def main():
     except (OSError, ValueError) as error:
         print("SportsGameOdds request failed:", type(error).__name__)
         return 1
+    now = datetime.now(timezone.utc)
+    if os.getenv("SGO_PLAYER_PROPS") == "true" and LEAGUES[sport] in ("NBA", "NFL", "NHL"):
+        try:
+            count = publish_batch(payload, now, sport, LEAGUES[sport])
+            print(sport, "fresh player quotes:", count)
+            if not count:
+                print("::warning::No supported fresh player quotes. Prior snapshot preserved.")
+        except (KeyError, ValueError, TypeError, AttributeError) as exc:
+            print("::warning::Player feed rejected, retaining prior snapshot:", type(exc).__name__)
     try:
         diagnostics = {}
         rows = [row for row in normalize(payload, sport, now, diagnostics) if row["market"] in requested]
@@ -160,7 +171,7 @@ def main():
     path = Path("feed") / (sport + ".json")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
-    if sport != "mma_mixed_martial_arts":
+    if sport != "mma_mixed_martial_arts" and os.getenv("SGO_SKIP_LATEST") != "true":
         Path("feed/latest.json").write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
     print("SportsGameOdds: published", len(rows), "fresh DK/FD quotes")
     return 0

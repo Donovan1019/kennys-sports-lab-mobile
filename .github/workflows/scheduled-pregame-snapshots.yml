@@ -55,6 +55,5 @@ jobs:
           if [ -f feed/nba_sgp_pregame_ledger.jsonl ]; then git add feed/nba_sgp_pregame_ledger.jsonl; fi
           if ! git diff --cached --quiet; then
             git commit -m "Archive scheduled pregame snapshots"
-            git pull --rebase
-            git push
+            bash scripts/publish_snapshot.sh
           fi

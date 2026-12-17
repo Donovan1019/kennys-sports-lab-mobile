@@ -20,4 +20,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add feed/nhl_independent_game_inputs.json
-          git diff --cached --quiet || (git commit -m "Refresh upcoming NHL fixtures" && git push)
+          git diff --cached --quiet || (git commit -m "Refresh upcoming NHL fixtures" && bash scripts/publish_snapshot.sh)

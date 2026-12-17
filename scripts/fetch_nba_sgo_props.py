@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch NBA DK/FD player points props from SportsGameOdds v2, fail closed."""
+"""Parse full-game DK/FD player props from SportsGameOdds. Keep the NBA CLI."""
 import json
 import os
 import sys
@@ -20,8 +20,8 @@ def parse_time(value):
 
 def price(value):
     try:
-        n = int(str(value).replace("+", ""))
-        return n if n >= 100 or n <= -100 else None
+        n = int(str(value).strip())
+        return n if 100 <= abs(n) < 100000 else None
     except (ValueError, TypeError):
         return None
 
@@ -30,12 +30,29 @@ def player_name(event, entity):
     names = player.get("names") or {}
     return names.get("display") or names.get("long") or player.get("name")
 
-def normalize(payload, now):
+# https://sportsgameodds.com/docs/data-types/stats
+# Hockey "points" counts goals. Player points require goals + assists.
+STATS = {
+    "NBA": {"points": "player_points", "rebounds": "player_rebounds",
+            "assists": "player_assists", "points+rebounds": "player_points_rebounds",
+            "points+assists": "player_points_assists", "rebounds+assists": "player_rebounds_assists",
+            "points+rebounds+assists": "player_points_rebounds_assists",
+            "pra": "player_points_rebounds_assists", "threePointersMade": "player_threes"},
+    "NFL": {"passing_yards": "player_pass_yds", "passing_touchdowns": "player_pass_tds",
+            "rushing_yards": "player_rush_yds", "receiving_yards": "player_reception_yds",
+            "receiving_receptions": "player_receptions"},
+    "NHL": {"points": "player_goals", "goals+assists": "player_points",
+            "assists": "player_assists", "shots_onGoal": "player_shots_on_goal"},
+}
+
+
+def normalize(payload, now, league="NBA"):
+
     if payload.get("success") is not True or not isinstance(payload.get("data"), list):
         raise ValueError("invalid SportsGameOdds response")
     rows = []
     for event in payload["data"]:
-        if event.get("leagueID") != "NBA":
+        if not isinstance(event, dict) or event.get("leagueID") != league:
             continue
         status = event.get("status") or {}
         start = parse_time(status.get("startsAt"))
@@ -44,36 +61,67 @@ def normalize(payload, now):
         event_id = event.get("eventID")
         if not event_id:
             continue
+        teams = event.get("teams") or {}
+        names = {side: (t.get("names") or {}).get("long") or (t.get("names") or {}).get("medium")
+                 for side, t in teams.items() if isinstance(t, dict) and side in ("home", "away")}
+        label = (names["away"] + " @ " + names["home"]
+                 if names.get("away") and names.get("home") else str(event_id))
         for odd in (event.get("odds") or {}).values():
             if not isinstance(odd, dict) or odd.get("periodID") != "game" or odd.get("betTypeID") != "ou" or odd.get("sideID") not in ("over", "under"):
                 continue
-            stat = str(odd.get("statID") or "").lower().replace("_", "").replace("-", "").replace("+", "")
-            market = {"points": "player_points", "pointsreboundsassists": "player_points_rebounds_assists", "pra": "player_points_rebounds_assists"}.get(stat)
+            market = STATS[league].get(odd.get("statID"))
             if market is None:
                 continue
             entity = odd.get("statEntityID")
             if not entity or entity in ("all", "home", "away"):
                 continue
             name = player_name(event, entity)
-            if not name:
+            if not isinstance(name, str) or not name.strip():
                 continue
+            team_id = event["players"][entity].get("teamID")
+            sides = [s for s in names if team_id and teams[s].get("teamID") == team_id]
+            if team_id and teams and len(sides) != 1:
+                continue
+            team = names[sides[0]] if sides else None
             for book in BOOKS:
                 q = (odd.get("byBookmaker") or {}).get(book) or {}
+                if not isinstance(q, dict):
+                    continue
                 for quote in [q] + list(q.get("altLines") or []):
                     if not isinstance(quote, dict) or quote.get("available") is not True:
                         continue
                     updated = parse_time(quote.get("lastUpdatedAt") or q.get("lastUpdatedAt"))
-                    if not updated or not now-timedelta(hours=2) <= updated <= now+timedelta(minutes=5):
+                    if not updated or not now-timedelta(hours=2) <= updated <= now:
                         continue
                     try:
                         point = float(quote.get("overUnder"))
                     except (ValueError, TypeError):
                         continue
                     p = price(quote.get("odds"))
-                    if p is None or not 0 < point < 100:
+                    if (p is None or abs(p) >= 100000 or not 0 < point < (1000 if league == "NFL" else 100)
+                            or not (point * 2).is_integer() or isinstance(quote.get("overUnder"), bool)):
                         continue
-                    rows.append({"event_id": str(event_id), "event": str(event_id), "commence_time": start.isoformat(), "market": "player_points_alternate" if market == "player_points" and quote is not q else market, "player": name, "selection": odd["sideID"].title(), "point": point, "price": p, "bookmaker": book, "updated_at": updated.isoformat()})
+                    rows.append({"event_id": str(event_id), "event": label, "player_id": str(entity), "team": team, "commence_time": start.isoformat(), "market": "player_points_alternate" if market == "player_points" and quote is not q else market, "player": name, "selection": odd["sideID"].title(), "point": point, "price": p, "bookmaker": book, "updated_at": updated.isoformat()})
     return rows
+
+
+def publish_batch(payload, now, sport, league, root=Path("feed")):
+    """Consume the existing events response without another provider request."""
+    if league not in STATS:
+        return 0
+    rows = [r for r in normalize(payload, now, league)
+            if r["event"].count(" @ ") == 1 and r["event"].split(" @ ")[0] != r["event"].split(" @ ")[1]]
+    if not rows:
+        return 0
+    path = root / (league.lower() + "_props.json")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = {"source": "sportsgameodds-v2-player-props", "sport": sport, "status": "ok",
+            "fetched_at": now.isoformat(), "books": list(BOOKS),
+            "markets_requested": sorted(set(STATS[league].values())), "odds": rows}
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(data, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+    tmp.replace(path)
+    return len(rows)
 
 def main():
     key = os.getenv("SPORTSGAMEODDS_API_KEY")

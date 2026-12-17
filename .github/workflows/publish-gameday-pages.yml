@@ -4,7 +4,16 @@ on:
     branches: [main]
   workflow_dispatch:
   workflow_run:
-    workflows: ["Publish team directories and rosters"]
+    workflows:
+      - Publish team directories and rosters
+      - Publish Four-Sport Market Edges
+      - PFL Free API Ingestion (Manual + Publish)
+      - NBA PRA Event Odds Refresh
+      - NHL Comparison Batch
+      - NBA External Models Batch
+      - NFL Consensus Build
+      - Refresh NFL GameDay Player Props
+      - NBA NHL NFL unified pregame and postgame pipeline
     branches: [main]
     types: [completed]
 permissions:

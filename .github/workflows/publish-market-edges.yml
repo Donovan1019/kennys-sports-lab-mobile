@@ -12,6 +12,7 @@ on:
       - Refresh NBA sportsbook odds
       - Automated NBA ML odds and research refresh
       - Refresh public odds snapshot
+      - NBA ML prediction feed
     types: [completed]
   schedule:
     - cron: '25 20,22 * * *' # safety fallback, not 15-minute polling
@@ -31,17 +32,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Fetch all four sports in the same batch (manual and scheduled runs)
+      - name: Refresh game and player prices in the same four-sport batch
         if: ${{ github.event_name != 'workflow_run' }}
         env:
-          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
+          SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
+          SGO_PLAYER_PROPS: 'true'
+          SGO_BATCH: 'true'
+          SGO_SKIP_LATEST: 'true'
+          ODDS_MARKETS: h2h,spreads,totals
+          THE_ODDS_API_KEY: ${{ vars.ODDS_API_ENABLED == 'true' && secrets.THE_ODDS_API_KEY || '' }}
         shell: bash
         run: |
           mkdir -p data
           : > data/market_refresh_results.txt
           for sport in basketball_nba icehockey_nhl americanfootball_nfl basketball_ncaab; do
             echo "::group::Fetch $sport"
-            if ODDS_SPORT="$sport" ODDS_MARKETS=h2h python scripts/fetch_odds.py; then
+            if ODDS_SPORT="$sport" python scripts/fetch_sportsgameodds.py ||
+               { [ -n "$THE_ODDS_API_KEY" ] && ODDS_SPORT="$sport" ODDS_MARKETS=h2h python scripts/fetch_odds.py; }; then
+              python -m scripts.capture_market_batch "$sport"
               echo "$sport FRESH" >> data/market_refresh_results.txt
               if [ "$sport" = basketball_nba ]; then
                 python scripts/build_nba_ml_predictions.py
@@ -50,7 +58,10 @@ jobs:
                 python scripts/build_nhl_goal_rates.py || echo "NHL independent model research unavailable"
                 python scripts/build_nhl_ml_predictions.py
               elif [ "$sport" = basketball_ncaab ]; then
+                python scripts/convert_ncaab_sgo_odds.py || echo "::warning::No new complete NCAA market pairs"
                 python scripts/build_ncaab_ml_predictions.py
+              elif [ "$sport" = americanfootball_nfl ]; then
+                python scripts/build_nfl_ml_predictions.py
               fi
             else
               echo "$sport UNAVAILABLE" >> data/market_refresh_results.txt
@@ -58,6 +69,8 @@ jobs:
             echo "::endgroup::"
           done
           cat data/market_refresh_results.txt
+          python -m scripts.build_model_market_decisions
+          python -m scripts.three_sport_pipeline_health
       - name: Materialize independent model-market input contract without false certification
         run: |
           python - <<'PY'
@@ -99,19 +112,8 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/market_edges.json data/verified_model_markets.json data/market_edge_readiness.json data/verified_sportsbook_quotes.json data/four_sport_odds_coverage.json
           if [ -f data/market_refresh_results.txt ]; then git add data/market_refresh_results.txt; fi
-          git add feed/basketball_nba.json feed/icehockey_nhl.json feed/americanfootball_nfl.json feed/basketball_ncaab.json feed/nba_ml_predictions.json feed/nba_ml_simulation_audit.json feed/nhl_ml_predictions.json feed/nhl_expected_goals.json feed/nhl_model_backtest.json feed/ncaab_ml_predictions.json feed/latest.json 2>/dev/null || true
+          git add -u feed/ data/ncaab_odds.json
           if ! git diff --cached --quiet; then
-            git commit -m 'Refresh verified homepage market edges'
-            for attempt in 1 2 3 4 5; do
-              git fetch origin main
-              if ! git rebase -X theirs origin/main; then
-                git rebase --abort || true
-                echo 'Concurrent snapshot conflict; rerun will publish fresh data' >&2
-                exit 1
-              fi
-              if git push origin HEAD:main; then exit 0; fi
-              sleep $((attempt * 2))
-            done
-            echo 'Publish failed after five concurrent-write retries' >&2
-            exit 1
+            git commit -m 'Refresh sportsbook markets, player lines and independent forecasts'
+            bash scripts/publish_snapshot.sh
           fi

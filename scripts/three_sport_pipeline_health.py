@@ -52,7 +52,28 @@ def audit(root=Path("feed"), now=None):
         if not isinstance(market_events, list):
             errors.append("invalid_market_events")
             market_events = []
-        if newest and market_events and now - newest > timedelta(days=8):
+        # An empty consensus can itself be a stalled collector. Look for upcoming
+        # events independently in the published schedule and raw market snapshots.
+        def upcoming(row, field):
+            try:
+                return datetime.fromisoformat(row[field].replace("Z", "+00:00")) > now
+            except (KeyError, ValueError, TypeError, AttributeError):
+                return False
+        active = False
+        for suffix, key, field in (("_line_movement", "current_slate", "event_start"), ("", "odds", "commence_time")):
+            path = root / f"{sport}{suffix}.json"
+            if not path.exists():
+                continue
+            try:
+                rows = json.loads(path.read_text()).get(key, [])
+                active |= any(upcoming(r, field) for r in rows)
+            except (OSError, ValueError, TypeError, AttributeError):
+                errors.append(f"invalid_{key}")
+        if active and not market_events:
+            errors.append("no_two_book_consensus_for_upcoming_games")
+        if active and not newest:
+            errors.append("no_dated_forecasts")
+        if newest and (market_events or active) and now - newest > timedelta(days=8):
             errors.append("stale_forecasts_over_8_days_with_market_events")
         outcomes = files.get("forecast_outcomes", {}).get("scored", [])
         if not isinstance(outcomes, list):
