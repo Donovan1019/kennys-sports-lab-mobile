@@ -28,5 +28,19 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add feed/ufc_research_monte_carlo.json
-          git diff --cached --quiet || (git commit -m 'Publish UFC hypothetical Monte Carlo research scenarios' && git push)
+          set -euo pipefail
+          for attempt in 1 2 3 4; do
+            git add feed/ufc_research_monte_carlo.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'Publish UFC hypothetical Monte Carlo research scenarios'
+            if git push origin HEAD:main; then exit 0; fi
+            if [ "$attempt" -eq 4 ]; then break; fi
+            # Another feed writer may have advanced main. Regenerate against the new card.
+            sleep "$((attempt * 2))"
+            git fetch --no-tags origin main
+            git checkout --detach FETCH_HEAD
+            python -m unittest discover -s tests -p test_ufc_research_monte_carlo.py -v
+            python scripts/ufc_research_monte_carlo.py
+          done
+          echo "UFC scenario publication failed after four attempts" >&2
+          exit 1

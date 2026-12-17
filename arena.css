@@ -280,3 +280,51 @@ body:has(.cockpit) .lab-app-header strong {
     font-size: 10px;
   }
 }
+
+/* The older shared controls stylesheet sets global important declarations. */
+#command2036 .fixture-head button,
+#command2036 .stage-actions button {
+  background: linear-gradient(#1c291d, #0d150e) !important;
+  color: #e0eeda !important;
+  border-color: #354630 !important;
+  border-radius: 8px !important;
+}
+#command2036 .stage-actions button[aria-pressed='true'] {
+  background: linear-gradient(#304721, #192411) !important;
+  color: #c6ff68 !important;
+  border-color: #7aab46 !important;
+}
+#command2036 .fixture-head small,
+#command2036 > small {
+  color: #b9ef84 !important;
+}
+body:has(#arena-preview) .lab-app-header strong {
+  font-size: clamp(17px, 6.5vw, 27px);
+  white-space: nowrap;
+  letter-spacing: 0.1em !important;
+}
+#command2036 .hud-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  line-height: 1.3;
+}
+#command2036 .hud-actions a::after,
+#command2036 #arena-link span {
+  font-family: system-ui, sans-serif;
+  font-variant-emoji: text;
+}
+#command2036 .hud-actions a::after {
+  content: '↗︎';
+  font-size: 14px;
+}
+@media (max-width: 360px) {
+  #command2036 .hud-actions a {
+    font-size: 10px;
+    padding: 8px 6px;
+  }
+  #command2036 .hud-cell span {
+    font-size: 9px;
+  }
+}

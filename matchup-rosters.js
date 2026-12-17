@@ -153,7 +153,14 @@
             .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
             .slice(0, 10);
           hud.replaceChildren(
-            el('h3', games.length ? 'Last ' + games.length + ' available games' : 'Player statistics'),
+            el(
+              'h3',
+              games.length === 1
+                ? 'Last available game'
+                : games.length
+                  ? 'Last ' + games.length + ' available games'
+                  : 'Player statistics',
+            ),
           );
           const keys =
             league === 'NBA' || league === 'NCAAB'

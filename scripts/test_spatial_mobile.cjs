@@ -138,6 +138,10 @@ function target(sport) {
     await click('Previous matchup');
     await click('Overhead');
     assert.equal(await one('.stage-actions [aria-pressed=true]').innerText(), 'Overhead');
+    const cameraColors = await page
+      .locator('.stage-actions button')
+      .evaluateAll((buttons) => buttons.map((button) => getComputedStyle(button).borderTopColor));
+    assert.notEqual(cameraColors[0], cameraColors[1], 'Selected camera must be visibly distinct');
     await one('#lab-sports').getByText('NHL', { exact: true }).click();
     await page.waitForFunction(() => document.querySelector('#arena-link').href.includes('icehockey_nhl'));
     await rendered('.preview-stage canvas');
@@ -203,6 +207,12 @@ function target(sport) {
     await page.setViewportSize({ width: 320, height: 720 });
     await page.goto(origin + '/index.html');
     await one('#arena-preview .ksl-arena').waitFor();
+    assert.ok(
+      await one('.lab-app-header strong').evaluate(
+        (title) => title.getBoundingClientRect().bottom <= title.parentElement.getBoundingClientRect().bottom,
+      ),
+      'The home title must fit inside the narrow header',
+    );
     await fits();
     await page.getByRole('link', { name: 'All tools' }).click();
     await one('.lab-directory').waitFor();

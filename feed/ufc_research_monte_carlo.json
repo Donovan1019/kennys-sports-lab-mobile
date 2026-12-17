@@ -3,19 +3,107 @@
   "sport": "UFC",
   "research_only": true,
   "bet_eligible": false,
-  "card_generated_at": "2026-12-08T06:53:46.925816+00:00",
+  "card_generated_at": "2026-12-16T22:36:30.981838+00:00",
   "trials_per_fight": 10000,
   "scenario_count": 13,
   "validated_full_fight_simulations": 0,
   "fights": [
     {
-      "fight_id": "401936140",
-      "red": "Roque Concei\u00e7\u00e3o",
-      "blue": "Nilson Rojas",
+      "fight_id": "401932035",
+      "red": "Kennedy Nzechukwu",
+      "blue": "Elisha Ellison",
       "status": "HYPOTHETICAL_RESEARCH_ONLY",
       "trials": 10000,
-      "red_scenario_win_fraction": 0.501,
-      "blue_scenario_win_fraction": 0.499,
+      "red_scenario_win_fraction": 0.5376,
+      "blue_scenario_win_fraction": 0.4624,
+      "red_input_probability": 0.5334,
+      "red_input_uncertainty_interval": [
+        0.1486,
+        0.9182
+      ],
+      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
+      "bet_eligible": false,
+      "model_ev": null,
+      "limitations": [
+        "Not calibrated or backtested; results are NOT predictive win probabilities",
+        "Fighter identity, injury, lineup and scheduled rounds not verified",
+        "This is an uncertainty scenario, not a round-by-round fight simulator"
+      ]
+    },
+    {
+      "fight_id": "401936035",
+      "red": "Gilbert Urbina",
+      "blue": "Robert Valentin",
+      "status": "HYPOTHETICAL_RESEARCH_ONLY",
+      "trials": 10000,
+      "red_scenario_win_fraction": 0.5579,
+      "blue_scenario_win_fraction": 0.4421,
+      "red_input_probability": 0.5587,
+      "red_input_uncertainty_interval": [
+        0.2305,
+        0.8869
+      ],
+      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
+      "bet_eligible": false,
+      "model_ev": null,
+      "limitations": [
+        "Not calibrated or backtested; results are NOT predictive win probabilities",
+        "Fighter identity, injury, lineup and scheduled rounds not verified",
+        "This is an uncertainty scenario, not a round-by-round fight simulator"
+      ]
+    },
+    {
+      "fight_id": "401936036",
+      "red": "Alden Coria",
+      "blue": "Michael Aljarouj",
+      "status": "HYPOTHETICAL_RESEARCH_ONLY",
+      "trials": 10000,
+      "red_scenario_win_fraction": 0.5304,
+      "blue_scenario_win_fraction": 0.4696,
+      "red_input_probability": 0.5179,
+      "red_input_uncertainty_interval": [
+        0.0701,
+        0.9657
+      ],
+      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
+      "bet_eligible": false,
+      "model_ev": null,
+      "limitations": [
+        "Not calibrated or backtested; results are NOT predictive win probabilities",
+        "Fighter identity, injury, lineup and scheduled rounds not verified",
+        "This is an uncertainty scenario, not a round-by-round fight simulator"
+      ]
+    },
+    {
+      "fight_id": "401936037",
+      "red": "Diego Ferreira",
+      "blue": "MarQuel Mederos",
+      "status": "HYPOTHETICAL_RESEARCH_ONLY",
+      "trials": 10000,
+      "red_scenario_win_fraction": 0.4971,
+      "blue_scenario_win_fraction": 0.5029,
+      "red_input_probability": 0.4943,
+      "red_input_uncertainty_interval": [
+        0.2203,
+        0.7683
+      ],
+      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
+      "bet_eligible": false,
+      "model_ev": null,
+      "limitations": [
+        "Not calibrated or backtested; results are NOT predictive win probabilities",
+        "Fighter identity, injury, lineup and scheduled rounds not verified",
+        "This is an uncertainty scenario, not a round-by-round fight simulator"
+      ]
+    },
+    {
+      "fight_id": "401936038",
+      "red": "Magomed Zaynukov",
+      "blue": "Piero Guaylupo",
+      "status": "HYPOTHETICAL_RESEARCH_ONLY",
+      "trials": 10000,
+      "red_scenario_win_fraction": 0.4971,
+      "blue_scenario_win_fraction": 0.5029,
       "red_input_probability": 0.5,
       "red_input_uncertainty_interval": [
         0.01,
@@ -31,17 +119,17 @@
       ]
     },
     {
-      "fight_id": "401936998",
-      "red": "Jacqueline Cavalcanti",
-      "blue": "Michelle Montague",
+      "fight_id": "401936039",
+      "red": "Toshiomi Kazama",
+      "blue": "John Garza",
       "status": "HYPOTHETICAL_RESEARCH_ONLY",
       "trials": 10000,
-      "red_scenario_win_fraction": 0.5054,
-      "blue_scenario_win_fraction": 0.4946,
-      "red_input_probability": 0.5102,
+      "red_scenario_win_fraction": 0.4876,
+      "blue_scenario_win_fraction": 0.5124,
+      "red_input_probability": 0.4891,
       "red_input_uncertainty_interval": [
-        0.1722,
-        0.8482
+        0.0413,
+        0.9368
       ],
       "scenario_distribution": "triangular around uncalibrated sparse-data probability",
       "bet_eligible": false,
@@ -53,17 +141,17 @@
       ]
     },
     {
-      "fight_id": "401938970",
-      "red": "John Yannis",
-      "blue": "Malcolm Wellmaker",
+      "fight_id": "401936040",
+      "red": "Gokhan Saricam",
+      "blue": "Steven Asplund",
       "status": "HYPOTHETICAL_RESEARCH_ONLY",
       "trials": 10000,
-      "red_scenario_win_fraction": 0.5049,
-      "blue_scenario_win_fraction": 0.4951,
-      "red_input_probability": 0.4989,
+      "red_scenario_win_fraction": 0.4916,
+      "blue_scenario_win_fraction": 0.5084,
+      "red_input_probability": 0.4955,
       "red_input_uncertainty_interval": [
-        0.0849,
-        0.9129
+        0.1107,
+        0.8803
       ],
       "scenario_distribution": "triangular around uncalibrated sparse-data probability",
       "bet_eligible": false,
@@ -75,17 +163,17 @@
       ]
     },
     {
-      "fight_id": "401938971",
-      "red": "Angela Hill",
-      "blue": "Shanelle Dyer",
+      "fight_id": "401936041",
+      "red": "Karolina Kowalkiewicz",
+      "blue": "Sam Hughes",
       "status": "HYPOTHETICAL_RESEARCH_ONLY",
       "trials": 10000,
-      "red_scenario_win_fraction": 0.4919,
-      "blue_scenario_win_fraction": 0.5081,
-      "red_input_probability": 0.484,
+      "red_scenario_win_fraction": 0.4895,
+      "blue_scenario_win_fraction": 0.5105,
+      "red_input_probability": 0.4881,
       "red_input_uncertainty_interval": [
-        0.1356,
-        0.8325
+        0.2941,
+        0.6821
       ],
       "scenario_distribution": "triangular around uncalibrated sparse-data probability",
       "bet_eligible": false,
@@ -97,17 +185,17 @@
       ]
     },
     {
-      "fight_id": "401930356",
-      "red": "Junior Tafa",
-      "blue": "Quentin Pasley",
+      "fight_id": "401932014",
+      "red": "Steve Garcia",
+      "blue": "Yair Rodriguez",
       "status": "HYPOTHETICAL_RESEARCH_ONLY",
       "trials": 10000,
-      "red_scenario_win_fraction": 0.5017,
-      "blue_scenario_win_fraction": 0.4983,
-      "red_input_probability": 0.5,
+      "red_scenario_win_fraction": 0.4746,
+      "blue_scenario_win_fraction": 0.5254,
+      "red_input_probability": 0.4752,
       "red_input_uncertainty_interval": [
-        0.01,
-        0.99
+        0.2291,
+        0.7213
       ],
       "scenario_distribution": "triangular around uncalibrated sparse-data probability",
       "bet_eligible": false,
@@ -119,17 +207,17 @@
       ]
     },
     {
-      "fight_id": "401936138",
-      "red": "Kyler Phillips",
-      "blue": "Ethyn Ewing",
+      "fight_id": "401934435",
+      "red": "Roberto Soldi\u0107",
+      "blue": "Daniel Rodriguez",
       "status": "HYPOTHETICAL_RESEARCH_ONLY",
       "trials": 10000,
-      "red_scenario_win_fraction": 0.4809,
-      "blue_scenario_win_fraction": 0.5191,
-      "red_input_probability": 0.486,
+      "red_scenario_win_fraction": 0.5011,
+      "blue_scenario_win_fraction": 0.4989,
+      "red_input_probability": 0.5045,
       "red_input_uncertainty_interval": [
-        0.148,
-        0.824
+        0.0568,
+        0.9523
       ],
       "scenario_distribution": "triangular around uncalibrated sparse-data probability",
       "bet_eligible": false,
@@ -141,17 +229,17 @@
       ]
     },
     {
-      "fight_id": "401937587",
-      "red": "Chris Padilla",
-      "blue": "Chase Hooper",
+      "fight_id": "401934436",
+      "red": "Chidi Njokuani",
+      "blue": "Ignacio Bahamondes",
       "status": "HYPOTHETICAL_RESEARCH_ONLY",
       "trials": 10000,
-      "red_scenario_win_fraction": 0.5208,
-      "blue_scenario_win_fraction": 0.4792,
-      "red_input_probability": 0.5315,
+      "red_scenario_win_fraction": 0.4946,
+      "blue_scenario_win_fraction": 0.5054,
+      "red_input_probability": 0.4888,
       "red_input_uncertainty_interval": [
-        0.2575,
-        0.8055
+        0.2608,
+        0.7169
       ],
       "scenario_distribution": "triangular around uncalibrated sparse-data probability",
       "bet_eligible": false,
@@ -163,17 +251,17 @@
       ]
     },
     {
-      "fight_id": "401937588",
-      "red": "Chris Gutierrez",
-      "blue": "Cody Haddon",
+      "fight_id": "401936033",
+      "red": "Chris Curtis",
+      "blue": "Geoff Neal",
       "status": "HYPOTHETICAL_RESEARCH_ONLY",
       "trials": 10000,
-      "red_scenario_win_fraction": 0.4856,
-      "blue_scenario_win_fraction": 0.5144,
-      "red_input_probability": 0.4765,
+      "red_scenario_win_fraction": 0.5033,
+      "blue_scenario_win_fraction": 0.4967,
+      "red_input_probability": 0.495,
       "red_input_uncertainty_interval": [
-        0.128,
-        0.825
+        0.2981,
+        0.6918
       ],
       "scenario_distribution": "triangular around uncalibrated sparse-data probability",
       "bet_eligible": false,
@@ -185,105 +273,17 @@
       ]
     },
     {
-      "fight_id": "401913649",
-      "red": "Charles Oliveira",
-      "blue": "Diego Lopes",
+      "fight_id": "401936034",
+      "red": "Ryan Spann",
+      "blue": "Louie Sutherland",
       "status": "HYPOTHETICAL_RESEARCH_ONLY",
       "trials": 10000,
-      "red_scenario_win_fraction": 0.5284,
-      "blue_scenario_win_fraction": 0.4716,
-      "red_input_probability": 0.5278,
+      "red_scenario_win_fraction": 0.5236,
+      "blue_scenario_win_fraction": 0.4764,
+      "red_input_probability": 0.5266,
       "red_input_uncertainty_interval": [
-        0.3184,
-        0.7372
-      ],
-      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
-      "bet_eligible": false,
-      "model_ev": null,
-      "limitations": [
-        "Not calibrated or backtested; results are NOT predictive win probabilities",
-        "Fighter identity, injury, lineup and scheduled rounds not verified",
-        "This is an uncertainty scenario, not a round-by-round fight simulator"
-      ]
-    },
-    {
-      "fight_id": "401913651",
-      "red": "Brandon Moreno",
-      "blue": "Charles Johnson",
-      "status": "HYPOTHETICAL_RESEARCH_ONLY",
-      "trials": 10000,
-      "red_scenario_win_fraction": 0.5311,
-      "blue_scenario_win_fraction": 0.4689,
-      "red_input_probability": 0.5276,
-      "red_input_uncertainty_interval": [
-        0.3416,
-        0.7136
-      ],
-      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
-      "bet_eligible": false,
-      "model_ev": null,
-      "limitations": [
-        "Not calibrated or backtested; results are NOT predictive win probabilities",
-        "Fighter identity, injury, lineup and scheduled rounds not verified",
-        "This is an uncertainty scenario, not a round-by-round fight simulator"
-      ]
-    },
-    {
-      "fight_id": "401928327",
-      "red": "Sergei Pavlovich",
-      "blue": "Alex Pereira",
-      "status": "HYPOTHETICAL_RESEARCH_ONLY",
-      "trials": 10000,
-      "red_scenario_win_fraction": 0.4793,
-      "blue_scenario_win_fraction": 0.5207,
-      "red_input_probability": 0.4778,
-      "red_input_uncertainty_interval": [
-        0.2267,
-        0.7289
-      ],
-      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
-      "bet_eligible": false,
-      "model_ev": null,
-      "limitations": [
-        "Not calibrated or backtested; results are NOT predictive win probabilities",
-        "Fighter identity, injury, lineup and scheduled rounds not verified",
-        "This is an uncertainty scenario, not a round-by-round fight simulator"
-      ]
-    },
-    {
-      "fight_id": "401938150",
-      "red": "Chris Ewert",
-      "blue": "Damian Pinas",
-      "status": "HYPOTHETICAL_RESEARCH_ONLY",
-      "trials": 10000,
-      "red_scenario_win_fraction": 0.5061,
-      "blue_scenario_win_fraction": 0.4939,
-      "red_input_probability": 0.5,
-      "red_input_uncertainty_interval": [
-        0.01,
-        0.99
-      ],
-      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
-      "bet_eligible": false,
-      "model_ev": null,
-      "limitations": [
-        "Not calibrated or backtested; results are NOT predictive win probabilities",
-        "Fighter identity, injury, lineup and scheduled rounds not verified",
-        "This is an uncertainty scenario, not a round-by-round fight simulator"
-      ]
-    },
-    {
-      "fight_id": "401938585",
-      "red": "King Green",
-      "blue": "Jared Gordon",
-      "status": "HYPOTHETICAL_RESEARCH_ONLY",
-      "trials": 10000,
-      "red_scenario_win_fraction": 0.5432,
-      "blue_scenario_win_fraction": 0.4568,
-      "red_input_probability": 0.5408,
-      "red_input_uncertainty_interval": [
-        0.3548,
-        0.7268
+        0.1886,
+        0.8646
       ],
       "scenario_distribution": "triangular around uncalibrated sparse-data probability",
       "bet_eligible": false,
