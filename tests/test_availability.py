@@ -37,6 +37,7 @@ class Availability(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             for league, sport, stat, expected in [
+                ("NCAAB", "basketball_ncaab", "points", "player_points"),
                 ("NBA", "basketball_nba", "rebounds", "player_rebounds"),
                 ("NFL", "americanfootball_nfl", "passing_yards", "player_pass_yds"),
                 ("NHL", "icehockey_nhl", "goals+assists", "player_points"),

@@ -15,9 +15,17 @@ for attempt in 1 2 3 4 5; do
   # The checkout can be shallow. Only replay the commit made by this job.
   if [[ "$base" != "$remote" ]]; then
     if ! git rebase --onto "$remote" "$base"; then
-      git rebase --abort
-      echo '::error::Concurrent change to the snapshot. Kept the remote version.'
-      exit 1
+      # Only this derived file is reproducible from the replayed inputs.
+      # All other conflicts (including odds and archives) remain hard failures.
+      target=feed/model_market_decisions.json
+      if [[ ${1:-} != --market-decisions || $(git diff --name-only --diff-filter=U) != "$target" ]] ||
+         ! python -m scripts.build_model_market_decisions ||
+         ! git add -- "$target" ||
+         ! GIT_EDITOR=true git rebase --continue; then
+        git rebase --abort
+        echo '::error::Concurrent change to the snapshot. Kept the remote version.'
+        exit 1
+      fi
     fi
     base=$remote
   fi

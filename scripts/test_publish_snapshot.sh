@@ -33,3 +33,32 @@ if (cd job && bash "$script"); then exit 1; fi
 test "$(git -C remote show main:feed)" = newer
 test "$(git -C job show HEAD:feed)" = older
 echo "Concurrent publication and conflict protection passed"
+
+# Reproduce the two odds writers racing while publishing different inputs.
+cd writer
+git rm -q feed
+mkdir -p feed scripts
+echo initial > feed/model_market_decisions.json
+echo old > feed/first
+echo old > feed/second
+cat > scripts/build_model_market_decisions.py <<'PY'
+from pathlib import Path
+root = Path('feed')
+(root / 'model_market_decisions.json').write_text(
+    (root / 'first').read_text().strip() + '+' + (root / 'second').read_text())
+PY
+git add feed scripts
+git commit -qm fixtures
+git push -q origin main
+git clone -q --depth 1 "file://$tmp/remote" ../batch
+echo first > feed/first
+echo rival > feed/model_market_decisions.json
+git commit -qam rival
+git push -q origin main
+cd ../batch
+echo second > feed/second
+echo local > feed/model_market_decisions.json
+git commit -qam batch
+bash "$script" --market-decisions
+test "$(git -C ../remote show main:feed/model_market_decisions.json)" = first+second
+echo "Regenerated decisions from both writers"

@@ -46,6 +46,10 @@ STATS = {
 }
 
 
+# Same full-game basketball markets. No separate provider request.
+STATS["NCAAB"] = STATS["NBA"].copy()
+
+
 def normalize(payload, now, league="NBA"):
 
     if payload.get("success") is not True or not isinstance(payload.get("data"), list):

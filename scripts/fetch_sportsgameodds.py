@@ -145,7 +145,7 @@ def main():
         print("SportsGameOdds request failed:", type(error).__name__)
         return 1
     now = datetime.now(timezone.utc)
-    if os.getenv("SGO_PLAYER_PROPS") == "true" and LEAGUES[sport] in ("NBA", "NFL", "NHL"):
+    if os.getenv("SGO_PLAYER_PROPS") == "true" and LEAGUES[sport] in ("NBA", "NFL", "NHL", "NCAAB"):
         try:
             count = publish_batch(payload, now, sport, LEAGUES[sport])
             print(sport, "fresh player quotes:", count)
