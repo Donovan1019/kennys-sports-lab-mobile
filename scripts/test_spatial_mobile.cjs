@@ -105,6 +105,8 @@ function target(sport) {
       if (pathname.endsWith('/babylon.js') && webgl)
         return route.fulfill({ path: require.resolve('babylonjs') });
       if (site !== origin) return route.abort();
+      if (/^\/assets\/court\/\d+\.webp$/.test(pathname) && fs.existsSync('.' + pathname))
+        return route.fulfill({ path: path.resolve('.' + pathname) });
       const league = pathname.match(/^\/feed\/(.+)_line_movement\.json$/)?.[1];
       if (league) return route.fulfill({ json: { current_slate: fixtures[league] || [] } });
       if (pathname === '/feed/nba_player_stats.json')
@@ -144,10 +146,10 @@ function target(sport) {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     }
     // Read pixels synchronously after a WebGL frame. A status string alone cannot prove rendering.
-    async function rendered(selector, portrait = false) {
+    async function rendered(selector) {
       await one(selector).waitFor();
       await page.waitForFunction(
-        ({ selector, portrait }) => {
+        ({ selector }) => {
           const canvas = document.querySelector(selector);
           const engine = BABYLON.EngineStore.Instances.find((e) => e.getRenderingCanvas() === canvas);
           const scene = engine?.scenes[0];
@@ -159,19 +161,15 @@ function target(sport) {
           const ctx = c.getContext('2d');
           ctx.drawImage(canvas, 0, 0, 80, 80);
           const pixels = ctx.getImageData(0, 0, 80, 80).data;
-          let top = 0,
-            bottom = 0,
-            lit = 0;
+          let lit = 0;
           for (let i = 0; i < pixels.length; i += 4) {
             const r = pixels[i],
               g = pixels[i + 1];
             if (Math.max(r, g) > 90) lit++;
-            if (r > 180 && g < 40 && i < pixels.length / 2) top++;
-            if (g > 180 && r < 40 && i > pixels.length / 2) bottom++;
           }
-          return portrait ? top > 100 && bottom > 100 : lit > 100;
+          return lit > 100;
         },
-        { selector, portrait },
+        { selector },
         { timeout: 30000 },
       );
     }
@@ -263,24 +261,23 @@ function target(sport) {
     await one('#game-deep-dive .availability-row').waitFor();
     assert.match(await one('#game-deep-dive .availability-panel').innerText(), /Report not yet submitted/);
     await page.getByRole('tab', { name: 'Player', exact: true }).click();
+    await one('.court-scene[data-media="portrait"]').waitFor();
+    assert.equal(await one('.ksl-player-tile:visible').count(), 0);
+    await click('Back to rosters');
     await one('.ksl-player-tile .availability-badge[data-status="Questionable"]').waitFor();
     await one('.roster-search').fill('missing');
     assert.equal(await one('.ksl-player-tile:visible').count(), 0);
     await one('.roster-search').fill('playér');
     assert.equal(await one('.ksl-player-tile:visible').count(), 1);
     console.log('PASS report matching, timing, unsubmitted teams, roster badges and search');
-    await page.evaluate(() => {
-      window.KSLPortraitDepth = async () => ({
-        data: new Uint8Array([50, 80, 240, 90]),
-        width: 2,
-        height: 2,
-        channels: 1,
-      });
-    });
+
     await one('.ksl-player-tile').first().click();
-    await page.getByText(/AI-estimated portrait relief/).waitFor();
-    await rendered('.exhibit-stage canvas', true);
-    for (const action of ['Rotate left', 'Rotate right', 'Reset view']) await click(action);
+    await one('.court-scene[data-media="portrait"] img.court-image').waitFor();
+    await click('Full screen player view');
+    await one('.court-full[open]').waitFor();
+    assert.equal(await one('.court-full img').getAttribute('src'), picture);
+    await click('Close ×');
+    assert.equal(await one('.court-full[open]').count(), 0);
     await fits();
     assert.match(await one('.player-listing').innerText(), /Test listing/);
     await click('360° jersey');
@@ -307,10 +304,13 @@ function target(sport) {
       true,
     );
     await fits();
-    await click('Portrait');
-    await rendered('.exhibit-stage canvas', true);
-    assert.equal(await one('.exhibit-stage canvas').count(), 1);
-    console.log('PASS 360° jersey geometry, controls, independent front/back textures and portrait switch');
+
+    await click('Player view');
+    await one('.court-scene[data-media="portrait"]').waitFor();
+    assert.equal(await one('.exhibit-stage canvas').count(), 0);
+    console.log(
+      'PASS full-screen image, 360° jersey geometry and controls, independent textures and player switch',
+    );
     assert.equal(await one('.ksl-holo-stats strong').first().innerText(), '17.0');
     await one('.player-history summary').click();
     await one('.player-history .terrain-canvas').waitFor();
@@ -321,18 +321,14 @@ function target(sport) {
     console.log('PASS rotatable game log, metric controls and exclusion of future data');
     await click('Back to rosters');
     assert.equal(await one('.exhibit-stage canvas').count(), 0);
-    await page.evaluate(() => {
-      window.KSLPortraitDepth = async () => {
-        throw Error('offline');
-      };
-    });
+
     await one('.ksl-player-tile').first().click();
-    await page.getByText(/Depth unavailable/).waitFor();
-    await rendered('.exhibit-stage canvas', true);
+    await click('360° jersey');
+    await rendered('.exhibit-stage canvas');
     await one('.exhibit-stage canvas').evaluate((c) => c.dispatchEvent(new Event('webglcontextlost')));
-    await one('.ksl-player-focus .ksl-player-portrait img').waitFor();
+    await one('.court-scene[data-media="portrait"]').waitFor();
     assert.equal(await one('.exhibit-stage canvas').count(), 0);
-    console.log('PASS portrait orientation, controls, depth fallback and context loss');
+    console.log('PASS jersey context loss restores the player image');
     webgl = false;
     await page.setViewportSize({ width: 320, height: 720 });
     await page.goto(origin + '/index.html');
@@ -353,6 +349,114 @@ function target(sport) {
     await page.goto(target('basketball_nba').replace('event=a', 'event=missing'));
     await page.getByText(/No unique schedule match/).waitFor();
     assert.equal(await one('.fusion-orbit canvas').count(), 0);
+    const club = { id: '11', displayName: 'Indiana Pacers', color: '002D62', alternateColor: 'FDBB30' };
+    const guard = {
+      id: '4396993',
+      displayName: 'Tyrese Haliburton',
+      jersey: '0',
+      position: { abbreviation: 'G' },
+    };
+    fixtures.basketball_nba = [{ ...nba, away: club.displayName }];
+    await page.route('**/feed/team_directory_nba.json', (r) =>
+      r.fulfill({
+        json: {
+          teams: [club, { id: '2', displayName: nba.home }],
+          rosters: {
+            11: { players: [player, guard] },
+            2: { players: [{ id: '888', displayName: 'Longer Test Name Jr.' }] },
+          },
+        },
+      }),
+    );
+    const url = target('basketball_nba') + '&player=4396993';
+    await page.goto(url);
+    const render = one('.court-scene[data-media="render"] img.court-image');
+    await render.waitFor();
+    assert.equal(
+      await render.evaluate((x) => x.naturalHeight > x.naturalWidth && x.naturalWidth >= 700),
+      true,
+    );
+    const art = fs.readdirSync('assets/court').filter((x) => x.endsWith('.webp'));
+    assert.ok(art.length >= 8);
+    assert.ok(
+      await page.evaluate(async (files) => {
+        const loaded = await Promise.all(
+          files.map(async (file) => {
+            const img = new Image();
+            img.src = './assets/court/' + file;
+            await img.decode();
+            return img.naturalWidth >= 700 && img.naturalHeight > img.naturalWidth;
+          }),
+        );
+        return loaded.every(Boolean);
+      }, art),
+    );
+    assert.equal(await one('.court-number span').textContent(), '0');
+    assert.match(await one('#intel-hud>p').innerText(), /Tyrese Haliburton/);
+    assert.equal(await one('.ih-player, .ih-hero').count(), 0);
+    assert.equal(await one('.court-scene').evaluate((s) => s.offsetWidth), 320);
+    assert.equal(await one('.court-scene').evaluate((s) => s.getBoundingClientRect().top < 70), true);
+    await fits();
+    await click('Next player');
+    await one('.court-scene[data-media="portrait"]').waitFor();
+    assert.match(await one('#intel-hud>p').innerText(), /Test Player/);
+    await click('Next player');
+    assert.equal(await one('.court-scene').getAttribute('data-media'), 'team');
+    assert.equal(await one('.court-image').count(), 0);
+    await fits();
+    await click('Next player');
+    await render.waitFor();
+    await click('Full screen player view');
+    await page.keyboard.press('Escape');
+    await one('.court-full[open]').waitFor({ state: 'hidden' });
+    const checks = await page.evaluate(
+      ({ club, guard }) => {
+        const { featured, editorial } = KSLPlayerExhibit;
+        const image = {
+          url: 'https://a.espncdn.com/photo/abc.jpg',
+          name: guard.displayName,
+          width: 864,
+          height: 1296,
+        };
+        const story = {
+          published: new Date(Date.now() - 60000).toISOString(),
+          categories: [
+            { type: 'team', team: club },
+            { type: 'athlete', description: guard.displayName, athleteId: guard.id },
+          ],
+          images: [image],
+        };
+        const select = (custom) => editorial({ news: [{ ...story, ...custom }] }, club, guard);
+        return [
+          featured('NBA', club, guard),
+          featured('NBA', { ...club, id: 77 }, guard),
+          featured('NBA', club, { ...guard, jersey: '2' }),
+          featured('NFL', club, guard),
+          featured('NBA', club, { ...guard, displayName: 'Someone Else' }),
+          select({}) === image.url,
+          select({ images: [{ ...image, name: 'Wrong photo' }] }),
+          select({ categories: story.categories.slice(1) }),
+          select({ published: '2020-01-01' }),
+        ];
+      },
+      { club, guard },
+    );
+    assert.deepEqual(checks, [true, false, false, false, false, true, null, null, null]);
+    await page.goto(url.replace('player=4396993', 'player=123'));
+    await page.getByText('Requested player unavailable in these rosters.').waitFor();
+    assert.equal(await one('.court-scene').count(), 0);
+    await page.goto(target('basketball_nba'));
+    await page.getByRole('tab', { name: 'Player', exact: true }).click();
+    await render.waitFor();
+    await page.route('**/assets/court/*.webp', (r) => r.abort());
+    await page.goto(url);
+    await one('.court-scene[data-media="team"]').waitFor();
+    await page.waitForLoadState('networkidle');
+    assert.equal(await one('.court-image').count(), 0);
+    assert.equal(await one('.court-name').getAttribute('aria-label'), guard.displayName);
+    console.log(
+      'PASS court scenes, correct athlete bindings, full-screen exit, roster cycling, deep links, missing assets, no WebGL',
+    );
     assert.deepEqual(errors, []);
     console.log('PASS narrow screens, unavailable WebGL and unmatched event');
   } finally {

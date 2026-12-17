@@ -1,174 +1,239 @@
-/* An on-device depth estimate of one photo, with the original aspect ratio. */
-window.KSLPlayerExhibit = (host, player) => {
-  const url = player?.headshot?.href;
-  if (!url || !window.KSLStage) return false;
-  return window.KSLStage.mount(
-    host,
-    'Interactive 3D portrait exhibit for ' + player.displayName,
-    ({ B, scene, canvas, button, controls, fail, alive, wake }) => {
-      const M = B.MeshBuilder,
-        pi = Math.PI;
-      const camera = new B.ArcRotateCamera('portrait', -pi / 2, 1.41, 5.3, new B.Vector3(0, 1.52, 0), scene);
-      camera.lowerAlphaLimit = -pi / 2 - 0.46;
-      camera.upperAlphaLimit = -pi / 2 + 0.46;
-      camera.lowerBetaLimit = 1.05;
-      camera.upperBetaLimit = 1.62;
-      camera.panningSensibility = 0;
-      camera.attachControl(canvas, false);
-      const status = document.createElement('p');
-      status.textContent = 'Loading player photo…';
-      status.setAttribute('role', 'status');
-      status.className = 'portrait-status';
-      host.insertBefore(status, controls);
-      const light = new B.HemisphericLight('studio', new B.Vector3(0, 1, -1), scene);
-      light.intensity = 0.9;
-      const material = (name, color, brightness = 0) => {
-        const m = new B.StandardMaterial(name, scene);
-        m.diffuseColor = B.Color3.FromHexString(color);
-        m.emissiveColor = m.diffuseColor.scale(brightness);
-        return m;
-      };
-      const metal = material('base', '#233931'),
-        lime = material('rim', '#b6ff51', 0.6);
-      for (let i = 0; i < 3; i++) {
-        const step = M.CreateCylinder(
-          'podium',
-          { diameter: 3.56 - i * 0.25, height: 0.14, tessellation: 60 },
-          scene,
+/* Full-screen player photography and original, still court renders.
+   A team change or a new uniform number invalidates a previously matched render. */
+(() => {
+  const court = new Map([
+    ['4396993', ['11', 'Tyrese Haliburton', '0', '#ffc537']],
+    ['6450', ['28', 'Kawhi Leonard', '2', '#ff3457']],
+    ['3975', ['9', 'Stephen Curry', '30', '#ffc94b']],
+    ['3112335', ['7', 'Nikola Jokic', '15', '#ffc643']],
+    ['6606', ['22', 'Damian Lillard', '0', '#ff4153']],
+    ['4431678', ['20', 'Tyrese Maxey', '0', '#ff4153']],
+    ['4701230', ['1', 'Jalen Johnson', '1', '#ff4848']],
+    ['3945274', ['13', 'Luka Doncic', '77', '#ffc040']],
+  ]);
+  const sports = {
+    NBA: 'basketball/nba',
+    NFL: 'football/nfl',
+    NHL: 'hockey/nhl',
+    NCAAB: 'basketball/mens-college-basketball',
+  };
+  const cache = new Map();
+  const norm = (v) =>
+    String(v || '')
+      .normalize('NFD')
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, '');
+  function renderFor(league, t, p, number = p.jersey) {
+    const entry = court.get(String(p.id));
+    return league === 'NBA' &&
+      entry &&
+      String(t?.id) === entry[0] &&
+      norm(p.displayName) === norm(entry[1]) &&
+      (number == null || number === '' || String(number) === entry[2])
+      ? entry
+      : null;
+  }
+  // ESPN's overview includes articles on other people. Require the same player
+  // and team IDs, an exact photo label, and a vertical photo from the ESPN CDN.
+  function editorial(data, t, p) {
+    for (const story of Array.isArray(data?.news) ? data.news : []) {
+      const tags = Array.isArray(story.categories) ? story.categories : [];
+      if (
+        !tags.some(
+          (x) =>
+            x.type === 'athlete' &&
+            String(x.athleteId) === String(p.id) &&
+            norm(x.description) === norm(p.displayName),
+        )
+      )
+        continue;
+      if (!tags.some((x) => x.type === 'team' && String(x.team?.id) === String(t.id))) continue;
+      const stamp = Date.parse(story.published);
+      if (!Number.isFinite(stamp) || stamp > Date.now() || Date.now() - stamp > 100 * 86400000) continue;
+      for (const image of story.images || []) {
+        const same = (x) => norm((x.name || '').replace(/\s*\[\d+x\d+\]\s*$/i, '')) === norm(p.displayName);
+        if (!same(image)) continue;
+        const shot = [image, ...(image.peers || [])].find(
+          (x) =>
+            same(x) &&
+            x.height > x.width &&
+            x.width >= 480 &&
+            /^https:\/\/a\.espncdn\.com\/photo\/[\w/.-]+\.jpe?g$/i.test(x.url),
         );
-        step.position.y = i * 0.14;
-        step.material = metal;
-        const halo = M.CreateTorus(
-          'trim',
-          { diameter: 3.52 - i * 0.25, thickness: 0.024, tessellation: 60 },
-          scene,
-        );
-        halo.position.y = step.position.y + 0.07;
-        halo.material = lime;
+        if (shot) return shot.url;
       }
-      for (const radius of [1.52, 1.62]) {
-        const ring = M.CreateTorus(
-          'backlight',
-          { diameter: radius * 2, thickness: radius < 1.6 ? 0.023 : 0.009, tessellation: 90 },
-          scene,
-        );
-        ring.position.set(0, 1.78, 0.9);
-        ring.rotation.x = Math.PI / 2;
-        ring.material = radius < 1.6 ? lime : metal;
-      }
-      let distance = 5.3,
-        ratio = 1,
-        photoWidth = 3.25,
-        photoHeight = 2.36;
-      function fit(aspect) {
-        ratio = aspect;
-        distance = Math.max(5.08, Math.max(3.55, photoWidth + 0.24) / ratio / 0.83 + 0.2);
-        camera.lowerRadiusLimit = distance * 0.77;
-        camera.upperRadiusLimit = distance * 1.38;
-        camera.radius = distance;
-      }
-      function rotate(amt) {
-        camera.inertialAlphaOffset = 0;
-        camera.alpha = Math.min(camera.upperAlphaLimit, Math.max(camera.lowerAlphaLimit, camera.alpha + amt));
-      }
-      button('Rotate left', () => rotate(-0.22));
-      button('Rotate right', () => rotate(0.22));
-      button('Reset view', () => {
-        camera.inertialAlphaOffset = camera.inertialBetaOffset = camera.inertialRadiusOffset = 0;
-        camera.alpha = -pi / 2;
-        camera.beta = 1.41;
-        camera.radius = distance;
-      });
-      const photo = material('photo', '#ffffff');
-      photo.backFaceCulling = false;
-      photo.disableLighting = true;
-      photo.emissiveColor = B.Color3.White();
-      photo.useAlphaFromDiffuseTexture = true;
-      let deadline = setTimeout(fail, 18000);
-      scene.onDisposeObservable.add(() => {
-        clearTimeout(deadline);
-        status.remove();
-      });
-      const loaded = async () => {
-        if (!alive()) return;
-        clearTimeout(deadline);
-        const { width, height } = texture.getSize();
-        if (!width || !height) {
-          fail();
-          return;
-        }
-        photoHeight = Math.min(2.61, (3.75 * height) / width);
-        photoWidth = (photoHeight * width) / height;
-        fit(ratio);
-        const source = M.CreatePlane('source portrait', { width: photoWidth, height: photoHeight }, scene);
-        source.material = photo;
-        source.position.y = 0.44 + photoHeight / 2;
-        wake();
-        status.textContent = 'Estimating depth on this device…';
-        const fallback = () => {
-          if (alive()) status.textContent = 'Depth unavailable · original photo';
-        };
-        deadline = setTimeout(fallback, 35000);
-        try {
-          const depth = await window.KSLPortraitDepth(url);
-          if (!alive()) return;
-          const { width: w, height: h, channels, data } = depth || {};
-          if (
-            ![w, h, channels].every((n) => Number.isInteger(n) && n > 0) ||
-            !data ||
-            data.length < w * h * channels
-          )
-            throw Error('Invalid depth');
-          // UV origin is bottom left. Place near samples toward the camera at negative Z.
-          const positions = [],
-            uvs = [],
-            indices = [],
-            normals = [];
-          const nx = 88,
-            ny = 64;
-          for (let row = 0; row <= ny; row++) {
-            for (let col = 0; col <= nx; col++) {
-              const u = col / nx,
-                v = row / ny;
-              const x = Math.round(u * (w - 1)),
-                y = Math.round(v * (h - 1));
-              const sample = data[(y * w + x) * channels];
-              if (!Number.isFinite(sample) || sample < 0 || sample > 255) throw Error('Invalid sample');
-              positions.push((u - 0.5) * photoWidth, (0.5 - v) * photoHeight, (0.5 - sample / 255) * 0.64);
-              uvs.push(u, 1 - v);
-              const i = row * (nx + 1) + col;
-              if (col < nx && row < ny) indices.push(i, i + 1, i + nx + 1, i + 1, i + nx + 2, i + nx + 1);
-            }
-          }
-          B.VertexData.ComputeNormals(positions, indices, normals);
-          const mesh = new B.Mesh('AI depth portrait', scene);
-          const geometry = new B.VertexData();
-          Object.assign(geometry, { positions, uvs, indices, normals });
-          geometry.applyToMesh(mesh);
-          mesh.position.y = source.position.y;
-          mesh.material = photo;
-          source.dispose();
-          status.textContent = 'AI-estimated portrait relief · limited-angle view';
-          wake();
-        } catch {
-          fallback();
-        } finally {
-          clearTimeout(deadline);
-        }
-      };
-      const texture = new B.Texture(
-        url,
-        scene,
-        false,
-        true,
-        undefined,
-        () => queueMicrotask(() => loaded().catch(fail)),
-        () => queueMicrotask(fail),
+    }
+    return null;
+  }
+  async function findPhoto(league, t, p) {
+    if (!sports[league] || !/^\d+$/.test(p.id)) return null;
+    const key = league + '/' + t.id + '/' + p.id;
+    if (!cache.has(key)) {
+      const url =
+        'https://site.web.api.espn.com/apis/common/v3/sports/' +
+        sports[league] +
+        '/athletes/' +
+        p.id +
+        '/overview';
+      cache.set(
+        key,
+        fetch(url, { signal: AbortSignal.timeout(7500) })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((json) => editorial(json, t, p))
+          .catch(() => null),
       );
-      texture.hasAlpha = true;
-      photo.diffuseTexture = texture;
-      return fit;
-    },
-    'portraiterror',
-  );
-};
+      if (cache.size > 24) cache.delete(cache.keys().next().value);
+    }
+    return cache.get(key);
+  }
+  function el(tag, cls, text = '') {
+    const node = document.createElement(tag);
+    node.className = cls;
+    node.textContent = text;
+    return node;
+  }
+  function accent(hex) {
+    if (!/^#?[a-f0-9]{6}$/i.test(hex)) return '#baff55';
+    const num = parseInt(hex.replace('#', ''), 16);
+    const c = [num >> 16, (num >> 8) & 255, num & 255];
+    const peak = Math.max(...c);
+    if (peak < 48) return '#d2fb90';
+    return 'rgb(' + c.map((v) => Math.round(60 + (v * 195) / peak)).join(',') + ')';
+  }
+  function exhibit(host, league, t, p, meta) {
+    const identity = renderFor(league, t, p);
+    const team = t.displayName;
+    const name = p.displayName;
+    const scene = el('div', 'court-scene');
+    scene.dataset.media = 'team';
+    const media = el('div', 'court-media');
+    const logo = t.logos?.[0]?.href;
+    const mark = el('img', 'court-mark');
+    mark.alt = '';
+    if (logo) {
+      mark.src = logo;
+      mark.onerror = () => mark.remove();
+    } else mark.hidden = true;
+    const crest = el('div', 'court-crest');
+    crest.append(mark, el('span', 'court-league', league));
+    const jersey = el('div', 'court-number');
+    const position = el('div', 'court-position', p.position?.abbreviation || '');
+    const number = el('span', '');
+    jersey.append(number, position);
+    const word = el('div', 'court-identity');
+    const heading = el('h2', 'court-name');
+    heading.setAttribute('aria-label', name);
+    const parts = name.split(/\s+/);
+    const tail = /^(jr\.?|sr\.?|ii|iii|iv|v)$/i.test(parts.at(-1)) ? 2 : 1;
+    const last = parts.splice(Math.max(0, parts.length - tail)).join(' ');
+    const first = el('span', 'court-first', parts.join(' '));
+    const surname = el('span', 'court-last', last);
+    heading.append(first, document.createTextNode(' '), surname);
+    word.append(el('div', 'court-team', team), heading);
+    const credit = el('small', 'court-source', 'Team profile');
+    const expand = el('button', 'court-expand', '⛶');
+    expand.type = 'button';
+    expand.setAttribute('aria-label', 'Full screen player view');
+    const dialog = el('dialog', 'court-full');
+    dialog.setAttribute('aria-label', name + ' · ' + team);
+    const close = el('button', 'court-close', 'Close ×');
+    close.type = 'button';
+    close.onclick = () => dialog.close();
+    dialog.append(close);
+    let activeImage = null;
+    expand.hidden = true;
+    expand.onclick = () => {
+      if (!activeImage) return;
+      const photo = activeImage.cloneNode(true);
+      const caption = el('div', 'court-caption');
+      caption.append(el('b', '', name), el('span', '', team + ' · ' + credit.textContent));
+      dialog.replaceChildren(photo, caption, close);
+      dialog.showModal();
+      close.focus({ preventScroll: true });
+    };
+    scene.append(media, crest, jersey, word, credit, expand);
+    host.append(scene, dialog);
+    function setMeta(m) {
+      const custom = m?.rosterMismatch ? null : renderFor(league, t, p, m?.number);
+      const value = m?.rosterMismatch ? '' : m?.number || String(p.jersey ?? '') || custom?.[2];
+      number.textContent = /^\d{1,3}$/.test(String(value ?? '')) ? String(value) : '';
+      number.hidden = !number.textContent;
+      const color = custom?.[3] || accent(m?.color || t.color);
+      host.style.setProperty('--club', color);
+      if (m?.color) host.style.setProperty('--club-deep', m.color);
+    }
+    setMeta();
+    function fit() {
+      for (const line of [first, surname]) {
+        if (!line.offsetWidth) continue;
+        const ratio = Math.min(1, word.clientWidth / line.offsetWidth);
+        line.style.transform = 'skewX(-7deg) scaleX(' + ratio + ')';
+      }
+    }
+    const sizing = new ResizeObserver(fit);
+    sizing.observe(word);
+    fit();
+    const dispose = () => {
+      sizing.disconnect();
+      if (dialog.open) dialog.close();
+    };
+    const show = (url, kind, label, priority) => {
+      if (!url) return;
+      const img = el('img', 'court-image');
+      img.alt = name + ' · ' + label;
+      img.decoding = 'async';
+      img.onload = () => {
+        if (!scene.isConnected || priority < Number(media.dataset.priority || 0)) return;
+        if (kind === 'render' && !renderAllowed) return;
+        media.dataset.priority = String(priority);
+        media.replaceChildren(img);
+        activeImage = img;
+        scene.dataset.media = kind;
+        credit.textContent = label;
+        expand.hidden = false;
+      };
+      img.onerror = () => {
+        if (kind === 'render' && scene.isConnected && renderAllowed) fallback();
+      };
+      img.src = url;
+    };
+    let renderAllowed = !!identity,
+      requested = false;
+    async function requestPhoto() {
+      if (requested) return;
+      requested = true;
+      const url = await findPhoto(league, t, p);
+      if (scene.isConnected) show(url, 'action', 'ESPN photo', 2);
+    }
+    function fallback() {
+      if (logo) show(logo, 'team', 'Team logo', 0);
+      show(p.headshot?.href, 'portrait', 'Roster photo', 1);
+      requestPhoto();
+    }
+    if (identity) show('./assets/court/' + p.id + '.webp', 'render', 'AI render', 3);
+    else fallback();
+    meta
+      ?.then((m) => {
+        if (!m || !scene.isConnected) return;
+        setMeta(m);
+        if (identity && (m.rosterMismatch || !renderFor(league, t, p, m.number))) {
+          renderAllowed = false;
+          if (scene.dataset.media === 'render') {
+            if (dialog.open) dialog.close();
+            media.replaceChildren();
+            activeImage = null;
+            expand.hidden = true;
+            scene.dataset.media = 'team';
+            media.dataset.priority = '0';
+            credit.textContent = 'Team profile';
+          }
+          fallback();
+        }
+      })
+      .catch(() => {});
+    return dispose;
+  }
+  window.KSLPlayerExhibit = exhibit;
+  window.KSLPlayerExhibit.featured = (league, t, p) => !!renderFor(league, t, p);
+  window.KSLPlayerExhibit.editorial = editorial;
+})();
