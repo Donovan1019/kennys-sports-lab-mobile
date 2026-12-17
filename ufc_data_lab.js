@@ -4,7 +4,7 @@ const make=(tag,value)=>{const x=document.createElement(tag);if(value!==undefine
 root.append(make('h2','🥊 UFC Historical Stats & Model Health'));
 const intro=make('p','Saved historical results and Elo ratings, not verified current fighter form. No fabricated striking, takedown, method or round projections.');root.append(intro);
 const status=make('p','Loading saved UFC research datasets…');status.setAttribute('role','status');root.append(status);
-const search=make('input');search.placeholder='Search historical fighter';search.setAttribute('aria-label','Search UFC historical fighter');search.style.cssText='width:100%;max-width:400px;padding:12px;border-radius:8px;background:#10283a;color:#fff;border:1px solid #42677b';root.append(search);
+const search=make('input');search.placeholder='Search historical fighter';search.setAttribute('aria-label','Search UFC historical fighter');search.style.cssText='width:100%;max-width:400px;padding:12px;border-radius:8px;background:#131d16;color:#fff;border:1px solid #415641';root.append(search);
 const tableWrap=make('div');tableWrap.style.overflowX='auto';const table=make('table');table.style.cssText='min-width:560px;width:100%;border-collapse:collapse';const head=make('tr');for(const name of ['Fighter','Sample wins','Sample losses','Saved Elo','Prior bouts']){const th=make('th',name);th.style.padding='10px';head.append(th)}table.append(head);const body=make('tbody');table.append(body);tableWrap.append(table);root.append(tableWrap);
 const audit=make('div');root.append(audit);
 const get=async path=>{const response=await fetch(path,{cache:'no-store'});if(!response.ok)throw Error(path+' unavailable');return response.json()};
@@ -42,7 +42,7 @@ async function loadPipeline(){
       card.append(make('p',estimate+' · NOT BET ELIGIBLE'));
       const compact=make('div');compact.className='ufc-compact-forecast';compact.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0';card.append(compact);
       for(const [name,sim] of Object.entries(f.count_simulation||{})){
-        const panel=make('div');panel.style.cssText='min-width:0;padding:10px;border:1px solid #42677b;border-radius:10px';compact.append(panel);
+        const panel=make('div');panel.style.cssText='min-width:0;padding:10px;border:1px solid #415641;border-radius:10px';compact.append(panel);
         panel.append(make('strong',name));
         const means=sim.count_means||{};
         const usable=sim.status==='RESEARCH_ONLY'&&typeof means.sig_landed==='number'&&Number.isFinite(means.sig_landed)&&means.sig_landed>=0&&typeof means.takedowns_landed==='number'&&Number.isFinite(means.takedowns_landed)&&means.takedowns_landed>=0;

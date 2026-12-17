@@ -42,7 +42,7 @@ function historicalJoint(legs,profiles){
  const hits=outcomes.reduce((a,b)=>a+b,0);return {available:true,hits,n:dates.length,outcomes};
 }
 function autoSgpCards(game,rows,profiles){
- const panel=el('section');panel.style.cssText='border:2px solid #35b889;border-radius:12px;padding:12px;margin:12px 0;background:#0b2930';
+ const panel=el('section');panel.style.cssText='border:2px solid #35b889;border-radius:12px;padding:12px;margin:12px 0;background:#131d16';
  panel.append(el('h4','AUTO NBA SGP · pregame research combinations'));
  const now=Date.now(),tip=Date.parse(game.commence_time);
  const eligible=rows.filter(x=>Object.prototype.hasOwnProperty.call(buckets,x.market)&&x.market.startsWith('player_')&&x.player&&Number.isFinite(Number(x.point))&&Number.isFinite(Number(x.price))&&Number(x.price)!==0&&x.bookmaker&&Number.isFinite(Date.parse(x.updated_at))&&Date.parse(x.updated_at)<=now&&now-Date.parse(x.updated_at)<=90*60000&&now<tip&&Number.isFinite(tip)&&Number.isFinite(prob(Number(x.price)))&&prob(Number(x.price))>=.60&&prob(Number(x.price))<1&&profiles.some(p=>String(p.name||'').trim().toLowerCase()===String(x.player).trim().toLowerCase()&&Array.isArray(p.games)&&p.games.length>=8));
@@ -57,10 +57,10 @@ function autoSgpCards(game,rows,profiles){
    selected.push(x);selectedBook=x.bookmaker;used.add(identity);usedMarkets.add(x.market);
    if(selected.length===count)break;
   }
-  const card=el('div');card.style.cssText='border:1px solid #42677b;border-radius:10px;padding:10px;margin:10px 0';
+  const card=el('div');card.style.cssText='border:1px solid #415641;border-radius:10px;padding:10px;margin:10px 0';
   card.append(el('strong',label+' · '+(selected.length===count?'AUTO GENERATED':'INSUFFICIENT MARKETS')));
   if(selected.length!==count){card.append(el('p','Only '+selected.length+'/'+count+' distinct-player, distinct-market, same-book legs pass the 60% implied-probability threshold. No forced low-probability legs or complete parlay displayed.'));panel.append(card);continue}
-  for(const x of selected){const line=el('p',x.player+' · '+buckets[x.market]+' '+x.selection+' '+x.point+' · '+x.bookmaker+' '+(Number(x.price)>0?'+':'')+x.price);line.style.cssText='margin:7px 0;padding:6px;border-bottom:1px solid #315163';card.append(line)}
+  for(const x of selected){const line=el('p',x.player+' · '+buckets[x.market]+' '+x.selection+' '+x.point+' · '+x.bookmaker+' '+(Number(x.price)>0?'+':'')+x.price);line.style.cssText='margin:7px 0;padding:6px;border-bottom:1px solid #1c2c20';card.append(line)}
   card.append(el('p','ORDERING: same-book sportsbook implied probability >=60% only, not model confidence. SGP bookmaker price UNAVAILABLE · joint probability UNAVAILABLE · Monte Carlo validation UNAVAILABLE · fair odds/EV UNAVAILABLE · injury and lineup verification UNAVAILABLE · NOT BET ELIGIBLE.'));
   const copy=el('button','Copy research legs');copy.type='button';copy.addEventListener('click',()=>{const content=game.event+' · '+kickoff(game)+'\\n'+selected.map(x=>x.player+' '+buckets[x.market]+' '+x.selection+' '+x.point+' ('+x.bookmaker+' '+x.price+')').join('\\n')+'\\nRESEARCH ONLY — NOT BET ELIGIBLE; no SGP price or EV';if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(content).catch(()=>{copy.textContent='Clipboard unavailable'})});card.append(copy);panel.append(card);
  }
@@ -68,22 +68,22 @@ function autoSgpCards(game,rows,profiles){
  return panel;
 }
 function renderGame(game,rows,playerProfiles){
- const section=el('article');section.style.cssText='border:1px solid #42677b;border-radius:12px;padding:14px;margin:14px 0;background:#10283a';
+ const section=el('article');section.style.cssText='border:1px solid #415641;border-radius:12px;padding:14px;margin:14px 0;background:#131d16';
  const title=el('h3',game.event+' · '+kickoff(game));section.append(title);
  const intro=el('p','SGP research · sportsbook prices only. Correlation-adjusted simulations, verified player availability, fair odds and positive EV are REQUIRED before any bet is eligible.');section.append(intro);section.append(autoSgpCards(game,rows,playerProfiles));
- const select=el('select');select.setAttribute('aria-label','SGP market category');select.style.cssText='max-width:100%;padding:9px;background:#081426;color:white;border:1px solid #42677b;border-radius:8px';
+ const select=el('select');select.setAttribute('aria-label','SGP market category');select.style.cssText='max-width:100%;padding:9px;background:#090f0c;color:white;border:1px solid #415641;border-radius:8px';
  for(const [key,label] of Object.entries(buckets)){const opt=el('option',label);opt.value=key;select.append(opt)}
  section.append(select);
  const list=el('div');section.append(list);
  const draw=()=>{list.replaceChildren();const filtered=rows.filter(x=>x.market===select.value&&Number.isFinite(Number(x.price))&&Number(x.price)!==0).sort((a,b)=>Math.abs(Number(a.point||0))-Math.abs(Number(b.point||0))).slice(0,16);
  if(!filtered.length){list.append(el('p','No verified current '+buckets[select.value]+' prices in this feed.'));return}
- for(const row of filtered){const line=el('p');line.style.cssText='border-bottom:1px solid #294a5c;padding:8px 0;margin:0';const price=Number(row.price);line.textContent=(row.player?row.player+' · ':'')+teamName(row)+(row.point!==null&&row.point!==undefined?' '+row.point:'')+' · '+(price>0?'+':'')+price+' · '+row.bookmaker+' · implied '+(100*prob(price)).toFixed(1)+'%';list.append(line)}
+ for(const row of filtered){const line=el('p');line.style.cssText='border-bottom:1px solid #1c2c20;padding:8px 0;margin:0';const price=Number(row.price);line.textContent=(row.player?row.player+' · ':'')+teamName(row)+(row.point!==null&&row.point!==undefined?' '+row.point:'')+' · '+(price>0?'+':'')+price+' · '+row.bookmaker+' · implied '+(100*prob(price)).toFixed(1)+'%';list.append(line)}
  };select.addEventListener('change',draw);draw();
  const freshnessTimes=rows.map(x=>Date.parse(x.updated_at)).filter(Number.isFinite);
  const lastQuote=freshnessTimes.length?Math.max(...freshnessTimes):NaN;
  const sourceAudit=el('p',Number.isFinite(lastQuote)?'Latest source quote: '+new Date(lastQuote).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET · quote age '+Math.round((Date.now()-lastQuote)/60000)+' min · freshness gate ≤90 min':'Quote timestamp unavailable · NOT BET ELIGIBLE');
  section.append(sourceAudit);
-const profiles=el('div');profiles.style.cssText='margin-top:12px;padding:10px;border:1px solid #42677b;border-radius:8px';profiles.append(el('h4','Player usage & historical minutes audit'));const matched=playerProfiles.filter(p=>[game.event.split(' @ ')[0],game.event.split(' @ ')[1]].some(t=>teamMatches(p.team,t)));profiles.append(el('p',matched.length+' historical player profiles matched to this matchup · current availability UNVERIFIED · projected minutes UNAVAILABLE.'));profiles.append(el('p','Historical recency gate: at least 8 dated player games, latest within 21 days. This does not verify current roster, injury or rotation status.'));for(const p of matched.slice(0,12)){const games=Array.isArray(p.games)?p.games:[];const minutes=games.map(g=>{const v=g.values||{};const k=Object.keys(v).find(k=>/^(minutes|min|mp)$/i.test(k.replace(/[^a-z]/gi,'')));return k?Number(v[k]):NaN}).filter(Number.isFinite).slice(0,10);const avg=minutes.length?minutes.reduce((a,b)=>a+b,0)/minutes.length:null;profiles.append(el('p',String(p.name||'Player')+' · '+p.team+' · '+games.length+' logged games · historical minutes L10: '+(avg===null?'UNAVAILABLE':avg.toFixed(1))+' ('+minutes.length+' samples) · injury/rotation UNVERIFIED'))}section.append(profiles);return section;
+const profiles=el('div');profiles.style.cssText='margin-top:12px;padding:10px;border:1px solid #415641;border-radius:8px';profiles.append(el('h4','Player usage & historical minutes audit'));const matched=playerProfiles.filter(p=>[game.event.split(' @ ')[0],game.event.split(' @ ')[1]].some(t=>teamMatches(p.team,t)));profiles.append(el('p',matched.length+' historical player profiles matched to this matchup · current availability UNVERIFIED · projected minutes UNAVAILABLE.'));profiles.append(el('p','Historical recency gate: at least 8 dated player games, latest within 21 days. This does not verify current roster, injury or rotation status.'));for(const p of matched.slice(0,12)){const games=Array.isArray(p.games)?p.games:[];const minutes=games.map(g=>{const v=g.values||{};const k=Object.keys(v).find(k=>/^(minutes|min|mp)$/i.test(k.replace(/[^a-z]/gi,'')));return k?Number(v[k]):NaN}).filter(Number.isFinite).slice(0,10);const avg=minutes.length?minutes.reduce((a,b)=>a+b,0)/minutes.length:null;profiles.append(el('p',String(p.name||'Player')+' · '+p.team+' · '+games.length+' logged games · historical minutes L10: '+(avg===null?'UNAVAILABLE':avg.toFixed(1))+' ('+minutes.length+' samples) · injury/rotation UNVERIFIED'))}section.append(profiles);return section;
 }
 const teamMatches=(a,b)=>{const x=String(a||'').toLowerCase(),y=String(b||'').toLowerCase();return x.length>3&&(x===y||y.endsWith(' '+x)||x.endsWith(' '+y))};
 async function load(){
@@ -103,15 +103,15 @@ async function load(){
  const propHealth=propAge===null?'UNAVAILABLE':propAge<0?'INVALID FUTURE TIMESTAMP':propAge>90?'STALE — BLOCKED':'FRESH';
  const health=el('p','NBA SGP player-prop feed: '+propHealth+' · age '+(propAge===null?'unknown':propAge+' min')+' · accepted prop rows: '+propRows.length+' · 90-minute maximum · research only, not bet eligible.');
  health.setAttribute('role','status');
- health.style.cssText='border:1px solid #42677b;padding:10px;border-radius:8px;font-weight:600';
+ health.style.cssText='border:1px solid #415641;padding:10px;border-radius:8px;font-weight:600';
  output.append(health);
  const propEvents=new Set(propRows.map(x=>x.event_id));
  const covered=shown.filter(g=>propEvents.has(g.event_id)).length;
  const diagnostics=el('p','Player-prop coverage: '+covered+'/'+shown.length+' upcoming games · prop feed age '+(propAge===null?'unknown':propAge+' minutes')+' · refresh: GitHub Actions → Refresh NBA NHL Player Props (Credit-Limited) → Run workflow → nba. Paid API credits are used only on manual dispatch.');
- diagnostics.style.cssText='border:1px solid #42677b;padding:10px;border-radius:8px';
+ diagnostics.style.cssText='border:1px solid #415641;padding:10px;border-radius:8px';
  output.append(diagnostics);const refresh=el('a','Refresh ALL NBA SGP games (opens GitHub Actions)');refresh.href='https://github.com/Donovan1019/kennys-sports-lab-mobile/actions/workflows/refresh-nba-nhl-props.yml';refresh.target='_blank';refresh.rel='noopener noreferrer';refresh.style.cssText='display:inline-block;margin:6px 0 12px;padding:10px;border:1px solid #35b889;border-radius:8px;color:#a5f4d0';output.append(refresh);
  const archiveStatus=el('p','Automated SGP archive: checking saved model capture status…');
- archiveStatus.style.cssText='border:1px solid #42677b;padding:10px;border-radius:8px';
+ archiveStatus.style.cssText='border:1px solid #415641;padding:10px;border-radius:8px';
  output.append(archiveStatus);
  try{
   const r=await fetch('./feed/nba_sgp_model_capture_status.json?sgp='+Date.now(),{cache:'no-store'});

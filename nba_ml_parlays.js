@@ -29,7 +29,7 @@ async function showPaperSandbox(){
    const options=[...byBook].map(([book,group])=>({book,legs:[...group.values()].sort((a,b)=>b.model_probability-a.model_probability).slice(0,n)})).filter(x=>x.legs.length===n);
    options.sort((a,b)=>b.legs.reduce((v,g)=>v*g.model_probability,1)-a.legs.reduce((v,g)=>v*g.model_probability,1));
    if(!options.length)continue;
-   const {book,legs}=options[0];const card=node('section','');card.style.cssText='border:1px solid #42677b;border-radius:12px;padding:14px;margin:12px 0;background:#10283a';
+   const {book,legs}=options[0];const card=node('section','');card.style.cssText='border:1px solid #415641;border-radius:12px;padding:14px;margin:12px 0;background:#131d16';
    card.append(node('h4',n+'-leg · '+book+' · ARCHIVED PAPER SCENARIO'));
    const ul=node('ul','');for(const g of legs)ul.append(node('li',g.team+' ML · historical '+(g.price>0?'+':'')+g.price+' · model '+(100*g.model_probability).toFixed(1)+'%'));
    card.append(ul);const joint=legs.reduce((v,g)=>v*g.model_probability,1);
@@ -60,7 +60,7 @@ async function refresh(){
  out.append(node('p','Published '+new Date(feedAge).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})+' · '+paired.length+' two-sided same-book game quotes. Prices are informational; not certified picks or executable parlay quotes.'));
  if(!paired.length)out.append(node('p','No current pregame two-sided sportsbook moneylines remain in this snapshot.'));
  for(const group of paired.slice(0,24)){
-  const card=node('section','');card.style.cssText='border:1px solid #42677b;border-radius:10px;padding:12px;margin:9px 0;background:#10283a';
+  const card=node('section','');card.style.cssText='border:1px solid #415641;border-radius:10px;padding:12px;margin:9px 0;background:#131d16';
   card.append(node('h4',String(group[0].event)+' · '+group[0].bookmaker));
   card.append(node('p',new Date(group[0].commence_time).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'})));
   const ul=node('ul','');for(const r of group)ul.append(node('li',String(r.selection)+' ML · '+(Number(r.price)>0?'+':'')+Number(r.price)));card.append(ul);
@@ -117,7 +117,7 @@ async function refresh(){
         if(matches.some(g=>!g||!Number.isFinite(g.model_probability)||g.model_probability<0.60||!Number.isFinite(g.price)||g.price>=0||!Number.isFinite(g.stress_ev_minus_3pp)||g.stress_ev_minus_3pp<=0))continue;
         shown.add(key);
         const card=node('section','');
-        card.style.cssText='border:1px solid #42677b;border-radius:12px;padding:14px;margin:12px 0;background:#10283a';
+        card.style.cssText='border:1px solid #415641;border-radius:12px;padding:14px;margin:12px 0;background:#131d16';
         card.append(node('h4',p.legs.length+'-leg · '+p.bookmaker+' · UNVERIFIED'));
         const legList=node('ul','');
         for(const leg of p.legs){
@@ -188,7 +188,7 @@ async function refresh(){
  choices.sort((a,b)=>b.p-a.p);
  status.textContent='NBA ML Parlays · '+today+' ET · '+games.size+' games with fresh two-sided quotes · Independent model: '+modelState+' · BETTING READINESS: NOT VERIFIED.';
  for(const [label,n] of [['Safer two-leg',2],['Balanced three-leg',3],['Four-leg',4],['Five-leg',5]]){
- const card=node('section','');card.style.cssText='border:1px solid #42677b;border-radius:12px;padding:14px;margin:12px 0;background:#10283a';card.append(node('h3',label));
+ const card=node('section','');card.style.cssText='border:1px solid #415641;border-radius:12px;padding:14px;margin:12px 0;background:#131d16';card.append(node('h3',label));
  const byBook=new Map();for(const choice of choices){const group=byBook.get(choice.book)||[];group.push(choice);byBook.set(choice.book,group)}for(const group of byBook.values()){group.sort((a,b)=>{return (b.ev??-Infinity)-(a.ev??-Infinity)||b.p-a.p});const seen=new Set();for(let i=0;i<group.length;){if(seen.has(group[i].id))group.splice(i,1);else{seen.add(group[i].id);i++}}}const eligibleBooks=[...byBook.entries()].filter(([,group])=>group.filter(l=>Number.isFinite(l.ev)&&l.ev>0).length>=n).map(([book,group])=>[book,group.filter(l=>Number.isFinite(l.ev)&&l.ev>0)]).sort((a,b)=>{const score=g=>g.slice(0,n).reduce((v,l)=>v*decimalPrice(l.price)*l.mp,1);return score(b[1])-score(a[1])});const legs=eligibleBooks.length?eligibleBooks[0][1].slice(0,n):[];if(legs.length<n){card.append(node('p','UNAVAILABLE — insufficient positive-model-EV games quoted by the SAME sportsbook; no fallback to market-only picks'));out.append(card);continue}
  const ul=document.createElement('ul');let joint=1,decimal=1;const books=new Set(legs.map(x=>x.book));for(const l of legs){joint*=l.p;decimal*=l.price<0?1+100/-l.price:1+l.price/100;ul.append(node('li',l.team+' ML · '+l.book+' '+(l.price>0?'+':'')+l.price+' · model '+(100*l.mp).toFixed(1)+'% · no-vig '+(100*l.p).toFixed(1)+'% · single-leg EV '+(100*l.ev).toFixed(1)+'%'))}card.append(ul);
  const modelPs=legs.map(l=>model.get(l.id+'|'+l.team));const hasModel=modelPs.every(p=>Number.isFinite(p)&&p>0&&p<1);const rand=seeded(2166136261+n);let successes=0;for(let i=0;i<simulations;i++){if(legs.every((l,k)=>rand()<(hasModel?modelPs[k]:l.p)))successes++}const mc=successes/simulations;const se=Math.sqrt(mc*(1-mc)/simulations);

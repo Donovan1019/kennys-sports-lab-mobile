@@ -1,0 +1,22 @@
+name: Lab mobile pages and player renders
+on:
+  pull_request:
+    paths:
+      - '*.html'
+      - 'lab-theme.css'
+      - 'three_sport_market_health.js'
+      - 'player-exhibit.js'
+      - 'scripts/check_lab_mobile.py'
+      - '.github/workflows/lab-mobile-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/lab-quotes.test.cjs
+      - run: python -m pip install playwright==1.51.0
+      - run: python -u scripts/check_lab_mobile.py
