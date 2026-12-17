@@ -76,9 +76,13 @@ def normalize(payload, sport, now=None, diagnostics=None):
                 market, selection, point_field = "totals", side.title(), "overUnder"
             else:
                 continue
+            # A consensus-only line has no sportsbook market to count.
+            quotes = odd.get("byBookmaker")
+            if not isinstance(quotes, dict) or not any(isinstance(quotes.get(book), dict) for book in BOOKS):
+                continue
             counts["matching_market"] += 1
             for book in BOOKS:
-                quote = (odd.get("byBookmaker") or {}).get(book)
+                quote = quotes.get(book)
                 if not isinstance(quote, dict) or quote.get("available") is not True:
                     continue
                 counts["available_book_quotes"] += 1

@@ -427,11 +427,19 @@ function target(sport) {
     await page.route('**/feed/team_directory_nfl.json', (r) =>
       r.fulfill({
         json: {
-          teams: [{ id: '17', displayName: 'New England Patriots' }],
+          teams: [{ id: '17', displayName: 'New England Patriots', abbreviation: 'NE' }],
           rosters: { 17: { players: [{ id: '4431452', displayName: 'Drake Maye', jersey: '10' }, player] } },
         },
       }),
     );
+    await page.goto(origin + '/players.html?league=NFL&name=Drake+Maye&team=BUF');
+    await one('#results button').first().waitFor();
+    assert.equal(await one('.court-scene').count(), 0);
+    assert.match(await one('#player-message').innerText(), /No unique roster match/);
+    await page.goto(origin + '/players.html?league=NFL&name=Drake+Maye&team=NE');
+    await render.waitFor();
+    assert.equal(new URL(page.url()).searchParams.get('player'), '4431452');
+    assert.equal(new URL(page.url()).searchParams.has('name'), false);
     await page.goto(origin + '/players.html?league=NFL&player=4431452');
     await render.waitFor();
     assert.equal(await one('.court-number span').textContent(), '10');

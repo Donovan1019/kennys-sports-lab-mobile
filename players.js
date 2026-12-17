@@ -50,6 +50,8 @@
   };
   function url(id) {
     const link = new URL(location.href);
+    link.searchParams.delete('team');
+    link.searchParams.delete('name');
     link.searchParams.set('league', league);
     if (id) link.searchParams.set('player', id);
     else link.searchParams.delete('player');
@@ -235,7 +237,7 @@
     const at = filtered.indexOf(selected);
     select(filtered[(at + dir + filtered.length) % filtered.length]);
   }
-  async function load(sport, requested) {
+  async function load(sport, requested, name, team) {
     const token = ++cycle;
     clear();
     league = sport;
@@ -288,6 +290,21 @@
         list(true);
         return;
       }
+      // NFL game logs and ESPN rosters use different identifiers. Require an
+      // unambiguous name and team before linking a chart to a current player.
+      if (!requested && name && !combat) {
+        const exact = entries.filter(
+          (x) =>
+            clean(x.p.displayName) === clean(name) &&
+            clean(team) &&
+            [x.team.abbreviation, x.team.displayName].some((t) => clean(t) === clean(team)),
+        );
+        if (exact.length === 1) return select(exact[0]);
+        search.value = name;
+        status('No unique roster match for that team. Select a player to confirm.');
+        list(true);
+        return;
+      }
       const opening =
         matches[0] ||
         entries.find((x) => x.featured) ||
@@ -331,5 +348,5 @@
   $('#prev').onclick = () => step(-1);
   $('#next').onclick = () => step(1);
   const initial = (q.get('league') || '').toUpperCase();
-  load(Object.hasOwn(sportCodes, initial) ? initial : 'NBA', q.get('player'));
+  load(Object.hasOwn(sportCodes, initial) ? initial : 'NBA', q.get('player'), q.get('name'), q.get('team'));
 })();
