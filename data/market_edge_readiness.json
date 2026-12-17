@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T23:26:26.773036+00:00",
+  "generated_at": "2026-12-17T23:33:56.085532+00:00",
   "status": "UNAVAILABLE",
   "candidate_count": 0,
   "sports": {
@@ -47,14 +47,14 @@
     },
     "NCAAB": {
       "model": {
-        "status": "MISSING",
-        "path": "feed/basketball_ncaab_pregame_research.json",
-        "events": 0
+        "status": "RESEARCH_ONLY",
+        "path": "feed/ncaab_ml_predictions.json",
+        "events": 8
       },
       "market": {
-        "status": "MISSING",
-        "path": "feed/basketball_ncaab_market_consensus.json",
-        "events": 0
+        "status": "SNAPSHOT_ONLY",
+        "path": "data/ncaab_odds.json",
+        "events": 19
       },
       "betting_ready": false,
       "reason": "No standardized verified model-and-odds candidate feed; research-only files must not be promoted into betting recommendations"

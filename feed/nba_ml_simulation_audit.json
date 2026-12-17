@@ -1,8 +1,141 @@
 {
-  "status": "unavailable",
-  "generated_at": "2026-12-17T23:26:08.907650+00:00",
+  "status": "simulated_not_bet_eligible",
+  "generated_at": "2026-12-17T23:33:43.909063+00:00",
   "draws": 10000,
-  "games": [],
+  "games": [
+    {
+      "event_id": "K2o8Ac9hsSJ9WYzbIWoF",
+      "bookmaker": "draftkings",
+      "team": "Dallas Mavericks",
+      "price": 250.0,
+      "model_probability": 0.268908,
+      "mc_probability": 0.266,
+      "single_leg_ev": -0.05882200000000004,
+      "stress_ev_minus_3pp": -0.16382200000000002,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "K2o8Ac9hsSJ9WYzbIWoF",
+      "bookmaker": "draftkings",
+      "team": "Philadelphia 76ers",
+      "price": -308.0,
+      "model_probability": 0.731092,
+      "mc_probability": 0.7237,
+      "single_leg_ev": -0.03154046753246753,
+      "stress_ev_minus_3pp": -0.07128072727272738,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "K2o8Ac9hsSJ9WYzbIWoF",
+      "bookmaker": "fanduel",
+      "team": "Dallas Mavericks",
+      "price": 240.0,
+      "model_probability": 0.268908,
+      "mc_probability": 0.268,
+      "single_leg_ev": -0.08571280000000014,
+      "stress_ev_minus_3pp": -0.18771280000000012,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "K2o8Ac9hsSJ9WYzbIWoF",
+      "bookmaker": "fanduel",
+      "team": "Philadelphia 76ers",
+      "price": -300.0,
+      "model_probability": 0.731092,
+      "mc_probability": 0.7283,
+      "single_leg_ev": -0.025210666666666715,
+      "stress_ev_minus_3pp": -0.06521066666666675,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "q2GRl2dc09gS1unAb8sF",
+      "bookmaker": "draftkings",
+      "team": "Portland Trail Blazers",
+      "price": -124.0,
+      "model_probability": 0.650296,
+      "mc_probability": 0.6489,
+      "single_leg_ev": 0.17472825806451597,
+      "stress_ev_minus_3pp": 0.1205347096774192,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "q2GRl2dc09gS1unAb8sF",
+      "bookmaker": "draftkings",
+      "team": "Indiana Pacers",
+      "price": 105.0,
+      "model_probability": 0.349704,
+      "mc_probability": 0.3402,
+      "single_leg_ev": -0.2831068,
+      "stress_ev_minus_3pp": -0.3446068000000001,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "q2GRl2dc09gS1unAb8sF",
+      "bookmaker": "fanduel",
+      "team": "Portland Trail Blazers",
+      "price": -132.0,
+      "model_probability": 0.650296,
+      "mc_probability": 0.6557,
+      "single_leg_ev": 0.14294448484848488,
+      "stress_ev_minus_3pp": 0.09021721212121214,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "q2GRl2dc09gS1unAb8sF",
+      "bookmaker": "fanduel",
+      "team": "Indiana Pacers",
+      "price": 112.0,
+      "model_probability": 0.349704,
+      "mc_probability": 0.348,
+      "single_leg_ev": -0.2586275199999999,
+      "stress_ev_minus_3pp": -0.32222752,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "IvxaRnwu2FlCmiOlgJgB",
+      "bookmaker": "draftkings",
+      "team": "Atlanta Hawks",
+      "price": 149.0,
+      "model_probability": 0.420115,
+      "mc_probability": 0.4231,
+      "single_leg_ev": 0.046086350000000165,
+      "stress_ev_minus_3pp": -0.028613649999999935,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "IvxaRnwu2FlCmiOlgJgB",
+      "bookmaker": "draftkings",
+      "team": "Denver Nuggets",
+      "price": -178.0,
+      "model_probability": 0.579885,
+      "mc_probability": 0.5821,
+      "single_leg_ev": -0.09433691011235956,
+      "stress_ev_minus_3pp": -0.1411908426966293,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "IvxaRnwu2FlCmiOlgJgB",
+      "bookmaker": "fanduel",
+      "team": "Atlanta Hawks",
+      "price": 154.0,
+      "model_probability": 0.420115,
+      "mc_probability": 0.4205,
+      "single_leg_ev": 0.06709209999999999,
+      "stress_ev_minus_3pp": -0.009107900000000058,
+      "market_divergence_flag": false
+    },
+    {
+      "event_id": "IvxaRnwu2FlCmiOlgJgB",
+      "bookmaker": "fanduel",
+      "team": "Denver Nuggets",
+      "price": -184.0,
+      "model_probability": 0.579885,
+      "mc_probability": 0.5819,
+      "single_leg_ev": -0.1049601086956522,
+      "stress_ev_minus_3pp": -0.15126445652173925,
+      "market_divergence_flag": false
+    }
+  ],
   "parlays": [],
-  "reason": "Odds or independent model unavailable"
+  "reason": "Independent-game research simulations only; lineup, correlation, executable parlay quote and CLV unverified"
 }
