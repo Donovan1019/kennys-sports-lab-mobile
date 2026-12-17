@@ -34,6 +34,19 @@
     menu = $('#team'),
     picker = $('#matches'),
     browse = $('#browse');
+  const toggle = $('#art-filter');
+  let rendersOnly = q.get('view') === 'renders';
+  function pool() {
+    return rendersOnly ? entries.filter((row) => row.rendered) : entries;
+  }
+  function updateToggle() {
+    const total = entries.filter((row) => row.rendered).length;
+    if (!total) rendersOnly = false;
+    toggle.hidden = total === 0;
+    toggle.setAttribute('aria-pressed', String(rendersOnly));
+    toggle.textContent = 'Renders ' + total.toLocaleString('en-US');
+    toggle.setAttribute('aria-label', 'Show only AI renders, ' + total + ' available');
+  }
   let active,
     league,
     entries = [],
@@ -53,6 +66,8 @@
     link.searchParams.delete('team');
     link.searchParams.delete('name');
     link.searchParams.set('league', league);
+    if (rendersOnly) link.searchParams.set('view', 'renders');
+    else link.searchParams.delete('view');
     if (id) link.searchParams.set('player', id);
     else link.searchParams.delete('player');
     history.replaceState(null, '', link);
@@ -119,7 +134,8 @@
       const col = make('strong', p.displayName);
       col.append(make('small', row.event || team.displayName));
       btn.append(col);
-      if (row.featured) btn.append(make('small', combat ? 'Photo' : 'Full body', 'court-tag'));
+      if (row.featured)
+        btn.append(make('small', row.rendered ? 'AI render' : 'Photo', 'court-tag'));
       else if (p.position?.abbreviation) btn.append(make('small', p.position.abbreviation));
       btn.onclick = () => {
         select(row);
@@ -133,10 +149,15 @@
   }
   function filter() {
     const term = clean(search.value);
-    filtered = entries.filter((x) => (!menu.value || x.group === menu.value) && x.key.includes(term));
+    filtered = pool().filter(
+      (x) => (!menu.value || x.group === menu.value) && x.key.includes(term),
+    );
     const count = filtered.length;
     $('#result-count').textContent = count
-      ? count.toLocaleString('en-US') + ' ' + (combat ? 'fighter' : 'player') + (count === 1 ? '' : 's')
+      ? count.toLocaleString('en-US') +
+        ' ' +
+        (combat ? 'fighter' : 'player') +
+        (count === 1 ? '' : 's')
       : 'No matches. Try a different name or team.';
     $('#results').replaceChildren();
     size = 0;
@@ -152,7 +173,7 @@
   function resetFilter() {
     search.value = '';
     menu.value = '';
-    filtered = entries;
+    filtered = pool();
   }
   function showRoster() {
     resetFilter();
@@ -172,7 +193,8 @@
     const groups = new Map();
     for (const game of slate.current_slate || []) {
       const when = Date.parse(game.event_start);
-      if (!game.event_id || !(when > Date.now()) || game.schedule_source !== 'ESPN scoreboard') continue;
+      if (!game.event_id || !(when > Date.now()) || game.schedule_source !== 'ESPN scoreboard')
+        continue;
       const match = ['home', 'away'].some(
         (side) =>
           game[side] === row.team.displayName &&
@@ -210,6 +232,10 @@
     selected = row;
     status('');
     const { team, p } = row;
+    if (rendersOnly && !row.rendered) {
+      rendersOnly = false;
+      updateToggle();
+    }
     if (!filtered.includes(row)) resetFilter();
     list(false);
     const index = filtered.indexOf(row);
@@ -217,9 +243,28 @@
       'span',
       (index + 1).toLocaleString('en-US') + ' / ' + filtered.length.toLocaleString('en-US'),
     );
-    $('#pick').replaceChildren(make('b', combat ? 'Fighters' : 'Roster'), info);
+    $('#pick').replaceChildren(
+      make('b', rendersOnly ? 'Renders' : combat ? 'Fighters' : 'Roster'),
+      info,
+    );
     $('#prev').disabled = $('#next').disabled = filtered.length < 2;
-    release = exhibit($('#spotlight'), league, team, p, exhibit.metadata(league, team, p));
+    const draw = (photo = false) => {
+      release?.();
+      $('#spotlight').replaceChildren();
+      release = exhibit($('#spotlight'), league, team, p, exhibit.metadata(league, team, p), photo);
+    };
+    draw();
+    if (row.rendered && combat && p.body) {
+      const switchImage = make('button', 'See official photo', 'switch-photo');
+      switchImage.type = 'button';
+      let original = false;
+      switchImage.onclick = () => {
+        original = !original;
+        draw(original);
+        switchImage.textContent = original ? 'See AI render' : 'See official photo';
+      };
+      $('#related').append(switchImage);
+    }
     $('#identity').textContent = combat
       ? row.event
       : [p.displayName, p.position?.displayName, team.displayName].filter(Boolean).join(' · ');
@@ -243,13 +288,17 @@
     league = sport;
     combat = !sportCodes[league];
     entries = [];
+    toggle.hidden = true;
     menu.replaceChildren();
     menu.setAttribute('aria-label', combat ? 'Choose event' : 'Choose team');
     resetFilter();
     list(false);
     search.disabled = browse.disabled = true;
-    search.placeholder = combat ? 'Search fighters or events' : 'Search players or teams';
-    search.setAttribute('aria-label', search.placeholder);
+    search.placeholder = combat ? 'Find a fighter' : 'Find a player';
+    search.setAttribute(
+      'aria-label',
+      combat ? 'Search fighters or events' : 'Search players or teams',
+    );
     active?.removeAttribute('aria-current');
     active = $('.sports [data-league="' + league + '"]');
     active.setAttribute('aria-current', 'true');
@@ -268,13 +317,19 @@
       const groups = new Map();
       for (const row of rows) {
         row.group = row.event || String(row.team.id);
-        row.featured = !!row.p.body || exhibit.featured(league, row.team, row.p);
+        row.rendered = exhibit.featured(league, row.team, row.p);
+        row.featured = row.rendered || !!row.p.body;
         row.key = clean(
           [row.p.displayName, row.team.displayName, row.team.abbreviation, row.event].join(' '),
         );
         groups.set(row.group, row.event || row.team.displayName);
       }
-      entries = rows.sort((a, b) => Number(b.featured) - Number(a.featured));
+      entries = rows.sort(
+        (a, b) =>
+          Number(b.rendered) - Number(a.rendered) || Number(b.featured) - Number(a.featured),
+      );
+      updateToggle();
+      resetFilter();
       const option = (value, label) => {
         const op = make('option', label);
         op.value = value;
@@ -312,7 +367,8 @@
         entries[0];
       select(opening);
     } catch (e) {
-      if (token === cycle) status('The ' + sport + ' roster is unavailable. Select the sport to retry.');
+      if (token === cycle)
+        status('The ' + sport + ' roster is unavailable. Select the sport to retry.');
     }
   }
   for (const key of Object.keys(sportCodes)) {
@@ -343,10 +399,80 @@
       select(selected);
     }
   };
+  toggle.onclick = () => {
+    const choosing = !picker.hidden;
+    rendersOnly = !rendersOnly;
+    updateToggle();
+    status('');
+    if (choosing) {
+      // Keep the selected profile intact while filtering search results.
+      if (rendersOnly && !selected?.rendered) {
+        const term = search.value,
+          group = menu.value;
+        select(pool()[0]);
+        search.value = term;
+        menu.value = group;
+        list(true);
+      }
+      filter();
+      url(selected?.p.id);
+    } else {
+      resetFilter();
+      select(filtered.includes(selected) ? selected : filtered[0]);
+    }
+  };
+  // Accept deliberate one-finger swipes. Leave vertical scrolling, pinch zoom
+  // and the native full-screen dialog alone.
+  const stage = $('#spotlight');
+  let gesture = null;
+  stage.addEventListener(
+    'touchstart',
+    (event) => {
+      const t = event.touches[0];
+      gesture =
+        event.touches.length === 1 && !event.target.closest('dialog,button')
+          ? { x: t.clientX, y: t.clientY, id: t.identifier, row: selected }
+          : null;
+    },
+    { passive: true },
+  );
+  stage.addEventListener(
+    'touchcancel',
+    () => {
+      gesture = null;
+    },
+    { passive: true },
+  );
+  stage.addEventListener(
+    'touchend',
+    (event) => {
+      const start = gesture;
+      gesture = null;
+      const t = event.changedTouches[0];
+      if (
+        !start ||
+        !t ||
+        start.row !== selected ||
+        start.id !== t.identifier ||
+        filtered.length < 2 ||
+        event.touches.length
+      )
+        return;
+      const dx = t.clientX - start.x,
+        dy = t.clientY - start.y;
+      if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.8) step(dx < 0 ? 1 : -1);
+    },
+    { passive: true },
+  );
   $('#pick').onclick = showRoster;
   $('#more').onclick = more;
   $('#prev').onclick = () => step(-1);
   $('#next').onclick = () => step(1);
   const initial = (q.get('league') || '').toUpperCase();
-  load(Object.hasOwn(sportCodes, initial) ? initial : 'NBA', q.get('player'), q.get('name'), q.get('team'));
+  load(
+    Object.hasOwn(sportCodes, initial) ? initial : 'NBA',
+    q.get('player'),
+    q.get('name'),
+    q.get('team'),
+  );
 })();

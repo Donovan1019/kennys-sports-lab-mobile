@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Players | Kenny’s Sports Lab</title>
-    <link rel="stylesheet" href="./player-view.css?v=1217sports" />
-    <script defer src="./player-exhibit.js?v=1217sports"></script>
-    <script defer src="./players.js?v=1217view"></script>
+    <link rel="stylesheet" href="./player-view.css?v=1217gallery" />
+    <script defer src="./player-exhibit.js?v=1217gallery"></script>
+    <script defer src="./players.js?v=1217gallery"></script>
   </head>
   <body class="player-browser">
     <main class="cockpit">
@@ -26,6 +26,7 @@
               aria-label="Find a player or team"
               autocomplete="off"
             />
+            <button type="button" id="art-filter" aria-pressed="false" hidden>Renders</button>
             <button id="browse" type="button" aria-controls="matches" aria-expanded="false">Browse</button>
           </div>
           <section id="matches" hidden>
