@@ -1,23 +1,100 @@
-/* Sunday slate integrity panel: display only sourced schedule and explicit feed status. */
-(function(){
-'use strict';
-const root=document.getElementById('nfl-sunday-readiness');if(!root)return;
-const today='2026-11-15', tz='America/New_York';
-const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const easternDate=t=>{const d=new Date(t);if(Number.isNaN(+d))return '';const parts=new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d);const get=k=>parts.find(p=>p.type===k)?.value||'';return get('year')+'-'+get('month')+'-'+get('day')};
-const fmt=t=>{const d=new Date(t);return Number.isNaN(+d)?'Time unavailable':new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(d)};
-const status=document.getElementById('nfl-sunday-status');
-const list=document.getElementById('nfl-sunday-games');
-async function load(){
- status.textContent='Checking current Sunday schedule and kickoff status…';
- try{
- const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261115',{cache:'no-store'});
- if(!r.ok)throw Error('schedule HTTP '+r.status);
- const data=await r.json();const events=(data.events||[]).filter(e=>easternDate(e.date)===today).sort((a,b)=>new Date(a.date)-new Date(b.date));
- if(!events.length)throw Error('No matching events returned');
- list.innerHTML=events.map(e=>{const c=e.competitions?.[0],teams=c?.competitors||[],away=teams.find(x=>x.homeAway==='away'),home=teams.find(x=>x.homeAway==='home'),state=e.status?.type?.state||'pre',name=e.status?.type?.shortDetail||'Scheduled';return '<div class="nfl-sunday-game"><strong>'+escape(away?.team?.abbreviation||'?')+' @ '+escape(home?.team?.abbreviation||'?')+'</strong><span>'+escape(fmt(e.date))+' · '+escape(name)+'</span><small>'+ (state==='pre'?'Pregame · confirm inactives and lines before modeling':state==='in'?'LIVE · exclude from pregame selections':'Final · exclude from new bets')+'</small></div>'}).join('');
- status.textContent=events.length+' games returned for Sunday sourced from ESPN · fetched '+new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit'}).format(new Date())+' ET · odds, inactives, and model EV NOT verified by this panel.';
- }catch(err){list.textContent='Schedule unavailable; no fabricated fixtures or betting recommendations shown.';status.textContent='UNAVAILABLE · '+err.message}
-}
-load();
+// Use the same ESPN-matched fixtures as the player view. The schedule is
+// insufficient to infer a live result, betting recommendation or inactive list.
+(() => {
+  const root = document.getElementById('nfl-sunday-readiness');
+  if (!root) return;
+  const state = document.getElementById('nfl-sunday-status');
+  const list = document.getElementById('nfl-sunday-games');
+  const dateKey = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/New_York',
+    month: '2-digit',
+    day: '2-digit',
+    year: 'numeric',
+  });
+  const clock = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+  const day = (d) => {
+    const parts = Object.fromEntries(dateKey.formatToParts(d).map((x) => [x.type, x.value]));
+    return Date.UTC(+parts.year, +parts.month - 1, +parts.day);
+  };
+  const today = day(new Date());
+  const sunday = today + ((7 - new Date(today).getUTCDay()) % 7) * 86400000;
+  const label = new Date(sunday).toLocaleDateString('en-US', {
+    timeZone: 'UTC',
+    weekday: 'long',
+    month: 'short',
+    day: 'numeric',
+  });
+  async function load() {
+    try {
+      const r = await fetch('./feed/americanfootball_nfl_line_movement.json', {
+        cache: 'no-store',
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!r.ok) throw Error();
+      const data = await r.json();
+      if (data.schedule_status !== 'OK' || !Array.isArray(data.current_slate)) throw Error();
+      const events = new Map(),
+        teams = new Set(),
+        ambiguous = new Set();
+      for (const g of data.current_slate) {
+        const time = Date.parse(g?.event_start);
+        if (
+          !Number.isFinite(time) ||
+          day(time) !== sunday ||
+          g.schedule_source !== 'ESPN scoreboard' ||
+          !g.event_id ||
+          !g.away ||
+          !g.home ||
+          g.away === g.home
+        )
+          continue;
+        if (events.has(g.event_id)) ambiguous.add(g.event_id);
+        for (const team of [g.home, g.away]) {
+          if (teams.has(team)) ambiguous.add(team);
+          teams.add(team);
+        }
+        events.set(g.event_id, g);
+      }
+      const games = Array.from(events.values())
+        .filter((g) => ![g.home, g.away, g.event_id].some((v) => ambiguous.has(v)))
+        .sort((a, b) => Date.parse(a.event_start) - Date.parse(b.event_start));
+      if (!games.length) throw Error();
+      for (const g of games) {
+        const box = document.createElement('div');
+        box.className = 'nfl-sunday-game';
+        const title = document.createElement('strong');
+        title.textContent = g.away + ' at ' + g.home;
+        const kickoff = document.createElement('span');
+        kickoff.textContent = clock.format(Date.parse(g.event_start)) + ' ET';
+        box.append(title, kickoff);
+        if (Date.parse(g.event_start) > Date.now()) {
+          const link = document.createElement('a');
+          link.textContent = 'Matchup and players ›';
+          link.href =
+            './matchup.html?' +
+            new URLSearchParams({ sport: 'americanfootball_nfl', event: g.event_id, start: g.event_start });
+          link.style.color = '#baff55';
+          box.append(link);
+        } else {
+          const note = document.createElement('small');
+          note.textContent = 'Scheduled kickoff passed · live status unverified';
+          box.append(note);
+        }
+        list.append(box);
+      }
+      state.textContent =
+        label +
+        ' · ' +
+        games.length +
+        ' scheduled · ESPN scoreboard. Confirm kickoff and inactives before using a projection.';
+    } catch {
+      list.replaceChildren();
+      state.textContent = 'UNAVAILABLE · No verified schedule for ' + label + '.';
+    }
+  }
+  load();
 })();
