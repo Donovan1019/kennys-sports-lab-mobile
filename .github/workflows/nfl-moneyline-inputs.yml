@@ -36,5 +36,5 @@ jobs:
           if [ -d archive/nfl_moneyline/inputs ]; then git add archive/nfl_moneyline/inputs/; fi
           if ! git diff --cached --quiet; then
             git commit -m "Refresh NFL Moneyline independent schedule and scoring inputs"
-            git push
+            bash scripts/publish_snapshot.sh
           fi
