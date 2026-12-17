@@ -57,6 +57,7 @@
       color: safeColor(data.team.color) || base.color,
       number: number(entry?.jersey),
       name: entry?.lastName || base.name,
+      rosterMismatch: Array.isArray(data.athletes) && data.athletes.length > 0 && !entry,
     };
   }
   const pi = Math.PI;
@@ -353,6 +354,7 @@
       camera.radius = distance;
     };
   }
+  window.KSLUniformDetails = details;
   window.KSLJersey = (host, league, team, p) =>
     !!team &&
     !!window.KSLStage?.mount(
