@@ -47,6 +47,7 @@ jobs:
     env:
       ODDS_SPORT: ${{ inputs.sport || (github.event.schedule == '10 11 * * *' && 'basketball_ncaab') || (github.event.schedule == '10 14 * * *' && 'americanfootball_nfl') || (github.event.schedule == '10 17 * * *' && 'icehockey_nhl') || (github.event.schedule == '10 20 * * *' && 'basketball_nba') || (github.event.schedule == '15 15 * * 5,6' && 'mma_mixed_martial_arts') || (github.event_name == 'push' && 'mma_mixed_martial_arts') || 'americanfootball_nfl' }}
       ODDS_MARKETS: ${{ inputs.markets || 'h2h' }}
+      SGO_PLAYER_PROPS: 'true'
       ODDS_API_ENABLED: ${{ vars.ODDS_API_ENABLED || 'false' }}
       ATTEMPT_ODDS: ${{ inputs.attempt_odds || false }}
     steps:
@@ -72,6 +73,13 @@ jobs:
           if [ -z "$SPORTSGAMEODDS_API_KEY" ]; then
             echo "No SportsGameOdds key configured; skipping"
             echo "fetched=false" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = schedule ] && [ "$ODDS_SPORT" != mma_mixed_martial_arts ]; then
+            if ODDS_MARKETS=h2h,spreads,totals python scripts/fetch_sportsgameodds.py; then
+              echo "fetched=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "::warning::No new game odds. Retained last successful snapshot."
+              echo "fetched=false" >> "$GITHUB_OUTPUT"
+            fi
           elif python scripts/fetch_sportsgameodds.py; then
             echo "fetched=true" >> "$GITHUB_OUTPUT"
           else
@@ -92,6 +100,16 @@ jobs:
           else
             echo 'Primary odds provider failed; no compatible fallback for this sport/market'
             exit 1
+          fi
+      - name: Capture game market pairs at provider observation time
+        if: steps.sgo.outputs.fetched == 'true'
+        run: |
+          case "$ODDS_SPORT" in
+            basketball_nba|americanfootball_nfl|icehockey_nhl|basketball_ncaab)
+              python -m scripts.capture_market_batch "$ODDS_SPORT" ;;
+          esac
+          if [ "$ODDS_SPORT" = basketball_ncaab ]; then
+            python scripts/convert_ncaab_sgo_odds.py || echo "::warning::No complete NCAA market pairs"
           fi
       - name: Rebuild NCAAB independent moneyline research feed
         if: ${{ env.ODDS_SPORT == 'basketball_ncaab' }}
@@ -124,7 +142,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add feed/
+          git add feed/ data/ncaab_odds.json
           if [ -d archive/nfl_moneyline/odds ]; then git add archive/nfl_moneyline/odds/; fi
           if ! git diff --cached --quiet; then
             git commit -m "Update public odds snapshot"
@@ -136,10 +154,10 @@ jobs:
                   exit 1
                 fi
                 git checkout --ours -- feed/model_market_decisions.json
-                git add feed/model_market_decisions.json
+                git add feed/ data/ncaab_odds.jsonmodel_market_decisions.json
                 GIT_EDITOR=true git rebase --continue || { git rebase --abort; exit 1; }
                 python -m scripts.build_model_market_decisions
-                git add feed/model_market_decisions.json
+                git add feed/ data/ncaab_odds.jsonmodel_market_decisions.json
                 if ! git diff --cached --quiet; then git commit -m 'Regenerate market comparisons after concurrent update'; fi
               fi
               if git push origin HEAD:main; then exit 0; fi

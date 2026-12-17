@@ -39,10 +39,11 @@ def convert(payload, now=None):
         outcome={"name":row["selection"],"price":price}
         if market!="h2h":
             try:outcome["point"]=float(row["point"])
-            except (TypeError,ValueError):continue
+            except (TypeError,ValueError,KeyError):continue
         key=(row["event_id"],row["commence_time"],home,away)
         event=events.setdefault(key,{"id":str(row["event_id"]),"commence_time":row["commence_time"],"home_team":home,"away_team":away,"bookmakers":{}})
         b=event["bookmakers"].setdefault(book,{"key":book,"title":{"draftkings":"DraftKings","fanduel":"FanDuel"}[book],"last_update":row["updated_at"],"markets":{}})
+        if updated < dt.datetime.fromisoformat(b["last_update"].replace("Z","+00:00")):b["last_update"]=row["updated_at"]
         m=b["markets"].setdefault(market,{"key":market,"outcomes":[]})
         if not any(o["name"]==outcome["name"] and o.get("point")==outcome.get("point") for o in m["outcomes"]):
             m["outcomes"].append(outcome)
@@ -54,7 +55,11 @@ def convert(payload, now=None):
             for m in b["markets"].values():
                 names={o["name"] for o in m["outcomes"]}
                 expected={event["home_team"],event["away_team"]} if m["key"]!="totals" else {"Over","Under"}
-                if names==expected and len(m["outcomes"])==2:markets.append(m)
+                if names!=expected or len(m["outcomes"])!=2:continue
+                first,second=m["outcomes"]
+                if m["key"]=="totals" and first["point"]!=second["point"]:continue
+                if m["key"]=="spreads" and first["point"]!=-second["point"]:continue
+                markets.append(m)
             if markets:
                 b["markets"]=markets
                 books.append(b)
@@ -62,7 +67,7 @@ def convert(payload, now=None):
             event["bookmakers"]=books
             result.append(event)
     if not result:raise ValueError("No complete fresh NCAA sportsbook markets")
-    return {"sport":"basketball_ncaab","source":"sportsgameodds-v2","fetched_at":now.isoformat(),"events":result}
+    return {"sport":"basketball_ncaab","source":"sportsgameodds-v2","fetched_at":fetched.isoformat(),"events":result}
 def main():
     payload=json.loads(SOURCE.read_text())
     result=convert(payload)

@@ -23,16 +23,16 @@ jobs:
         env:
           SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
           ODDS_SPORT: basketball_ncaab
+          SGO_SKIP_LATEST: 'true'
           ODDS_MARKETS: h2h,spreads,totals
         run: |
           python scripts/fetch_sportsgameodds.py
           python scripts/convert_ncaab_sgo_odds.py
       - name: Commit verified snapshot only
         run: |
-          if git diff --quiet -- data/ncaab_odds.json; then exit 0; fi
+          if git diff --quiet -- data/ncaab_odds.json feed/basketball_ncaab.json; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ncaab_odds.json
+          git add data/ncaab_odds.json feed/basketball_ncaab.json
           git commit -m "data: refresh verified NCAAB odds"
-          # SportsGameOdds also generates feed/*.json; keep those uncommitted files out of this publication.\n          git restore --worktree -- feed/basketball_ncaab.json feed/latest.json 2>/dev/null || true\n          git pull --rebase origin main
-          git push origin HEAD:main
+          bash scripts/publish_snapshot.sh

@@ -2,8 +2,13 @@ name: NFL Consensus Build
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - '.github/workflows/nfl-consensus-build.yml'
+  workflow_run:
+    workflows: [NFL nfelo Import, NFL Model Consensus Data]
+    branches: [main]
+    types: [completed]
   schedule:
     - cron: '55 */3 * * *'
 permissions:
@@ -13,6 +18,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

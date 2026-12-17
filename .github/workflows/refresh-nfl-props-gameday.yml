@@ -22,9 +22,22 @@ jobs:
       - name: Refresh current NFL event props with free-credit guard
         id: refresh
         env:
-          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
+          SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
+          ODDS_SPORT: americanfootball_nfl
+          ODDS_MARKETS: h2h,spreads,totals
+          SGO_PLAYER_PROPS: 'true'
+          SGO_BATCH: 'true'
+          SGO_SKIP_LATEST: 'true'
+          THE_ODDS_API_KEY: ${{ vars.ODDS_API_ENABLED == 'true' && secrets.THE_ODDS_API_KEY || '' }}
           MAX_EVENTS: '2'
         run: |
+          if [ -n "$SPORTSGAMEODDS_API_KEY" ] && python scripts/fetch_sportsgameodds.py; then
+            if git diff --quiet -- feed/nfl_props.json; then
+              echo "::warning::No new supported NFL player props. Game odds updated separately."
+            fi
+            python -m scripts.capture_market_batch americanfootball_nfl
+            exit 0
+          fi
           if [ -z "$THE_ODDS_API_KEY" ]; then
             echo "Odds API secret unavailable; retain prior snapshot without mislabeling it fresh"
             exit 0
@@ -47,19 +60,19 @@ jobs:
               try:
                   t=datetime.fromisoformat(row['updated_at'].replace('Z','+00:00'))
                   kickoff=datetime.fromisoformat(row['commence_time'].replace('Z','+00:00'))
-                  if t.tzinfo and kickoff.tzinfo and t<=now and t<kickoff and (now-t).total_seconds()<=21600:
+                  if t.tzinfo and kickoff.tzinfo and t<=now and now<kickoff and (now-t).total_seconds()<=21600:
                       valid+=1
               except (KeyError,ValueError,TypeError,AttributeError): pass
           print(f'Current NFL prop quotes: {valid}; total saved: {len(rows)}')
           PY
       - name: Publish refreshed snapshots
         run: |
-          if git diff --quiet -- feed/nfl_props.json feed/nfl_prop_capture_coverage.json; then
+          if git diff --quiet -- feed/; then
             echo "No new snapshot to commit"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add feed/nfl_props.json feed/nfl_prop_capture_coverage.json
+          git add -u feed/
           git commit -m "Refresh NFL GameDay player prop snapshots"
-          git push
+          bash scripts/publish_snapshot.sh

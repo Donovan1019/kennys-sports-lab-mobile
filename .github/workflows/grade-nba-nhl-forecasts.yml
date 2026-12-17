@@ -22,6 +22,8 @@ jobs:
           python-version: '3.12'
       - name: Validate outcome matching and refresh adapters
         run: python -m compileall -q scripts tests && python -m unittest tests.test_forecast_ledger tests.test_refresh_recent_results tests.test_nfl_pregame_research tests.test_advanced_forecast_evaluation tests.test_correlated_score_simulation tests.test_score_correlation_research tests.test_correlation_walkforward tests.test_model_validation tests.test_three_sport_champion tests.test_three_sport_quote_provenance tests.test_three_sport_lifecycle tests.test_three_sport_player_input_integrity tests.test_nfl_prop_event_match_gates
+      - name: Build fresh cross-book market consensus from archived quotes
+        run: python -m scripts.market_consensus
       - name: Apply archived market quality screens
         run: |
           python -m scripts.market_quality_screen
@@ -46,8 +48,6 @@ jobs:
           python -m scripts.fetch_nba_nhl_stats || echo "NBA player history unavailable; existing snapshot preserved"
       - name: Refresh final scores from free ESPN endpoints
         run: python -m scripts.refresh_recent_results
-      - name: Build fresh cross-book market consensus from archived quotes
-        run: python -m scripts.market_consensus
       - name: Capture NFL pregame research when verified consensus is available
         run: python -m scripts.nfl_pregame_research
       - name: Grade NBA pregame player props and saved SGPs against verified boxscores
@@ -116,4 +116,4 @@ jobs:
           if [ -f feed/player_recommendation_readiness.json ]; then git add feed/player_recommendation_readiness.json; fi
           if [ -f feed/three_sport_player_input_integrity.json ]; then git add feed/three_sport_player_input_integrity.json; fi
           if [ -f feed/three_sport_grading_coverage.json ]; then git add feed/three_sport_grading_coverage.json; fi
-          git diff --cached --quiet || (git commit -m "Grade archived NBA NHL forecasts against verified final scores" && git push)
+          git diff --cached --quiet || (git commit -m "Grade archived NBA NHL forecasts against verified final scores" && bash scripts/publish_snapshot.sh)

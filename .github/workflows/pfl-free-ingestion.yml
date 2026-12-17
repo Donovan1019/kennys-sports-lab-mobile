@@ -1,6 +1,9 @@
 name: PFL Free API Ingestion (Manual + Publish)
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/pfl_coverage_audit.js']
   schedule:
     - cron: '17 4,16 * * *'
 concurrency:
@@ -130,7 +133,11 @@ jobs:
           git add data/pfl/events.json data/pfl/ufcalendar-odds.json data/pfl/consensus-markets.json data/pfl/parlay-candidates.json data/pfl/bout-readiness.json data/pfl/odds-validation.json data/pfl/model-market-intake.json data/pfl/historical-features.json data/pfl/projections.json
           if git diff --cached --quiet; then echo "PFL public snapshots unchanged"; exit 0; fi
           git commit -m "data(pfl): publish validated public snapshots [skip ci]"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          if [ "$GITHUB_REF_NAME" = main ]; then
+            bash scripts/publish_snapshot.sh
+          else
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
       - name: Upload data for authorized review
         if: always()
         uses: actions/upload-artifact@v4
