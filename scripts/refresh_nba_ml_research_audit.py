@@ -11,15 +11,15 @@ def main():
     try:
         if odds.get("status")!="ok" or model.get("status")!="validated" or model.get("calibration_passed") is not True:raise ValueError("Odds or independent model unavailable")
         if abs((parse(odds["fetched_at"])-parse(model["generated_at"])).total_seconds())>600:raise ValueError("Odds and model snapshot timestamps do not match")
-        if (NOW-parse(odds["fetched_at"])).total_seconds()>9000:raise ValueError("Odds snapshot stale")
+        if not 0 <= (NOW-parse(odds["fetched_at"])).total_seconds() <= 900:raise ValueError("Odds snapshot stale")
         preds={(str(p["event_id"]),p["team"]):p["win_probability"] for p in model.get("predictions",[])}
         bybook={}
         for r in odds.get("odds",[]):
             if r.get("market")!="h2h" or not r.get("event_id") or not r.get("bookmaker"):continue
             try:
-                if parse(r["commence_time"])<=NOW or (NOW-parse(r["updated_at"])).total_seconds()>9000:continue
+                if parse(r["commence_time"])<=NOW or not 0 <= (NOW-parse(r["updated_at"])).total_seconds() <= 900:continue
                 price=float(r["price"])
-                if price==0 or not math.isfinite(price):continue
+                if not math.isfinite(price) or not 100 <= abs(price) < 100000 or not price.is_integer():continue
             except (ValueError,TypeError,KeyError):continue
             bybook.setdefault((str(r["event_id"]),r["bookmaker"]),[]).append(r)
         # Different providers may assign multiple IDs to the same matchup.

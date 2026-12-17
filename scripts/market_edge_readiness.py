@@ -8,7 +8,7 @@ SOURCES = {
  "NBA": ("feed/basketball_nba_pregame_research.json", "feed/basketball_nba_market_consensus.json"),
  "NHL": ("feed/icehockey_nhl_pregame_research.json", "feed/icehockey_nhl_market_consensus.json"),
  "NFL": ("feed/americanfootball_nfl_pregame_research.json", "feed/americanfootball_nfl_market_consensus.json"),
- "NCAAB": ("feed/basketball_ncaab_pregame_research.json", "feed/basketball_ncaab_market_consensus.json"),
+ "NCAAB": ("feed/ncaab_ml_predictions.json", "data/ncaab_odds.json"),
 }
 def inspect(root=Path(".")):
     sports = {}
@@ -24,6 +24,16 @@ def inspect(root=Path(".")):
                 events = obj.get("events", []) if isinstance(obj, dict) else []
                 count = len(events) if isinstance(events, list) else 0
                 status = obj.get("status", "UNVERIFIED") if isinstance(obj, dict) else "INVALID"
+                if sport == "NCAAB" and isinstance(obj, dict):
+                    if label == "model":
+                        rows = obj.get("predictions")
+                        ids = {r["event_id"] for r in rows if isinstance(r, dict)
+                               and isinstance(r.get("event_id"), str) and r["event_id"]} if isinstance(rows, list) else set()
+                        count = len(ids)
+                    elif obj.get("sport") == "basketball_ncaab" and obj.get("source") == "sportsgameodds-v2":
+                        status = "SNAPSHOT_ONLY" if count else "UNAVAILABLE"
+                    else:
+                        count, status = 0, "INVALID"
                 result[label] = {"status": status, "path": path, "events": count}
             except (OSError, ValueError, TypeError):
                 result[label] = {"status": "INVALID", "path": path, "events": 0}
