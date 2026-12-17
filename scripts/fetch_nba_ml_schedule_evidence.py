@@ -28,6 +28,13 @@ def main():
         result={"status":"unavailable","source":"espn-public-scoreboard","fetched_at":now.isoformat(),"events":[],"confirmed_lineups":False,"injury_status_verified":False,"rest_verified":False,"reason":type(e).__name__}
     target=pathlib.Path("feed/nba_ml_schedule_evidence.json")
     target.parent.mkdir(parents=True,exist_ok=True)
-    target.write_text(json.dumps(result,indent=2)+"\n")
+    # Keep the previous timestamp on a provider outage. The builder applies
+    # its own two-hour cutoff, including when this request fails.
+    if result["status"] != "ok" and target.exists():
+        print("NBA schedule fetch unavailable; retained prior evidence:", result["reason"])
+        return
+    tmp=target.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(result,indent=2)+"\n")
+    tmp.replace(target)
     print("NBA schedule evidence:",result["status"],len(result["events"]))
 if __name__=="__main__":main()

@@ -20,3 +20,18 @@ class MarketEdgeReadinessTests(unittest.TestCase):
             report=inspect(root)
             self.assertEqual(report["sports"]["NBA"]["model"]["events"],1)
             self.assertFalse(report["sports"]["NBA"]["betting_ready"])
+
+    def test_college_native_files_count_events_not_sides(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            (root/'feed').mkdir()
+            (root/'data').mkdir()
+            model={"status":"RESEARCH_ONLY","predictions":[{"event_id":"a"},{"event_id":"a"}]}
+            market={"source":"sportsgameodds-v2","sport":"basketball_ncaab","events":[{"id":"a"}]}
+            (root/'feed/ncaab_ml_predictions.json').write_text(json.dumps(model))
+            (root/'data/ncaab_odds.json').write_text(json.dumps(market))
+            college=inspect(root)['sports']['NCAAB']
+            self.assertEqual(college['model']['events'],1)
+            self.assertEqual(college['market']['events'],1)
+            self.assertEqual(college['market']['status'],'SNAPSHOT_ONLY')
+            self.assertFalse(college['betting_ready'])
