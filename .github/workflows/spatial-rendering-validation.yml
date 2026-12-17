@@ -2,6 +2,16 @@ name: Spatial rendering validation
 on:
   pull_request:
     paths:
+      - 'index.html'
+      - 'matchup.html'
+      - 'arena.css'
+      - 'team_identity.js'
+      - 'arena-preview.js'
+      - 'analysis-schedule.js'
+      - 'module-launcher.js'
+      - 'matchup-rosters.js'
+      - 'fusion-intelligence.js'
+      - 'scripts/test_spatial_mobile.cjs'
       - 'player-exhibit.js'
       - 'spatial-engine.js'
       - 'portrait-depth.js'
@@ -18,42 +28,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: |
-          node --check player-exhibit.js
+      - name: Check renderer syntax and install the browser
+        run: |
+          for file in player-exhibit.js arena-preview.js module-launcher.js matchup-rosters.js fusion-intelligence.js team_identity.js scripts/test_spatial_mobile.cjs; do node --check "$file"; done
           node --check spatial-engine.js
           node --check portrait-depth.js
           npm install --prefix /tmp/ksl-spatial playwright@1.56.1 babylonjs@8.32.0
           /tmp/ksl-spatial/node_modules/.bin/playwright install --with-deps chromium
-      - name: Exercise actual WebGL renderers
-        run: |
-          node <<'JS'
-          const {chromium}=require('/tmp/ksl-spatial/node_modules/playwright');
-          const assert=require('node:assert/strict');
-          (async()=>{
-            const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-            try {
-              const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});
-              const errors=[];
-              page.on('pageerror',e=>errors.push(e.message));
-              await page.setContent('<main><div id="arena"></div><div id="portrait"></div></main>');
-              await page.addScriptTag({path:'/tmp/ksl-spatial/node_modules/babylonjs/babylon.js'});
-              await page.addScriptTag({path:'spatial-engine.js'});
-              await page.addScriptTag({path:'player-exhibit.js'});
-              assert.equal(await page.evaluate(()=>KSLSpatial(document.querySelector('#arena'),.6,{sport:'NFL',away:'Away',home:'Home'})),true);
-              assert.equal(await page.evaluate(()=>KSLSpatial(document.querySelector('#arena'),NaN)),false);
-              assert.equal(await page.evaluate(()=>{
-                const image=document.createElement('canvas');image.width=64;image.height=64;
-                const ctx=image.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,64,64);
-                window.KSLPortraitDepth=async()=>({width:4,height:4,channels:1,data:new Uint8Array(16).fill(128)});
-                return KSLPlayerExhibit(document.querySelector('#portrait'),{displayName:'Test fixture',headshot:{href:image.toDataURL()}});
-              }),true);
-              await page.getByText('AI-estimated portrait relief').waitFor();
-              await page.getByRole('button',{name:'Rotate left'}).click();
-              await page.getByRole('button',{name:'Rotate right'}).click();
-              await page.getByRole('button',{name:'Reset view'}).click();
-              await page.evaluate(()=>document.querySelector('#portrait canvas').remove());
-              await page.getByRole('button',{name:'Reset view'}).waitFor({state:'detached'});
-              assert.deepEqual(errors,[]);
-            } finally {await browser.close()}
-          })().catch(e=>{console.error(e);process.exitCode=1});
-          JS
+      - name: Exercise mobile pages, WebGL pixels and fallback views
+        env:
+          NODE_PATH: /tmp/ksl-spatial/node_modules
+        run: node scripts/test_spatial_mobile.cjs

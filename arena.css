@@ -1,0 +1,282 @@
+#arena-preview[hidden] {
+  display: none !important;
+}
+#command2036 {
+  background: radial-gradient(ellipse at top, #1d2c14, #070c09 60%);
+  padding: 13px 12px 12px;
+}
+#command2036 > small {
+  font-size: 10px;
+  color: #acd580;
+  letter-spacing: 0.18em;
+}
+#arena-preview {
+  position: relative;
+  margin-top: 10px;
+}
+.fixture-head {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  gap: 6px;
+  align-items: center;
+  text-align: center;
+}
+#command2036 .fixture-head small {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+#command2036 .fixture-head h2 {
+  font-size: clamp(15px, 4.3vw, 24px);
+  line-height: 1.17;
+  margin: 5px 0;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.fixture-head button,
+.stage-actions button,
+.ksl-player-focus > button,
+.cockpit .fusion-controls button {
+  border: 1px solid #354630;
+  border-radius: 8px;
+  min-height: 44px;
+  background: linear-gradient(#1c291d, #0d150e);
+  color: #e0eeda;
+  font: 650 12px system-ui;
+  cursor: pointer;
+  padding: 6px;
+}
+.fixture-head button {
+  font-size: 25px;
+}
+#command2036 #arena-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #bdff53;
+  color: #0e1903;
+  border: 0;
+  border-radius: 7px;
+  font-size: 14px;
+  margin-top: 8px;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+#command2036 .hud-grid {
+  margin: 14px 0 6px;
+}
+#command2036 .hud-cell {
+  padding: 6px;
+}
+#command2036 [data-hud='status'] {
+  font-size: 11px;
+  color: #b5c6b2;
+  margin: 6px 0 12px;
+}
+#command2036 .hud-actions a {
+  font-size: 11px;
+}
+.stage-actions {
+  display: flex;
+  gap: 5px;
+  align-items: stretch;
+  width: 100%;
+  margin: 0 auto;
+  max-width: 540px;
+}
+.stage-actions button {
+  flex: 1;
+  touch-action: manipulation;
+}
+.stage-actions button[aria-pressed='true'],
+.cockpit .fusion-controls button[aria-pressed='true'] {
+  background: linear-gradient(#304721, #192411);
+  color: #c6ff68;
+  border-color: #7aab46;
+}
+.stage-actions button:focus-visible,
+.cockpit button:focus-visible {
+  outline: 2px solid #d4ff83;
+  outline-offset: -4px;
+}
+.preview-stage canvas,
+.cockpit .fusion-orbit.spatial-active canvas.spatial-canvas,
+.exhibit-stage canvas.spatial-canvas {
+  display: block;
+  width: 100%;
+  height: clamp(222px, 68vw, 385px);
+  touch-action: none;
+  border-radius: 10px;
+}
+.preview-stage canvas {
+  height: clamp(180px, 56vw, 330px);
+  margin: 6px auto;
+}
+.cockpit .fusion-orbit.spatial-active {
+  min-height: 0;
+  display: block;
+  background: #050906;
+  border: 0;
+}
+.cockpit .fusion-orbit {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+}
+.cockpit .fusion-controls button {
+  clip-path: none;
+}
+.cockpit .fusion-metrics {
+  margin: 8px 0;
+}
+.cockpit .fusion-metrics div {
+  border-left: 0;
+  border-top: 1px solid #486134;
+  border-radius: 4px;
+}
+.cockpit .fusion-metrics small {
+  font-size: 12px;
+}
+.cockpit .fusion-caption {
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 7px 0;
+}
+.cockpit .fusion-sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.fusion-sides div:last-child {
+  text-align: right;
+}
+.fusion-sides strong {
+  display: block;
+  font-size: 22px;
+  color: #f3ffef;
+  line-height: 1.2;
+}
+.fusion-sides div:last-child strong {
+  color: #baff55;
+}
+.cockpit .exhibit-stage canvas.spatial-canvas {
+  height: clamp(248px, 72vw, 355px);
+}
+.cockpit .ksl-player-focus {
+  background: linear-gradient(#142218, #090f0c);
+  border-color: #455b42;
+  padding: 10px;
+}
+.cockpit .ksl-holo-stats {
+  margin-top: 12px;
+  padding: 10px;
+  background: #0c160f;
+  border: 1px solid #36482e;
+  box-shadow: none;
+}
+.cockpit .ksl-holo-stats div {
+  border-radius: 6px;
+  background: #162016;
+  border-color: #34452e;
+}
+.cockpit .portrait-status {
+  color: #c7d5c6;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.cockpit .ksl-player-focus h2,
+.cockpit .ksl-player-focus p {
+  margin: 8px auto;
+}
+.cockpit .ksl-player-focus > button {
+  padding: 8px 12px;
+  color: #c6ff68;
+}
+body:has(.cockpit) {
+  margin: 0;
+}
+body:has(.cockpit) .lab-app-header {
+  height: 54px;
+  box-sizing: border-box;
+}
+body:has(.cockpit) .lab-app-header a {
+  font-size: 12px;
+  white-space: nowrap;
+}
+body:has(.cockpit) .lab-app-header strong {
+  font-size: clamp(14px, 4vw, 22px);
+}
+.cockpit .cockpit-hero {
+  clip-path: none;
+  padding: 9px 10px;
+  border-radius: 10px;
+}
+.cockpit #cockpit-versus {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  justify-items: center;
+}
+.cockpit #cockpit-versus img {
+  width: clamp(54px, 16vw, 94px);
+  height: clamp(54px, 16vw, 94px);
+}
+.cockpit #cockpit-versus b {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 19px;
+}
+.cockpit #cockpit-versus b + * {
+  grid-column: 3;
+}
+.cockpit #match-title img {
+  display: none !important;
+}
+.cockpit #match-title .ksl-matchup-identity {
+  display: inline;
+  line-height: 1.3;
+}
+.cockpit #match-title .ksl-team-identity {
+  display: inline;
+}
+.cockpit #match-status {
+  margin: 5px auto 8px;
+}
+.cockpit #cockpit-nav {
+  padding: 6px 0;
+}
+.cockpit #cockpit-nav button {
+  min-height: 44px;
+}
+.cockpit #cockpit-score div {
+  padding: 4px 2px;
+}
+.cockpit #cockpit-score strong {
+  font-size: 20px;
+}
+.cockpit #cockpit-stage #fusion-intelligence h2 {
+  font-size: 14px !important;
+  margin: 9px 0;
+}
+.cockpit .fusion-controls {
+  margin: 7px 0;
+}
+#lab-tools .launch-controls button {
+  min-width: 44px;
+  min-height: 44px;
+}
+#lab-tools .launch-stage canvas {
+  height: clamp(245px, 80vw, 380px);
+}
+@media (max-width: 360px) {
+  .stage-actions button {
+    font-size: 11px;
+  }
+  .cockpit #cockpit-nav button {
+    font-size: 10px;
+  }
+}
