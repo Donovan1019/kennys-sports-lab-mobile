@@ -52,7 +52,12 @@ const report = {
         [nba.away]: {
           submitted: true,
           players: [
-            { player_id: '111', player: 'Test Player', status: 'Questionable', reason: 'Test listing' },
+            {
+              player_id: '111',
+              player: 'Test Player',
+              status: 'Questionable',
+              reason: 'Test listing',
+            },
           ],
         },
         [nba.home]: { submitted: false, players: [] },
@@ -62,7 +67,11 @@ const report = {
 };
 function target(sport) {
   const g = fixtures[sport][0];
-  return origin + '/matchup.html?' + new URLSearchParams({ sport, event: g.event_id, start: g.event_start });
+  return (
+    origin +
+    '/matchup.html?' +
+    new URLSearchParams({ sport, event: g.event_id, start: g.event_start })
+  );
 }
 (async () => {
   const browser = await chromium.launch({
@@ -105,7 +114,7 @@ function target(sport) {
       if (pathname.endsWith('/babylon.js') && webgl)
         return route.fulfill({ path: require.resolve('babylonjs') });
       if (site !== origin) return route.abort();
-      if (/^\/assets\/court\/\d+\.webp$/.test(pathname) && fs.existsSync('.' + pathname))
+      if (/^\/assets\/court\/[a-z0-9-]+\.webp$/.test(pathname) && fs.existsSync('.' + pathname))
         return route.fulfill({ path: path.resolve('.' + pathname) });
       const league = pathname.match(/^\/feed\/(.+)_line_movement\.json$/)?.[1];
       if (league) return route.fulfill({ json: { current_slate: fixtures[league] || [] } });
@@ -117,9 +126,18 @@ function target(sport) {
                 id: player.id,
                 name: player.displayName,
                 games: [
-                  { date: new Date(now - 86400000).toISOString(), values: { Points: 14, Rebounds: 2 } },
-                  { date: new Date(now - 172800000).toISOString(), values: { Points: 20, Rebounds: 8 } },
-                  { date: new Date(now + 86400000).toISOString(), values: { Points: 99, Rebounds: 99 } },
+                  {
+                    date: new Date(now - 86400000).toISOString(),
+                    values: { Points: 14, Rebounds: 2 },
+                  },
+                  {
+                    date: new Date(now - 172800000).toISOString(),
+                    values: { Points: 20, Rebounds: 8 },
+                  },
+                  {
+                    date: new Date(now + 86400000).toISOString(),
+                    values: { Points: 99, Rebounds: 99 },
+                  },
                 ],
               },
             ],
@@ -143,7 +161,10 @@ function target(sport) {
     const one = (s) => page.locator(s);
     const click = (name) => page.getByRole('button', { name, exact: true }).click();
     async function fits() {
-      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        true,
+      );
     }
     // Read pixels synchronously after a WebGL frame. A status string alone cannot prove rendering.
     async function rendered(selector) {
@@ -151,7 +172,9 @@ function target(sport) {
       await page.waitForFunction(
         ({ selector }) => {
           const canvas = document.querySelector(selector);
-          const engine = BABYLON.EngineStore.Instances.find((e) => e.getRenderingCanvas() === canvas);
+          const engine = BABYLON.EngineStore.Instances.find(
+            (e) => e.getRenderingCanvas() === canvas,
+          );
           const scene = engine?.scenes[0];
           if (!scene?.isReady()) return false;
           scene.render();
@@ -187,7 +210,9 @@ function target(sport) {
       .evaluateAll((buttons) => buttons.map((button) => getComputedStyle(button).borderTopColor));
     assert.notEqual(cameraColors[0], cameraColors[1], 'Selected camera must be visibly distinct');
     await one('#lab-sports').getByText('NHL', { exact: true }).click();
-    await page.waitForFunction(() => document.querySelector('#arena-link').href.includes('icehockey_nhl'));
+    await page.waitForFunction(() =>
+      document.querySelector('#arena-link').href.includes('icehockey_nhl'),
+    );
     await rendered('.preview-stage canvas');
     await one('#lab-search').fill('missing team');
     await one('#arena-preview').waitFor({ state: 'hidden' });
@@ -218,7 +243,10 @@ function target(sport) {
       }
       if (sport === 'basketball_ncaab') assert.equal(await one('.fusion-sides').isHidden(), true);
     }
-    assert.equal(await page.evaluate(() => KSLSpatial(document.querySelector('.fusion-orbit'), NaN)), false);
+    assert.equal(
+      await page.evaluate(() => KSLSpatial(document.querySelector('.fusion-orbit'), NaN)),
+      false,
+    );
     await click('Market');
     assert.match(await one('.fusion-sides').innerText(), /54.0%/);
     assert.match(await one('.fusion-metrics').innerText(), /1.25 pp/);
@@ -259,7 +287,10 @@ function target(sport) {
     );
     await page.getByRole('tab', { name: 'Deep dive', exact: true }).click();
     await one('#game-deep-dive .availability-row').waitFor();
-    assert.match(await one('#game-deep-dive .availability-panel').innerText(), /Report not yet submitted/);
+    assert.match(
+      await one('#game-deep-dive .availability-panel').innerText(),
+      /Report not yet submitted/,
+    );
     await page.getByRole('tab', { name: 'Player', exact: true }).click();
     await one('.court-scene[data-media="portrait"]').waitFor();
     assert.equal(await one('.ksl-player-tile:visible').count(), 0);
@@ -301,7 +332,9 @@ function target(sport) {
     await one('#arena-preview .ksl-arena').waitFor();
     assert.ok(
       await one('.lab-app-header strong').evaluate(
-        (title) => title.getBoundingClientRect().bottom <= title.parentElement.getBoundingClientRect().bottom,
+        (title) =>
+          title.getBoundingClientRect().bottom <=
+          title.parentElement.getBoundingClientRect().bottom,
       ),
       'The home title must fit inside the narrow header',
     );
@@ -315,7 +348,12 @@ function target(sport) {
     await page.goto(target('basketball_nba').replace('event=a', 'event=missing'));
     await page.getByText(/No unique schedule match/).waitFor();
     assert.equal(await one('.fusion-orbit canvas').count(), 0);
-    const club = { id: '11', displayName: 'Indiana Pacers', color: '002D62', alternateColor: 'FDBB30' };
+    const club = {
+      id: '11',
+      displayName: 'Indiana Pacers',
+      color: '002D62',
+      alternateColor: 'FDBB30',
+    };
     const guard = {
       id: '4396993',
       displayName: 'Tyrese Haliburton',
@@ -343,7 +381,13 @@ function target(sport) {
       true,
     );
     const art = fs.readdirSync('assets/court').filter((x) => x.endsWith('.webp'));
-    assert.ok(art.length >= 27);
+    assert.ok(art.filter((f) => /^\d+\.webp$/.test(f)).length >= 27);
+    for (const league of ['nba', 'nfl', 'nhl', 'wnba', 'ncaab', 'ufc', 'pfl']) {
+      assert.ok(
+        art.some((file) => file.startsWith(league + '-')),
+        league + ' has full-body renders',
+      );
+    }
     assert.ok(
       await page.evaluate(async (files) => {
         const loaded = await Promise.all(
@@ -351,7 +395,12 @@ function target(sport) {
             const img = new Image();
             img.src = './assets/court/' + file;
             await img.decode();
-            return img.naturalWidth >= 460 && img.naturalHeight > img.naturalWidth;
+            const size = /^\d+\.webp$/.test(file) ? 460 : 285;
+            return (
+              img.naturalWidth >= size &&
+              img.naturalHeight >= 425 &&
+              img.naturalHeight > img.naturalWidth
+            );
           }),
         );
         return loaded.every(Boolean);
@@ -361,7 +410,10 @@ function target(sport) {
     assert.match(await one('#intel-hud>p').innerText(), /Tyrese Haliburton/);
     assert.equal(await one('.ih-player, .ih-hero').count(), 0);
     assert.equal(await one('.court-scene').evaluate((s) => s.offsetWidth), 320);
-    assert.equal(await one('.court-scene').evaluate((s) => s.getBoundingClientRect().top < 70), true);
+    assert.equal(
+      await one('.court-scene').evaluate((s) => s.getBoundingClientRect().top < 70),
+      true,
+    );
     await fits();
     await click('Next player');
     await one('.court-scene[data-media="portrait"]').waitFor();
@@ -428,7 +480,9 @@ function target(sport) {
       r.fulfill({
         json: {
           teams: [{ id: '17', displayName: 'New England Patriots', abbreviation: 'NE' }],
-          rosters: { 17: { players: [{ id: '4431452', displayName: 'Drake Maye', jersey: '10' }, player] } },
+          rosters: {
+            17: { players: [{ id: '4431452', displayName: 'Drake Maye', jersey: '10' }, player] },
+          },
         },
       }),
     );
@@ -445,6 +499,14 @@ function target(sport) {
     assert.equal(await one('.court-number span').textContent(), '10');
     assert.equal(await one('.court-scene').getAttribute('data-venue'), 'field');
     assert.equal(await one('.sports button').count(), 7);
+    await one('#art-filter').click();
+    assert.equal(await one('#art-filter').getAttribute('aria-pressed'), 'true');
+    assert.equal(new URL(page.url()).searchParams.get('view'), 'renders');
+    assert.equal(await one('#next').isDisabled(), true);
+    await one('#pick').click();
+    assert.equal(await one('#results button').count(), 1);
+    await one('#art-filter').click();
+    assert.equal(await one('#results button').count(), 2);
     await one('.roster-search').fill('mayé');
     assert.equal(await one('#results button').count(), 1);
     await one('#results button').click();
@@ -462,7 +524,9 @@ function target(sport) {
       r.fulfill({ body: Buffer.from(picture.split(',')[1], 'base64'), contentType: 'image/png' }),
     );
     await page.route('**/feed/ufc_research.json', (r) =>
-      r.fulfill({ json: { fights: [{ red: 'Test Fighter', blue: 'Other Fighter', event: 'UFC test' }] } }),
+      r.fulfill({
+        json: { fights: [{ red: 'Test Fighter', blue: 'Other Fighter', event: 'UFC test' }] },
+      }),
     );
     await page.route('**/feed/fighter_photos.json', (r) =>
       r.fulfill({
@@ -492,6 +556,47 @@ function target(sport) {
     console.log(
       'PASS player directory, league filters, accent search, deep links and fighter identity checks',
     );
+    await page.route('**/feed/ufc_research.json', (r) =>
+      r.fulfill({
+        json: { fights: [{ red: 'Yair Rodriguez', blue: 'Steve Garcia', event: 'Test' }] },
+      }),
+    );
+    await page.route('**/feed/fighter_photos.json', (r) =>
+      r.fulfill({
+        json: {
+          UFC: {
+            'yair-rodriguez': {
+              name: 'Yair Rodriguez',
+              profile: 'https://www.ufc.com/athlete/yair-rodriguez',
+              url: bodyUrl,
+            },
+          },
+        },
+      }),
+    );
+    await page.goto(origin + '/players.html?league=UFC&view=renders&player=yair-rodriguez');
+    await render.waitFor();
+    assert.equal(await render.getAttribute('src'), './assets/court/ufc-yair-rodriguez.webp');
+    await click('See official photo');
+    await one('.court-scene[data-media="fighter"]').waitFor();
+    await click('See AI render');
+    await render.waitFor();
+    const swipe = async (dx, dy) => {
+      const pos = (x, y) => ({ identifier: 8, clientX: x, clientY: y });
+      await one('.court-scene').dispatchEvent('touchstart', { touches: [pos(170, 230)] });
+      await one('.court-scene').dispatchEvent('touchend', {
+        touches: [],
+        changedTouches: [pos(170 + dx, 230 + dy)],
+      });
+    };
+    await swipe(-30, -110);
+    assert.equal(new URL(page.url()).searchParams.get('player'), 'yair-rodriguez');
+    await swipe(-100, 8);
+    assert.equal(new URL(page.url()).searchParams.get('player'), 'steve-garcia');
+    await swipe(118, -9);
+    assert.equal(new URL(page.url()).searchParams.get('player'), 'yair-rodriguez');
+    await fits();
+    console.log('PASS renders-only browsing, horizontal gestures and fighter photo switching');
     assert.deepEqual(errors, []);
     console.log('PASS narrow screens, unavailable WebGL and unmatched event');
   } finally {

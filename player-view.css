@@ -197,7 +197,8 @@
 .court-media::after {
   content: '';
   background:
-    linear-gradient(30deg, #060709f2, transparent 41%), linear-gradient(0deg, #07090a45, transparent 15%);
+    linear-gradient(30deg, #060709f2, transparent 41%),
+    linear-gradient(0deg, #07090a45, transparent 15%);
 }
 .court-image {
   position: absolute;
@@ -235,7 +236,11 @@
 }
 .court-scene:is([data-media='portrait'], [data-media='team']) {
   background:
-    radial-gradient(ellipse at 70% 44%, color-mix(in srgb, var(--club) 50%, #14141a), transparent 68%),
+    radial-gradient(
+      ellipse at 70% 44%,
+      color-mix(in srgb, var(--club) 50%, #14141a),
+      transparent 68%
+    ),
     linear-gradient(135deg, #060808, var(--club-deep, #26272a), #090a0c);
 }
 .court-crest,
@@ -706,13 +711,13 @@ body:has(.court-full[open]) {
   mask-image: none;
   -webkit-mask-image: none;
 }
-.court-scene[data-media='fighter'] .court-league {
+.combat-scene .court-league {
   font-size: clamp(28px, 10cqw, 54px);
   font-style: italic;
   font-weight: 950;
   letter-spacing: -0.06em;
 }
-.court-scene[data-media='fighter'] .court-team {
+.combat-scene .court-team {
   display: none;
 }
 .court-scene[data-narrow] .court-image {
@@ -937,4 +942,57 @@ body:has(.court-full[open]) {
     font-size: 11px;
     padding: 0 4px;
   }
+}
+
+.player-browser #directory-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.player-browser #directory-tools .roster-search {
+  min-width: 0;
+  flex: 1 1 0;
+  width: 0;
+  padding: 0 9px;
+}
+#directory-tools #art-filter {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  background: #151b13;
+  border: 1px solid #495c36;
+  color: #cffd96;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+#directory-tools #art-filter[aria-pressed='true'] {
+  color: #0a1304;
+  background: #baff55;
+  border-color: #baff55;
+}
+#spotlight .court-scene {
+  touch-action: pan-y pinch-zoom;
+}
+@media (max-width: 360px) {
+  .player-browser #directory-tools {
+    padding-inline: 7px;
+    gap: 4px;
+  }
+  .player-browser #directory-tools #art-filter {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+}
+
+.player-browser .switch-photo {
+  color: #e1eddb;
+  background: #191f18;
+  border: 1px solid #3f5336;
+  border-radius: 7px;
+  padding: 8px 12px;
+  min-height: 44px;
+  margin-right: 14px;
+  font-weight: 700;
 }
