@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T22:26:11.742Z",
+  "generated_at": "2026-12-17T19:26:38.377Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
   "games_examined": 32,
@@ -17,21 +17,42 @@
       "kickoff": "2026-12-18T01:15:00Z",
       "legs": [
         {
-          "player": "Ladd McConkey",
-          "market": "player_receptions",
+          "player": "Brock Purdy",
+          "market": "player_rush_yds",
           "selection": "Over",
-          "point": 4.5
+          "point": 17.5
         },
         {
-          "player": "David Njoku",
-          "market": "player_reception_yds",
+          "player": "Kaelon Black",
+          "market": "player_rush_yds",
           "selection": "Over",
-          "point": 22.5
+          "point": 32.5
         }
       ],
-      "joint_rate": 0.507,
+      "joint_rate": 0.46,
       "trials": 2000,
-      "paired_events": 6
+      "paired_events": 11
+    },
+    {
+      "event": "San Francisco 49ers @ Los Angeles Chargers",
+      "kickoff": "2026-12-18T01:15:00Z",
+      "legs": [
+        {
+          "player": "Justin Herbert",
+          "market": "player_rush_yds",
+          "selection": "Over",
+          "point": 24.5
+        },
+        {
+          "player": "Keenan Allen",
+          "market": "player_reception_yds",
+          "selection": "Over",
+          "point": 35.5
+        }
+      ],
+      "joint_rate": 0.4485,
+      "trials": 2000,
+      "paired_events": 16
     },
     {
       "event": "San Francisco 49ers @ Los Angeles Chargers",
@@ -41,39 +62,18 @@
           "player": "Brock Purdy",
           "market": "player_pass_yds",
           "selection": "Over",
-          "point": 263.5
+          "point": 260.5
         },
         {
-          "player": "George Kittle",
+          "player": "Christian McCaffrey",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 53.5
+          "point": 33.5
         }
       ],
-      "joint_rate": 0.446,
+      "joint_rate": 0.4425,
       "trials": 2000,
-      "paired_events": 18
-    },
-    {
-      "event": "San Francisco 49ers @ Los Angeles Chargers",
-      "kickoff": "2026-12-18T01:15:00Z",
-      "legs": [
-        {
-          "player": "Brock Purdy",
-          "market": "player_rush_yds",
-          "selection": "Over",
-          "point": 18.5
-        },
-        {
-          "player": "Kaelon Black",
-          "market": "player_rush_yds",
-          "selection": "Over",
-          "point": 29.5
-        }
-      ],
-      "joint_rate": 0.444,
-      "trials": 2000,
-      "paired_events": 11
+      "paired_events": 20
     }
   ]
 }
