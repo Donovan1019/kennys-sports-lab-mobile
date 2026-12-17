@@ -150,6 +150,15 @@ function target(sport) {
     await one('#lab-search').fill('');
     await page.getByRole('link', { name: 'All tools' }).click();
     await rendered('.launch-stage canvas');
+    assert.equal(
+      await one('.launch-stage canvas').evaluate((canvas) => {
+        const engine = BABYLON.EngineStore.Instances.find((e) => e.getRenderingCanvas() === canvas);
+        const scene = engine.scenes[0];
+        return scene.pick(canvas.clientWidth / 2, canvas.clientHeight / 2).pickedMesh?.metadata?.i;
+      }),
+      0,
+      'The active card must be unobstructed at the center of the screen',
+    );
     await click('Next module');
     assert.match(await one('.launch-enter').getAttribute('href'), /wnba.html/);
     await one('.launch-select').selectOption('2');
