@@ -107,6 +107,22 @@ function target(sport) {
       if (site !== origin) return route.abort();
       const league = pathname.match(/^\/feed\/(.+)_line_movement\.json$/)?.[1];
       if (league) return route.fulfill({ json: { current_slate: fixtures[league] || [] } });
+      if (pathname === '/feed/nba_player_stats.json')
+        return route.fulfill({
+          json: {
+            players: [
+              {
+                id: player.id,
+                name: player.displayName,
+                games: [
+                  { date: new Date(now - 86400000).toISOString(), values: { Points: 14, Rebounds: 2 } },
+                  { date: new Date(now - 172800000).toISOString(), values: { Points: 20, Rebounds: 8 } },
+                  { date: new Date(now + 86400000).toISOString(), values: { Points: 99, Rebounds: 99 } },
+                ],
+              },
+            ],
+          },
+        });
       if (pathname === '/feed/nba_injury_reports.json') return route.fulfill({ json: report });
       if (pathname === '/feed/team_directory_nba.json')
         return route.fulfill({
@@ -295,6 +311,14 @@ function target(sport) {
     await rendered('.exhibit-stage canvas', true);
     assert.equal(await one('.exhibit-stage canvas').count(), 1);
     console.log('PASS 360° jersey geometry, controls, independent front/back textures and portrait switch');
+    assert.equal(await one('.ksl-holo-stats strong').first().innerText(), '17.0');
+    await one('.player-history summary').click();
+    await one('.player-history .terrain-canvas').waitFor();
+    await one('.player-history').getByRole('button', { name: 'Rebounds', exact: true }).click();
+    assert.match(await one('.player-history p').innerText(), /Rebounds/);
+    assert.equal(await one('.player-history tbody tr').count(), 2);
+    await fits();
+    console.log('PASS rotatable game log, metric controls and exclusion of future data');
     await click('Back to rosters');
     assert.equal(await one('.exhibit-stage canvas').count(), 0);
     await page.evaluate(() => {

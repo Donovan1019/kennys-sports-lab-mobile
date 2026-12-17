@@ -179,10 +179,43 @@ def market_intelligence(report, now):
             "bet_eligible": False
         }
 
-def main():
+def verified_schedule(sport, fixtures, status, now):
+    # The roster publisher must never replace working game links with a partial response.
+    if status != "OK":
+        raise ValueError(f"{sport} schedule unavailable: {status}")
+    # Bracket placeholders have valid event IDs but no teams or player identities.
+    pending = {"TBD", "TBA", "TO BE DETERMINED", "TO BE ANNOUNCED"}
+    fixtures = [row for row in fixtures if not any(
+        str(row.get(side, "")).strip().upper() in pending for side in ("home", "away")
+    )]
+    ids, slots = set(), set()
+    for row in fixtures:
+        start = parse(row.get("event_start"))
+        key = (start, row.get("home"), row.get("away"))
+        event = row.get("event_id")
+        if (not start or start <= now or not event or event in ids or key in slots
+                or not key[1] or not key[2] or key[1] == key[2]
+                or row.get("schedule_source") != "ESPN scoreboard"):
+            raise ValueError(f"Invalid or duplicate {sport} fixture")
+        ids.add(event)
+        slots.add(key)
+    if not fixtures:
+        previous = Path(f"feed/{sport}_line_movement.json")
+        if previous.exists():
+            rows = json.loads(previous.read_text()).get("current_slate", [])
+            if any((parse(r.get("event_start")) or now) > now for r in rows):
+                raise ValueError(f"Empty {sport} response conflicts with upcoming events")
+    return fixtures
+
+
+def main(*, only_sport=None):
     sports={p.name.removesuffix("_paired_moneyline_archive.json") for p in Path("feed").glob("*_paired_moneyline_archive.json")} | {p.name.removesuffix("_core_movement_archive.json") for p in Path("feed").glob("*_core_movement_archive.json")}
     from scripts.line_movement_schedule import LEAGUES, college_history, college_scoreboard_history, schedule, join_schedule
     sports.update(LEAGUES)
+    if only_sport is not None:
+        if only_sport not in LEAGUES:
+            raise ValueError("Unsupported sport")
+        sports = {only_sport}
     for sport in sorted(sports):
         src=Path(f"feed/{sport}_paired_moneyline_archive.json")
         ledger=Path(f"feed/{sport}_market_baseline_ledger.json")
@@ -236,6 +269,9 @@ def main():
                 report["current_slate"].append(row)
         now=datetime.now(timezone.utc)
         fixtures,status=schedule(sport,now)
+        if only_sport is not None:
+            fixtures = verified_schedule(sport, fixtures, status, now)
+            report["schedule_checked_at"] = now.isoformat()
         report["schedule_status"]=status
         if status=="OK":report["current_slate"]=join_schedule(report["current_slate"],fixtures,simulate,sport,games,now)
         benchmark(report)

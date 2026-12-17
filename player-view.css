@@ -211,3 +211,74 @@
     justify-self: start;
   }
 }
+
+#match-rosters .player-history {
+  grid-column: 1/-1;
+  min-width: 0;
+  border-top: 1px solid #405b34;
+}
+#match-rosters .player-history summary {
+  color: #baff55;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 750;
+  padding: 14px 2px;
+}
+#match-rosters .player-history div {
+  background: none;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+#match-rosters .player-history .terrain-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 5px;
+}
+#match-rosters .player-history button {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 8px;
+  min-height: 44px;
+  min-width: 70px;
+  border: 1px solid #455e37;
+  border-radius: 8px;
+  background: #152210;
+  color: #e4efd4;
+  font-size: 12px;
+}
+#match-rosters .player-history button[aria-pressed='true'] {
+  color: #c1ff6a;
+  background: #2a401d;
+  border-color: #8bb75b;
+}
+#match-rosters .player-history canvas {
+  box-sizing: border-box;
+  border-radius: 10px;
+}
+#match-rosters .player-history .game-log-table {
+  margin-top: 12px;
+  overflow-x: auto;
+}
+#match-rosters .player-history table {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+  width: 100%;
+  text-align: right;
+}
+#match-rosters .player-history :is(td, th) {
+  padding: 9px 7px;
+  border-bottom: 1px solid #34462c;
+  white-space: nowrap;
+}
+#match-rosters .player-history th {
+  color: #d5f4b3;
+}
+#match-rosters .player-history th:first-child {
+  position: sticky;
+  left: 0;
+  background: #121e0d;
+  text-align: left;
+}
