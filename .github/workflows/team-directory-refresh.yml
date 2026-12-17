@@ -8,11 +8,13 @@ on:
     paths:
       - '.github/workflows/team-directory-refresh.yml'
       - 'scripts/publish_team_directories.py'
+      - 'scripts/publish_college_stats.py'
   pull_request:
     paths:
       - '.github/workflows/team-directory-refresh.yml'
       - '.github/workflows/publish-gameday-pages.yml'
       - 'scripts/publish_team_directories.py'
+      - 'scripts/publish_college_stats.py'
       - 'scripts/line_movement_research.py'
       - 'tests/test_matchup_refresh.py'
 permissions:
@@ -46,14 +48,16 @@ jobs:
           PY
       - name: Build college rosters for the verified schedule
         run: python3 scripts/publish_team_directories.py --league NCAAB
+      - name: Build mobile game logs from the verified ESPN box scores
+        run: python3 -m scripts.publish_college_stats
       - name: Publish college matchups and rosters together
         run: |
           set -euo pipefail
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add feed/basketball_ncaab_line_movement.json feed/team_directory_ncaab.json
+          git add feed/basketball_ncaab_line_movement.json feed/team_directory_ncaab.json feed/ncaab_player_stats.json
           git diff --cached --quiet && exit 0
-          git commit -m "Refresh ESPN college matchups, simulations and playable rosters"
+          git commit -m "Refresh ESPN college matchups, simulations, rosters and player statistics"
           git pull --rebase origin main
           git push origin HEAD:main
       - name: Refresh remaining league directories on the daily and manual runs

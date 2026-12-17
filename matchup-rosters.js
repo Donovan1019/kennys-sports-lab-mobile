@@ -266,9 +266,13 @@
             behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
           });
           const stats = await statsPromise;
-          const record = (Array.isArray(stats?.players) ? stats.players : []).find(
-            (x) => String(x.id) === String(p.id) && x.name === p.displayName,
+          const records = (Array.isArray(stats?.players) ? stats.players : []).filter(
+            (x) =>
+              String(x.id) === String(p.id) &&
+              x.name === p.displayName &&
+              (league !== 'NCAAB' || String(x.team_id) === String(teamRecord.id)),
           );
+          const record = records.length === 1 ? records[0] : null;
           const cutoff = Math.min(Date.now(), Date.parse(g.event_start));
           const games = (record?.games || [])
             .filter((x) => Date.parse(x.date) < cutoff && x.values)
@@ -300,7 +304,48 @@
             hud.append(cell);
           }
           if (!games.length) hud.append(el('p', 'Verified player statistics unavailable.'));
-          else hud.append(el('p', 'Historical averages only. Starting status unverified.'));
+          else {
+            const latest = new Date(games[0].date).toLocaleDateString('en-US', {
+              timeZone: 'UTC',
+              month: 'short',
+              day: 'numeric',
+              year: 'numeric',
+            });
+            hud.append(el('p', 'Through ' + latest + ' · Starting status unverified.'));
+            const metrics = keys.filter((k) => games.some((game) => Number.isFinite(game.values[k])));
+            if (!metrics.length) return;
+            const log = el('details', '');
+            log.className = 'player-history';
+            const chart = el('div', '');
+            const spatial = metrics.filter((k) =>
+              games.every((game) => Number.isFinite(game.values[k]) && game.values[k] >= 0),
+            );
+            const interactive = spatial.length && window.KSLTerrain;
+            log.append(el('summary', interactive ? '3D game log' : 'Game log'), chart);
+            const scroller = el('div', '');
+            scroller.className = 'game-log-table';
+            const table = el('table', '');
+            table.setAttribute('aria-label', p.displayName + ' recent games');
+            const head = table.createTHead().insertRow();
+            for (const title of ['Date', ...metrics]) head.append(el('th', title));
+            const body = table.createTBody();
+            for (const game of games) {
+              const row = body.insertRow();
+              row.append(el('th', String(game.date).slice(0, 10)));
+              for (const k of metrics)
+                row.append(el('td', Number.isFinite(game.values[k]) ? game.values[k] : '—'));
+            }
+            scroller.append(table);
+            log.append(scroller);
+            if (interactive)
+              log.ontoggle = () => {
+                if (!log.open || chart.hasChildNodes()) return;
+                window.KSLTerrain(chart, games, spatial);
+                const reset = chart.querySelector(':scope > button');
+                if (reset) reset.textContent = 'Reset chart';
+              };
+            hud.append(log);
+          }
         };
         strip.append(tile);
       }

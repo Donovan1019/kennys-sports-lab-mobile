@@ -57,3 +57,48 @@ class MatchupRefresh(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     dirs.publish("NBA")
             self.assertEqual(old.read_bytes(), before)
+
+
+class PlayerGameLogs(unittest.TestCase):
+    def setUp(self):
+        from scripts.publish_college_stats import recent_games
+        self.build = recent_games
+        self.player = dict(id="1", displayName="Alex West")
+        self.directory = {"rosters": {"7": {"players": [self.player]}}}
+        self.rows = []
+        self.history = {"games": []}
+        for i in range(1, 13):
+            day = f"2026-12-{i:02d}"
+            self.rows.append(dict(provider="espn-public", provider_player_id="1", canonical_player_id="espn:1",
+                                  player_name="Alex West", team_id="7", event_id=str(i), date=day,
+                                  statistics={"MIN": "15", "PTS": "9", "REB": "4", "AST": "2", "3PT": "2-4"}))
+            self.history["games"].append(dict(event_id=str(i), date=day, teams=[dict(id="7", points=80),
+                                                                               dict(id="8", points=78)]))
+        self.box = dict(provider="espn-public", rows=self.rows, fetched_at="2026-12-16T19:00:00Z")
+        self.audit = dict(status="PASS", errors=[], player_game_rows=12, generated_at="2026-12-16T19:05:00Z")
+
+    def output(self):
+        return self.build(self.box, self.audit, self.history, self.directory, NOW)["players"]
+
+    def test_latest_appearances_and_scoring(self):
+        games = self.output()[0]["games"]
+        self.assertEqual(len(games), 10)
+        self.assertEqual(games[0]["date"], "2026-12-12")
+        self.assertEqual(games[0]["values"]["PRA"], 15)
+        self.assertEqual(games[0]["values"]["Threes"], 2)
+        self.rows[-1]["statistics"] = {}
+        self.rows[-2]["statistics"]["MIN"] = "0"
+        self.rows[-3]["statistics"]["3PT"] = "5-4"
+        self.rows[-4]["date"] = "2026-12-17"
+        self.rows[-5]["team_id"] = "8"
+        self.rows[-6]["player_name"] = "Other"
+        self.assertEqual(len(self.output()[0]["games"]), 6)
+
+    def test_bad_audit_identity_or_conflicting_event(self):
+        for change in [dict(canonical_player_id="espn:2"), dict(event_id="3", date="2026-12-03")]:
+            with patch.dict(self.rows[0], change), self.assertRaises(ValueError):
+                self.output()
+        with patch.dict(self.audit, {"status": "FAIL"}), self.assertRaises(ValueError):
+            self.output()
+        self.directory["rosters"]["8"] = {"players": [self.player]}
+        self.assertEqual(self.output(), [])
