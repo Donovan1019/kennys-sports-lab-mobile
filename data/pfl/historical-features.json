@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "source": "pfl-historical-features",
-  "generatedAt": "2026-11-20T22:41:41.898Z",
-  "asOf": "2026-11-20T22:41:41.897Z",
+  "generatedAt": "2026-12-17T23:11:21.265Z",
+  "asOf": "2026-12-17T23:11:21.264Z",
   "featureReadyBouts": 0,
   "bouts": [
     {
@@ -303,6 +303,37 @@
           "losses": 0,
           "winRate": 1,
           "lastVerifiedFight": "2026-05-23"
+        }
+      ],
+      "featureReady": false,
+      "modelCalibrated": false,
+      "bettingReady": false,
+      "blockedReasons": [
+        "LIVE_ODDS_UNVERIFIED",
+        "MODEL_CALIBRATION_UNVERIFIED",
+        "MONTE_CARLO_UNVERIFIED",
+        "INSUFFICIENT_VERIFIED_HISTORICAL_SAMPLE"
+      ]
+    },
+    {
+      "boutId": "pfl-401936457",
+      "eventId": "pfl-lyon-lapilus-vs-mckee",
+      "fighters": [
+        {
+          "slug": "ciaran-clarke",
+          "verifiedFights": 1,
+          "wins": 0,
+          "losses": 1,
+          "winRate": 0,
+          "lastVerifiedFight": "2026-04-16"
+        },
+        {
+          "slug": "gocha-shainidze",
+          "verifiedFights": 0,
+          "wins": 0,
+          "losses": 0,
+          "winRate": null,
+          "lastVerifiedFight": null
         }
       ],
       "featureReady": false,

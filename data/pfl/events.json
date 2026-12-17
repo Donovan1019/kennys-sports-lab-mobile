@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "cito-pfl",
-  "retrievedAt": "2026-11-20T22:41:37.444Z",
+  "retrievedAt": "2026-12-17T23:11:17.114Z",
   "dataScope": "event cards, bout results and fighter identities only; no strike statistics or verified odds",
   "coverageWarning": "API plan history windows may limit completeness",
   "events": [
@@ -102,7 +102,7 @@
           "eventId": "",
           "status": "scheduled",
           "scheduledRounds": 3,
-          "weightClass": null,
+          "weightClass": "Welterweight",
           "method": null,
           "resultRound": null,
           "resultTime": null,
@@ -214,7 +214,7 @@
           "eventId": "",
           "status": "scheduled",
           "scheduledRounds": 3,
-          "weightClass": null,
+          "weightClass": "Bantamweight",
           "method": null,
           "resultRound": null,
           "resultTime": null,
@@ -242,7 +242,7 @@
           "eventId": "",
           "status": "scheduled",
           "scheduledRounds": 3,
-          "weightClass": null,
+          "weightClass": "Bantamweight",
           "method": null,
           "resultRound": null,
           "resultTime": null,
@@ -294,11 +294,39 @@
           "source": "cito-pfl"
         },
         {
+          "id": "pfl-401936457",
+          "eventId": "",
+          "status": "scheduled",
+          "scheduledRounds": 3,
+          "weightClass": "Bantamweight",
+          "method": null,
+          "resultRound": null,
+          "resultTime": null,
+          "winnerFighterSlug": null,
+          "fighters": [
+            {
+              "slug": "ciaran-clarke",
+              "name": "Ciaran Clarke",
+              "ufcSlug": null,
+              "corner": "red"
+            },
+            {
+              "slug": "gocha-shainidze",
+              "name": "Gocha Shainidze",
+              "ufcSlug": null,
+              "corner": "blue"
+            }
+          ],
+          "officialStats": false,
+          "strikeStats": null,
+          "source": "cito-pfl"
+        },
+        {
           "id": "pfl-401935638",
           "eventId": "",
           "status": "scheduled",
           "scheduledRounds": 3,
-          "weightClass": null,
+          "weightClass": "Featherweight",
           "method": null,
           "resultRound": null,
           "resultTime": null,
@@ -326,7 +354,7 @@
           "eventId": "",
           "status": "scheduled",
           "scheduledRounds": 3,
-          "weightClass": null,
+          "weightClass": "Lightweight",
           "method": null,
           "resultRound": null,
           "resultTime": null,
@@ -380,34 +408,90 @@
       ]
     },
     {
-      "id": "pfl-dubai-nemkov-vs-bilostenniy",
-      "slug": "pfl-dubai-nemkov-vs-bilostenniy",
-      "name": "PFL Dubai: Nemkov vs. Bilostenniy",
-      "date": "2026-11-14",
+      "id": "pfl-africa-kigali",
+      "slug": "pfl-africa-kigali",
+      "name": "PFL Africa Kigali",
+      "date": "2026-12-12",
       "status": "completed",
       "source": "cito-pfl",
       "bouts": [
         {
-          "id": "pfl-401914113",
+          "id": "pfl-official-1669",
           "eventId": "",
           "status": "completed",
-          "scheduledRounds": 5,
-          "weightClass": "Heavyweight",
-          "method": "Decision - Unanimous",
+          "scheduledRounds": null,
+          "weightClass": "Welterweight",
+          "method": "TKO (Doctor Stoppage)",
+          "resultRound": 1,
+          "resultTime": "4:11",
+          "winnerFighterSlug": "david-samuel",
+          "fighters": [
+            {
+              "slug": "shido-boris-esperanca",
+              "name": "Shido Boris Esperança",
+              "ufcSlug": null,
+              "corner": "red"
+            },
+            {
+              "slug": "david-samuel",
+              "name": "David Samuel",
+              "ufcSlug": null,
+              "corner": "blue"
+            }
+          ],
+          "officialStats": false,
+          "strikeStats": null,
+          "source": "cito-pfl"
+        },
+        {
+          "id": "pfl-ext-114884-418957-420317",
+          "eventId": "",
+          "status": "completed",
+          "scheduledRounds": null,
+          "weightClass": "Lightweight",
+          "method": "TKO (Doctor Stoppage)",
+          "resultRound": 2,
+          "resultTime": "2:30",
+          "winnerFighterSlug": "patrick-ocheme",
+          "fighters": [
+            {
+              "slug": "patrick-ocheme",
+              "name": "Patrick Ocheme",
+              "ufcSlug": null,
+              "corner": "red"
+            },
+            {
+              "slug": "hussain-al-kurdi",
+              "name": "Hussain Al Kurdi",
+              "ufcSlug": null,
+              "corner": "blue"
+            }
+          ],
+          "officialStats": false,
+          "strikeStats": null,
+          "source": "cito-pfl"
+        },
+        {
+          "id": "pfl-official-1671",
+          "eventId": "",
+          "status": "completed",
+          "scheduledRounds": null,
+          "weightClass": "Bantamweight",
+          "method": "Decision (Unanimous)",
           "resultRound": 5,
           "resultTime": "5:00",
-          "winnerFighterSlug": "sergei-bilostenniy",
+          "winnerFighterSlug": "raphael-uchegbu",
           "fighters": [
             {
-              "slug": "vadim-nemkov",
-              "name": "Vadim Nemkov",
-              "ufcSlug": null,
+              "slug": "dwight-joseph",
+              "name": "Dwight Joseph",
+              "ufcSlug": "dwight-joseph",
               "corner": "red"
             },
             {
-              "slug": "sergei-bilostenniy",
-              "name": "Sergei Bilostenniy",
-              "ufcSlug": null,
+              "slug": "raphael-uchegbu",
+              "name": "Raphael Uchegbu",
+              "ufcSlug": "raphael-uchegbu",
               "corner": "blue"
             }
           ],
@@ -416,389 +500,511 @@
           "source": "cito-pfl"
         },
         {
-          "id": "pfl-401914114",
+          "id": "pfl-official-1675",
           "eventId": "",
           "status": "completed",
-          "scheduledRounds": 3,
-          "weightClass": "Welterweight",
-          "method": "Technical Submission (Guillotine Choke)",
-          "resultRound": 1,
-          "resultTime": "3:11",
-          "winnerFighterSlug": "patrick-habirora",
-          "fighters": [
-            {
-              "slug": "patrick-habirora",
-              "name": "Patrick Habirora",
-              "ufcSlug": null,
-              "corner": "red"
-            },
-            {
-              "slug": "omar-el-dafrawy",
-              "name": "Omar El Dafrawy",
-              "ufcSlug": null,
-              "corner": "blue"
-            }
-          ],
-          "officialStats": false,
-          "strikeStats": null,
-          "source": "cito-pfl"
-        },
-        {
-          "id": "pfl-401918497",
-          "eventId": "",
-          "status": "completed",
-          "scheduledRounds": 3,
-          "weightClass": "Heavyweight",
-          "method": "Decision - Unanimous",
-          "resultRound": 3,
-          "resultTime": "5:00",
-          "winnerFighterSlug": "oleg-popov",
-          "fighters": [
-            {
-              "slug": "pouya-rahmani",
-              "name": "Pouya Rahmani",
-              "ufcSlug": null,
-              "corner": "red"
-            },
-            {
-              "slug": "oleg-popov",
-              "name": "Oleg Popov",
-              "ufcSlug": null,
-              "corner": "blue"
-            }
-          ],
-          "officialStats": false,
-          "strikeStats": null,
-          "source": "cito-pfl"
-        },
-        {
-          "id": "pfl-401919462",
-          "eventId": "",
-          "status": "completed",
-          "scheduledRounds": 3,
-          "weightClass": "Bantamweight",
-          "method": "Decision - Unanimous",
-          "resultRound": 3,
-          "resultTime": "5:00",
-          "winnerFighterSlug": "joji-goto",
-          "fighters": [
-            {
-              "slug": "sergio-pettis",
-              "name": "Sergio Pettis",
-              "ufcSlug": "sergio-pettis",
-              "corner": "red"
-            },
-            {
-              "slug": "joji-goto",
-              "name": "Joji Goto",
-              "ufcSlug": null,
-              "corner": "blue"
-            }
-          ],
-          "officialStats": false,
-          "strikeStats": null,
-          "source": "cito-pfl"
-        },
-        {
-          "id": "pfl-401927894",
-          "eventId": "",
-          "status": "completed",
-          "scheduledRounds": 3,
-          "weightClass": "Bantamweight",
-          "method": "KO/TKO",
-          "resultRound": 1,
-          "resultTime": "5:00",
-          "winnerFighterSlug": "lewis-mcgrillen",
-          "fighters": [
-            {
-              "slug": "lewis-mcgrillen",
-              "name": "Lewis McGrillen",
-              "ufcSlug": null,
-              "corner": "red"
-            },
-            {
-              "slug": "nawras-abzakh",
-              "name": "Nawras Abzakh",
-              "ufcSlug": null,
-              "corner": "blue"
-            }
-          ],
-          "officialStats": false,
-          "strikeStats": null,
-          "source": "cito-pfl"
-        },
-        {
-          "id": "pfl-401928730",
-          "eventId": "",
-          "status": "completed",
-          "scheduledRounds": 3,
-          "weightClass": "Lightweight",
-          "method": "KO/TKO",
-          "resultRound": 2,
-          "resultTime": "1:04",
-          "winnerFighterSlug": "connor-hughes",
-          "fighters": [
-            {
-              "slug": "shem-rock",
-              "name": "Shem Rock",
-              "ufcSlug": "shem-rock",
-              "corner": "red"
-            },
-            {
-              "slug": "connor-hughes",
-              "name": "Connor Hughes",
-              "ufcSlug": null,
-              "corner": "blue"
-            }
-          ],
-          "officialStats": false,
-          "strikeStats": null,
-          "source": "cito-pfl"
-        },
-        {
-          "id": "pfl-401921407",
-          "eventId": "",
-          "status": "completed",
-          "scheduledRounds": 3,
-          "weightClass": "Welterweight",
-          "method": "Submission",
-          "resultRound": 3,
-          "resultTime": "4:27",
-          "winnerFighterSlug": "saygid-izagakhmaev",
-          "fighters": [
-            {
-              "slug": "saygid-izagakhmaev",
-              "name": "Saygid Izagakhmaev",
-              "ufcSlug": "saygid-izagakhmaev",
-              "corner": "red"
-            },
-            {
-              "slug": "david-martinez",
-              "name": "David Martinez",
-              "ufcSlug": "david-martinez",
-              "corner": "blue"
-            }
-          ],
-          "officialStats": false,
-          "strikeStats": null,
-          "source": "cito-pfl"
-        },
-        {
-          "id": "pfl-401928731",
-          "eventId": "",
-          "status": "cancelled",
-          "scheduledRounds": 3,
-          "weightClass": "Featherweight",
-          "method": null,
-          "resultRound": null,
-          "resultTime": null,
-          "winnerFighterSlug": null,
-          "fighters": [
-            {
-              "slug": "asael-adjoudj",
-              "name": "Asaël Adjoudj",
-              "ufcSlug": null,
-              "corner": "red"
-            },
-            {
-              "slug": "movlid-khaybulaev",
-              "name": "Movlid Khaybulaev",
-              "ufcSlug": null,
-              "corner": "blue"
-            }
-          ],
-          "officialStats": false,
-          "strikeStats": null,
-          "source": "cito-pfl"
-        },
-        {
-          "id": "pfl-401928732",
-          "eventId": "",
-          "status": "completed",
-          "scheduledRounds": 3,
-          "weightClass": "Lightweight",
-          "method": "Decision - Unanimous",
-          "resultRound": 3,
-          "resultTime": "5:00",
-          "winnerFighterSlug": "akhmed-magomedov",
-          "fighters": [
-            {
-              "slug": "alexei-pergande",
-              "name": "Alexei Pergande",
-              "ufcSlug": null,
-              "corner": "red"
-            },
-            {
-              "slug": "akhmed-magomedov",
-              "name": "Akhmed Magomedov",
-              "ufcSlug": null,
-              "corner": "blue"
-            }
-          ],
-          "officialStats": false,
-          "strikeStats": null,
-          "source": "cito-pfl"
-        },
-        {
-          "id": "pfl-401919463",
-          "eventId": "",
-          "status": "completed",
-          "scheduledRounds": 3,
-          "weightClass": "Featherweight",
-          "method": "Submission",
-          "resultRound": 1,
-          "resultTime": "4:17",
-          "winnerFighterSlug": "adam-borics",
-          "fighters": [
-            {
-              "slug": "khasan-magomedsharipov",
-              "name": "Khasan Magomedsharipov",
-              "ufcSlug": null,
-              "corner": "red"
-            },
-            {
-              "slug": "adam-borics",
-              "name": "Adam Borics",
-              "ufcSlug": null,
-              "corner": "blue"
-            }
-          ],
-          "officialStats": false,
-          "strikeStats": null,
-          "source": "cito-pfl"
-        },
-        {
-          "id": "pfl-401931801",
-          "eventId": "",
-          "status": "completed",
-          "scheduledRounds": 3,
-          "weightClass": "Heavyweight",
-          "method": "KO/TKO",
-          "resultRound": 1,
-          "resultTime": "3:41",
-          "winnerFighterSlug": "denis-goltsov",
-          "fighters": [
-            {
-              "slug": "denis-goltsov",
-              "name": "Denis Goltsov",
-              "ufcSlug": null,
-              "corner": "red"
-            },
-            {
-              "slug": "maxwell-djantou-nana",
-              "name": "Maxwell Djantou Nana",
-              "ufcSlug": null,
-              "corner": "blue"
-            }
-          ],
-          "officialStats": false,
-          "strikeStats": null,
-          "source": "cito-pfl"
-        },
-        {
-          "id": "pfl-401929677",
-          "eventId": "",
-          "status": "cancelled",
-          "scheduledRounds": 3,
-          "weightClass": "Welterweight",
-          "method": null,
-          "resultRound": null,
-          "resultTime": null,
-          "winnerFighterSlug": null,
-          "fighters": [
-            {
-              "slug": "khamzat-abaev",
-              "name": "Khamzat Abaev",
-              "ufcSlug": null,
-              "corner": "red"
-            },
-            {
-              "slug": "leon-hill",
-              "name": "Leon Hill",
-              "ufcSlug": null,
-              "corner": "blue"
-            }
-          ],
-          "officialStats": false,
-          "strikeStats": null,
-          "source": "cito-pfl"
-        },
-        {
-          "id": "pfl-401927893",
-          "eventId": "",
-          "status": "completed",
-          "scheduledRounds": 3,
-          "weightClass": "Welterweight",
-          "method": "KO/TKO",
-          "resultRound": 1,
-          "resultTime": "2:28",
-          "winnerFighterSlug": "ernesto-rodriguez",
-          "fighters": [
-            {
-              "slug": "ernesto-rodriguez",
-              "name": "Ernesto Rodriguez",
-              "ufcSlug": null,
-              "corner": "red"
-            },
-            {
-              "slug": "rhys-mckee",
-              "name": "Rhys McKee",
-              "ufcSlug": "rhys-mckee",
-              "corner": "blue"
-            }
-          ],
-          "officialStats": false,
-          "strikeStats": null,
-          "source": "cito-pfl"
-        },
-        {
-          "id": "pfl-401931802",
-          "eventId": "",
-          "status": "completed",
-          "scheduledRounds": 3,
-          "weightClass": "Light Heavyweight",
-          "method": "KO/TKO",
-          "resultRound": 3,
-          "resultTime": "0:46",
-          "winnerFighterSlug": "khabib-nabiev",
-          "fighters": [
-            {
-              "slug": "khabib-nabiev",
-              "name": "Khabib Nabiev",
-              "ufcSlug": null,
-              "corner": "red"
-            },
-            {
-              "slug": "styve-ngono",
-              "name": "Styve Ngono",
-              "ufcSlug": null,
-              "corner": "blue"
-            }
-          ],
-          "officialStats": false,
-          "strikeStats": null,
-          "source": "cito-pfl"
-        },
-        {
-          "id": "pfl-401932010",
-          "eventId": "",
-          "status": "completed",
-          "scheduledRounds": 3,
+          "scheduledRounds": null,
           "weightClass": "Women's Strawweight",
-          "method": "Decision - Unanimous",
-          "resultRound": 3,
-          "resultTime": "5:00",
-          "winnerFighterSlug": "aleksandra-savicheva",
+          "method": "Technical Submission (Triangle Choke)",
+          "resultRound": 1,
+          "resultTime": "3:12",
+          "winnerFighterSlug": "benita-van-rooij",
           "fighters": [
             {
-              "slug": "aleksandra-savicheva",
-              "name": "Aleksandra Savicheva",
+              "slug": "juliet-ukah",
+              "name": "Juliet Ukah",
               "ufcSlug": null,
               "corner": "red"
             },
             {
-              "slug": "jacinta-austin",
-              "name": "Jacinta Austin",
+              "slug": "benita-van-rooij",
+              "name": "Benita Van Rooij",
+              "ufcSlug": null,
+              "corner": "blue"
+            }
+          ],
+          "officialStats": false,
+          "strikeStats": null,
+          "source": "cito-pfl"
+        },
+        {
+          "id": "pfl-ext-114884-449293-490110",
+          "eventId": "",
+          "status": "completed",
+          "scheduledRounds": null,
+          "weightClass": "Heavyweight",
+          "method": "TKO (Retirement)",
+          "resultRound": 1,
+          "resultTime": "5:00",
+          "winnerFighterSlug": "justin-clarke",
+          "fighters": [
+            {
+              "slug": "justin-clarke",
+              "name": "Justin Clarke",
+              "ufcSlug": null,
+              "corner": "red"
+            },
+            {
+              "slug": "kevin-odongo",
+              "name": "Kevin Odongo",
+              "ufcSlug": null,
+              "corner": "blue"
+            }
+          ],
+          "officialStats": false,
+          "strikeStats": null,
+          "source": "cito-pfl"
+        },
+        {
+          "id": "pfl-ext-114884-423116-459749",
+          "eventId": "",
+          "status": "completed",
+          "scheduledRounds": null,
+          "weightClass": "Middleweight",
+          "method": "TKO (Punches)",
+          "resultRound": 2,
+          "resultTime": "2:18",
+          "winnerFighterSlug": "jordan-cabrel-fongno",
+          "fighters": [
+            {
+              "slug": "jordan-cabrel-fongno",
+              "name": "Jordan Cabrel Fongno",
+              "ufcSlug": null,
+              "corner": "red"
+            },
+            {
+              "slug": "emmanuel-lamptey",
+              "name": "Emmanuel Lamptey",
+              "ufcSlug": null,
+              "corner": "blue"
+            }
+          ],
+          "officialStats": false,
+          "strikeStats": null,
+          "source": "cito-pfl"
+        },
+        {
+          "id": "pfl-ext-114884-398899-456482",
+          "eventId": "",
+          "status": "completed",
+          "scheduledRounds": null,
+          "weightClass": "Welterweight",
+          "method": "TKO (Punches)",
+          "resultRound": 3,
+          "resultTime": "1:19",
+          "winnerFighterSlug": "rivaldo-pereira",
+          "fighters": [
+            {
+              "slug": "rivaldo-pereira",
+              "name": "Rivaldo Pereira",
+              "ufcSlug": null,
+              "corner": "red"
+            },
+            {
+              "slug": "mouhamed-ba",
+              "name": "Mouhamed Ba",
+              "ufcSlug": null,
+              "corner": "blue"
+            }
+          ],
+          "officialStats": false,
+          "strikeStats": null,
+          "source": "cito-pfl"
+        },
+        {
+          "id": "pfl-official-1676",
+          "eventId": "",
+          "status": "completed",
+          "scheduledRounds": null,
+          "weightClass": "Women's Strawweight",
+          "method": "Decision (Unanimous)",
+          "resultRound": 3,
+          "resultTime": "5:00",
+          "winnerFighterSlug": "felista-mugo",
+          "fighters": [
+            {
+              "slug": "felista-mugo",
+              "name": "Felista Mugo",
+              "ufcSlug": null,
+              "corner": "red"
+            },
+            {
+              "slug": "sephora-kiala",
+              "name": "Sephora Kiala",
+              "ufcSlug": null,
+              "corner": "blue"
+            }
+          ],
+          "officialStats": false,
+          "strikeStats": null,
+          "source": "cito-pfl"
+        },
+        {
+          "id": "pfl-ext-114884-479699-509758",
+          "eventId": "",
+          "status": "completed",
+          "scheduledRounds": null,
+          "weightClass": "Welterweight",
+          "method": "Submission (Arm-Triangle Choke)",
+          "resultRound": 1,
+          "resultTime": "2:39",
+          "winnerFighterSlug": "dona-salim-zigui",
+          "fighters": [
+            {
+              "slug": "dona-salim-zigui",
+              "name": "Dona Salim Zigui",
+              "ufcSlug": null,
+              "corner": "red"
+            },
+            {
+              "slug": "berci-noel-moufouha",
+              "name": "Berci Noel Moufouha",
+              "ufcSlug": null,
+              "corner": "blue"
+            }
+          ],
+          "officialStats": false,
+          "strikeStats": null,
+          "source": "cito-pfl"
+        },
+        {
+          "id": "pfl-official-1677",
+          "eventId": "",
+          "status": "completed",
+          "scheduledRounds": null,
+          "weightClass": "Bantamweight",
+          "method": "Decision (Unanimous)",
+          "resultRound": 3,
+          "resultTime": "5:00",
+          "winnerFighterSlug": "boule-godogo",
+          "fighters": [
+            {
+              "slug": "boule-godogo",
+              "name": "Boule Godogo",
+              "ufcSlug": null,
+              "corner": "red"
+            },
+            {
+              "slug": "ridouan-errami",
+              "name": "Ridouan Errami",
+              "ufcSlug": null,
+              "corner": "blue"
+            }
+          ],
+          "officialStats": false,
+          "strikeStats": null,
+          "source": "cito-pfl"
+        },
+        {
+          "id": "pfl-ext-114884-189901-424916",
+          "eventId": "",
+          "status": "completed",
+          "scheduledRounds": null,
+          "weightClass": "Middleweight",
+          "method": "Decision (Split)",
+          "resultRound": 3,
+          "resultTime": "5:00",
+          "winnerFighterSlug": "eslam-abdul-baset",
+          "fighters": [
+            {
+              "slug": "yahaya-yahuza",
+              "name": "Yahaya Yahuza",
+              "ufcSlug": null,
+              "corner": "red"
+            },
+            {
+              "slug": "eslam-abdul-baset",
+              "name": "Eslam Abdul Baset Syaha",
+              "ufcSlug": null,
+              "corner": "blue"
+            }
+          ],
+          "officialStats": false,
+          "strikeStats": null,
+          "source": "cito-pfl"
+        },
+        {
+          "id": "pfl-ext-114884-379581-438822",
+          "eventId": "",
+          "status": "completed",
+          "scheduledRounds": null,
+          "weightClass": "Lightweight",
+          "method": "Submission (Guillotine Choke)",
+          "resultRound": 1,
+          "resultTime": "1:02",
+          "winnerFighterSlug": "mor-dieye",
+          "fighters": [
+            {
+              "slug": "cornel-thompson",
+              "name": "Cornel Thompson",
+              "ufcSlug": null,
+              "corner": "red"
+            },
+            {
+              "slug": "mor-dieye",
+              "name": "Mor Dieye",
+              "ufcSlug": null,
+              "corner": "blue"
+            }
+          ],
+          "officialStats": false,
+          "strikeStats": null,
+          "source": "cito-pfl"
+        },
+        {
+          "id": "pfl-ext-114884-404392-444037",
+          "eventId": "",
+          "status": "completed",
+          "scheduledRounds": null,
+          "weightClass": "Bantamweight",
+          "method": "Decision (Unanimous)",
+          "resultRound": 3,
+          "resultTime": "5:00",
+          "winnerFighterSlug": "bilal-lamkhanat",
+          "fighters": [
+            {
+              "slug": "bilal-lamkhanat",
+              "name": "Bilal Lamkhanat",
+              "ufcSlug": null,
+              "corner": "red"
+            },
+            {
+              "slug": "isaac-omeda",
+              "name": "Isaac Omeda",
+              "ufcSlug": null,
+              "corner": "blue"
+            }
+          ],
+          "officialStats": false,
+          "strikeStats": null,
+          "source": "cito-pfl"
+        }
+      ]
+    },
+    {
+      "id": "pfl-mena-12",
+      "slug": "pfl-mena-12",
+      "name": "PFL MENA 12",
+      "date": "2026-12-11",
+      "status": "completed",
+      "source": "cito-pfl",
+      "bouts": [
+        {
+          "id": "pfl-official-1618",
+          "eventId": "",
+          "status": "completed",
+          "scheduledRounds": null,
+          "weightClass": "Welterweight",
+          "method": "Decision (Unanimous)",
+          "resultRound": 5,
+          "resultTime": "5:00",
+          "winnerFighterSlug": "badreddine-diani",
+          "fighters": [
+            {
+              "slug": "badreddine-diani",
+              "name": "Badreddine Diani",
+              "ufcSlug": null,
+              "corner": "red"
+            },
+            {
+              "slug": "abdelkrim-zouad",
+              "name": "Abdelkrim Zouad",
+              "ufcSlug": null,
+              "corner": "blue"
+            }
+          ],
+          "officialStats": false,
+          "strikeStats": null,
+          "source": "cito-pfl"
+        },
+        {
+          "id": "pfl-official-1617",
+          "eventId": "",
+          "status": "completed",
+          "scheduledRounds": null,
+          "weightClass": "Lightweight",
+          "method": "Submission (Guillotine Choke)",
+          "resultRound": 2,
+          "resultTime": "2:28",
+          "winnerFighterSlug": "ylies-djiroun",
+          "fighters": [
+            {
+              "slug": "ylies-djiroun",
+              "name": "Ylies Djiroun",
+              "ufcSlug": null,
+              "corner": "red"
+            },
+            {
+              "slug": "mohammad-fahmi",
+              "name": "Mohammad Fahmi",
+              "ufcSlug": null,
+              "corner": "blue"
+            }
+          ],
+          "officialStats": false,
+          "strikeStats": null,
+          "source": "cito-pfl"
+        },
+        {
+          "id": "pfl-official-1616",
+          "eventId": "",
+          "status": "completed",
+          "scheduledRounds": null,
+          "weightClass": "Featherweight",
+          "method": "TKO (Punches)",
+          "resultRound": 1,
+          "resultTime": "0:22",
+          "winnerFighterSlug": "mehdi-saadi",
+          "fighters": [
+            {
+              "slug": "elias-boudegzdame",
+              "name": "Elias Boudegzdame",
+              "ufcSlug": null,
+              "corner": "red"
+            },
+            {
+              "slug": "mehdi-saadi",
+              "name": "Mehdi Saadi",
+              "ufcSlug": null,
+              "corner": "blue"
+            }
+          ],
+          "officialStats": false,
+          "strikeStats": null,
+          "source": "cito-pfl"
+        },
+        {
+          "id": "pfl-official-1684",
+          "eventId": "",
+          "status": "completed",
+          "scheduledRounds": null,
+          "weightClass": "Welterweight",
+          "method": "TKO",
+          "resultRound": null,
+          "resultTime": null,
+          "winnerFighterSlug": "ahmed-albrahim",
+          "fighters": [
+            {
+              "slug": "ahmed-albrahim",
+              "name": "Ahmed Albrahim",
+              "ufcSlug": null,
+              "corner": "red"
+            },
+            {
+              "slug": "hassan-ahmed-moustafa",
+              "name": "Hassan Ahmed Moustafa",
+              "ufcSlug": null,
+              "corner": "blue"
+            }
+          ],
+          "officialStats": false,
+          "strikeStats": null,
+          "source": "cito-pfl"
+        },
+        {
+          "id": "pfl-official-1685",
+          "eventId": "",
+          "status": "completed",
+          "scheduledRounds": null,
+          "weightClass": "Flyweight",
+          "method": "TKO (Elbows and Punches)",
+          "resultRound": 2,
+          "resultTime": "2:02",
+          "winnerFighterSlug": "malik-basahel",
+          "fighters": [
+            {
+              "slug": "malik-basahel",
+              "name": "Malik Basahel",
+              "ufcSlug": null,
+              "corner": "red"
+            },
+            {
+              "slug": "ahmed-taha",
+              "name": "Ahmed Taha",
+              "ufcSlug": null,
+              "corner": "blue"
+            }
+          ],
+          "officialStats": false,
+          "strikeStats": null,
+          "source": "cito-pfl"
+        },
+        {
+          "id": "pfl-official-1694",
+          "eventId": "",
+          "status": "completed",
+          "scheduledRounds": null,
+          "weightClass": "Catchweight",
+          "method": "Technical Submission (Arm-Triangle Choke)",
+          "resultRound": 1,
+          "resultTime": "4:00",
+          "winnerFighterSlug": "talal-alqallaf",
+          "fighters": [
+            {
+              "slug": "talal-alqallaf",
+              "name": "Talal Alqallaf",
+              "ufcSlug": null,
+              "corner": "red"
+            },
+            {
+              "slug": "moaaz-altadmori",
+              "name": "Moaaz Altadmori",
+              "ufcSlug": null,
+              "corner": "blue"
+            }
+          ],
+          "officialStats": false,
+          "strikeStats": null,
+          "source": "cito-pfl"
+        },
+        {
+          "id": "pfl-official-1687",
+          "eventId": "",
+          "status": "completed",
+          "scheduledRounds": null,
+          "weightClass": "Flyweight",
+          "method": "Submission (Rear-Naked Choke)",
+          "resultRound": 2,
+          "resultTime": "2:39",
+          "winnerFighterSlug": "hamad-marhoon",
+          "fighters": [
+            {
+              "slug": "hamad-marhoon",
+              "name": "Hamad Marhoon",
+              "ufcSlug": null,
+              "corner": "red"
+            },
+            {
+              "slug": "ayoub-grimes",
+              "name": "Ayoub Grimes",
+              "ufcSlug": null,
+              "corner": "blue"
+            }
+          ],
+          "officialStats": false,
+          "strikeStats": null,
+          "source": "cito-pfl"
+        },
+        {
+          "id": "pfl-official-1688",
+          "eventId": "",
+          "status": "completed",
+          "scheduledRounds": null,
+          "weightClass": "Amateur Catchweight",
+          "method": "Decision (Unanimous)",
+          "resultRound": 3,
+          "resultTime": "3:00",
+          "winnerFighterSlug": "zamzam-al-hammadi",
+          "fighters": [
+            {
+              "slug": "zamzam-al-hammadi",
+              "name": "Zamzam Al-Hammadi",
+              "ufcSlug": null,
+              "corner": "red"
+            },
+            {
+              "slug": "lilia-osmani",
+              "name": "Lilia Osmani",
               "ufcSlug": null,
               "corner": "blue"
             }

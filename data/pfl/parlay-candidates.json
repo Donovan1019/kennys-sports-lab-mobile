@@ -1,9 +1,1663 @@
 {
   "schemaVersion": 1,
   "source": "pfl-consensus-parlay-candidates",
-  "generatedAt": "2026-11-20T22:41:38.881Z",
-  "candidateFights": 0,
-  "totalRoundMarkets": 0,
-  "parlays": [],
+  "generatedAt": "2026-12-17T23:11:19.326Z",
+  "candidateFights": 7,
+  "totalRoundMarkets": 1,
+  "parlays": [
+    {
+      "market": "ml",
+      "strategy": "gold",
+      "legs": 2,
+      "targetOdds": "any",
+      "markets": [
+        {
+          "fightId": "pfl-401924503",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Abdoul Abdouraguimov",
+          "american": -320,
+          "probability": 0.7214854111405835,
+          "recordedAt": "2026-12-17T22:50:43.019Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935633",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Oualy Tandia",
+          "american": -244,
+          "probability": 0.670586432757498,
+          "recordedAt": "2026-12-17T22:20:40.608Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 1.8504098360655739,
+      "referenceProbability": 0.48152,
+      "referenceEV": -0.10899065573770483,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "gold",
+      "legs": 2,
+      "targetOdds": "100-200",
+      "markets": [
+        {
+          "fightId": "pfl-401935633",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Oualy Tandia",
+          "american": -244,
+          "probability": 0.670586432757498,
+          "recordedAt": "2026-12-17T22:20:40.608Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935638",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Zakaria Hamou",
+          "american": -219,
+          "probability": 0.6520771756083197,
+          "recordedAt": "2026-12-17T22:20:24.863Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 2.0535968261097386,
+      "referenceProbability": 0.43846,
+      "referenceEV": -0.09957993562392398,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "gold",
+      "legs": 3,
+      "targetOdds": "any",
+      "markets": [
+        {
+          "fightId": "pfl-401924503",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Abdoul Abdouraguimov",
+          "american": -320,
+          "probability": 0.7214854111405835,
+          "recordedAt": "2026-12-17T22:50:43.019Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935633",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Oualy Tandia",
+          "american": -244,
+          "probability": 0.670586432757498,
+          "recordedAt": "2026-12-17T22:20:40.608Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924504",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Fabian Edwards",
+          "american": -240,
+          "probability": 0.6679687500000001,
+          "recordedAt": "2026-12-17T22:20:43.623Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 2.6214139344262297,
+      "referenceProbability": 0.32402,
+      "referenceEV": -0.15060945696721306,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "gold",
+      "legs": 3,
+      "targetOdds": "100-200",
+      "markets": [
+        {
+          "fightId": "pfl-401924503",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Abdoul Abdouraguimov",
+          "american": -320,
+          "probability": 0.7214854111405835,
+          "recordedAt": "2026-12-17T22:50:43.019Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935633",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Oualy Tandia",
+          "american": -244,
+          "probability": 0.670586432757498,
+          "recordedAt": "2026-12-17T22:20:40.608Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924504",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Fabian Edwards",
+          "american": -240,
+          "probability": 0.6679687500000001,
+          "recordedAt": "2026-12-17T22:20:43.623Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 2.6214139344262297,
+      "referenceProbability": 0.32578,
+      "referenceEV": -0.14599576844262285,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "gold",
+      "legs": 3,
+      "targetOdds": "200-300",
+      "markets": [
+        {
+          "fightId": "pfl-401924503",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Abdoul Abdouraguimov",
+          "american": -320,
+          "probability": 0.7214854111405835,
+          "recordedAt": "2026-12-17T22:50:43.019Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935633",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Oualy Tandia",
+          "american": -244,
+          "probability": 0.670586432757498,
+          "recordedAt": "2026-12-17T22:20:40.608Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401936457",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Gocha Shainidze",
+          "american": -160,
+          "probability": 0.5838668373879642,
+          "recordedAt": "2026-12-17T21:50:34.909Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 3.0069159836065573,
+      "referenceProbability": 0.28412,
+      "referenceEV": -0.14567503073770494,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "gold",
+      "legs": 3,
+      "targetOdds": "300-500",
+      "markets": [
+        {
+          "fightId": "pfl-401935633",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Oualy Tandia",
+          "american": -244,
+          "probability": 0.670586432757498,
+          "recordedAt": "2026-12-17T22:20:40.608Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401936457",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Gocha Shainidze",
+          "american": -160,
+          "probability": 0.5838668373879642,
+          "recordedAt": "2026-12-17T21:50:34.909Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401914116",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Baris Adiguzel",
+          "american": -128,
+          "probability": 0.5301681503461919,
+          "recordedAt": "2026-12-17T21:20:44.577Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 4.080814549180328,
+      "referenceProbability": 0.2091,
+      "referenceEV": -0.14670167776639342,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "gold",
+      "legs": 4,
+      "targetOdds": "any",
+      "markets": [
+        {
+          "fightId": "pfl-401924503",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Abdoul Abdouraguimov",
+          "american": -320,
+          "probability": 0.7214854111405835,
+          "recordedAt": "2026-12-17T22:50:43.019Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935633",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Oualy Tandia",
+          "american": -244,
+          "probability": 0.670586432757498,
+          "recordedAt": "2026-12-17T22:20:40.608Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924504",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Fabian Edwards",
+          "american": -240,
+          "probability": 0.6679687500000001,
+          "recordedAt": "2026-12-17T22:20:43.623Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935638",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Zakaria Hamou",
+          "american": -219,
+          "probability": 0.6520771756083197,
+          "recordedAt": "2026-12-17T22:20:24.863Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 3.8184065985477957,
+      "referenceProbability": 0.21326,
+      "referenceEV": -0.18568660879369703,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "gold",
+      "legs": 4,
+      "targetOdds": "200-300",
+      "markets": [
+        {
+          "fightId": "pfl-401924503",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Abdoul Abdouraguimov",
+          "american": -320,
+          "probability": 0.7214854111405835,
+          "recordedAt": "2026-12-17T22:50:43.019Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935633",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Oualy Tandia",
+          "american": -244,
+          "probability": 0.670586432757498,
+          "recordedAt": "2026-12-17T22:20:40.608Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924504",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Fabian Edwards",
+          "american": -240,
+          "probability": 0.6679687500000001,
+          "recordedAt": "2026-12-17T22:20:43.623Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935638",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Zakaria Hamou",
+          "american": -219,
+          "probability": 0.6520771756083197,
+          "recordedAt": "2026-12-17T22:20:24.863Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 3.8184065985477957,
+      "referenceProbability": 0.20822,
+      "referenceEV": -0.20493137805037798,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "gold",
+      "legs": 4,
+      "targetOdds": "300-500",
+      "markets": [
+        {
+          "fightId": "pfl-401924503",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Abdoul Abdouraguimov",
+          "american": -320,
+          "probability": 0.7214854111405835,
+          "recordedAt": "2026-12-17T22:50:43.019Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935633",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Oualy Tandia",
+          "american": -244,
+          "probability": 0.670586432757498,
+          "recordedAt": "2026-12-17T22:20:40.608Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935638",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Zakaria Hamou",
+          "american": -219,
+          "probability": 0.6520771756083197,
+          "recordedAt": "2026-12-17T22:20:24.863Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935639",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Lorenzo Parente",
+          "american": -203,
+          "probability": 0.636180252872735,
+          "recordedAt": "2026-12-17T22:50:21.746Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 4.023102402874467,
+      "referenceProbability": 0.19904,
+      "referenceEV": -0.19924169773186617,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "gold",
+      "legs": 5,
+      "targetOdds": "any",
+      "markets": [
+        {
+          "fightId": "pfl-401924503",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Abdoul Abdouraguimov",
+          "american": -320,
+          "probability": 0.7214854111405835,
+          "recordedAt": "2026-12-17T22:50:43.019Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935633",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Oualy Tandia",
+          "american": -244,
+          "probability": 0.670586432757498,
+          "recordedAt": "2026-12-17T22:20:40.608Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924504",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Fabian Edwards",
+          "american": -240,
+          "probability": 0.6679687500000001,
+          "recordedAt": "2026-12-17T22:20:43.623Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935638",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Zakaria Hamou",
+          "american": -219,
+          "probability": 0.6520771756083197,
+          "recordedAt": "2026-12-17T22:20:24.863Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935639",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Lorenzo Parente",
+          "american": -203,
+          "probability": 0.636180252872735,
+          "recordedAt": "2026-12-17T22:50:21.746Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 5.699395070738828,
+      "referenceProbability": 0.1345,
+      "referenceEV": -0.2334313629856276,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "gold",
+      "legs": 5,
+      "targetOdds": "300-500",
+      "markets": [
+        {
+          "fightId": "pfl-401924503",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Abdoul Abdouraguimov",
+          "american": -320,
+          "probability": 0.7214854111405835,
+          "recordedAt": "2026-12-17T22:50:43.019Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935633",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Oualy Tandia",
+          "american": -244,
+          "probability": 0.670586432757498,
+          "recordedAt": "2026-12-17T22:20:40.608Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924504",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Fabian Edwards",
+          "american": -240,
+          "probability": 0.6679687500000001,
+          "recordedAt": "2026-12-17T22:20:43.623Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935638",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Zakaria Hamou",
+          "american": -219,
+          "probability": 0.6520771756083197,
+          "recordedAt": "2026-12-17T22:20:24.863Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935639",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Lorenzo Parente",
+          "american": -203,
+          "probability": 0.636180252872735,
+          "recordedAt": "2026-12-17T22:50:21.746Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 5.699395070738828,
+      "referenceProbability": 0.1346,
+      "referenceEV": -0.23286142347855376,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "silver",
+      "legs": 2,
+      "targetOdds": "any",
+      "markets": [
+        {
+          "fightId": "pfl-401935638",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Zakaria Hamou",
+          "american": -219,
+          "probability": 0.6520771756083197,
+          "recordedAt": "2026-12-17T22:20:24.863Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935639",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Lorenzo Parente",
+          "american": -203,
+          "probability": 0.636180252872735,
+          "recordedAt": "2026-12-17T22:50:21.746Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 2.1741682974559686,
+      "referenceProbability": 0.41468,
+      "referenceEV": -0.098415890410959,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "silver",
+      "legs": 2,
+      "targetOdds": "100-200",
+      "markets": [
+        {
+          "fightId": "pfl-401935638",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Zakaria Hamou",
+          "american": -219,
+          "probability": 0.6520771756083197,
+          "recordedAt": "2026-12-17T22:20:24.863Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935639",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Lorenzo Parente",
+          "american": -203,
+          "probability": 0.636180252872735,
+          "recordedAt": "2026-12-17T22:50:21.746Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 2.1741682974559686,
+      "referenceProbability": 0.41574,
+      "referenceEV": -0.09611127201565561,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "silver",
+      "legs": 3,
+      "targetOdds": "any",
+      "markets": [
+        {
+          "fightId": "pfl-401935638",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Zakaria Hamou",
+          "american": -219,
+          "probability": 0.6520771756083197,
+          "recordedAt": "2026-12-17T22:20:24.863Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935639",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Lorenzo Parente",
+          "american": -203,
+          "probability": 0.636180252872735,
+          "recordedAt": "2026-12-17T22:50:21.746Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924504",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Fabian Edwards",
+          "american": -240,
+          "probability": 0.6679687500000001,
+          "recordedAt": "2026-12-17T22:20:43.623Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 3.080071754729289,
+      "referenceProbability": 0.2776,
+      "referenceEV": -0.1449720808871493,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "silver",
+      "legs": 3,
+      "targetOdds": "100-200",
+      "markets": [
+        {
+          "fightId": "pfl-401935638",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Zakaria Hamou",
+          "american": -219,
+          "probability": 0.6520771756083197,
+          "recordedAt": "2026-12-17T22:20:24.863Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924504",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Fabian Edwards",
+          "american": -240,
+          "probability": 0.6679687500000001,
+          "recordedAt": "2026-12-17T22:20:43.623Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935633",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Oualy Tandia",
+          "american": -244,
+          "probability": 0.670586432757498,
+          "recordedAt": "2026-12-17T22:20:40.608Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 2.9092621703221297,
+      "referenceProbability": 0.29072,
+      "referenceEV": -0.1542193018439505,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "silver",
+      "legs": 3,
+      "targetOdds": "200-300",
+      "markets": [
+        {
+          "fightId": "pfl-401935638",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Zakaria Hamou",
+          "american": -219,
+          "probability": 0.6520771756083197,
+          "recordedAt": "2026-12-17T22:20:24.863Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935639",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Lorenzo Parente",
+          "american": -203,
+          "probability": 0.636180252872735,
+          "recordedAt": "2026-12-17T22:50:21.746Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924504",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Fabian Edwards",
+          "american": -240,
+          "probability": 0.6679687500000001,
+          "recordedAt": "2026-12-17T22:20:43.623Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 3.080071754729289,
+      "referenceProbability": 0.27594,
+      "referenceEV": -0.1500849999999999,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "silver",
+      "legs": 3,
+      "targetOdds": "300-500",
+      "markets": [
+        {
+          "fightId": "pfl-401935638",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Zakaria Hamou",
+          "american": -219,
+          "probability": 0.6520771756083197,
+          "recordedAt": "2026-12-17T22:20:24.863Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401936457",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Gocha Shainidze",
+          "american": -160,
+          "probability": 0.5838668373879642,
+          "recordedAt": "2026-12-17T21:50:34.909Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401914116",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Baris Adiguzel",
+          "american": -128,
+          "probability": 0.5301681503461919,
+          "recordedAt": "2026-12-17T21:20:44.577Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 4.216235017123288,
+      "referenceProbability": 0.19992,
+      "referenceEV": -0.15709029537671237,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "silver",
+      "legs": 4,
+      "targetOdds": "any",
+      "markets": [
+        {
+          "fightId": "pfl-401935638",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Zakaria Hamou",
+          "american": -219,
+          "probability": 0.6520771756083197,
+          "recordedAt": "2026-12-17T22:20:24.863Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935639",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Lorenzo Parente",
+          "american": -203,
+          "probability": 0.636180252872735,
+          "recordedAt": "2026-12-17T22:50:21.746Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924504",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Fabian Edwards",
+          "american": -240,
+          "probability": 0.6679687500000001,
+          "recordedAt": "2026-12-17T22:20:43.623Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935633",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Oualy Tandia",
+          "american": -244,
+          "probability": 0.670586432757498,
+          "recordedAt": "2026-12-17T22:20:40.608Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 4.34239624437244,
+      "referenceProbability": 0.18494,
+      "referenceEV": -0.19691723856576093,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "silver",
+      "legs": 4,
+      "targetOdds": "200-300",
+      "markets": [
+        {
+          "fightId": "pfl-401935638",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Zakaria Hamou",
+          "american": -219,
+          "probability": 0.6520771756083197,
+          "recordedAt": "2026-12-17T22:20:24.863Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924504",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Fabian Edwards",
+          "american": -240,
+          "probability": 0.6679687500000001,
+          "recordedAt": "2026-12-17T22:20:43.623Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935633",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Oualy Tandia",
+          "american": -244,
+          "probability": 0.670586432757498,
+          "recordedAt": "2026-12-17T22:20:40.608Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924503",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Abdoul Abdouraguimov",
+          "american": -320,
+          "probability": 0.7214854111405835,
+          "recordedAt": "2026-12-17T22:50:43.019Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 3.8184065985477953,
+      "referenceProbability": 0.2106,
+      "referenceEV": -0.19584357034583433,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "silver",
+      "legs": 4,
+      "targetOdds": "300-500",
+      "markets": [
+        {
+          "fightId": "pfl-401935638",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Zakaria Hamou",
+          "american": -219,
+          "probability": 0.6520771756083197,
+          "recordedAt": "2026-12-17T22:20:24.863Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935639",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Lorenzo Parente",
+          "american": -203,
+          "probability": 0.636180252872735,
+          "recordedAt": "2026-12-17T22:50:21.746Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924504",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Fabian Edwards",
+          "american": -240,
+          "probability": 0.6679687500000001,
+          "recordedAt": "2026-12-17T22:20:43.623Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935633",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Oualy Tandia",
+          "american": -244,
+          "probability": 0.670586432757498,
+          "recordedAt": "2026-12-17T22:20:40.608Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 4.34239624437244,
+      "referenceProbability": 0.18598,
+      "referenceEV": -0.19240114647161355,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "silver",
+      "legs": 5,
+      "targetOdds": "any",
+      "markets": [
+        {
+          "fightId": "pfl-401935638",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Zakaria Hamou",
+          "american": -219,
+          "probability": 0.6520771756083197,
+          "recordedAt": "2026-12-17T22:20:24.863Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935639",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Lorenzo Parente",
+          "american": -203,
+          "probability": 0.636180252872735,
+          "recordedAt": "2026-12-17T22:50:21.746Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924504",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Fabian Edwards",
+          "american": -240,
+          "probability": 0.6679687500000001,
+          "recordedAt": "2026-12-17T22:20:43.623Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935633",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Oualy Tandia",
+          "american": -244,
+          "probability": 0.670586432757498,
+          "recordedAt": "2026-12-17T22:20:40.608Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401936457",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Gocha Shainidze",
+          "american": -160,
+          "probability": 0.5838668373879642,
+          "recordedAt": "2026-12-17T21:50:34.909Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 7.056393897105216,
+      "referenceProbability": 0.11038,
+      "referenceEV": -0.22111524163752627,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "silver",
+      "legs": 5,
+      "targetOdds": "300-500",
+      "markets": [
+        {
+          "fightId": "pfl-401935638",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Zakaria Hamou",
+          "american": -219,
+          "probability": 0.6520771756083197,
+          "recordedAt": "2026-12-17T22:20:24.863Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935639",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Lorenzo Parente",
+          "american": -203,
+          "probability": 0.636180252872735,
+          "recordedAt": "2026-12-17T22:50:21.746Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924504",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Fabian Edwards",
+          "american": -240,
+          "probability": 0.6679687500000001,
+          "recordedAt": "2026-12-17T22:20:43.623Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935633",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Oualy Tandia",
+          "american": -244,
+          "probability": 0.670586432757498,
+          "recordedAt": "2026-12-17T22:20:40.608Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924503",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Abdoul Abdouraguimov",
+          "american": -320,
+          "probability": 0.7214854111405835,
+          "recordedAt": "2026-12-17T22:50:43.019Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 5.699395070738828,
+      "referenceProbability": 0.13596,
+      "referenceEV": -0.22511024618234898,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "bronze",
+      "legs": 2,
+      "targetOdds": "any",
+      "markets": [
+        {
+          "fightId": "pfl-401914116",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Baris Adiguzel",
+          "american": -128,
+          "probability": 0.5301681503461919,
+          "recordedAt": "2026-12-17T21:20:44.577Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401936457",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Gocha Shainidze",
+          "american": -160,
+          "probability": 0.5838668373879642,
+          "recordedAt": "2026-12-17T21:50:34.909Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 2.89453125,
+      "referenceProbability": 0.30944,
+      "referenceEV": -0.10431625,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "bronze",
+      "legs": 2,
+      "targetOdds": "100-200",
+      "markets": [
+        {
+          "fightId": "pfl-401914116",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Baris Adiguzel",
+          "american": -128,
+          "probability": 0.5301681503461919,
+          "recordedAt": "2026-12-17T21:20:44.577Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401936457",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Gocha Shainidze",
+          "american": -160,
+          "probability": 0.5838668373879642,
+          "recordedAt": "2026-12-17T21:50:34.909Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 2.89453125,
+      "referenceProbability": 0.3107,
+      "referenceEV": -0.1006691406250001,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "bronze",
+      "legs": 3,
+      "targetOdds": "any",
+      "markets": [
+        {
+          "fightId": "pfl-401914116",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Baris Adiguzel",
+          "american": -128,
+          "probability": 0.5301681503461919,
+          "recordedAt": "2026-12-17T21:20:44.577Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401936457",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Gocha Shainidze",
+          "american": -160,
+          "probability": 0.5838668373879642,
+          "recordedAt": "2026-12-17T21:50:34.909Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935639",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Lorenzo Parente",
+          "american": -203,
+          "probability": 0.636180252872735,
+          "recordedAt": "2026-12-17T22:50:21.746Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 4.320408713054188,
+      "referenceProbability": 0.1989,
+      "referenceEV": -0.14067070697352213,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "bronze",
+      "legs": 3,
+      "targetOdds": "100-200",
+      "markets": [
+        {
+          "fightId": "pfl-401935639",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Lorenzo Parente",
+          "american": -203,
+          "probability": 0.636180252872735,
+          "recordedAt": "2026-12-17T22:50:21.746Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924504",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Fabian Edwards",
+          "american": -240,
+          "probability": 0.6679687500000001,
+          "recordedAt": "2026-12-17T22:20:43.623Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935633",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Oualy Tandia",
+          "american": -244,
+          "probability": 0.670586432757498,
+          "recordedAt": "2026-12-17T22:20:40.608Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 2.981143503189857,
+      "referenceProbability": 0.2839,
+      "referenceEV": -0.15365335944439962,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "bronze",
+      "legs": 3,
+      "targetOdds": "200-300",
+      "markets": [
+        {
+          "fightId": "pfl-401914116",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Baris Adiguzel",
+          "american": -128,
+          "probability": 0.5301681503461919,
+          "recordedAt": "2026-12-17T21:20:44.577Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935639",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Lorenzo Parente",
+          "american": -203,
+          "probability": 0.636180252872735,
+          "recordedAt": "2026-12-17T22:50:21.746Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935638",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Zakaria Hamou",
+          "american": -219,
+          "probability": 0.6520771756083197,
+          "recordedAt": "2026-12-17T22:20:24.863Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 3.8727372798434443,
+      "referenceProbability": 0.22082,
+      "referenceEV": -0.14482215386497066,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "bronze",
+      "legs": 3,
+      "targetOdds": "300-500",
+      "markets": [
+        {
+          "fightId": "pfl-401914116",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Baris Adiguzel",
+          "american": -128,
+          "probability": 0.5301681503461919,
+          "recordedAt": "2026-12-17T21:20:44.577Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401936457",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Gocha Shainidze",
+          "american": -160,
+          "probability": 0.5838668373879642,
+          "recordedAt": "2026-12-17T21:50:34.909Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935639",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Lorenzo Parente",
+          "american": -203,
+          "probability": 0.636180252872735,
+          "recordedAt": "2026-12-17T22:50:21.746Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 4.320408713054188,
+      "referenceProbability": 0.1977,
+      "referenceEV": -0.14585519742918718,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "bronze",
+      "legs": 4,
+      "targetOdds": "any",
+      "markets": [
+        {
+          "fightId": "pfl-401914116",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Baris Adiguzel",
+          "american": -128,
+          "probability": 0.5301681503461919,
+          "recordedAt": "2026-12-17T21:20:44.577Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401936457",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Gocha Shainidze",
+          "american": -160,
+          "probability": 0.5838668373879642,
+          "recordedAt": "2026-12-17T21:50:34.909Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935639",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Lorenzo Parente",
+          "american": -203,
+          "probability": 0.636180252872735,
+          "recordedAt": "2026-12-17T22:50:21.746Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935638",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Zakaria Hamou",
+          "american": -219,
+          "probability": 0.6520771756083197,
+          "recordedAt": "2026-12-17T22:20:24.863Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 6.293198079745598,
+      "referenceProbability": 0.12772,
+      "referenceEV": -0.1962327412548922,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "bronze",
+      "legs": 4,
+      "targetOdds": "200-300",
+      "markets": [
+        {
+          "fightId": "pfl-401935639",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Lorenzo Parente",
+          "american": -203,
+          "probability": 0.636180252872735,
+          "recordedAt": "2026-12-17T22:50:21.746Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924504",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Fabian Edwards",
+          "american": -240,
+          "probability": 0.6679687500000001,
+          "recordedAt": "2026-12-17T22:20:43.623Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935633",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Oualy Tandia",
+          "american": -244,
+          "probability": 0.670586432757498,
+          "recordedAt": "2026-12-17T22:20:40.608Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924503",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Abdoul Abdouraguimov",
+          "american": -320,
+          "probability": 0.7214854111405835,
+          "recordedAt": "2026-12-17T22:50:43.019Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 3.9127508479366875,
+      "referenceProbability": 0.20544,
+      "referenceEV": -0.1961644657998869,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "bronze",
+      "legs": 4,
+      "targetOdds": "300-500",
+      "markets": [
+        {
+          "fightId": "pfl-401914116",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Baris Adiguzel",
+          "american": -128,
+          "probability": 0.5301681503461919,
+          "recordedAt": "2026-12-17T21:20:44.577Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401936457",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Gocha Shainidze",
+          "american": -160,
+          "probability": 0.5838668373879642,
+          "recordedAt": "2026-12-17T21:50:34.909Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935638",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Zakaria Hamou",
+          "american": -219,
+          "probability": 0.6520771756083197,
+          "recordedAt": "2026-12-17T22:20:24.863Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924504",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Fabian Edwards",
+          "american": -240,
+          "probability": 0.6679687500000001,
+          "recordedAt": "2026-12-17T22:20:43.623Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 5.9729996075913245,
+      "referenceProbability": 0.13422,
+      "referenceEV": -0.19830399266909238,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "bronze",
+      "legs": 5,
+      "targetOdds": "any",
+      "markets": [
+        {
+          "fightId": "pfl-401914116",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Baris Adiguzel",
+          "american": -128,
+          "probability": 0.5301681503461919,
+          "recordedAt": "2026-12-17T21:20:44.577Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401936457",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Gocha Shainidze",
+          "american": -160,
+          "probability": 0.5838668373879642,
+          "recordedAt": "2026-12-17T21:50:34.909Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935639",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Lorenzo Parente",
+          "american": -203,
+          "probability": 0.636180252872735,
+          "recordedAt": "2026-12-17T22:50:21.746Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935638",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Zakaria Hamou",
+          "american": -219,
+          "probability": 0.6520771756083197,
+          "recordedAt": "2026-12-17T22:20:24.863Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924504",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Fabian Edwards",
+          "american": -240,
+          "probability": 0.6679687500000001,
+          "recordedAt": "2026-12-17T22:20:43.623Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 8.915363946306265,
+      "referenceProbability": 0.0863,
+      "referenceEV": -0.23060409143376936,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    },
+    {
+      "market": "ml",
+      "strategy": "bronze",
+      "legs": 5,
+      "targetOdds": "300-500",
+      "markets": [
+        {
+          "fightId": "pfl-401935639",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Lorenzo Parente",
+          "american": -203,
+          "probability": 0.636180252872735,
+          "recordedAt": "2026-12-17T22:50:21.746Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935638",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Zakaria Hamou",
+          "american": -219,
+          "probability": 0.6520771756083197,
+          "recordedAt": "2026-12-17T22:20:24.863Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924504",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Fabian Edwards",
+          "american": -240,
+          "probability": 0.6679687500000001,
+          "recordedAt": "2026-12-17T22:20:43.623Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401935633",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Oualy Tandia",
+          "american": -244,
+          "probability": 0.670586432757498,
+          "recordedAt": "2026-12-17T22:20:40.608Z",
+          "source": "ufcalendar-consensus"
+        },
+        {
+          "fightId": "pfl-401924503",
+          "eventId": "pfl-lyon-lapilus-vs-mckee",
+          "selection": "Abdoul Abdouraguimov",
+          "american": -320,
+          "probability": 0.7214854111405835,
+          "recordedAt": "2026-12-17T22:50:43.019Z",
+          "source": "ufcalendar-consensus"
+        }
+      ],
+      "referenceDecimalOdds": 5.699395070738828,
+      "referenceProbability": 0.13634,
+      "referenceEV": -0.2229444760554682,
+      "negativeEVWarning": true,
+      "iterations": 50000,
+      "simulation": "independent Bernoulli using consensus no-vig probabilities",
+      "crossFightIndependenceValidated": false,
+      "modelCalibrated": false,
+      "bookVerified": false,
+      "bettingReady": false,
+      "classification": "MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION"
+    }
+  ],
   "bettingReady": false
 }

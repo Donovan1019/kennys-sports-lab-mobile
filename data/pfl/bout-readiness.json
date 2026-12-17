@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "source": "pfl-bout-readiness",
-  "generatedAt": "2026-11-20T22:41:41.605Z",
-  "scheduledBouts": 13,
-  "identityAndHistoryVerified": 13,
+  "generatedAt": "2026-12-17T23:11:20.942Z",
+  "scheduledBouts": 14,
+  "identityAndHistoryVerified": 14,
   "bettingReadyBouts": 0,
   "bouts": [
     {
@@ -147,6 +147,21 @@
       "fighters": [
         "brandon-brachet",
         "adam-meskini"
+      ],
+      "identityAndHistoryVerified": true,
+      "bettingReady": false,
+      "blockedReasons": [
+        "LIVE_ODDS_UNVERIFIED",
+        "MODEL_CALIBRATION_UNVERIFIED",
+        "MONTE_CARLO_UNVERIFIED"
+      ]
+    },
+    {
+      "eventId": "pfl-lyon-lapilus-vs-mckee",
+      "boutId": "pfl-401936457",
+      "fighters": [
+        "ciaran-clarke",
+        "gocha-shainidze"
       ],
       "identityAndHistoryVerified": true,
       "bettingReady": false,
