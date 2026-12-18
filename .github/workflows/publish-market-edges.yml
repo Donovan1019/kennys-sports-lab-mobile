@@ -48,8 +48,13 @@ jobs:
           python - <<'PY'
           import os
           from scripts.four_sport_odds_coverage import audit
+          report = audit()
+          current = report['status'] == 'COMPLETE'
+          # The first publication needs time to build and deploy before lines expire.
+          if current and not os.path.isfile('feed/ladder_up.json'):
+              current = all(row['age_minutes'] < 10 for row in report['sports'].values())
           with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
-              print('current=' + str(audit()['status'] == 'COMPLETE').lower(), file=out)
+              print('current=' + str(current).lower(), file=out)
           PY
       - name: Refresh game and player prices in the same four-sport batch
         if: ${{ github.event_name != 'workflow_run' && steps.reuse.outputs.current != 'true' }}

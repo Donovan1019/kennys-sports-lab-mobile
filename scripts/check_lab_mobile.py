@@ -31,6 +31,8 @@ def check():
                 page.wait_for_function("document.querySelector('.lab-markets p').textContent.length > 0")
                 assert page.locator('.lab-markets').evaluate('(e)=>e.scrollWidth<=e.clientWidth+1')
                 page.locator('.lab-markets select').select_option('game')
+            if path in ('index.html','top-3-consensus.html'):
+                page.locator('a[href="./ladder-up.html"]').first.wait_for()
             width = page.evaluate('document.documentElement.scrollWidth')
             assert width<=391, (path,width)
             print(path, width, 'px')

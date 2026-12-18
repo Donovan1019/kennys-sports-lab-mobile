@@ -66,6 +66,9 @@
     const ticket=results.find(t=>t.target===goal);
     $('update').textContent=valid?'Published '+time(stamp)+' · '+results.filter(t=>t.legs).length+' of 3 targets matched':'UNAVAILABLE · Waiting for today’s published prop research.';
     if(valid){
+      if(data.legs.length&&data.legs.every(r=>r.until<=now)){
+        $('update').textContent='Prices expired · Last research '+time(stamp)+' · Waiting for a fresh market batch.';
+      }
       for(const row of data.coverage)$('coverage').append(group('row',node('b',row.league),node('small',row.count+' quotes · '+row.qualified+' qualified · '+row.reason)));
       $('coverage').prepend(node('p','Counts at publication · '+time(stamp)));
     }
@@ -75,7 +78,7 @@
       pass.append(node('h2',(valid?'Pass':'Unavailable')+' · +'+goal),node('p',valid?'No current combination of '+(size||'2–4')+' eligible props at one book reached +'+goal+' to +'+(goal+24)+'.':'No current ticket can be verified.'));
       $('ticket').replaceChildren(pass);
       if(valid){
-        const prior=Ladder.rank(data,stamp,book,size).find(t=>t.target===goal);
+        const prior=Ladder.rank({...data,legs:data.legs.filter(r=>r.start>now)},stamp,book,size).find(t=>t.target===goal);
         if(prior.legs&&prior.legs.every(r=>r.start>now)&&prior.legs.some(r=>r.until<=now)){
           $('archive').hidden=false;$('past').append(show(prior,true));
         }
