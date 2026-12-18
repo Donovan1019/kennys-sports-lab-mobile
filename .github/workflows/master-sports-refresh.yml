@@ -10,12 +10,12 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 300
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - name: Run comparison refreshes sequentially
+      - name: Run shared data, models and module refreshes sequentially
         shell: bash
         run: |
           set -euo pipefail
@@ -35,7 +35,7 @@ jobs:
             echo "Watching $workflow run $id"
             gh run watch "$id" --exit-status
           }
-          for workflow in nba-model-batch.yml nhl-comparison-batch.yml nfl-nfelo-import.yml nfl-consensus-build.yml ufc-card-refresh.yml kalshi-snapshot.yml; do
+          for workflow in refresh-nba-nhl-stats.yml refresh-nhl-schedule.yml refresh-nhl-official-stats.yml nba-model-batch.yml nhl-comparison-batch.yml nfl-nfelo-import.yml nfl-consensus-build.yml ncaab-player-import.yml ncaab-research-refresh.yml ufc-card-refresh.yml pfl-free-ingestion.yml kalshi-snapshot.yml prizepicks-ingest.yml publish-market-edges.yml; do
             if run_child "$workflow"; then
               echo "$workflow: PASS" >> "$GITHUB_STEP_SUMMARY"
             else
