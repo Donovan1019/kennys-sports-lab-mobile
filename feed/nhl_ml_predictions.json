@@ -1,28 +1,8 @@
 {
-  "generated_at": "2026-12-18T17:57:02.916601+00:00",
+  "generated_at": "2026-12-18T20:31:20.452110+00:00",
   "model": "independent-poisson-research-baseline",
   "status": "RESEARCH_ONLY",
   "predictions": [
-    {
-      "event_id": "SXsjwYeeodLLtBhD9Uhh",
-      "event": "Chicago Blackhawks @ Ottawa Senators",
-      "commence_time": "2026-12-18T18:00:00.000Z",
-      "status": "RESEARCH_ONLY",
-      "home_win_probability": 0.6284393808954636,
-      "away_win_probability": 0.3715606191045364,
-      "goalie_status": "UNVERIFIED",
-      "simulation_status": "RESEARCH_ONLY",
-      "simulation_home_probability": 0.6312,
-      "simulation_standard_error": 0.00341164593708081,
-      "simulation_iterations": 20000,
-      "simulation_model_gap": 0.0027606191045363992,
-      "calibration_status": "UNVERIFIED",
-      "goalie_impact_status": "UNAVAILABLE",
-      "source": "ESPN completed game scores; 23-day lookback; shrinkage to 3.0 goals/game; NOT shot-quality xG",
-      "data_quality": "RESEARCH_ONLY_GOALS_PER_GAME",
-      "away_sample_games": 10,
-      "home_sample_games": 11
-    },
     {
       "event_id": "F3ZHVOKwcO4FTaIxzPDh",
       "event": "Nashville Predators @ New York Rangers",
@@ -182,6 +162,46 @@
       "data_quality": "RESEARCH_ONLY_GOALS_PER_GAME",
       "away_sample_games": 11,
       "home_sample_games": 11
+    },
+    {
+      "event_id": "jHHCqJf38hgupq1j3lnh",
+      "event": "Calgary Flames @ Florida Panthers",
+      "commence_time": "2026-12-19T18:00:00.000Z",
+      "status": "RESEARCH_ONLY",
+      "home_win_probability": 0.5803933648312739,
+      "away_win_probability": 0.4196066351687261,
+      "goalie_status": "UNVERIFIED",
+      "simulation_status": "RESEARCH_ONLY",
+      "simulation_home_probability": 0.5825,
+      "simulation_standard_error": 0.0034870743467841346,
+      "simulation_iterations": 20000,
+      "simulation_model_gap": 0.002106635168726112,
+      "calibration_status": "UNVERIFIED",
+      "goalie_impact_status": "UNAVAILABLE",
+      "source": "ESPN completed game scores; 23-day lookback; shrinkage to 3.0 goals/game; NOT shot-quality xG",
+      "data_quality": "RESEARCH_ONLY_GOALS_PER_GAME",
+      "away_sample_games": 11,
+      "home_sample_games": 11
+    },
+    {
+      "event_id": "aW3lbrnp2J3OqGyx8XA0",
+      "event": "Utah Mammoth @ Edmonton Oilers",
+      "commence_time": "2026-12-19T20:30:00.000Z",
+      "status": "RESEARCH_ONLY",
+      "home_win_probability": 0.4839554749898558,
+      "away_win_probability": 0.5160445250101442,
+      "goalie_status": "UNVERIFIED",
+      "simulation_status": "RESEARCH_ONLY",
+      "simulation_home_probability": 0.47705,
+      "simulation_standard_error": 0.0035318075931454703,
+      "simulation_iterations": 20000,
+      "simulation_model_gap": 0.006905474989855831,
+      "calibration_status": "UNVERIFIED",
+      "goalie_impact_status": "UNAVAILABLE",
+      "source": "ESPN completed game scores; 23-day lookback; shrinkage to 3.0 goals/game; NOT shot-quality xG",
+      "data_quality": "RESEARCH_ONLY_GOALS_PER_GAME",
+      "away_sample_games": 12,
+      "home_sample_games": 10
     }
   ]
 }
