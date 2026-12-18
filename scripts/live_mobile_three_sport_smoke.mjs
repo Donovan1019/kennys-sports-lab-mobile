@@ -7,7 +7,7 @@ const browser = await chromium.launch({ headless: true });
 const failures = [];
 const results = [];
 try {
-  for (const sport of ['nba', 'nfl', 'nhl']) {
+  for (const sport of ['nba', 'nfl', 'nhl', 'ncaab']) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
     const errors = [];
     const cdp = await page.context().newCDPSession(page);
@@ -19,11 +19,30 @@ try {
     page.on('response', response => { if (response.status() >= 400) errors.push('HTTP ' + response.status() + ' ' + response.url()); });
     page.on('console', message => { if (message.type() === 'error') errors.push('console: ' + message.text()); });
     page.on('pageerror', error => errors.push((error.stack || error.message)));
-    const url = base + sport + '.html?v=mobile-smoke-20261107';
+    const url = base + sport + '.html?v=mobile-smoke-'+Date.now();
     try {
       const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
       if (!response || response.status() >= 400) throw Error('HTTP ' + (response?.status() ?? 'no response'));
-      await page.screenshot({ path: out + '/' + sport + '.png', fullPage: true, animations: 'disabled' });
+      // Long stat tables can exceed Chromium's compositor limit at 2x pixel density.
+      // Capture the phone viewport at entry and again at each in-page destination.
+      const capture = name => page.screenshot({path: out+'/'+sport+name+'.png',fullPage:false,animations:'disabled'});
+      await capture('');
+      if (sport==='ncaab') {
+        const collegeTabs=page.locator('#tabs button[data-tab]');
+        await collegeTabs.first().waitFor();
+        const names=await collegeTabs.allTextContents();
+        for (const tab of ['Games','Moneyline','Player Props','Parlays','Simulator'])
+          if(!names.includes(tab))failures.push('ncaab: missing tab '+tab);
+        for (const [i,name] of names.entries()) {
+          await page.locator('#tabs button[data-tab]').nth(i).click({timeout:10000});
+          if ((await page.locator('#tabs button.active').textContent())!==name)
+            failures.push('ncaab: wrong tab '+name);
+          if (['Moneyline','Player Props','Parlays'].includes(name))await capture('-'+i);
+        }
+        if(errors.length)failures.push('ncaab: browser errors '+errors.slice(0,3).join(' | '));
+        results.push({sport,url,status:response.status(),tabs:names,errors});
+        continue;
+      }
       const tabs = page.locator('nav.ksl-unified-sections a');
       const count = await tabs.count();
       if (!count) failures.push(sport + ': missing unified section navigation');
@@ -48,10 +67,19 @@ try {
           await page.waitForTimeout(250);
           const current = new URL(page.url());
           const hash = decodeURIComponent(current.hash.slice(1));
-          const anchorExists = await page.locator('[id="' + hash.replaceAll('"', '\\"') + '"]').count();
-          const nbaTab = sport === 'nba' && ['projections','stats','research','ml','sgp'].includes(hash);
-          if (!anchorExists && !nbaTab) failures.push(sport + ': dead tab ' + label + ' (' + href + ')');
-          if (nbaTab && hash !== href.slice(1)) failures.push(sport + ': wrong NBA tab ' + label);
+          const panels={projections:'ksl-projection-root',stats:'ksl-stat-root',pra:'ksl-pra-finder',
+            club:'ksl-20-club',sgp:'ksl-nba-sgp-root',ml:'ksl-nba-ml-root',mlball:'ksl-mlball-root',
+            research:'ksl-research-root'};
+          const target=sport==='nba' ? panels[href.slice(1)] : href.slice(1);
+          if(hash!==href.slice(1))failures.push(sport+': wrong tab '+label);
+          const section=target && page.locator('#'+target);
+          if(!section || !(await section.count())) failures.push(sport+': dead tab '+label+' ('+href+')');
+          else {
+            if(sport==='nba' && await section.first().evaluate(e=>e.classList.contains('nba-tab-hidden')))
+              failures.push('nba: hidden active panel '+label);
+            await section.first().evaluate(e=>e.scrollIntoView({block:'start'}));
+            await capture('-'+i);
+          }
         } else {
           const destination = new URL(href, url);
           const linkResponse = await page.request.get(destination.href, { timeout: 20000 });
