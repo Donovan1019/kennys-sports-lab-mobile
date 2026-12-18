@@ -10,7 +10,7 @@
   const decimal = n => n>0 ? 1+n/100 : 1-100/n;
   const targets=[100,200,300];
   const trials=20000;
-  function simulate(legs){
+  function simulate(legs,trials=20000){
     let seed=81319,wins=0,stress=0;
     for(let i=0;i<trials;i++){
       let hit=true,lower=true;
@@ -40,12 +40,12 @@
   }
   // Search the complete book. Ignoring conflicts in the bounds can only
   // overestimate the score range or widen the possible price range.
-  function search(pool,result,count){
+  function search(pool,result,count,club=false){
     const rows=pool.map(r=>({
       leg:r,price:decimal(r.price),weight:Math.log(r.score),game:r.league+'|'+r.game,
       team:r.league+'|'+r.team,opponent:r.league+'|'+r.opponent,name:r.player.toLowerCase()
     })).sort((a,b)=>b.weight-a.weight||b.price-a.price);
-    const limit=Math.min(count||4,rows.length);
+    const limit=Math.min(count||(club?8:4),rows.length);
     if(limit<2)return;
     const bounds=Array.from({length:limit+1},()=>({
       low:new Float64Array(rows.length+1).fill(Infinity),
@@ -82,7 +82,8 @@
         const s=score+r.weight,prob=p*r.leg.p;
         if(left===1){
           const odds=Math.round(100*(d-1));
-          if(d+1e-10<low||odds>=row.target+25)continue;
+          if(club && (d*prob<=1 || chosen.reduce((v,x)=>v*(x.leg.p-.03),1)*(r.leg.p-.03)*d<=1))continue;
+          if(d+1e-10<low||odds>row.target+(club?200:24))continue;
           if(!row.legs||s>row.score+1e-12||(Math.abs(s-row.score)<1e-12&&d>row.product+1e-12)){
             const legs=chosen.map(x=>x.leg);legs.push(r.leg);
             Object.assign(row,{legs,score:s,odds,p:prob,product:d,ev:d*prob-1,book:r.leg.book,
@@ -95,12 +96,12 @@
         }
       }
     }
-    for(const row of result)for(let n=count||2;n<=limit;n++){
-      walk(0,n,1,0,1,row,1+row.target/100,1+(row.target+24.5)/100);
+    for(const row of result)for(let n=count||(club?3:2);n<=limit;n++){
+      walk(0,n,1,0,1,row,1+row.target/100,1+(row.target+(club?200.5:24.5))/100);
     }
   }
-  function rank(data,now=Date.now(),book='',count=0){
-    const result=targets.map(target=>({target}));
+  function rank(data,now=Date.now(),book='',count=0,club=false){
+    const result=(club?[1000]:targets).map(target=>({target}));
     const today=day(now), stamp=Date.parse(data?.generated);
     if(!Number.isFinite(stamp)||stamp>now||data?.date!==today||!Array.isArray(data.legs))return result;
     const all=new Map(),dates=new Map();
@@ -122,11 +123,11 @@
       pool.set(id,pool.has(id)?null:r);
     }
     for(const [name,rows] of all){
-      if(!book||name===book)search([...rows.values()].filter(Boolean),result,count);
+      if(!book||name===book)search([...rows.values()].filter(Boolean),result,count,club);
     }
     for(const row of result)if(row.legs){
       const lower=row.legs.reduce((p,r)=>p*(r.p-.03),1);
-      Object.assign(row,simulate(row.legs),{
+      Object.assign(row,simulate(row.legs,club?100000:trials),{
         comparison:comparison(row.legs,all),
         minimum:Math.max(row.target,Math.ceil(100*(1/lower-1))),
         lowerEV:lower*row.product-1,
@@ -136,7 +137,7 @@
   }
   // Scoped to one immutable snapshot. An expiry, start, clock rollback or
   // change of Eastern date invalidates every cached filter and comparison.
-  function createView(data){
+  function createView(data,club=false){
     const cache=new Map();
     const events=[...new Set(data.legs.flatMap(r=>r?[r.until,r.start,r.observed+900000]:[])
       .filter(Number.isFinite))].sort((a,b)=>a-b);
@@ -153,7 +154,7 @@
       const key=[book,count,archive].join('|');
       if(!cache.has(key)){
         const source=archive?{...data,legs:data.legs.filter(r=>r&&r.start>now)}:data;
-        cache.set(key,rank(source,archive?stamp:now,book,count));
+        cache.set(key,rank(source,archive?stamp:now,book,count,club));
       }
       return cache.get(key);
     }
