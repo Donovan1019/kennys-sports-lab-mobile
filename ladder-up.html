@@ -30,7 +30,7 @@ summary{font-weight:700;cursor:pointer;font-size:14px}details[open] summary{marg
 .form .hit{background:#233c21;color:#c5ff91}#archive{margin-top:8px}#reload{margin-top:14px}
 [hidden]{display:none!important}@media(max-width:360px){main{padding-inline:10px}.stats b{font-size:15px}.leg,.overview{padding:12px}header svg{width:70px}}
 </style>
-<script defer src="./ladder-engine.js?v=2"></script><script defer src="./ladder-up.js?v=2"></script>
+<script defer src="./ladder-engine.js?v=3"></script><script defer src="./ladder-up.js?v=3"></script>
 </head>
 <body><main>
 <nav><a href="./index.html">‹ Home</a><a href="./top-3-consensus.html">Pro Picks</a><a aria-current="page" href="./ladder-up.html">Ladder Up</a></nav>
@@ -48,13 +48,14 @@ summary{font-weight:700;cursor:pointer;font-size:14px}details[open] summary{marg
 <button data-goal="300"><strong>+300</strong><small>Checking</small></button>
 </div>
 <div role="status" id="update">Checking today’s research…</div>
+<p id="notice" class="warn" role="status" hidden></p>
 <div id="ticket" aria-live="polite"></div>
 <details id="archive" class="box" hidden><summary>Earlier research · prices expired</summary><div id="past"></div></details>
 <details class="box"><summary>Sports and data coverage</summary><div id="coverage"></div></details>
 <details class="box"><summary>How the plays are researched</summary>
 <p>Each target accepts a calculated price from the target through 24 points above it. The model checks upcoming events today in Eastern time, matches teams and start times, and requires both sides of a half-point player line at one book. A price expires after 15 minutes or at game time.</p>
 <p>Each leg needs at least 8 prior appearances, 60% hits in up to 20 games, 3 hits in the last 5 and an average on the selected side. The estimate adds 2 hits and 2 misses to reduce small-sample extremes. It must beat the break-even price. Large market disagreements, unstable recorded workloads and flagged absences are excluded. NFL receiving props require separate coverage evidence.</p>
-<p>The search shortlists up to 5 price bands per game and 18 games per book. It favors higher estimates after a sample-size and form penalty. Each ticket uses different games, teams and players. Targets may share legs with one another.</p>
+<p>The search includes every qualifying game and line at each book. It favors higher estimates after adjustments for sample size, form and missing availability data. A tie goes to the higher calculated payout within the target range. Each ticket uses different games, teams and players. Targets may share legs with one another.</p>
 <p>Fresh NBA team reports must match the date, matchup and scheduled time. An unresolved listing on the team’s ESPN injury list also excludes that player. Missing reports and unlisted players do not confirm participation.</p>
 <p>Book comparisons use the same game, player, side, market and line for every leg. Prices are calculated from screened singles. The book may offer a different combined price or reject the combination.</p>
 <p>20,000 trials assume independent games. The stress test subtracts 3 percentage points per leg. The estimated return, fair price and expected value use multiplied probabilities and prices. Correlation, actual combined offers, injury updates, starters and settlement rules remain unverified. These estimates have no validated win guarantee.</p>

@@ -9,8 +9,10 @@ class Quiet(SimpleHTTPRequestHandler):
         pass
 
 def check():
-    import subprocess
-    subprocess.run(['node','--test','tests/ladder-up.test.cjs'], check=True)
+    import subprocess, json
+    saved=Path('feed/ladder_up.json')
+    snapshot=json.loads(saved.read_text()) if saved.exists() else None
+    subprocess.run(['node','--test','tests/ladder-up.test.cjs','tests/ladder-search.test.cjs'], check=True)
     subprocess.run(['node','scripts/build_ladder.cjs'], check=True)
     server = ThreadingHTTPServer(('127.0.0.1', 0), Quiet)
     Thread(target=server.serve_forever, daemon=True).start()
@@ -103,6 +105,50 @@ def check():
         page.get_by_text('ODDS FEED STALE',exact=False).wait_for()
         assert 'Projected game winners' not in page.locator('#nba-ml-cards').inner_text()
         print('Verified two-book projection and 15-minute expiry')
+        # Replay the last actual publication at its original clock. Measure
+        # synchronous control changes including layout, excluding network time.
+        if snapshot and snapshot.get('legs'):
+            bench = browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
+            # Fix only the slate timestamp. Leave performance.now on its real clock.
+            epoch=datetime.fromisoformat(snapshot['generated'].replace('Z','+00:00')).timestamp()
+            bench.add_init_script(f'Date.now = () => {round(epoch*1000)};')
+            bench.route(base+'feed/ladder_up.json*',reply(snapshot))
+            bench.goto(base+'ladder-up.html')
+            bench.locator('#ticket article').wait_for(timeout=9000)
+            timings=bench.evaluate("""()=>{
+                const by=id=>document.getElementById(id);
+                const targets=[...document.querySelectorAll('[data-goal]')];
+                function time(change){
+                  const samples=[];
+                  for(let i=0;i<9;i++){
+                    const start=performance.now();
+                    for(let j=0;j<12;j++){
+                      change(i*12+j);
+                      void by('ticket').offsetHeight;
+                    }
+                    samples.push((performance.now()-start)/12);
+                  }
+                  return Number(samples.sort((a,b)=>a-b)[4].toFixed(3));
+                }
+                const tabs=time(i=>targets[i%3].click());
+                const sizes=time(i=>{
+                  by('size').value=['0','2','3','4'][i%4];
+                  by('size').dispatchEvent(new Event('change'));
+                });
+                by('size').value='0';
+                by('size').dispatchEvent(new Event('change'));
+                const live=targets.find(t=>t.querySelector('small').textContent.includes('legs'));
+                if(live)live.click();
+                const stake=live?time(i=>{
+                  by('stake').value=String(i+1);
+                  by('stake').dispatchEvent(new Event('input'));
+                }):null;
+                return {tabs,sizes,stake};
+            }""")
+            print('Ladder mobile Chrome median ms',len(snapshot['legs']),'lines',timings)
+            assert timings['tabs']>0 and timings['sizes']>0, 'Missing mobile timing data'
+            assert bench.evaluate('document.documentElement.scrollWidth')<=391
+            bench.close()
         # Isolate a known Eastern slate, book filter, odds targets and price expiry.
         page = browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
         page.set_default_timeout(9000)
@@ -117,8 +163,17 @@ def check():
                    n=20,hits=17,last=4,cost=.69,marketP=.68,projection=22,values=[25,18,20,21,24],
                    available='Availability unverified',source='test',provider='test',latest='Dec 17')
               for i in '1234']
-        page.route(base+'feed/ladder_up.json*',reply(dict(schema=1,date='2026-12-18',
-                   generated=stamp,coverage=[],legs=legs)))
+        responses=[]
+        def serve_ladder(route):
+            responses.append(route.request.headers.get('if-none-match'))
+            if len(responses)==1:
+                route.fulfill(json=dict(schema=1,date='2026-12-18',generated=stamp,coverage=[],legs=legs),
+                              headers={'ETag':'"ladder-one"'})
+            elif len(responses)==2:
+                route.fulfill(status=304)
+            else:
+                route.fulfill(status=503)
+        page.route(base+'feed/ladder_up.json*',serve_ladder)
         page.goto(base+'ladder-up.html')
         page.locator('#ticket .leg').first.wait_for()
         assert page.locator('#ticket .leg').count()==2
@@ -131,6 +186,17 @@ def check():
         assert 'Minimum combined price' in page.locator('#ticket .compare').inner_text()
         page.locator('#ticket .leg summary').first.click()
         assert page.evaluate('document.documentElement.scrollWidth')<=391
+        before=page.locator('#payout').inner_text()
+        page.locator('#stake').fill('10')
+        assert before!=page.locator('#payout').inner_text()
+        assert page.locator('#ticket details[open]').count()==2
+        page.locator('#reload').click()
+        page.wait_for_function("!document.querySelector('#reload').disabled")
+        assert responses[1]=='"ladder-one"'
+        assert page.locator('#ticket details[open]').count()==2
+        page.locator('#reload').click()
+        page.locator('#notice').wait_for()
+        assert page.locator('#ticket .leg').count()==4
         page.locator('#book').select_option('draftkings')
         assert 'Pass' in page.locator('#ticket').inner_text()
         page.locator('#book').select_option('fanduel')

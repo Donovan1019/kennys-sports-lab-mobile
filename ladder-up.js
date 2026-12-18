@@ -12,7 +12,12 @@
   };
   function group(cls,...items){const box=node('div',null,cls);box.append(...items);return box}
   function stat(label,value){return group('',node('span',label),node('b',value))}
-  let data,goal=100,timer;
+  let data,view,goal=100,timer,deadline=0,etag,modified,shown;
+  function payout(t){
+    const stake=Number($('stake').value);
+    if(!Number.isFinite(stake)||stake<0||!Number.isFinite(stake*t.product))return 'Check your stake.';
+    return money(stake*t.product)+' return · '+money(stake*(t.product-1))+' profit if all hit';
+  }
   function leg(r,i,archive){
     const section=node('div',null,'leg');
     section.append(node('div',r.league+'  /  '+time(r.start)+'  /  '+books[r.book],'mini'),
@@ -45,14 +50,15 @@
   }
   function show(t,archive=false){
     const article=node('article'),head=node('div',null,'overview');
-    const stake=Math.max(0,Number($('stake').value)||0);
-    const factor=t.legs.reduce((v,r)=>v*Ladder.decimal(r.price),1);
     head.append(node('div',archive?'EXPIRED · SNAPSHOT ONLY':'UNVERIFIED · RESEARCH ONLY','warn'),
       group('line',node('div','+'+t.odds,'big lime'),node('b',books[t.book]+' · '+t.legs.length+' props')),
       node('small','Calculated price · Combined offer unverified'),
       group('stats',stat('Model estimate',pct(t.p)),stat('Fair odds',signed(t.fair)),stat('Est. EV',pct(t.ev))),
       node('p','20,000 trials · '+pct(t.sim)+' simulated hits · '+pct(t.stress)+' stressed','meta'));
-    if(!archive)head.append(node('p',money(stake*factor)+' return · '+money(stake*(factor-1))+' profit if all hit','bet'));
+    if(!archive){
+      const amount=node('p',payout(t),'bet');
+      amount.id='payout';head.append(amount);
+    }
     if(!archive){
       const check=node('details',null,'compare');
       check.append(node('summary','Compare exact lines · '+t.comparison.length+(t.comparison.length===1?' book':' books')));
@@ -73,7 +79,7 @@
     const now=Date.now(),book=$('book').value,size=Number($('size').value);
     $('date').textContent=new Date(now).toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'long',month:'short',day:'numeric'})+' ET';
     const stamp=Date.parse(data?.generated),valid=data?.schema===1&&data.date===Ladder.day(now)&&stamp<=now&&Array.isArray(data.legs);
-    const results=Ladder.rank(valid?data:null,now,book,size);
+    const results=valid?view.get(now,book,size):Ladder.targets.map(target=>({target}));
     if(auto)goal=results.find(x=>x.legs)?.target||100;
     buttons.forEach((b,i)=>{
       const t=results[i];b.setAttribute('aria-pressed',String(t.target===goal));
@@ -96,38 +102,78 @@
       }
       $('coverage').prepend(node('p','Counts at publication · '+time(stamp)));
     }
-    if(ticket.legs)$('ticket').replaceChildren(show(ticket));
+    if(ticket.legs){
+      const keep=shown&&shown.legs.length===ticket.legs.length&&shown.legs.every((leg,i)=>leg===ticket.legs[i]);
+      const opened=keep?[...$('ticket').querySelectorAll('details')].map(d=>d.open):[];
+      if(shown!==ticket){
+        $('ticket').replaceChildren(show(ticket));
+        $('ticket').querySelectorAll('details').forEach((d,i)=>d.open=!!opened[i]);
+      }
+      shown=ticket;
+    }
     else{
+      shown=null;
       const pass=node('article',null,'box');
       pass.append(node('h2',(valid?'Pass':'Unavailable')+' · +'+goal),node('p',valid?'No current combination of '+(size||'2–4')+' eligible props at one book reached +'+goal+' to +'+(goal+24)+'.':'No current ticket can be verified.'));
       $('ticket').replaceChildren(pass);
       if(valid){
-        const prior=Ladder.rank({...data,legs:data.legs.filter(r=>r.start>now)},stamp,book,size).find(t=>t.target===goal);
+        const prior=view.get(now,book,size,true).find(t=>t.target===goal);
         if(prior.legs&&prior.legs.every(r=>r.start>now)&&prior.legs.some(r=>r.until<=now)){
           $('archive').hidden=false;$('past').append(show(prior,true));
         }
       }
     }
-    const next=valid?Math.min(...data.legs.flatMap(r=>[r.start,r.until]).filter(t=>t>now)):Infinity;
+    const next=valid?view.next():Infinity;
     const midnight=Date.parse(Ladder.day(now)+'T00:00:00Z')+86400000;
     const roll=[4,5].map(h=>midnight+h*3600000).find(t=>t>now&&Ladder.day(t)!==Ladder.day(now));
-    timer=setTimeout(()=>render(),Math.max(20,Math.min(next,roll||now+3600000)-now+5));
+    deadline=Math.min(next,roll||now+3600000);
+    timer=setTimeout(()=>render(),Math.max(20,deadline-now+5));
   }
   async function load(auto=false){
     if($('reload').disabled)return;
     $('reload').disabled=true;
     try{
-      const res=await fetch('./feed/ladder_up.json?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12000)});
+      // Keep the URL stable so unchanged publications can return HTTP 304.
+      const headers={};
+      if(etag)headers['If-None-Match']=etag;
+      else if(modified)headers['If-Modified-Since']=modified;
+      const res=await fetch('./feed/ladder_up.json',{cache:'no-cache',headers,signal:AbortSignal.timeout(12000)});
+      if(res.status===304&&data){
+        $('notice').hidden=true;
+        if(Date.now()>=deadline)render();
+        return;
+      }
       if(!res.ok)throw Error('Unavailable');
-      const result=await res.json();
-      if(!Array.isArray(result.coverage)||!Array.isArray(result.legs))throw Error('Invalid input');
-      if(data?.generated===result.generated&&!auto)return;
-      data=result;render(auto);
-    }catch{data=null;render()}finally{$('reload').disabled=false}
+      const result=await res.json(),stamp=Date.parse(result.generated);
+      if(result.schema!==1||!Number.isFinite(stamp)||stamp>Date.now()||stamp<Date.parse(data?.generated)||
+        !Array.isArray(result.coverage)||!result.coverage.every(r=>r&&typeof r.league==='string')||
+        !Array.isArray(result.legs)||result.date!==Ladder.day(stamp)||
+        !result.legs.every(r=>r&&Array.isArray(r.values)&&r.values.every(Number.isFinite)&&
+          Number.isFinite(r.projection)&&Number.isFinite(r.marketP)&&Number.isFinite(r.cost)&&
+          (!r.role||(Number.isFinite(r.role.last)&&Number.isFinite(r.role.prior)))&&
+          (!r.allowed||Number.isFinite(r.allowed.avg))))throw Error('Invalid publication');
+      etag=res.headers.get('ETag');modified=res.headers.get('Last-Modified');
+      $('notice').hidden=true;
+      if(data?.generated===result.generated){
+        if(Date.now()>=deadline)render();
+        return;
+      }
+      const initial=!data;
+      data=result;view=Ladder.createView(result);render(auto||initial);
+    }catch{
+      // A connection error never changes the expiry of a prior quote.
+      $('notice').hidden=false;
+      $('notice').textContent=data?'Refresh failed. Showing the last download with original expiry times.':'Could not load the latest lines. Retrying automatically.';
+      if(!data||Date.now()>=deadline)render();
+    }finally{$('reload').disabled=false}
   }
   buttons.forEach(b=>b.onclick=()=>{goal=Number(b.dataset.goal);render()});
   $('book').onchange=$('size').onchange=()=>render();
-  $('stake').oninput=()=>render();$('reload').onclick=()=>load();
+  $('stake').oninput=()=>{
+    if(Date.now()>=deadline)render();
+    if(shown)$('payout').textContent=payout(shown);
+  };
+  $('reload').onclick=()=>load();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();load()}});
   setInterval(()=>{if(!document.hidden)load()},90000);load(true);
 })();
