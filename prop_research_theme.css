@@ -1,16 +1,16 @@
 /* Kenny's Sports Lab: reference-inspired dark research visual system.
    Presentation only: no data, model, or odds logic changes. */
-:root{color-scheme:dark;--ksl-bg:#090909;--ksl-card:#18191b;--ksl-border:#292b2d;--ksl-text:#f5f5f5;--ksl-muted:#a1a1a5;--ksl-accent:#f3c621;--ksl-green:#16a34a;--ksl-red:#e5272b}
+:root{color-scheme:dark;--ksl-bg:#090909;--ksl-card:#18191b;--ksl-border:#292b2d;--ksl-text:#f5f5f5;--ksl-muted:#a1a1a5;--ksl-accent:#baff55;--ksl-green:#16a34a;--ksl-red:#e5272b}
 html,body{background:var(--ksl-bg)!important;color:var(--ksl-text)!important}
 body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 #ksl-global-nav,#ksl-global-nav.ksl-nav{background:#090909!important;border-bottom:1px solid #252628!important;gap:7px!important;padding:10px 12px!important}
 #ksl-global-nav a{background:#1b1d1f!important;border:1px solid #2c2e30!important;border-radius:12px!important;color:#f5f5f5!important;font-weight:600!important}
-#ksl-global-nav a[aria-current="page"]{background:#323232!important;border-color:#f3c621!important;color:#f3c621!important}
+#ksl-global-nav a[aria-current="page"]{background:#323232!important;border-color:#baff55!important;color:#baff55!important}
 header{background:#101112!important;border-color:#292b2d!important}
 header h1,h1{color:#f5f5f5!important}
 small,.muted{color:#a1a1a5!important}
 button,select,input{background:#1c1e20!important;border:1px solid #303234!important;border-radius:12px!important;color:#f5f5f5!important}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #f3c621!important;outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #baff55!important;outline-offset:2px}
 .board,dialog,.stat{background:#18191b!important;border-color:#2a2c2e!important}
 th{color:#a1a1a5!important}
 th:first-child,td:first-child{background:#18191b!important}
@@ -20,7 +20,7 @@ th:first-child,td:first-child{background:#18191b!important}
 .bar{background:#16a34a!important}.bar.fail{background:#e5272b!important}
 #ksl-player-page .ks-pro-stat strong{color:#16a34a;text-shadow:none}
 #ksl-player-page .ks-pro-stat:nth-child(3n) strong{color:#e5272b;text-shadow:none}
-#ksl-player-page .ks-pro-market-tabs button.selected{border-bottom-color:#f3c621!important}
+#ksl-player-page .ks-pro-market-tabs button.selected{border-bottom-color:#baff55!important}
 #ksl-player-page .ks-pro-line-control{background:#1c1e20;border-color:#303234}
 #ksl-player-page .ks-pro-price-table th,#ksl-player-page .ks-pro-price-table td{border-color:#292b2d}
 #ksl-player-page .ks-pro-price-table td:nth-child(3){color:#16a34a}
@@ -29,19 +29,19 @@ th:first-child,td:first-child{background:#18191b!important}
 /* Sitemap-aligned mobile research navigation and market cards. */
 .ksl-research-destinations{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding:10px 0 15px;margin:0 0 10px}
 .ksl-research-destinations a{flex:0 0 auto;scroll-snap-align:start;display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;background:#18191b;border:1px solid #353638;border-radius:12px;color:#f5f5f5;font-weight:700;text-decoration:none}
-.ksl-research-destinations a[aria-current="page"],.ksl-research-destinations a:focus-visible{border-color:#f3c621;color:#f3c621}
-.ksl-research-heading{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#f3c621;margin:12px 0 0}
+.ksl-research-destinations a[aria-current="page"],.ksl-research-destinations a:focus-visible{border-color:#baff55;color:#baff55}
+.ksl-research-heading{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#baff55;margin:12px 0 0}
 .ksl-shell section:not(.nba-tab-hidden){scroll-margin-top:90px}
 .nba-tabs,.wnba-tabs{background:#090909!important;border-bottom:1px solid #292b2d}
 .nba-tabs button,.wnba-tabs button{background:#1c1e20!important;border-color:#353638!important;color:#f5f5f5!important;border-radius:12px!important;min-height:44px}
-.nba-tabs button[aria-selected="true"],.wnba-tabs button[aria-selected="true"]{background:#302a14!important;border-color:#f3c621!important;color:#f3c621!important}
+.nba-tabs button[aria-selected="true"],.wnba-tabs button[aria-selected="true"]{background:#233819!important;border-color:#baff55!important;color:#baff55!important}
 #ksl-nba-ml-root section,#ksl-nba-sgp-root section{background:#18191b!important;border:1px solid #303234!important;border-radius:16px!important}
-#ksl-nba-ml-root h3,#ksl-nba-sgp-root h3{color:#f3c621}
+#ksl-nba-ml-root h3,#ksl-nba-sgp-root h3{color:#baff55}
 @media(max-width:650px){.ksl-research-destinations{margin-right:-12px;padding-right:12px}.ksl-shell{max-width:100%;overflow-x:clip}}
 
 /* Three-sport sitemap market hierarchy; no invented data or odds. */
 .ksl-market-catalog{background:#141516;border:1px solid #303234;border-radius:18px;padding:16px;margin:18px 0}
-.ksl-market-catalog h2{color:#f3c621;margin:0 0 8px}
+.ksl-market-catalog h2{color:#baff55;margin:0 0 8px}
 .ksl-market-group{padding:12px 0;border-top:1px solid #2c2e30}
 .ksl-market-group>strong{font-size:12px;color:#e4e4e4;letter-spacing:.03em}
 .ksl-market-pills{display:flex;overflow-x:auto;gap:8px;padding:9px 0 3px}
@@ -62,7 +62,7 @@ th:first-child,td:first-child{background:#18191b!important}
    Presentation-only; each sport retains its verified markets and game logs. */
 .ksl-unified-sections{border-bottom:1px solid #292b2d;margin-bottom:16px}
 .ksl-unified-sections a{background:#18191b!important;border:1px solid #353638!important;color:#f5f5f5!important;border-radius:12px!important;font-weight:700}
-.ksl-unified-sections a:hover,.ksl-unified-sections a:focus-visible{border-color:#f3c621!important;color:#f3c621!important}
+.ksl-unified-sections a:hover,.ksl-unified-sections a:focus-visible{border-color:#baff55!important;color:#baff55!important}
 #ksl-stat-root{background:#121314;border:1px solid #292b2d;border-radius:18px;padding:18px;margin:18px 0 22px}
 #ksl-stat-root h2{margin:0 0 12px;font-size:clamp(18px,3vw,23px);letter-spacing:-.02em}
 #ksl-stat-panel .ksl-stats-controls{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,1fr) 92px;gap:10px!important;align-items:center}
@@ -126,7 +126,7 @@ body>.ksl-nav a,body>nav.ksl-nav a{
 }
 body>.ksl-nav a[aria-current="page"],body>nav.ksl-nav a[aria-current="page"]{
   color:var(--ksl-accent)!important;border-color:var(--ksl-accent)!important;
-  background:#302a14!important;
+  background:#233819!important;
 }
 .ksl-shell>h1{color:var(--ksl-text)!important;font-size:clamp(23px,4vw,34px)}
 .ksl-shell>.ksl-market-catalog{margin-top:14px}
@@ -139,14 +139,14 @@ body>.ksl-nav a[aria-current="page"],body>nav.ksl-nav a[aria-current="page"]{
 
 /* Preserve original Explore Markets pill appearance for functional anchors. */
 .ksl-market-pills a{color:#b9bbbd!important;text-decoration:none!important;cursor:pointer;white-space:nowrap}
-.ksl-market-pills a:hover,.ksl-market-pills a:focus-visible,.ksl-market-pills a[aria-current="true"]{color:#f3c621!important;border-color:#f3c621;outline-offset:2px}
-.ksl-market-pills a:focus-visible{outline:2px solid #f3c621}
+.ksl-market-pills a:hover,.ksl-market-pills a:focus-visible,.ksl-market-pills a[aria-current="true"]{color:#baff55!important;border-color:#baff55;outline-offset:2px}
+.ksl-market-pills a:focus-visible{outline:2px solid #baff55}
 
 /* QB Unders matches existing dark market-panel design. */
 .ksl-qb-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0}
-.ksl-qb-controls label{display:flex;flex-direction:column;gap:6px;font-weight:600;color:#f3c621}
+.ksl-qb-controls label{display:flex;flex-direction:column;gap:6px;font-weight:600;color:#baff55}
 .ksl-qb-controls select,.ksl-qb-controls button{background:#242527;color:#f5f5f5;border:1px solid #434343;border-radius:10px;padding:11px;font:inherit}
 .ksl-qb-controls button{cursor:pointer}
 .ksl-qb-under-card{background:#282828;border:1px solid #646464;border-radius:14px;padding:14px;margin:12px 0}
-.ksl-qb-under-card h3{color:#f3c621;margin:0 0 10px}
+.ksl-qb-under-card h3{color:#baff55;margin:0 0 10px}
 .ksl-qb-under-card p{margin:7px 0}

@@ -28,7 +28,7 @@
   }
   fetch('./feed/' + sport + '_line_movement.json', { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : null))
-    .then((data) => {
+    .then(async (data) => {
       const rows = (data?.current_slate || []).filter(
         (x) =>
           String(x.event_id) === id &&
@@ -40,6 +40,7 @@
         status.textContent = 'UNAVAILABLE — No unique schedule match.';
         return;
       }
+      const prices = await window.KSLMatch.prices();
       const s = g.score_simulation,
         cut = Date.parse(s?.cutoff);
       const controls = el('div', null, 'fusion-controls'),
@@ -74,7 +75,8 @@
           ok &&
           [s.home_win_probability, s.away_win_probability, tie].every(prob) &&
           Math.abs(s.home_win_probability + s.away_win_probability + tie - 1) < 0.00001;
-        const fresh = g.fresh_bookmakers ?? g.market_intelligence?.fresh_books;
+        const reference = window.KSLMatch.consensus(prices);
+        const fresh = reference.books;
         let home = null,
           away = null,
           items = [];
@@ -107,7 +109,7 @@
             ['Trials', integer(ok ? s.trials : null)],
           ];
         } else if (mode === 'Market') {
-          const last = g.latest_home_probability ?? g.latest_home_market_probability;
+          const last = reference.home ?? g.latest_home_probability ?? g.latest_home_market_probability;
           if (upcoming && prob(last)) {
             home = last;
             away = 1 - last;
@@ -115,9 +117,9 @@
           info.textContent =
             home === null
               ? 'UNAVAILABLE — No pregame market snapshot.'
-              : 'Last observed two-way market · ' +
+              : reference.home !== null ? 'Two-way no-vig consensus' : 'Last observed two-way market · ' +
                 (g.quote_freshness_status || 'UNVERIFIED').replaceAll('_', ' ');
-          caption.textContent = 'Historical market snapshot only. Check current prices separately.';
+          caption.textContent = reference.home !== null ? 'Reference prices · See Markets for individual books.' : 'Historical market snapshot only. Check current prices separately.';
           items = [
             ['Fresh bookmakers', integer(fresh)],
             [
@@ -161,7 +163,8 @@
           })
         )
           fallback();
-        const until = ok ? Math.min(tip, cut + 86400000) : tip;
+        const expiryTimes=prices.map(r=>Date.parse(r.updated_at)+900000).filter(t=>t>now);
+        const until = Math.min(ok ? Math.min(tip, cut + 86400000) : tip,...expiryTimes);
         if (until > now) expiry = setTimeout(draw, Math.min(until - now + 100, 2147483647));
       }
       for (const name of modes) {
