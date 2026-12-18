@@ -26,7 +26,6 @@
     return {trials,sim:wins/trials,stress:stress/trials};
   }
   const identity=r=>JSON.stringify([r.league,r.game,r.start,r.team,r.opponent,r.id,r.market,r.side,r.line]);
-  const ticketKey=legs=>JSON.stringify(legs.map(identity).sort());
   function comparison(legs,all){
     const prices=[];
     for(const [book,pool] of all){
@@ -34,67 +33,96 @@
       // Duplicate or mismatched quotes cannot contribute to a book estimate.
       if(!rows.every(Boolean))continue;
       const product=rows.reduce((d,r)=>d*decimal(r.price),1);
-      prices.push({book,odds:Math.round(100*(product-1)),prices:rows.map(r=>r.price),
+      prices.push({book,odds:Math.round(product>=2?100*(product-1):-100/(product-1)),prices:rows.map(r=>r.price),
         until:Math.min(...rows.map(r=>r.until))});
     }
     return prices.sort((a,b)=>b.odds-a.odds);
+  }
+  // Search the complete book. Ignoring conflicts in the bounds can only
+  // overestimate the score range or widen the possible price range.
+  function search(pool,result,count){
+    const rows=pool.map(r=>({
+      leg:r,price:decimal(r.price),weight:Math.log(r.score),game:r.league+'|'+r.game,
+      team:r.league+'|'+r.team,opponent:r.league+'|'+r.opponent,name:r.player.toLowerCase()
+    })).sort((a,b)=>b.weight-a.weight||b.price-a.price);
+    const limit=Math.min(count||4,rows.length);
+    if(limit<2)return;
+    const bounds=Array.from({length:limit+1},()=>({
+      low:new Float64Array(rows.length+1).fill(Infinity),
+      high:new Float64Array(rows.length+1),score:new Float64Array(rows.length+1)
+    }));
+    bounds[0].low.fill(1);bounds[0].high.fill(1);
+    for(let n=1;n<=limit;n++){
+      const b=bounds[n],prev=bounds[n-1];
+      for(let i=rows.length-n;i>=0;i--){
+        b.low[i]=Math.min(b.low[i+1],rows[i].price*prev.low[i+1]);
+        b.high[i]=Math.max(b.high[i+1],rows[i].price*prev.high[i+1]);
+        b.score[i]=rows[i].weight+prev.score[i+1]; // ranked best first
+      }
+    }
+    const chosen=[];
+    function conflicts(r){
+      for(const x of chosen){
+        if(x.game===r.game||x.leg.id===r.leg.id||x.name===r.name||
+          x.team===r.team||x.team===r.opponent||x.opponent===r.team||x.opponent===r.opponent)return true;
+      }
+      return false;
+    }
+    function walk(start,left,product,score,p,row,low,high){
+      const b=bounds[left],tail=bounds[left-1];
+      for(let i=start;i<=rows.length-left;i++){
+        // Later suffixes have fewer choices, so the bounds only tighten.
+        if(product*b.low[i]>high+1e-10||product*b.high[i]<low-1e-10)return;
+        if(row.legs){
+          const best=score+b.score[i];
+          if(best<row.score-1e-12||(Math.abs(best-row.score)<1e-12&&product*b.high[i]<=row.product+1e-12))return;
+        }
+        const r=rows[i],d=product*r.price;
+        if(d*tail.low[i+1]>high+1e-10||d*tail.high[i+1]<low-1e-10||conflicts(r))continue;
+        const s=score+r.weight,prob=p*r.leg.p;
+        if(left===1){
+          const odds=Math.round(100*(d-1));
+          if(d+1e-10<low||odds>=row.target+25)continue;
+          if(!row.legs||s>row.score+1e-12||(Math.abs(s-row.score)<1e-12&&d>row.product+1e-12)){
+            const legs=chosen.map(x=>x.leg);legs.push(r.leg);
+            Object.assign(row,{legs,score:s,odds,p:prob,product:d,ev:d*prob-1,book:r.leg.book,
+              fair:Math.round(prob>=.5?-100*prob/(1-prob):100*(1-prob)/prob)});
+          }
+        }else{
+          chosen.push(r);
+          walk(i+1,left-1,d,s,prob,row,low,high);
+          chosen.pop();
+        }
+      }
+    }
+    for(const row of result)for(let n=count||2;n<=limit;n++){
+      walk(0,n,1,0,1,row,1+row.target/100,1+(row.target+24.5)/100);
+    }
   }
   function rank(data,now=Date.now(),book='',count=0){
     const result=targets.map(target=>({target}));
     const today=day(now), stamp=Date.parse(data?.generated);
     if(!Number.isFinite(stamp)||stamp>now||data?.date!==today||!Array.isArray(data.legs))return result;
-    const books=new Map(),all=new Map();
+    const all=new Map(),dates=new Map();
+    const onSlate=start=>{
+      if(!dates.has(start))dates.set(start,day(start)===today);
+      return dates.get(start);
+    };
     for(const r of data.legs){
       if(!r||!['draftkings','fanduel','betmgm','onyx'].includes(r.book)||
         !r.game||!r.league||typeof r.player!=='string'||!r.player||!r.id||!r.team||!r.opponent||!r.market||r.team===r.opponent||
         !['Over','Under'].includes(r.side)||!(r.line>0&&r.line%1===.5)||
         !Number.isInteger(r.price)||Math.abs(r.price)<100||Math.abs(r.price)>=100000||
         !Number.isFinite(r.observed)||!Number.isFinite(r.until)||!Number.isFinite(r.score)||r.score<=0||
-        !(r.observed<=stamp && now-r.observed<900000 && r.until>now && r.start>now)||
-        !Number.isFinite(r.start)||day(r.start)!==today||!Number.isFinite(r.p)||r.p<.54||r.p>=1||
+        r.until>r.observed+900000||!(r.observed<=stamp && now-r.observed<900000 && r.until>now && r.start>now)||
+        !Number.isFinite(r.start)||!onSlate(r.start)||!Number.isFinite(r.p)||r.p<.54||r.p>=1||
         !(r.n>=8)||r.p*decimal(r.price)<=1||r.status!=='RESEARCH')continue;
       if(!all.has(r.book))all.set(r.book,new Map());
       const pool=all.get(r.book),id=identity(r);
       pool.set(id,pool.has(id)?null:r);
     }
     for(const [name,rows] of all){
-      if(!book||name===book)books.set(name,[...rows.values()].filter(Boolean));
-    }
-    for(const pool of books.values()){
-      // Shortlist per game and price band to bound work on phones.
-      const groups=new Map(),buckets=new Set();
-      for(const r of pool.sort((a,b)=>b.score-a.score)){
-        const k=r.league+'|'+r.game,band=k+'|'+Math.floor(decimal(r.price)*20);
-        if(!groups.has(k))groups.set(k,[]);
-        if(groups.get(k).length>=5||buckets.has(band))continue;
-        buckets.add(band);groups.get(k).push(r);
-      }
-      const games=[...groups.values()].slice(0,18);
-      function walk(i,legs,d,p,used){
-        const odds=Math.round(100*(d-1));
-        if(odds>=325)return;
-        if(legs.length>=2&&(!count||legs.length===count)){
-          for(const row of result){
-            if(100*(d-1)+1e-8<row.target||odds>=row.target+25)continue;
-            const score=legs.reduce((a,l)=>a+Math.log(l.score),0);
-            const same=row.legs&&score===row.score&&ticketKey(row.legs)===ticketKey(legs);
-            if(!row.legs||score>row.score||(score===row.score&&(same?d>row.product:odds<row.odds))){
-              Object.assign(row,{legs,score,odds,p,product:d,ev:d*p-1,book:legs[0].book,
-                fair:Math.round(p>=.5?-100*p/(1-p):100*(1-p)/p)});
-            }
-          }
-        }
-        if(legs.length===(count||4))return;
-        for(let j=i;j<games.length;j++)for(const r of games[j]){
-          if(d*decimal(r.price)>=4.245)continue;
-          const keys=[r.league+'|'+r.team,r.league+'|'+r.opponent,r.id,r.player.toLowerCase()];
-          if(keys.some(x=>used.has(x)))continue;
-          const next=new Set(used);
-          for(const key of keys)next.add(key);
-          walk(j+1,legs.concat(r),d*decimal(r.price),p*r.p,next);
-        }
-      }
-      walk(0,[],1,1,new Set());
+      if(!book||name===book)search([...rows.values()].filter(Boolean),result,count);
     }
     for(const row of result)if(row.legs){
       const lower=row.legs.reduce((p,r)=>p*(r.p-.03),1);
@@ -106,7 +134,32 @@
     }
     return result;
   }
-  const api={rank,decimal,day,targets};
+  // Scoped to one immutable snapshot. An expiry, start, clock rollback or
+  // change of Eastern date invalidates every cached filter and comparison.
+  function createView(data){
+    const cache=new Map();
+    const events=[...new Set(data.legs.flatMap(r=>r?[r.until,r.start,r.observed+900000]:[])
+      .filter(Number.isFinite))].sort((a,b)=>a-b);
+    const stamp=Date.parse(data.generated);
+    let last=-Infinity,next=-Infinity,date;
+    function get(now,book='',count=0,archive=false){
+      const today=day(now);
+      if(now<last||now>=next||date!==today||(last<stamp&&now>=stamp)){
+        cache.clear();
+        next=events.find(t=>t>now)??Infinity;
+        date=today;
+      }
+      last=now;
+      const key=[book,count,archive].join('|');
+      if(!cache.has(key)){
+        const source=archive?{...data,legs:data.legs.filter(r=>r&&r.start>now)}:data;
+        cache.set(key,rank(source,archive?stamp:now,book,count));
+      }
+      return cache.get(key);
+    }
+    return {get,next:()=>next};
+  }
+  const api={rank,decimal,day,targets,createView};
   if(typeof module!=='undefined')module.exports=api;
   else root.Ladder=api;
 })(globalThis);
