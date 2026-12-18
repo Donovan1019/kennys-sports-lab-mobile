@@ -9,6 +9,9 @@ class Quiet(SimpleHTTPRequestHandler):
         pass
 
 def check():
+    import subprocess
+    subprocess.run(['node','--test','tests/ladder-up.test.cjs'], check=True)
+    subprocess.run(['node','scripts/build_ladder.cjs'], check=True)
     server = ThreadingHTTPServer(('127.0.0.1', 0), Quiet)
     Thread(target=server.serve_forever, daemon=True).start()
     base = f'http://127.0.0.1:{server.server_port}/'
@@ -28,6 +31,8 @@ def check():
                 page.wait_for_function("document.querySelector('.lab-markets p').textContent.length > 0")
                 assert page.locator('.lab-markets').evaluate('(e)=>e.scrollWidth<=e.clientWidth+1')
                 page.locator('.lab-markets select').select_option('game')
+            if path in ('index.html','top-3-consensus.html'):
+                page.locator('a[href="./ladder-up.html"]').first.wait_for()
             width = page.evaluate('document.documentElement.scrollWidth')
             assert width<=391, (path,width)
             print(path, width, 'px')
@@ -98,6 +103,40 @@ def check():
         page.get_by_text('ODDS FEED STALE',exact=False).wait_for()
         assert 'Projected game winners' not in page.locator('#nba-ml-cards').inner_text()
         print('Verified two-book projection and 15-minute expiry')
+        # Isolate a known Eastern slate, book filter, odds targets and price expiry.
+        page = browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
+        page.set_default_timeout(9000)
+        stamp = '2026-12-18T17:00:00Z'
+        clock = datetime.fromisoformat(stamp.replace('Z','+00:00'))
+        page.clock.install(time=clock)
+        ms = int(clock.timestamp()*1000)
+        legs=[dict(league='NBA',sport='basketball_nba',game='espn-'+i,team='Home'+i,
+                   opponent='Away'+i,id='nba/'+i,player='Player '+i,event='Away @ Home',
+                   observed=ms,until=ms+900000,start=ms+3600000,line=19.5,price=-240,
+                   side='Over',market='Points',book='fanduel',status='RESEARCH',p=.8,score=.7,
+                   n=20,hits=17,last=4,cost=.69,marketP=.68,projection=22,values=[25,18,20,21,24],
+                   available='Availability unverified',source='test',provider='test',latest='Dec 17')
+              for i in '1234']
+        page.route(base+'feed/ladder_up.json*',reply(dict(schema=1,date='2026-12-18',
+                   generated=stamp,coverage=[],legs=legs)))
+        page.goto(base+'ladder-up.html')
+        page.locator('#ticket .leg').first.wait_for()
+        assert page.locator('#ticket .leg').count()==2
+        page.locator('[data-goal="200"]').click()
+        assert 'Pass' in page.locator('#ticket').inner_text()
+        page.locator('[data-goal="300"]').click()
+        page.locator('#size').select_option('4')
+        assert page.locator('#ticket .leg').count()==4
+        page.locator('#ticket summary').first.click()
+        assert page.evaluate('document.documentElement.scrollWidth')<=391
+        page.locator('#book').select_option('draftkings')
+        assert 'Pass' in page.locator('#ticket').inner_text()
+        page.locator('#book').select_option('fanduel')
+        assert page.locator('#ticket .leg').count()==4
+        page.clock.fast_forward(901000)
+        page.locator('#archive').wait_for()
+        assert page.locator('#ticket .leg').count()==0
+        print('Verified Ladder Up controls, mobile evidence and expiry')
         browser.close()
     server.shutdown()
 

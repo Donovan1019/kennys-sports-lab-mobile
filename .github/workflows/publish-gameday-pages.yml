@@ -40,6 +40,10 @@ jobs:
       - name: Check published entrypoints
         run: |
           test -s index.html
+          test -s ladder-up.html
+          node --check ladder-up.js
+          node --test tests/ladder-up.test.cjs
+          if [ ! -s feed/ladder_up.json ]; then node scripts/build_ladder.cjs; fi
           test -s nfl.html
           test -s gameday.html
           test -s nfl_matchup_advanced.js
@@ -87,7 +91,7 @@ jobs:
         run: |
           set -euo pipefail
           base="${PAGE_URL%/}"
-          for path in index.html nfl.html gameday.html nfl_matchup_advanced.js nfl_prediction_engine.js matchup.html spatial-engine.js fusion-intelligence.js model-space.js market-space.js matchup-markets.js matchup-tabs.js players.html lab-theme.css; do
+          for path in index.html nfl.html gameday.html nfl_matchup_advanced.js nfl_prediction_engine.js matchup.html spatial-engine.js fusion-intelligence.js model-space.js market-space.js matchup-markets.js matchup-tabs.js players.html lab-theme.css ladder-up.html ladder-up.js ladder-engine.js feed/ladder_up.json; do
             url="$base/$path"
             echo "Checking $url"
             curl --fail --location --silent --show-error --retry 5 --retry-delay 5 --retry-all-errors --max-time 30 --output /dev/null "$url"
