@@ -66,3 +66,18 @@ class Games(unittest.TestCase):
                     self.assertEqual(candidates(url,now),[(when,url)])
         with patch('scripts.nba_game_reports.read',return_value=URL.encode()):
             self.assertEqual(public_reports('index',NOW),[(NOW,URL)])
+
+
+    def test_discard_ambiguous_prose_but_keep_unambiguous_status(self):
+        extra = ('<word xMin="426" yMin="154">Smith, Ana</word>'
+                 '<word xMin="587" yMin="154">Available</word>'
+                 '<word xMin="667" yMin="141">Wrapped detail</word>')
+        xml=fixture().replace('</page>',extra+'</page>',1)
+        rows=list(page_rows(xml,NOW))
+        self.assertEqual(rows[0],(*A[:5],''))
+        self.assertEqual(rows[1],('','','','Smith, Ana','Available',''))
+        self.assertEqual(rows[2],B)
+        game=collect(rows,TEAMS,NOW,URL)['games'][0]
+        self.assertEqual([x['status'] for x in game['teams'][A[2]]['players']],['Out','Available'])
+        with self.assertRaises(ValueError):
+            list(page_rows(xml.replace('Wrapped detail','NOT YET SUBMITTED'),NOW))

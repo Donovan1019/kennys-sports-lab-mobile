@@ -96,13 +96,22 @@ def page_rows(xml, published):
                 rows.append((y,cells,[]))
             if reason:
                 reasons.append((y,reason))
+        # A wrapped diagnosis can land between two unambiguous status rows.
+        # Suppress the page's prose in that case. Never drop a submission marker.
+        redact = False
         for y,reason in reasons:
             near = sorted((abs(y-r[0]),i) for i,r in enumerate(rows))
             if not near or near[0][0]>19 or (len(near)>1 and near[0][0]==near[1][0]):
-                raise ValueError("Ambiguous report reason")
+                if "SUBMITTED" in reason or "NOT YET" in reason:
+                    raise ValueError("Ambiguous submission status")
+                redact = True
+                continue
             rows[near[0][1]][2].append(reason)
         for _,row,reason in rows:
-            yield (*row, " ".join(reason))
+            note = " ".join(reason)
+            if redact and note != "NOT YET SUBMITTED":
+                note = ""
+            yield (*row, note)
 
 
 def collect(rows, directory, published, url):
@@ -139,7 +148,7 @@ def collect(rows, directory, published, url):
             team = expected[0]
             entries = game["teams"][name] = {"submitted":reason!="NOT YET SUBMITTED","players":[]}
         if not team:
-            raise ValueError("No team context")
+            raise ValueError("No team context for "+repr((when,pair,name,raw,status)))
         if not raw and not status and reason=="NOT YET SUBMITTED" and name:
             continue
         if not raw or status not in STATES or not entries["submitted"]:
