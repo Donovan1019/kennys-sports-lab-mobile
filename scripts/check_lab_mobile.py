@@ -109,7 +109,9 @@ def check():
         # synchronous control changes including layout, excluding network time.
         if snapshot and snapshot.get('legs'):
             bench = browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
-            bench.clock.set_fixed_time(datetime.fromisoformat(snapshot['generated'].replace('Z','+00:00')))
+            # Fix only the slate timestamp. Leave performance.now on its real clock.
+            epoch=datetime.fromisoformat(snapshot['generated'].replace('Z','+00:00')).timestamp()
+            bench.add_init_script(f'Date.now = () => {round(epoch*1000)};')
             bench.route(base+'feed/ladder_up.json*',reply(snapshot))
             bench.goto(base+'ladder-up.html')
             bench.locator('#ticket article').wait_for(timeout=9000)
@@ -118,26 +120,33 @@ def check():
                 const targets=[...document.querySelectorAll('[data-goal]')];
                 function time(change){
                   const samples=[];
-                  for(let i=0;i<32;i++){
+                  for(let i=0;i<9;i++){
                     const start=performance.now();
-                    change(i);
-                    void by('ticket').offsetHeight;
-                    samples.push(performance.now()-start);
+                    for(let j=0;j<12;j++){
+                      change(i*12+j);
+                      void by('ticket').offsetHeight;
+                    }
+                    samples.push((performance.now()-start)/12);
                   }
-                  return samples.sort((a,b)=>a-b)[16];
+                  return Number(samples.sort((a,b)=>a-b)[4].toFixed(3));
                 }
                 const tabs=time(i=>targets[i%3].click());
                 const sizes=time(i=>{
                   by('size').value=['0','2','3','4'][i%4];
                   by('size').dispatchEvent(new Event('change'));
                 });
-                const stake=time(i=>{
+                by('size').value='0';
+                by('size').dispatchEvent(new Event('change'));
+                const live=targets.find(t=>t.querySelector('small').textContent.includes('legs'));
+                if(live)live.click();
+                const stake=live?time(i=>{
                   by('stake').value=String(i+1);
                   by('stake').dispatchEvent(new Event('input'));
-                });
+                }):null;
                 return {tabs,sizes,stake};
             }""")
             print('Ladder mobile Chrome median ms',len(snapshot['legs']),'lines',timings)
+            assert timings['tabs']>0 and timings['sizes']>0, 'Missing mobile timing data'
             assert bench.evaluate('document.documentElement.scrollWidth')<=391
             bench.close()
         # Isolate a known Eastern slate, book filter, odds targets and price expiry.
