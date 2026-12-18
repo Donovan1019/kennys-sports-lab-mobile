@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "ufcalendar-consensus",
-  "retrievedAt": "2026-12-18T10:36:41.829Z",
+  "retrievedAt": "2026-12-18T20:33:52.667Z",
   "bookSpecific": false,
   "cards": [
     {
@@ -32,19 +32,19 @@
             },
             "consensus": {
               "a": {
-                "american": -254,
-                "decimal": 1.394,
-                "implied_probability": 0.7175
+                "american": -250,
+                "decimal": 1.4,
+                "implied_probability": 0.7143
               },
               "b": {
-                "american": 196,
-                "decimal": 2.96,
-                "implied_probability": 0.3378
+                "american": 193,
+                "decimal": 2.93,
+                "implied_probability": 0.3413
               },
               "favourite": "a",
-              "fair_probability_a": 0.6799,
+              "fair_probability_a": 0.6767,
               "sources": 12,
-              "recorded_at": "2026-12-18T09:20:48.049Z"
+              "recorded_at": "2026-12-18T18:51:05.028Z"
             },
             "opening": {
               "a": {
@@ -64,46 +64,136 @@
             },
             "closing": null,
             "movement": {
-              "delta_points_a": 8.12,
+              "delta_points_a": 7.79,
               "direction": "a",
               "since": "2026-12-14T10:53:16.075Z"
             },
-            "points": 45,
-            "updated_at": "2026-12-18T09:20:48.049Z",
+            "points": 50,
+            "updated_at": "2026-12-18T18:51:05.028Z",
             "props": {
               "method": {
                 "a": {
-                  "ko": null,
-                  "sub": null,
-                  "dec": null
+                  "ko": {
+                    "yes": {
+                      "american": 497,
+                      "decimal": 5.97,
+                      "implied_probability": 0.1675
+                    },
+                    "no": null,
+                    "fair_probability": 0.1441,
+                    "sources": 5,
+                    "recorded_at": "2026-12-18T18:51:06.206Z"
+                  },
+                  "sub": {
+                    "yes": {
+                      "american": 465,
+                      "decimal": 5.65,
+                      "implied_probability": 0.177
+                    },
+                    "no": null,
+                    "fair_probability": 0.1523,
+                    "sources": 5,
+                    "recorded_at": "2026-12-18T18:51:06.206Z"
+                  },
+                  "dec": {
+                    "yes": {
+                      "american": 128,
+                      "decimal": 2.28,
+                      "implied_probability": 0.4386
+                    },
+                    "no": null,
+                    "fair_probability": 0.3774,
+                    "sources": 5,
+                    "recorded_at": "2026-12-18T18:51:06.206Z"
+                  }
                 },
                 "b": {
-                  "ko": null,
-                  "sub": null,
-                  "dec": null
+                  "ko": {
+                    "yes": {
+                      "american": 477,
+                      "decimal": 5.77,
+                      "implied_probability": 0.1733
+                    },
+                    "no": null,
+                    "fair_probability": 0.1491,
+                    "sources": 5,
+                    "recorded_at": "2026-12-18T18:51:06.206Z"
+                  },
+                  "sub": {
+                    "yes": {
+                      "american": 3225,
+                      "decimal": 33.25,
+                      "implied_probability": 0.0301
+                    },
+                    "no": null,
+                    "fair_probability": 0.0259,
+                    "sources": 5,
+                    "recorded_at": "2026-12-18T18:51:06.206Z"
+                  },
+                  "dec": {
+                    "yes": {
+                      "american": 469,
+                      "decimal": 5.69,
+                      "implied_probability": 0.1757
+                    },
+                    "no": null,
+                    "fair_probability": 0.1512,
+                    "sources": 5,
+                    "recorded_at": "2026-12-18T18:51:06.206Z"
+                  }
                 }
               },
               "total_rounds": [
                 {
-                  "line": 4.5,
+                  "line": 3.5,
                   "over": {
-                    "american": -187,
-                    "decimal": 1.535,
-                    "implied_probability": 0.6516
+                    "american": -256,
+                    "decimal": 1.391,
+                    "implied_probability": 0.7191
                   },
                   "under": {
-                    "american": 148,
-                    "decimal": 2.48,
-                    "implied_probability": 0.4032
+                    "american": 185,
+                    "decimal": 2.85,
+                    "implied_probability": 0.3509
                   },
-                  "fair_probability_over": 0.6177,
-                  "sources": 4,
-                  "recorded_at": "2026-12-18T00:51:23.848Z"
+                  "fair_probability_over": 0.6721,
+                  "sources": 2,
+                  "recorded_at": "2026-12-18T18:51:06.206Z"
+                },
+                {
+                  "line": 4.5,
+                  "over": {
+                    "american": -173,
+                    "decimal": 1.578,
+                    "implied_probability": 0.6337
+                  },
+                  "under": {
+                    "american": 134,
+                    "decimal": 2.34,
+                    "implied_probability": 0.4274
+                  },
+                  "fair_probability_over": 0.5972,
+                  "sources": 8,
+                  "recorded_at": "2026-12-18T18:51:06.206Z"
                 }
               ],
-              "distance": null,
+              "distance": {
+                "yes": {
+                  "american": -143,
+                  "decimal": 1.699,
+                  "implied_probability": 0.5885
+                },
+                "no": {
+                  "american": 108,
+                  "decimal": 2.08,
+                  "implied_probability": 0.4808
+                },
+                "fair_probability": 0.5504,
+                "sources": 5,
+                "recorded_at": "2026-12-18T18:51:06.206Z"
+              },
               "closing": false,
-              "updated_at": "2026-12-18T00:51:23.848Z"
+              "updated_at": "2026-12-18T18:51:06.206Z"
             }
           },
           {
@@ -133,7 +223,7 @@
               "favourite": "a",
               "fair_probability_a": 0.6593,
               "sources": 12,
-              "recorded_at": "2026-12-18T09:20:45.831Z"
+              "recorded_at": "2026-12-18T20:21:53.782Z"
             },
             "opening": {
               "a": {
@@ -157,42 +247,132 @@
               "direction": "a",
               "since": "2026-12-14T10:53:15.164Z"
             },
-            "points": 44,
-            "updated_at": "2026-12-18T09:20:45.831Z",
+            "points": 49,
+            "updated_at": "2026-12-18T20:21:53.782Z",
             "props": {
               "method": {
                 "a": {
-                  "ko": null,
-                  "sub": null,
-                  "dec": null
+                  "ko": {
+                    "yes": {
+                      "american": 183,
+                      "decimal": 2.83,
+                      "implied_probability": 0.3534
+                    },
+                    "no": null,
+                    "fair_probability": 0.3003,
+                    "sources": 3,
+                    "recorded_at": "2026-12-18T17:20:54.631Z"
+                  },
+                  "sub": {
+                    "yes": {
+                      "american": 685,
+                      "decimal": 7.85,
+                      "implied_probability": 0.1274
+                    },
+                    "no": null,
+                    "fair_probability": 0.1082,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T17:50:52.329Z"
+                  },
+                  "dec": {
+                    "yes": {
+                      "american": 239,
+                      "decimal": 3.39,
+                      "implied_probability": 0.295
+                    },
+                    "no": null,
+                    "fair_probability": 0.2507,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T17:50:52.329Z"
+                  }
                 },
                 "b": {
-                  "ko": null,
-                  "sub": null,
-                  "dec": null
+                  "ko": {
+                    "yes": {
+                      "american": 674,
+                      "decimal": 7.74,
+                      "implied_probability": 0.1292
+                    },
+                    "no": null,
+                    "fair_probability": 0.1098,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T17:50:52.329Z"
+                  },
+                  "sub": {
+                    "yes": {
+                      "american": 611,
+                      "decimal": 7.11,
+                      "implied_probability": 0.1406
+                    },
+                    "no": null,
+                    "fair_probability": 0.1195,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T17:50:52.329Z"
+                  },
+                  "dec": {
+                    "yes": {
+                      "american": 662,
+                      "decimal": 7.62,
+                      "implied_probability": 0.1312
+                    },
+                    "no": null,
+                    "fair_probability": 0.1115,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T17:50:52.329Z"
+                  }
                 }
               },
               "total_rounds": [
                 {
                   "line": 1.5,
                   "over": {
-                    "american": -164,
-                    "decimal": 1.61,
-                    "implied_probability": 0.6212
+                    "american": -161,
+                    "decimal": 1.621,
+                    "implied_probability": 0.6169
                   },
                   "under": {
-                    "american": 130,
-                    "decimal": 2.3,
-                    "implied_probability": 0.4348
+                    "american": 128,
+                    "decimal": 2.28,
+                    "implied_probability": 0.4386
                   },
-                  "fair_probability_over": 0.5883,
-                  "sources": 4,
-                  "recorded_at": "2026-12-17T09:50:43.432Z"
+                  "fair_probability_over": 0.5844,
+                  "sources": 5,
+                  "recorded_at": "2026-12-18T11:50:49.174Z"
+                },
+                {
+                  "line": 2.5,
+                  "over": {
+                    "american": 113,
+                    "decimal": 2.13,
+                    "implied_probability": 0.4695
+                  },
+                  "under": {
+                    "american": -149,
+                    "decimal": 1.671,
+                    "implied_probability": 0.5984
+                  },
+                  "fair_probability_over": 0.4396,
+                  "sources": 2,
+                  "recorded_at": "2026-12-18T17:20:54.631Z"
                 }
               ],
-              "distance": null,
+              "distance": {
+                "yes": {
+                  "american": 146,
+                  "decimal": 2.46,
+                  "implied_probability": 0.4065
+                },
+                "no": {
+                  "american": -197,
+                  "decimal": 1.508,
+                  "implied_probability": 0.6633
+                },
+                "fair_probability": 0.38,
+                "sources": 4,
+                "recorded_at": "2026-12-18T17:50:52.329Z"
+              },
               "closing": false,
-              "updated_at": "2026-12-17T09:50:43.432Z"
+              "updated_at": "2026-12-18T17:50:52.329Z"
             }
           },
           {
@@ -210,19 +390,19 @@
             },
             "consensus": {
               "a": {
-                "american": -318,
-                "decimal": 1.314,
-                "implied_probability": 0.7608
+                "american": -312,
+                "decimal": 1.321,
+                "implied_probability": 0.7573
               },
               "b": {
-                "american": 239,
-                "decimal": 3.39,
-                "implied_probability": 0.295
+                "american": 234,
+                "decimal": 3.34,
+                "implied_probability": 0.2994
               },
               "favourite": "a",
-              "fair_probability_a": 0.7206,
+              "fair_probability_a": 0.7167,
               "sources": 12,
-              "recorded_at": "2026-12-18T07:50:41.974Z"
+              "recorded_at": "2026-12-18T20:20:47.120Z"
             },
             "opening": {
               "a": {
@@ -242,46 +422,120 @@
             },
             "closing": null,
             "movement": {
-              "delta_points_a": -3.92,
+              "delta_points_a": -4.27,
               "direction": "b",
               "since": "2026-12-14T22:50:35.444Z"
             },
-            "points": 20,
-            "updated_at": "2026-12-18T07:50:41.974Z",
+            "points": 23,
+            "updated_at": "2026-12-18T20:20:47.120Z",
             "props": {
               "method": {
                 "a": {
-                  "ko": null,
-                  "sub": null,
-                  "dec": null
+                  "ko": {
+                    "yes": {
+                      "american": 1812,
+                      "decimal": 19.12,
+                      "implied_probability": 0.0523
+                    },
+                    "no": null,
+                    "fair_probability": 0.045,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T18:51:02.872Z"
+                  },
+                  "sub": {
+                    "yes": {
+                      "american": 146,
+                      "decimal": 2.46,
+                      "implied_probability": 0.4065
+                    },
+                    "no": null,
+                    "fair_probability": 0.3499,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T18:51:02.872Z"
+                  },
+                  "dec": {
+                    "yes": {
+                      "american": 178,
+                      "decimal": 2.78,
+                      "implied_probability": 0.3597
+                    },
+                    "no": null,
+                    "fair_probability": 0.3096,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T18:51:02.872Z"
+                  }
                 },
                 "b": {
-                  "ko": null,
-                  "sub": null,
-                  "dec": null
+                  "ko": {
+                    "yes": {
+                      "american": 548,
+                      "decimal": 6.48,
+                      "implied_probability": 0.1543
+                    },
+                    "no": null,
+                    "fair_probability": 0.1328,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T18:51:02.872Z"
+                  },
+                  "sub": {
+                    "yes": {
+                      "american": 1711,
+                      "decimal": 18.11,
+                      "implied_probability": 0.0552
+                    },
+                    "no": null,
+                    "fair_probability": 0.0475,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T18:51:02.872Z"
+                  },
+                  "dec": {
+                    "yes": {
+                      "american": 648,
+                      "decimal": 7.48,
+                      "implied_probability": 0.1337
+                    },
+                    "no": null,
+                    "fair_probability": 0.1151,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T18:51:02.872Z"
+                  }
                 }
               },
               "total_rounds": [
                 {
                   "line": 2.5,
                   "over": {
-                    "american": 106,
-                    "decimal": 2.06,
-                    "implied_probability": 0.4854
+                    "american": -101,
+                    "decimal": 1.99,
+                    "implied_probability": 0.5025
                   },
                   "under": {
-                    "american": -136,
-                    "decimal": 1.735,
-                    "implied_probability": 0.5763
+                    "american": -127,
+                    "decimal": 1.787,
+                    "implied_probability": 0.5595
                   },
-                  "fair_probability_over": 0.4572,
-                  "sources": 4,
-                  "recorded_at": "2026-12-18T00:50:44.798Z"
+                  "fair_probability_over": 0.4732,
+                  "sources": 7,
+                  "recorded_at": "2026-12-18T17:50:49.817Z"
                 }
               ],
-              "distance": null,
+              "distance": {
+                "yes": {
+                  "american": 111,
+                  "decimal": 2.11,
+                  "implied_probability": 0.4739
+                },
+                "no": {
+                  "american": -149,
+                  "decimal": 1.671,
+                  "implied_probability": 0.5984
+                },
+                "fair_probability": 0.442,
+                "sources": 3,
+                "recorded_at": "2026-12-18T17:50:49.817Z"
+              },
               "closing": false,
-              "updated_at": "2026-12-18T00:50:44.798Z"
+              "updated_at": "2026-12-18T18:51:02.872Z"
             }
           },
           {
@@ -299,9 +553,9 @@
             },
             "consensus": {
               "a": {
-                "american": -252,
-                "decimal": 1.397,
-                "implied_probability": 0.7159
+                "american": -250,
+                "decimal": 1.4,
+                "implied_probability": 0.7143
               },
               "b": {
                 "american": 193,
@@ -309,9 +563,9 @@
                 "implied_probability": 0.3413
               },
               "favourite": "a",
-              "fair_probability_a": 0.6772,
+              "fair_probability_a": 0.6767,
               "sources": 12,
-              "recorded_at": "2026-12-18T09:20:41.729Z"
+              "recorded_at": "2026-12-18T19:50:45.168Z"
             },
             "opening": {
               "a": {
@@ -331,46 +585,120 @@
             },
             "closing": null,
             "movement": {
-              "delta_points_a": 1,
+              "delta_points_a": 0.84,
               "direction": "a",
               "since": "2026-12-14T22:50:25.361Z"
             },
-            "points": 25,
-            "updated_at": "2026-12-18T09:20:41.729Z",
+            "points": 32,
+            "updated_at": "2026-12-18T19:50:45.168Z",
             "props": {
               "method": {
                 "a": {
-                  "ko": null,
-                  "sub": null,
-                  "dec": null
+                  "ko": {
+                    "yes": {
+                      "american": 201,
+                      "decimal": 3.01,
+                      "implied_probability": 0.3322
+                    },
+                    "no": null,
+                    "fair_probability": 0.283,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T18:50:59.393Z"
+                  },
+                  "sub": {
+                    "yes": {
+                      "american": 1976,
+                      "decimal": 20.76,
+                      "implied_probability": 0.0482
+                    },
+                    "no": null,
+                    "fair_probability": 0.041,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T18:50:59.393Z"
+                  },
+                  "dec": {
+                    "yes": {
+                      "american": 150,
+                      "decimal": 2.5,
+                      "implied_probability": 0.4
+                    },
+                    "no": null,
+                    "fair_probability": 0.3407,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T18:50:59.393Z"
+                  }
                 },
                 "b": {
-                  "ko": null,
-                  "sub": null,
-                  "dec": null
+                  "ko": {
+                    "yes": {
+                      "american": 409,
+                      "decimal": 5.09,
+                      "implied_probability": 0.1965
+                    },
+                    "no": null,
+                    "fair_probability": 0.1673,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T18:50:59.393Z"
+                  },
+                  "sub": {
+                    "yes": {
+                      "american": 933,
+                      "decimal": 10.33,
+                      "implied_probability": 0.0968
+                    },
+                    "no": null,
+                    "fair_probability": 0.0825,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T18:50:59.393Z"
+                  },
+                  "dec": {
+                    "yes": {
+                      "american": 896,
+                      "decimal": 9.96,
+                      "implied_probability": 0.1004
+                    },
+                    "no": null,
+                    "fair_probability": 0.0855,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T18:50:59.393Z"
+                  }
                 }
               },
               "total_rounds": [
                 {
                   "line": 2.5,
                   "over": {
-                    "american": -122,
-                    "decimal": 1.82,
-                    "implied_probability": 0.5495
+                    "american": -121,
+                    "decimal": 1.826,
+                    "implied_probability": 0.5475
                   },
                   "under": {
-                    "american": -107,
-                    "decimal": 1.935,
-                    "implied_probability": 0.5169
+                    "american": -109,
+                    "decimal": 1.917,
+                    "implied_probability": 0.5215
                   },
-                  "fair_probability_over": 0.5153,
-                  "sources": 4,
-                  "recorded_at": "2026-12-18T00:50:42.828Z"
+                  "fair_probability_over": 0.5122,
+                  "sources": 6,
+                  "recorded_at": "2026-12-18T18:20:45.473Z"
                 }
               ],
-              "distance": null,
+              "distance": {
+                "yes": {
+                  "american": 106,
+                  "decimal": 2.06,
+                  "implied_probability": 0.4854
+                },
+                "no": {
+                  "american": -141,
+                  "decimal": 1.709,
+                  "implied_probability": 0.5851
+                },
+                "fair_probability": 0.4535,
+                "sources": 4,
+                "recorded_at": "2026-12-18T18:50:59.393Z"
+              },
               "closing": false,
-              "updated_at": "2026-12-18T00:50:42.828Z"
+              "updated_at": "2026-12-18T18:50:59.393Z"
             }
           },
           {
@@ -388,19 +716,19 @@
             },
             "consensus": {
               "a": {
-                "american": -240,
-                "decimal": 1.417,
-                "implied_probability": 0.7059
+                "american": -241,
+                "decimal": 1.415,
+                "implied_probability": 0.7067
               },
               "b": {
-                "american": 185,
-                "decimal": 2.85,
-                "implied_probability": 0.3509
+                "american": 186,
+                "decimal": 2.86,
+                "implied_probability": 0.3497
               },
               "favourite": "a",
-              "fair_probability_a": 0.668,
+              "fair_probability_a": 0.669,
               "sources": 12,
-              "recorded_at": "2026-12-17T22:20:43.623Z"
+              "recorded_at": "2026-12-18T20:20:42.889Z"
             },
             "opening": {
               "a": {
@@ -420,46 +748,136 @@
             },
             "closing": null,
             "movement": {
-              "delta_points_a": 6.95,
+              "delta_points_a": 7.04,
               "direction": "a",
               "since": "2026-12-14T22:50:49.548Z"
             },
-            "points": 25,
-            "updated_at": "2026-12-17T22:20:43.623Z",
+            "points": 27,
+            "updated_at": "2026-12-18T20:20:42.889Z",
             "props": {
               "method": {
                 "a": {
-                  "ko": null,
-                  "sub": null,
-                  "dec": null
+                  "ko": {
+                    "yes": {
+                      "american": 140,
+                      "decimal": 2.4,
+                      "implied_probability": 0.4167
+                    },
+                    "no": null,
+                    "fair_probability": 0.3583,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T20:20:44.418Z"
+                  },
+                  "sub": {
+                    "yes": {
+                      "american": 2140,
+                      "decimal": 22.4,
+                      "implied_probability": 0.0446
+                    },
+                    "no": null,
+                    "fair_probability": 0.0384,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T20:20:44.418Z"
+                  },
+                  "dec": {
+                    "yes": {
+                      "american": 229,
+                      "decimal": 3.29,
+                      "implied_probability": 0.304
+                    },
+                    "no": null,
+                    "fair_probability": 0.2614,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T20:20:44.418Z"
+                  }
                 },
                 "b": {
-                  "ko": null,
-                  "sub": null,
-                  "dec": null
+                  "ko": {
+                    "yes": {
+                      "american": 350,
+                      "decimal": 4.5,
+                      "implied_probability": 0.2222
+                    },
+                    "no": null,
+                    "fair_probability": 0.1911,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T20:20:44.418Z"
+                  },
+                  "sub": {
+                    "yes": {
+                      "american": 2152,
+                      "decimal": 22.52,
+                      "implied_probability": 0.0444
+                    },
+                    "no": null,
+                    "fair_probability": 0.0382,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T20:20:44.418Z"
+                  },
+                  "dec": {
+                    "yes": {
+                      "american": 664,
+                      "decimal": 7.64,
+                      "implied_probability": 0.1309
+                    },
+                    "no": null,
+                    "fair_probability": 0.1126,
+                    "sources": 4,
+                    "recorded_at": "2026-12-18T20:20:44.418Z"
+                  }
                 }
               },
               "total_rounds": [
                 {
                   "line": 1.5,
                   "over": {
-                    "american": -250,
-                    "decimal": 1.4,
-                    "implied_probability": 0.7143
+                    "american": -163,
+                    "decimal": 1.613,
+                    "implied_probability": 0.6198
                   },
                   "under": {
-                    "american": 190,
-                    "decimal": 2.9,
-                    "implied_probability": 0.3448
+                    "american": 129,
+                    "decimal": 2.29,
+                    "implied_probability": 0.4367
                   },
-                  "fair_probability_over": 0.6744,
-                  "sources": 4,
-                  "recorded_at": "2026-12-18T00:50:40.992Z"
+                  "fair_probability_over": 0.5867,
+                  "sources": 5,
+                  "recorded_at": "2026-12-18T18:20:43.696Z"
+                },
+                {
+                  "line": 2.5,
+                  "over": {
+                    "american": 105,
+                    "decimal": 2.05,
+                    "implied_probability": 0.4878
+                  },
+                  "under": {
+                    "american": -142,
+                    "decimal": 1.704,
+                    "implied_probability": 0.5868
+                  },
+                  "fair_probability_over": 0.4539,
+                  "sources": 2,
+                  "recorded_at": "2026-12-18T18:20:43.696Z"
                 }
               ],
-              "distance": null,
+              "distance": {
+                "yes": {
+                  "american": 140,
+                  "decimal": 2.4,
+                  "implied_probability": 0.4167
+                },
+                "no": {
+                  "american": -186,
+                  "decimal": 1.538,
+                  "implied_probability": 0.6503
+                },
+                "fair_probability": 0.3905,
+                "sources": 4,
+                "recorded_at": "2026-12-18T20:20:44.418Z"
+              },
               "closing": false,
-              "updated_at": "2026-12-18T00:50:40.992Z"
+              "updated_at": "2026-12-18T20:20:44.418Z"
             }
           },
           {
@@ -477,19 +895,19 @@
             },
             "consensus": {
               "a": {
-                "american": -123,
-                "decimal": 1.813,
-                "implied_probability": 0.5516
+                "american": -138,
+                "decimal": 1.725,
+                "implied_probability": 0.5798
               },
               "b": {
-                "american": -102,
-                "decimal": 1.98,
-                "implied_probability": 0.505
+                "american": 108,
+                "decimal": 2.08,
+                "implied_probability": 0.4808
               },
               "favourite": "a",
-              "fair_probability_a": 0.5221,
-              "sources": 10,
-              "recorded_at": "2026-12-18T09:20:43.421Z"
+              "fair_probability_a": 0.5467,
+              "sources": 11,
+              "recorded_at": "2026-12-18T20:20:40.755Z"
             },
             "opening": {
               "a": {
@@ -509,12 +927,12 @@
             },
             "closing": null,
             "movement": {
-              "delta_points_a": 4.42,
+              "delta_points_a": 7.24,
               "direction": "a",
               "since": "2026-12-17T04:20:30.719Z"
             },
-            "points": 15,
-            "updated_at": "2026-12-18T09:20:43.421Z",
+            "points": 24,
+            "updated_at": "2026-12-18T20:20:40.755Z",
             "props": {
               "method": {
                 "a": {
@@ -532,23 +950,23 @@
                 {
                   "line": 2.5,
                   "over": {
-                    "american": 106,
-                    "decimal": 2.06,
-                    "implied_probability": 0.4854
+                    "american": -104,
+                    "decimal": 1.962,
+                    "implied_probability": 0.5098
                   },
                   "under": {
-                    "american": -136,
-                    "decimal": 1.735,
-                    "implied_probability": 0.5763
+                    "american": -126,
+                    "decimal": 1.794,
+                    "implied_probability": 0.5575
                   },
-                  "fair_probability_over": 0.4572,
+                  "fair_probability_over": 0.4776,
                   "sources": 4,
-                  "recorded_at": "2026-12-18T00:50:39.064Z"
+                  "recorded_at": "2026-12-18T10:53:37.085Z"
                 }
               ],
               "distance": null,
               "closing": false,
-              "updated_at": "2026-12-18T00:50:39.064Z"
+              "updated_at": "2026-12-18T10:53:37.085Z"
             }
           },
           {
@@ -571,14 +989,14 @@
                 "implied_probability": 0.7895
               },
               "b": {
-                "american": 278,
-                "decimal": 3.78,
-                "implied_probability": 0.2646
+                "american": 277,
+                "decimal": 3.77,
+                "implied_probability": 0.2653
               },
               "favourite": "a",
-              "fair_probability_a": 0.749,
-              "sources": 11,
-              "recorded_at": "2026-12-18T09:20:35.596Z"
+              "fair_probability_a": 0.7485,
+              "sources": 12,
+              "recorded_at": "2026-12-18T18:50:52.554Z"
             },
             "opening": {
               "a": {
@@ -602,8 +1020,8 @@
               "direction": "a",
               "since": "2026-12-14T22:50:23.480Z"
             },
-            "points": 24,
-            "updated_at": "2026-12-18T09:20:35.596Z",
+            "points": 28,
+            "updated_at": "2026-12-18T18:50:52.554Z",
             "props": {
               "method": {
                 "a": {
@@ -632,12 +1050,12 @@
                   },
                   "fair_probability_over": 0.3602,
                   "sources": 4,
-                  "recorded_at": "2026-12-18T08:50:37.399Z"
+                  "recorded_at": "2026-12-18T17:50:40.435Z"
                 }
               ],
               "distance": null,
               "closing": false,
-              "updated_at": "2026-12-18T08:50:37.399Z"
+              "updated_at": "2026-12-18T17:50:40.435Z"
             }
           },
           {
@@ -660,14 +1078,14 @@
                 "implied_probability": 0.3559
               },
               "b": {
-                "american": -231,
-                "decimal": 1.433,
-                "implied_probability": 0.6979
+                "american": -233,
+                "decimal": 1.429,
+                "implied_probability": 0.6997
               },
               "favourite": "b",
-              "fair_probability_a": 0.3377,
-              "sources": 11,
-              "recorded_at": "2026-12-18T10:20:34.816Z"
+              "fair_probability_a": 0.3371,
+              "sources": 12,
+              "recorded_at": "2026-12-18T20:20:36.825Z"
             },
             "opening": {
               "a": {
@@ -691,8 +1109,8 @@
               "direction": "a",
               "since": "2026-12-14T22:50:22.290Z"
             },
-            "points": 29,
-            "updated_at": "2026-12-18T10:20:34.816Z",
+            "points": 33,
+            "updated_at": "2026-12-18T20:20:36.825Z",
             "props": {
               "method": {
                 "a": {
@@ -744,19 +1162,19 @@
             },
             "consensus": {
               "a": {
-                "american": 132,
-                "decimal": 2.32,
-                "implied_probability": 0.431
+                "american": 127,
+                "decimal": 2.27,
+                "implied_probability": 0.4405
               },
               "b": {
-                "american": -165,
-                "decimal": 1.606,
-                "implied_probability": 0.6226
+                "american": -160,
+                "decimal": 1.625,
+                "implied_probability": 0.6154
               },
               "favourite": "b",
-              "fair_probability_a": 0.4091,
-              "sources": 11,
-              "recorded_at": "2026-12-18T05:20:33.568Z"
+              "fair_probability_a": 0.4172,
+              "sources": 12,
+              "recorded_at": "2026-12-18T20:20:34.815Z"
             },
             "opening": {
               "a": {
@@ -776,12 +1194,12 @@
             },
             "closing": null,
             "movement": {
-              "delta_points_a": 1.44,
+              "delta_points_a": 2.39,
               "direction": "a",
               "since": "2026-12-15T00:50:31.448Z"
             },
-            "points": 41,
-            "updated_at": "2026-12-18T05:20:33.568Z",
+            "points": 48,
+            "updated_at": "2026-12-18T20:20:34.815Z",
             "props": {
               "method": {
                 "a": {
@@ -838,14 +1256,14 @@
                 "implied_probability": 0.6337
               },
               "b": {
-                "american": 139,
-                "decimal": 2.39,
-                "implied_probability": 0.4184
+                "american": 138,
+                "decimal": 2.38,
+                "implied_probability": 0.4202
               },
               "favourite": "a",
-              "fair_probability_a": 0.6023,
-              "sources": 11,
-              "recorded_at": "2026-12-17T20:50:28.801Z"
+              "fair_probability_a": 0.6013,
+              "sources": 12,
+              "recorded_at": "2026-12-18T17:50:33.423Z"
             },
             "opening": {
               "a": {
@@ -869,8 +1287,8 @@
               "direction": "b",
               "since": "2026-12-15T00:50:30.638Z"
             },
-            "points": 13,
-            "updated_at": "2026-12-17T20:50:28.801Z",
+            "points": 15,
+            "updated_at": "2026-12-18T17:50:33.423Z",
             "props": {
               "method": {
                 "a": {
@@ -922,19 +1340,19 @@
             },
             "consensus": {
               "a": {
-                "american": 123,
-                "decimal": 2.23,
-                "implied_probability": 0.4484
+                "american": 119,
+                "decimal": 2.19,
+                "implied_probability": 0.4566
               },
               "b": {
-                "american": -155,
-                "decimal": 1.645,
-                "implied_probability": 0.6078
+                "american": -150,
+                "decimal": 1.667,
+                "implied_probability": 0.6
               },
               "favourite": "b",
-              "fair_probability_a": 0.4245,
-              "sources": 11,
-              "recorded_at": "2026-12-18T02:50:27.230Z"
+              "fair_probability_a": 0.4322,
+              "sources": 12,
+              "recorded_at": "2026-12-18T19:20:38.887Z"
             },
             "opening": {
               "a": {
@@ -954,12 +1372,12 @@
             },
             "closing": null,
             "movement": {
-              "delta_points_a": 2.29,
+              "delta_points_a": 3.11,
               "direction": "a",
               "since": "2026-12-15T00:50:30.089Z"
             },
-            "points": 28,
-            "updated_at": "2026-12-18T02:50:27.230Z",
+            "points": 34,
+            "updated_at": "2026-12-18T19:20:38.887Z",
             "props": {
               "method": {
                 "a": {
@@ -1011,9 +1429,9 @@
             },
             "consensus": {
               "a": {
-                "american": -221,
-                "decimal": 1.452,
-                "implied_probability": 0.6885
+                "american": -223,
+                "decimal": 1.448,
+                "implied_probability": 0.6904
               },
               "b": {
                 "american": 174,
@@ -1021,9 +1439,9 @@
                 "implied_probability": 0.365
               },
               "favourite": "a",
-              "fair_probability_a": 0.6535,
-              "sources": 11,
-              "recorded_at": "2026-12-18T09:20:25.087Z"
+              "fair_probability_a": 0.6542,
+              "sources": 12,
+              "recorded_at": "2026-12-18T20:20:29.280Z"
             },
             "opening": {
               "a": {
@@ -1043,12 +1461,12 @@
             },
             "closing": null,
             "movement": {
-              "delta_points_a": 2.18,
+              "delta_points_a": 2.37,
               "direction": "a",
               "since": "2026-12-15T00:50:28.686Z"
             },
-            "points": 24,
-            "updated_at": "2026-12-18T09:20:25.087Z",
+            "points": 27,
+            "updated_at": "2026-12-18T20:20:29.280Z",
             "props": {
               "method": {
                 "a": {
@@ -1111,8 +1529,8 @@
               },
               "favourite": "a",
               "fair_probability_a": 0.6378,
-              "sources": 11,
-              "recorded_at": "2026-12-18T09:20:23.206Z"
+              "sources": 12,
+              "recorded_at": "2026-12-18T20:20:26.800Z"
             },
             "opening": {
               "a": {
@@ -1136,8 +1554,8 @@
               "direction": "a",
               "since": "2026-12-15T00:50:27.745Z"
             },
-            "points": 25,
-            "updated_at": "2026-12-18T09:20:23.206Z",
+            "points": 29,
+            "updated_at": "2026-12-18T20:20:26.800Z",
             "props": {
               "method": {
                 "a": {
@@ -1155,23 +1573,23 @@
                 {
                   "line": 1.5,
                   "over": {
-                    "american": -107,
-                    "decimal": 1.935,
-                    "implied_probability": 0.5169
+                    "american": -130,
+                    "decimal": 1.769,
+                    "implied_probability": 0.5652
                   },
                   "under": {
-                    "american": -120,
-                    "decimal": 1.833,
-                    "implied_probability": 0.5455
+                    "american": 100,
+                    "decimal": 2,
+                    "implied_probability": 0.5
                   },
-                  "fair_probability_over": 0.4866,
+                  "fair_probability_over": 0.5306,
                   "sources": 4,
-                  "recorded_at": "2026-12-18T05:20:28.979Z"
+                  "recorded_at": "2026-12-18T19:20:25.557Z"
                 }
               ],
               "distance": null,
               "closing": false,
-              "updated_at": "2026-12-18T05:20:28.979Z"
+              "updated_at": "2026-12-18T19:20:25.557Z"
             }
           },
           {
@@ -1189,19 +1607,19 @@
             },
             "consensus": {
               "a": {
-                "american": -229,
-                "decimal": 1.437,
-                "implied_probability": 0.696
+                "american": -237,
+                "decimal": 1.422,
+                "implied_probability": 0.7033
               },
               "b": {
-                "american": 179,
-                "decimal": 2.79,
-                "implied_probability": 0.3584
+                "american": 184,
+                "decimal": 2.84,
+                "implied_probability": 0.3521
               },
               "favourite": "a",
-              "fair_probability_a": 0.6601,
-              "sources": 11,
-              "recorded_at": "2026-12-18T00:50:26.639Z"
+              "fair_probability_a": 0.6664,
+              "sources": 12,
+              "recorded_at": "2026-12-18T20:20:27.874Z"
             },
             "opening": {
               "a": {
@@ -1221,12 +1639,12 @@
             },
             "closing": null,
             "movement": {
-              "delta_points_a": 1.35,
+              "delta_points_a": 2.07,
               "direction": "a",
               "since": "2026-12-15T00:50:26.771Z"
             },
-            "points": 20,
-            "updated_at": "2026-12-18T00:50:26.639Z",
+            "points": 27,
+            "updated_at": "2026-12-18T20:20:27.874Z",
             "props": {
               "method": {
                 "a": {
@@ -1244,29 +1662,29 @@
                 {
                   "line": 2.5,
                   "over": {
-                    "american": -160,
-                    "decimal": 1.625,
-                    "implied_probability": 0.6154
+                    "american": -116,
+                    "decimal": 1.862,
+                    "implied_probability": 0.537
                   },
                   "under": {
-                    "american": 126,
-                    "decimal": 2.26,
-                    "implied_probability": 0.4425
+                    "american": -112,
+                    "decimal": 1.893,
+                    "implied_probability": 0.5283
                   },
-                  "fair_probability_over": 0.5817,
+                  "fair_probability_over": 0.5041,
                   "sources": 4,
-                  "recorded_at": "2026-12-18T02:50:21.025Z"
+                  "recorded_at": "2026-12-18T13:50:31.044Z"
                 }
               ],
               "distance": null,
               "closing": false,
-              "updated_at": "2026-12-18T02:50:21.025Z"
+              "updated_at": "2026-12-18T13:50:31.044Z"
             }
           }
         ]
       },
       "entries": 14,
-      "checkedAt": "2026-12-18T10:22:13.926Z"
+      "checkedAt": "2026-12-18T20:22:08.218Z"
     }
   ]
 }
