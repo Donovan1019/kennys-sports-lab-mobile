@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T05:26:24.439369+00:00",
+  "generated_at": "2026-12-18T08:52:00.655456+00:00",
   "status": "UNAVAILABLE",
   "candidate_count": 0,
   "sports": {
@@ -21,12 +21,12 @@
       "model": {
         "status": "experimental_research_only",
         "path": "feed/icehockey_nhl_pregame_research.json",
-        "events": 9
+        "events": 8
       },
       "market": {
         "status": "research_only",
         "path": "feed/icehockey_nhl_market_consensus.json",
-        "events": 9
+        "events": 8
       },
       "betting_ready": false,
       "reason": "No standardized verified model-and-odds candidate feed; research-only files must not be promoted into betting recommendations"
@@ -49,12 +49,12 @@
       "model": {
         "status": "RESEARCH_ONLY",
         "path": "feed/ncaab_ml_predictions.json",
-        "events": 8
+        "events": 15
       },
       "market": {
         "status": "SNAPSHOT_ONLY",
         "path": "data/ncaab_odds.json",
-        "events": 32
+        "events": 24
       },
       "betting_ready": false,
       "reason": "No standardized verified model-and-odds candidate feed; research-only files must not be promoted into betting recommendations"
