@@ -50,3 +50,11 @@ test('Clippers use their full name only in NBA and cannot alias the Lakers',()=>
   assert.deepEqual(join({...la,away:'LA Lakers'},'basketball_nba'),[]);
   assert.deepEqual(join(la,'basketball_ncaab'),[]);
 });
+test('Montreal accent differences do not relax start time or venue checks',()=>{
+  const nhl='icehockey_nhl',slate=[{...game,away:'Montreal Canadiens'}];
+  const join=r=>select(slate,nhl,id,tip,[r],now);
+  const r={...row,event:'Montréal Canadiens @ Hosts'};
+  assert.deepEqual(join(r),[r]);
+  assert.deepEqual(join({...r,commence_time:iso(tip+60000)}),[]);
+  assert.deepEqual(join({...r,event:'Hosts @ Montréal Canadiens'}),[]);
+});

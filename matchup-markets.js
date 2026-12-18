@@ -6,10 +6,10 @@
     2447: 'Nicholls State Colonels', 2277: 'Houston Baptist Huskies',
     2253: 'Grand Canyon Antelopes', 2571: 'South Dakota St.', 232: 'College of Charleston',
     2729: 'William And Mary Tribe', 27: 'California Riverside Highlanders',
-    2031: 'Arkansas Little Rock Trojans', 2608: "St Mary's Gaels", 23: 'San Jose State'
+    2031: 'Arkansas Little Rock Trojans', 2608: "St Mary's Gaels", 23: 'San Jose State', 2612: 'St. Peters'
   };
   const norm = value => typeof value === 'string'
-    ? value.toLowerCase().replace(/[.’']/g, '').replace(/\s+/g, ' ').trim() : '';
+    ? value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.’']/g, '').replace(/\s+/g, ' ').trim() : '';
   const time = v => typeof v === 'string' && /(?:Z|[+-]\d\d:\d\d)$/.test(v) ? Date.parse(v) : NaN;
   const recent = (v, now = Date.now(), limit = 900000) =>
     time(v) <= now && now - time(v) <= limit;
