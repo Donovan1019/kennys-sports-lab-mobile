@@ -21,17 +21,11 @@ jobs:
           set -euo pipefail
           failed=0
           run_child() {
-            local workflow="$1" id="" before
-            before=$(gh run list --workflow "$workflow" --branch main --limit 100 --json databaseId --jq '.[].databaseId')
-            gh workflow run "$workflow" --ref main || return 1
-            for attempt in $(seq 1 30); do
-              id=$(gh run list --workflow "$workflow" --branch main --event workflow_dispatch --limit 20 --json databaseId --jq '.[].databaseId' | while read -r candidate; do
-                if ! grep -Fxq "$candidate" <<< "$before"; then echo "$candidate"; break; fi
-              done)
-              if [[ -n "$id" ]]; then break; fi
-              sleep 5
-            done
-            [[ -n "$id" ]] || return 1
+            local workflow="$1" id="" dispatched
+            dispatched=$(gh workflow run "$workflow" --ref main 2>&1) || { echo "$dispatched"; return 1; }
+            echo "$dispatched"
+            id=$(printf '%s\n' "$dispatched" | sed -nE 's@.*\/actions\/runs\/([0-9]+).*@\1@p' | head -1)
+            [[ "$id" =~ ^[0-9]+$ ]] || { echo "Dispatch did not return a verifiable run ID"; return 1; }
             echo "Watching $workflow run $id"
             gh run watch "$id" --exit-status
           }
