@@ -122,6 +122,7 @@ jobs:
       - name: Rebuild NBA moneyline model and research simulations
         if: ${{ env.ODDS_SPORT == 'basketball_nba' }}
         run: |
+          python scripts/fetch_nba_ml_schedule_evidence.py
           python scripts/build_nba_ml_predictions.py
           python scripts/refresh_nba_ml_research_audit.py
       - name: Refresh independent NFL ESPN pregame history

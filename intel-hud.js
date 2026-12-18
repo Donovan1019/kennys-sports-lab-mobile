@@ -37,7 +37,7 @@
     focus = player;
     refresh?.();
   };
-  Promise.all([get(sport + '_line_movement'), get(league + '_props'), get(league + '_player_stats')])
+  Promise.all([get(sport + '_line_movement'), window.KSLMatch.prices(true), get(league + '_player_stats')])
     .then(([schedule, props, stats]) => {
       let game = (schedule?.current_slate || []).find(
         (x) => String(x.event_id) === id && Date.parse(x.event_start ?? x.commence_time) === tip,
@@ -46,9 +46,7 @@
         status.textContent = 'Exact game unavailable.';
         return;
       }
-      let quotes = (props?.odds || []).filter(
-          (x) => String(x.event_id) === id && Date.parse(x.commence_time ?? x.event_start) === tip,
-        ),
+      let quotes = props,
         names = [...new Set(quotes.map((x) => x.player).filter(Boolean))],
         players = names.map((name) => ({
           name,
@@ -104,7 +102,12 @@
         const matching = quotes.filter(
           (x) =>
             x.player === p.displayName &&
-            (x.player_id != null ? String(x.player_id) === String(p.id) : uniqueName),
+            (String(x.player_id) === String(p.id) ||
+              (uniqueName && x.team && ['away','home'].some(side =>
+                game[side] === teamRecord.displayName &&
+                window.KSLMatch.names(game, side, sport).has(window.KSLMatch.norm(x.team))) &&
+                new Set(quotes.filter(q=>q.player===x.player).map(q=>q.player_id)).size === 1 &&
+                (!x.player_id || /_(NBA|NHL|NFL|NCAAB)$/.test(x.player_id)))),
         );
         return { name: p.displayName, record: records.length === 1 ? records[0] : null, quotes: matching };
       }
@@ -153,7 +156,7 @@
                   x.point,
                   x.price,
                   x.bookmaker,
-                  age >= 0 && age <= 900000 ? 'Current quote' : 'Stale / unverified quote',
+                  Date.now() < tip && age >= 0 && age <= 900000 ? 'Current quote' : 'Stale / unverified quote',
                 ].join(' · '),
               ),
             );

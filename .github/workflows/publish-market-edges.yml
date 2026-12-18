@@ -56,6 +56,7 @@ jobs:
               python -m scripts.capture_market_batch "$sport"
               echo "$sport FRESH" >> data/market_refresh_results.txt
               if [ "$sport" = basketball_nba ]; then
+                python scripts/fetch_nba_ml_schedule_evidence.py
                 python scripts/build_nba_ml_predictions.py
                 python scripts/refresh_nba_ml_research_audit.py
               elif [ "$sport" = icehockey_nhl ]; then

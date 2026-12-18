@@ -31,14 +31,37 @@ def check():
             width = page.evaluate('document.documentElement.scrollWidth')
             print(path, width, 'px')
         for sport, ids in {
-            'NBA': [3059318,3908809,3202,5041939], 'NFL':[4429615,3916655,4379399,3045282],
-            'NHL':[3988803,4294163,3151187,3114722], 'NCAAB':[5103630,5054083,5101849,4897438]
+            'NBA': [3059318,3908809,3202,5041939], 'NFL':[4429615,3916655,4379399,3045282,4612826,3138826],
+            'NHL':[3988803,4294163,3151187,3114722,2970615], 'NCAAB':[5103630,5054083,5101849,4897438,4873209]
         }.items():
             for pid in ids:
                 src = f'{sport.lower()}-{pid}.webp'
                 page.goto(f'{base}players.html?league={sport}&player={pid}',wait_until='domcontentloaded')
                 page.locator(f'#spotlight [data-media="render"] img[src$="{src}"]').wait_for()
                 print('Loaded',src)
+        # Use isolated fixtures to test different schedule and price identifiers.
+        from datetime import datetime, timezone, timedelta
+        from urllib.parse import urlencode
+        for sport in ('basketball_nba','americanfootball_nfl','icehockey_nhl','basketball_ncaab'):
+            now=datetime.now(timezone.utc)
+            tip=(now+timedelta(hours=1)).isoformat()
+            game=dict(event_id='espn-1',away='Visitors',home='Hosts',event_start=tip,schedule_source='ESPN scoreboard')
+            quote=dict(event_id='book-1',event='Visitors @ Hosts',commence_time=tip,price=-110,
+                       updated_at=now.isoformat(),selection='Visitors',market='h2h',bookmaker='draftkings')
+            prop=dict(quote,market='player_points',player='Test Player',team='Hosts',point=2.5,selection='Over')
+            feed=dict(fetched_at=now.isoformat(),source='sportsgameodds-v2',status='ok',sport=sport,odds=[quote])
+            data={sport+'_line_movement':dict(current_slate=[game]),sport:feed,
+                  sport.split('_')[1]+'_props':dict(feed,source='sportsgameodds-v2-player-props',odds=[prop])}
+            for name, payload in data.items():
+                page.route(base+'feed/'+name+'.json',lambda route, obj=payload:route.fulfill(json=obj))
+            page.goto(base+'matchup.html?'+urlencode(dict(sport=sport,event='espn-1',start=tip)),wait_until='domcontentloaded')
+            page.locator('#cockpit-nav button',has_text='Markets').click()
+            page.locator('.quote-line',has_text='Visitors').wait_for()
+            page.locator('#match-tabs button',has_text='Player props').click()
+            page.locator('.quote-line',has_text='Test Player').wait_for()
+            page.locator('.quote-controls select[aria-label="All players"]').select_option('Test Player')
+            assert page.locator('.quote-board').evaluate('(e)=>e.scrollWidth<=e.clientWidth+1')
+            print('Verified market tabs',sport)
         browser.close()
     server.shutdown()
 

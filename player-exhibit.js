@@ -3,6 +3,10 @@
 (() => {
   // Keep league IDs separate. The same numeric ID can be used in different sports.
   const court = new Map([
+    ['NHL/2970615', ['23', 'Tom Wilson', '43', '#baff55', 'nhl-2970615']],
+    ['NFL/4612826', ['24', 'Ladd McConkey', '15', '#baff55', 'nfl-4612826']],
+    ['NFL/3138826', ['25', 'Fred Warner', '54', '#baff55', 'nfl-3138826']],
+    ['NCAAB/4873209', ['150', 'Patrick Ngongba II', '21', '#baff55', 'ncaab-4873209']],
     ['NBA/4396993', ['11', 'Tyrese Haliburton', '0', '#ffc537']],
     ['NBA/6450', ['28', 'Kawhi Leonard', '2', '#ff3457']],
     ['NBA/3975', ['9', 'Stephen Curry', '30', '#ffc94b']],

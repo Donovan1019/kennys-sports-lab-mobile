@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-17T23:11:16.019Z",
+  "generated_utc": "2026-12-18T05:54:26.934Z",
   "settled": {
     "401873084": {
       "home_score": 28,
@@ -240,40 +240,46 @@
       "away_score": 9,
       "verified_at": "2026-12-15T12:16:01.054Z",
       "source": "ESPN final scoreboard"
+    },
+    "401873124": {
+      "home_score": 21,
+      "away_score": 31,
+      "verified_at": "2026-12-18T05:37:51.585Z",
+      "source": "ESPN final scoreboard"
     }
   },
   "metrics": {
     "the_margin": {
-      "n": 40,
-      "brier_sum": 8.17821102,
-      "wins": 29,
+      "n": 41,
+      "brier_sum": 8.215963510000002,
+      "wins": 30,
       "losses": 11,
       "ties": 0,
-      "brier": 0.20445527550000003
+      "brier": 0.20038935390243906
     },
     "nfelo": {
-      "n": 40,
-      "brier_sum": 7.729412110000001,
-      "wins": 27,
+      "n": 41,
+      "brier_sum": 7.7573345200000015,
+      "wins": 28,
       "losses": 13,
       "ties": 0,
-      "brier": 0.19323530275000003
+      "brier": 0.1892032809756098
     },
     "Kenny": {
-      "n": 40,
-      "brier_sum": 8.257851590394973,
-      "wins": 27,
+      "n": 41,
+      "brier_sum": 8.320139770170973,
+      "wins": 28,
       "losses": 13,
       "ties": 0,
-      "brier": 0.2064462897598743
+      "brier": 0.202930238296853
     },
     "Consensus": {
-      "n": 40,
-      "brier_sum": 7.92799094665985,
-      "wins": 27,
+      "n": 41,
+      "brier_sum": 7.969467799168295,
+      "wins": 28,
       "losses": 13,
       "ties": 0,
-      "brier": 0.19819977366649627
+      "brier": 0.19437726339434866
     }
   },
   "calibration": {
@@ -290,11 +296,11 @@
       {
         "lower": 0.1,
         "upper": 0.2,
-        "n": 0,
-        "predicted_sum": 0,
+        "n": 1,
+        "predicted_sum": 0.1943,
         "observed_sum": 0,
-        "mean_prediction": null,
-        "observed_rate": null
+        "mean_prediction": 0.1943,
+        "observed_rate": 0
       },
       {
         "lower": 0.2,
@@ -382,11 +388,11 @@
       {
         "lower": 0.1,
         "upper": 0.2,
-        "n": 0,
-        "predicted_sum": 0,
+        "n": 1,
+        "predicted_sum": 0.1671,
         "observed_sum": 0,
-        "mean_prediction": null,
-        "observed_rate": null
+        "mean_prediction": 0.1671,
+        "observed_rate": 0
       },
       {
         "lower": 0.2,
@@ -483,10 +489,10 @@
       {
         "lower": 0.2,
         "upper": 0.3,
-        "n": 2,
-        "predicted_sum": 0.5538308575260271,
+        "n": 3,
+        "predicted_sum": 0.8034068575260271,
         "observed_sum": 0,
-        "mean_prediction": 0.27691542876301356,
+        "mean_prediction": 0.26780228584200905,
         "observed_rate": 0
       },
       {
@@ -575,11 +581,11 @@
       {
         "lower": 0.2,
         "upper": 0.3,
-        "n": 1,
-        "predicted_sum": 0.2740516997605722,
+        "n": 2,
+        "predicted_sum": 0.47771036642723885,
         "observed_sum": 1,
-        "mean_prediction": 0.2740516997605722,
-        "observed_rate": 1
+        "mean_prediction": 0.23885518321361943,
+        "observed_rate": 0.5
       },
       {
         "lower": 0.3,
