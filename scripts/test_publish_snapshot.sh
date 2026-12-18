@@ -62,3 +62,52 @@ git commit -qam batch
 bash "$script" --market-decisions
 test "$(git -C ../remote show main:feed/model_market_decisions.json)" = first+second
 echo "Regenerated decisions from both writers"
+
+# A queued follow-up races a full batch. All six outputs must use the new inputs.
+cd ../writer
+git pull -q --ff-only origin main
+mkdir -p data
+reports=(feed/model_market_decisions.json feed/three_sport_pipeline_health.json
+  data/four_sport_odds_coverage.json data/market_edge_readiness.json
+  data/verified_sportsbook_quotes.json data/market_edges.json)
+for file in "${reports[@]:1}"; do
+  echo initial > "$file"
+  module=$(basename "$file" .json)
+  case "$module" in
+    verified_sportsbook_quotes) module=normalize_sportsbook_quotes ;;
+    market_edges) module=join_verified_markets ;;
+  esac
+  echo "from pathlib import Path; Path('$file').write_text(Path('feed/model_market_decisions.json').read_text())" > "scripts/$module.py"
+done
+git add data feed scripts
+git commit -qm reports
+git push -q origin main
+git clone -q --depth 1 "file://$tmp/remote" ../followup
+echo latest > feed/first
+for file in "${reports[@]}"; do
+  echo upstream > "$file"
+  echo stale > "../followup/$file"
+done
+git commit -qam latest
+git push -q origin main
+cd ../followup
+git commit -qam delayed
+bash "$script" --market-decisions
+for file in "${reports[@]}"; do
+  test "$(git -C ../remote show "main:$file")" = latest+second
+done
+echo "Rebuilt all six derived reports from latest sources"
+cd ../writer
+git pull -q --ff-only origin main
+echo newer > feed/first
+echo current > feed/model_market_decisions.json
+git commit -qam competing
+git push -q origin main
+cd ../followup
+echo older > feed/first
+echo stale > feed/model_market_decisions.json
+git commit -qam stale
+if bash "$script" --market-decisions; then exit 1; fi
+test "$(git -C ../remote show main:feed/first)" = newer
+test "$(git -C ../remote show main:feed/model_market_decisions.json)" = current
+echo "Rejected mixed source and derived conflicts"

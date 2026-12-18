@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'scripts/build_model_market_decisions.py'
+      - 'scripts/publish_snapshot.sh'
+      - 'scripts/test_publish_snapshot.sh'
       - 'scripts/simulate_nba_ml.py'
       - 'scripts/refresh_nba_ml_research_audit.py'
       - 'tests/test_nba_ml_simulation.py'
@@ -14,6 +16,8 @@ on:
   pull_request:
     paths:
       - 'scripts/build_model_market_decisions.py'
+      - 'scripts/publish_snapshot.sh'
+      - 'scripts/test_publish_snapshot.sh'
       - 'scripts/simulate_nba_ml.py'
       - 'scripts/refresh_nba_ml_research_audit.py'
       - 'tests/test_nba_ml_simulation.py'
@@ -37,3 +41,4 @@ jobs:
       - run: python -m unittest scripts.test_model_market_decisions scripts.test_model_market_pricing -v
       - run: python -m unittest discover -s tests -p 'test_nba_ml_*.py'
       - run: node --check nba_ml_parlays.js
+      - run: bash scripts/test_publish_snapshot.sh
