@@ -1,79 +1,78 @@
 {
-  "generated_at": "2026-12-17T23:13:51.996Z",
+  "generated_at": "2026-12-18T19:21:21.048Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "games_examined": 32,
+  "games_examined": 30,
   "combinations_examined": 200,
-  "simulated": 82,
-  "blocked": 118,
+  "simulated": 88,
+  "blocked": 112,
   "reasons": {
-    "Fewer than five complete same-game samples": 94,
-    "Player not uniquely matched: Deebo Samuel": 24
+    "Fewer than five complete same-game samples": 112
   },
   "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
     {
-      "event": "San Francisco 49ers @ Los Angeles Chargers",
-      "kickoff": "2026-12-18T01:15:00Z",
+      "event": "Seattle Seahawks @ Philadelphia Eagles",
+      "kickoff": "2026-12-19T22:00:00Z",
       "legs": [
         {
-          "player": "Brock Purdy",
-          "market": "player_pass_yds",
-          "selection": "Over",
-          "point": 259.5
-        },
-        {
-          "player": "George Kittle",
+          "player": "Cooper Kupp",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 55.5
-        }
-      ],
-      "joint_rate": 0.466,
-      "trials": 2000,
-      "paired_events": 18
-    },
-    {
-      "event": "San Francisco 49ers @ Los Angeles Chargers",
-      "kickoff": "2026-12-18T01:15:00Z",
-      "legs": [
-        {
-          "player": "Brock Purdy",
-          "market": "player_rush_yds",
-          "selection": "Over",
-          "point": 17.5
+          "point": 15.5
         },
         {
-          "player": "Kaelon Black",
-          "market": "player_rush_yds",
+          "player": "Jaxon Smith-Njigba",
+          "market": "player_receptions",
           "selection": "Over",
-          "point": 32.5
+          "point": 6.5
         }
       ],
-      "joint_rate": 0.46,
+      "joint_rate": 0.596,
       "trials": 2000,
-      "paired_events": 11
+      "paired_events": 29
     },
     {
-      "event": "San Francisco 49ers @ Los Angeles Chargers",
-      "kickoff": "2026-12-18T01:15:00Z",
+      "event": "Seattle Seahawks @ Philadelphia Eagles",
+      "kickoff": "2026-12-19T22:00:00Z",
       "legs": [
         {
-          "player": "Brock Purdy",
+          "player": "Cooper Kupp",
+          "market": "player_receptions",
+          "selection": "Over",
+          "point": 1.5
+        },
+        {
+          "player": "Jaxon Smith-Njigba",
+          "market": "player_receptions",
+          "selection": "Over",
+          "point": 6.5
+        }
+      ],
+      "joint_rate": 0.561,
+      "trials": 2000,
+      "paired_events": 29
+    },
+    {
+      "event": "Seattle Seahawks @ Philadelphia Eagles",
+      "kickoff": "2026-12-19T22:00:00Z",
+      "legs": [
+        {
+          "player": "Sam Darnold",
           "market": "player_pass_yds",
           "selection": "Over",
-          "point": 259.5
+          "point": 212.5
         },
         {
-          "player": "Christian McCaffrey",
+          "player": "Cooper Kupp",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 33.5
+          "point": 15.5
         }
       ],
-      "joint_rate": 0.4575,
+      "joint_rate": 0.538,
       "trials": 2000,
-      "paired_events": 20
+      "paired_events": 26
     }
   ]
 }
