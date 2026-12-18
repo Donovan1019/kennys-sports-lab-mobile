@@ -13,17 +13,18 @@ on:
       - Automated NBA ML odds and research refresh
       - Refresh public odds snapshot
       - NBA ML prediction feed
+    branches: [main]
     types: [completed]
   schedule:
     - cron: '25 20,22 * * *' # safety fallback, not 15-minute polling
 permissions:
   contents: write
-concurrency:
-  group: publish-four-sport-market-edges
-  cancel-in-progress: false
 jobs:
   publish:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
+    concurrency:
+      group: publish-four-sport-market-edges
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
