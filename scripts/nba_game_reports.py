@@ -37,6 +37,26 @@ def candidates(html, now):
     return sorted(found, reverse=True)
 
 
+def public_reports(index, now):
+    """Use the dated public PDFs if the season index is unavailable or stale."""
+    try:
+        linked = candidates(read(index, 4_000_000).decode("utf-8"), now)
+    except (OSError, ValueError) as err:
+        print("NBA season index unavailable:", type(err).__name__)
+        linked = []
+    if linked and now - linked[0][0] < timedelta(minutes=30):
+        return linked[:3]
+    utc = now.astimezone(timezone.utc)
+    quarter = utc.replace(minute=(utc.minute//15)*15, second=0, microsecond=0)
+    choices = set(linked[:2])
+    for delta in [0, 15, 30, 45, 60]:
+        published = (quarter - timedelta(minutes=delta)).astimezone(EAST)
+        path = published.strftime("%Y-%m-%d_%I_%M%p")
+        url = f"https://ak-static.cms.nba.com/referee/injury/Injury-Report_{path}.pdf"
+        choices.add((published, url))
+    return sorted(choices, reverse=True)
+
+
 def page_rows(xml, published):
     """Separate table cells by x position. Wrap reasons onto the closest player row on the same page."""
     pages = ET.fromstring(xml).findall(".//{*}page")
@@ -152,11 +172,10 @@ def generate(dest=None):
     local=now.astimezone(EAST)
     season=local.year if local.month>=9 else local.year-1
     index=f"https://official.nba.com/nba-injury-report-{season}-{str(season+1)[-2:]}-season/"
-    html=read(index,4_000_000).decode("utf-8")
     dest=dest or ROOT/"nba_injury_reports.json"
     existing=json.loads(dest.read_text()) if dest.exists() else {}
     directory=json.loads((ROOT/"team_directory_nba.json").read_text())
-    for published,url in candidates(html,now)[:3]:
+    for published,url in public_reports(index,now):
         if existing.get("published_at") and published<=datetime.fromisoformat(existing["published_at"]):
             print("Retaining latest validated report",existing["published_at"])
             return

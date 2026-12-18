@@ -1,6 +1,7 @@
 import unittest
+from unittest.mock import patch
 from datetime import timedelta
-from scripts.nba_game_reports import collect, candidates, stamp, page_rows
+from scripts.nba_game_reports import collect, candidates, stamp, page_rows, public_reports
 
 NOW=stamp("2026-12-16_09_00PM")
 URL="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_09_00PM.pdf"
@@ -51,3 +52,17 @@ class Games(unittest.TestCase):
         self.assertEqual(candidates(URL.replace("nba.com","example.com"),NOW),[])
         with self.assertRaises(ValueError):
             list(page_rows(fixture(),NOW+timedelta(minutes=15)))
+
+
+    def test_direct_public_report_times_when_index_unavailable(self):
+        for failure in [OSError('Index unavailable'), ValueError('No index')]:
+            with patch('scripts.nba_game_reports.read',side_effect=failure):
+                now=stamp('2026-12-18_12_07AM')
+                links=public_reports('index',now)
+                self.assertEqual(len(links),5)
+                self.assertTrue(links[0][1].endswith('2026-12-18_12_00AM.pdf'))
+                self.assertTrue(links[1][1].endswith('2026-12-17_11_45PM.pdf'))
+                for when,url in links:
+                    self.assertEqual(candidates(url,now),[(when,url)])
+        with patch('scripts.nba_game_reports.read',return_value=URL.encode()):
+            self.assertEqual(public_reports('index',NOW),[(NOW,URL)])
