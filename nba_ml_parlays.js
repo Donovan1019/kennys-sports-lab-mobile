@@ -26,7 +26,7 @@ async function showPaperSandbox(){
   }
   let rendered=0;
   for(const n of [2,3,4,5]){
-   const options=[...byBook].map(([book,group])=>({book,legs:[...group.values()].sort((a,b)=>b.model_probability-a.model_probability).slice(0,n)})).filter(x=>x.legs.length===n);
+   const options=[...byBook].map(([book,group])=>({book,legs:[...group.values()].sort((a,b)=>b.model_probability-a.model_probability).slice(0,n)})).filter(x=>x.legs.length===n&&new Set(x.legs.map(g=>g.team)).size===n);
    options.sort((a,b)=>b.legs.reduce((v,g)=>v*g.model_probability,1)-a.legs.reduce((v,g)=>v*g.model_probability,1));
    if(!options.length)continue;
    const {book,legs}=options[0];const card=node('section','');card.style.cssText='border:1px solid #415641;border-radius:12px;padding:14px;margin:12px 0;background:#131d16';
@@ -40,22 +40,47 @@ async function showPaperSandbox(){
   if(!rendered)out.append(node('p','No archived favorite-only paper parlay meets the model probability and market-divergence safeguards. No combination is fabricated.'));
  }catch(_){out.append(node('p','Archived paper scenarios unavailable.'))}
 }
+const windowMs=15*60000;
+const timestamp=value=>typeof value==='string'&&/(?:Z|[+-]\d\d:\d\d)$/.test(value)?Date.parse(value):NaN;
+const recent=t=>t<=Date.now()&&Date.now()-t<=windowMs;
+let expiry, pending=false;
 async function refresh(){
+ if(pending)return;
+ pending=true;
+ clearTimeout(expiry);
  out.replaceChildren();status.textContent='Loading NBA moneyline research…';const today=dateET(Date.now());
  try{
  const resp=await fetch('./feed/basketball_nba.json?ml='+Date.now(),{cache:'no-store'});if(!resp.ok)throw Error('NBA odds feed HTTP '+resp.status);
- const data=await resp.json();if(data.sport!=='basketball_nba'||!Array.isArray(data.odds))throw Error('NBA odds feed schema mismatch: sport='+String(data.sport)+'; odds array='+String(Array.isArray(data.odds)));if(data.status!==undefined&&data.status!=='ok')throw Error('NBA odds publisher status: '+String(data.status));const rows=Array.isArray(data.odds)?data.odds:[];const feedAge=data.fetched_at?Date.parse(data.fetched_at):Math.max(...rows.map(r=>Date.parse(r.updated_at)).filter(Number.isFinite),-Infinity);if(!Number.isFinite(feedAge)||feedAge>Date.now()||Date.now()-feedAge>150*60000){const age=Number.isFinite(feedAge)?Math.round((Date.now()-feedAge)/60000):null;status.textContent='NBA ML PARLAYS · ODDS FEED STALE · NOT BET ELIGIBLE';out.append(node('p','Last published sportsbook snapshot: '+(Number.isFinite(feedAge)?new Date(feedAge).toLocaleString('en-US',{timeZone:'America/New_York',year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):'timestamp missing')+(age===null?'':' · '+age+' minutes old')+'.'));const scheduled=new Map();for(const r of rows){if(r.market!=='h2h'||!r.event_id||!r.commence_time||Date.parse(r.commence_time)<=Date.now())continue;const key=String(r.event_id);if(!scheduled.has(key))scheduled.set(key,r)}if(scheduled.size){out.append(node('p','Previously captured upcoming games (schedule reference only; prices are stale):'));const ul=node('ul','');for(const r of [...scheduled.values()].sort((a,b)=>Date.parse(a.commence_time)-Date.parse(b.commence_time)).slice(0,20))ul.append(node('li',String(r.event||r.event_id)+' · '+new Date(r.commence_time).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'})));out.append(ul)}else out.append(node('p','No upcoming games in the last published snapshot.'));out.append(node('p','No live picks or parlays are issued from stale odds. Reloading this page cannot refresh the upstream sportsbook feed.'));await showPaperSandbox();return;}
+ const data=await resp.json();if(data.sport!=='basketball_nba'||!Array.isArray(data.odds))throw Error('NBA odds feed schema mismatch: sport='+String(data.sport)+'; odds array='+String(Array.isArray(data.odds)));if(data.status!=='ok'||!['sportsgameodds-v2','the-odds-api-v4'].includes(data.source))throw Error('Unverified NBA prices');
+ const rows=data.odds.filter(r=>r&&r.market==='h2h'&&!r.player&&r.point==null&&
+   (!r.sport||r.sport===data.sport)&&['draftkings','fanduel','betmgm'].includes(r.bookmaker)&&
+   Number.isInteger(r.price)&&Math.abs(r.price)>=100&&Math.abs(r.price)<100000&&
+   typeof r.event==='string'&&Number.isFinite(timestamp(r.commence_time)));
+ const feedAge=timestamp(data.fetched_at);
+ if(!recent(feedAge)){const age=Number.isFinite(feedAge)?Math.round((Date.now()-feedAge)/60000):null;status.textContent='NBA ML PARLAYS · ODDS FEED STALE · NOT BET ELIGIBLE';out.append(node('p','Last published sportsbook snapshot: '+(Number.isFinite(feedAge)?new Date(feedAge).toLocaleString('en-US',{timeZone:'America/New_York',year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):'timestamp missing')+(age===null?'':' · '+age+' minutes old')+'.'));const scheduled=new Map();for(const r of rows){if(r.market!=='h2h'||!r.event_id||!r.commence_time||Date.parse(r.commence_time)<=Date.now())continue;const key=String(r.event_id);if(!scheduled.has(key))scheduled.set(key,r)}if(scheduled.size){out.append(node('p','Previously captured upcoming games (schedule reference only; prices are stale):'));const ul=node('ul','');for(const r of [...scheduled.values()].sort((a,b)=>Date.parse(a.commence_time)-Date.parse(b.commence_time)).slice(0,20))ul.append(node('li',String(r.event||r.event_id)+' · '+new Date(r.commence_time).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'})));out.append(ul)}else out.append(node('p','No upcoming games in the last published snapshot.'));out.append(node('p','No live picks or parlays are issued from stale odds. Reloading this page cannot refresh the upstream sportsbook feed.'));await showPaperSandbox();return;}
  // Always show verified current pregame prices independently of parlay certification.
  // A refreshed odds feed does not certify the model, simulations or a parlay quote.
  const current=new Map();
  for(const r of rows){
   if(r.market!=='h2h'||!r.event_id||!r.bookmaker||!r.selection||!Number.isFinite(Number(r.price))||Number(r.price)===0)continue;
   const tip=Date.parse(r.commence_time),updated=Date.parse(r.updated_at);
-  if(!Number.isFinite(tip)||tip<=Date.now()||tip-Date.now()>48*3600000||!Number.isFinite(updated)||updated>Date.now()+120000||Date.now()-updated>150*60000)continue;
+  if(!Number.isFinite(tip)||tip<=Date.now()||tip-Date.now()>48*3600000||!Number.isFinite(updated)||updated>feedAge||!recent(timestamp(r.updated_at)))continue;
   const key=String(r.event_id)+'|'+String(r.bookmaker),group=current.get(key)||[];
   group.push(r);current.set(key,group);
  }
- const paired=[...current.values()].filter(group=>group.length===2&&new Set(group.map(r=>r.selection)).size===2).sort((a,b)=>Date.parse(a[0].commence_time)-Date.parse(b[0].commence_time));
+ const paired=[...current.values()].filter(group=>{
+   if(group.length!==2||group[0].event!==group[1].event||
+      timestamp(group[0].commence_time)!==timestamp(group[1].commence_time))return false;
+   const names=group[0].event.split(' @ ');
+   return names.length===2&&names[0]!==names[1]&&names.every(t=>t.trim()&&group.some(r=>r.selection===t));
+ }).sort((a,b)=>Date.parse(a[0].commence_time)-Date.parse(b[0].commence_time));
+ const prices=paired.flat();
+ let until=Math.min(feedAge+windowMs,...prices.flatMap(r=>[timestamp(r.updated_at)+windowMs,timestamp(r.commence_time)]));
+ function scheduleExpiry(){
+   clearTimeout(expiry);
+   expiry=setTimeout(()=>{out.replaceChildren();status.textContent='Checking updated prices…';refresh()},Math.max(10,until-Date.now()+1));
+ }
+ if(prices.length)scheduleExpiry();
  out.append(node('h3','Current NBA moneylines · verified sportsbook snapshot'));
  out.append(node('p','Published '+new Date(feedAge).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})+' · '+paired.length+' two-sided same-book game quotes. Prices are informational; not certified picks or executable parlay quotes.'));
  if(!paired.length)out.append(node('p','No current pregame two-sided sportsbook moneylines remain in this snapshot.'));
@@ -70,7 +95,7 @@ async function refresh(){
  if(!readinessResponse.ok)throw Error('NBA moneyline readiness report unavailable; fail closed');
  const readiness=await readinessResponse.json();
  const required=['odds_fresh','model_fresh_and_calibrated','schedule_evidence_fresh','pregame_odds_archiving_active','historical_pregame_odds_backtest','closing_line_value_verified','injury_lineup_rest_confirmed','executable_same_book_parlay_quote','correlation_stress_test_verified'];
- const ready=readiness.status==='bet_eligible'&&required.every(k=>readiness.checks?.[k]===true);
+ const ready=recent(timestamp(readiness.checked_at))&&readiness.status==='bet_eligible'&&required.every(k=>readiness.checks?.[k]===true);
  if(!ready){
  status.textContent='NBA ML PARLAYS · NO BET-CERTIFIED PARLAY';
  out.append(node('p','Research mode · no bet-certified parlays. Simulation data below is unverified and is not a betting recommendation.'));
@@ -94,7 +119,17 @@ async function refresh(){
   const auditResponse=await fetch('./feed/nba_ml_simulation_audit.json?ml='+Date.now(),{cache:'no-store'});
   if(auditResponse.ok){
    const audit=await auditResponse.json(),age=Date.now()-Date.parse(audit.generated_at);
-   if(Number.isFinite(age)&&age>=0&&age<=150*60000&&audit.status==='simulated_not_bet_eligible'){
+   if(Number.isFinite(age)&&age>=0&&age<=windowMs&&audit.status==='simulated_not_bet_eligible'&&
+      timestamp(audit.odds_fetched_at)===feedAge&&recent(timestamp(audit.model_generated_at))&&
+      Array.isArray(audit.games)&&Array.isArray(audit.parlays)){
+    until=Math.min(until,timestamp(audit.model_generated_at)+windowMs);
+    scheduleExpiry();
+    const matched=audit.games.filter(g=>g&&prices.some(r=>r.event_id===g.event_id&&r.selection===g.team&&
+      r.bookmaker===g.bookmaker&&r.price===g.price&&r.event===g.event&&
+      timestamp(r.commence_time)===timestamp(g.commence_time)&&timestamp(r.updated_at)===timestamp(g.updated_at)));
+    audit.games=matched;
+    audit.parlays=audit.parlays.filter(p=>Array.isArray(p?.legs)&&p.legs.every(l=>matched.some(g=>
+      g.event_id===l?.event_id&&g.team===l.team&&g.bookmaker===p.bookmaker)));
     out.append(node('p','MODEL SIMULATION DIAGNOSTICS · '+audit.draws+' draws · '+audit.games.length+' game-side evaluations · '+audit.parlays.length+' independent-game parlay scenarios · NOT BET ELIGIBLE.'));
     out.append(node('p','Monte Carlo samples independent model win probabilities; injury, lineup, correlation and executable quote checks remain separate. This is not a possession-level NBA simulator.'));
     // Surface the already-published parlay simulations before single-game diagnostics.
@@ -140,7 +175,12 @@ async function refresh(){
     }
     const winners=[];
     for(const group of researchGames.values()){
-      const sorted=group.slice().sort((a,b)=>b.model_probability-a.model_probability);
+      const distinct=new Map();
+      for(const g of group){
+        const prior=distinct.get(g.team);
+        if(!prior||decimalPrice(g.price)>decimalPrice(prior.price))distinct.set(g.team,g);
+      }
+      const sorted=[...distinct.values()].sort((a,b)=>b.model_probability-a.model_probability);
       if(sorted.length<2||sorted[0].team===sorted[1].team)continue;
       const best=sorted[0];
       if(best.model_probability<=0.5)continue;
@@ -169,15 +209,16 @@ async function refresh(){
  try{
   const mr=await fetch('./feed/nba_ml_predictions.json?ml='+Date.now(),{cache:'no-store'});
   if(mr.ok){const m=await mr.json();const age=Date.parse(m.generated_at);
-   if(m.status==='validated'&&m.sport==='basketball_nba'&&m.calibration_passed===true&&Number.isFinite(age)&&age<=now&&now-age<=150*60000&&Array.isArray(m.predictions)){
-    for(const p of m.predictions){if(!p.event_id||!p.team||!Number.isFinite(p.win_probability)||p.win_probability<=0||p.win_probability>=1||p.date_et!==today)continue;model.set(String(p.event_id)+'|'+String(p.team),p.win_probability)}
+   if(m.status==='validated'&&m.sport==='basketball_nba'&&m.calibration_passed===true&&Number.isFinite(age)&&age<=now&&now-age<=windowMs&&Array.isArray(m.predictions)){
+    for(const p of m.predictions){if(!p.event_id||!p.team||!Number.isFinite(p.win_probability)||p.win_probability<=0||p.win_probability>=1||p.date_et!==today||
+     !prices.some(r=>r.event_id===p.event_id&&r.event===p.event&&r.selection===p.team&&timestamp(r.commence_time)===timestamp(p.commence_time)))continue;model.set(String(p.event_id)+'|'+String(p.team),p.win_probability)}
     modelState=model.size?'VALIDATED':'UNAVAILABLE';
    }
   }
  }catch(_){modelState='UNAVAILABLE'}
 
- for(const r of rows){if(r.market!=='h2h'||!r.event_id||!r.bookmaker||!r.selection||!Number.isFinite(Number(r.price))||Number(r.price)===0)continue;
- const tip=Date.parse(r.commence_time);const updated=Date.parse(r.updated_at);if(!Number.isFinite(tip)||tip<=now||(tip-now)>48*60*60000||!Number.isFinite(updated)||updated>now||now-updated>150*60000)continue;
+ for(const r of prices){if(r.market!=='h2h'||!r.event_id||!r.bookmaker||!r.selection||!Number.isFinite(Number(r.price))||Number(r.price)===0)continue;
+ const tip=Date.parse(r.commence_time);const updated=Date.parse(r.updated_at);if(!Number.isFinite(tip)||tip<=now||(tip-now)>48*60*60000||!Number.isFinite(updated)||updated>now||now-updated>windowMs)continue;
  const key=String(r.event_id),group=games.get(key)||[];group.push(r);games.set(key,group);
  }
  const choices=[];const simulations=10000;const seeded=(seed)=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
@@ -189,7 +230,7 @@ async function refresh(){
  status.textContent='NBA ML Parlays · '+today+' ET · '+games.size+' games with fresh two-sided quotes · Independent model: '+modelState+' · BETTING READINESS: NOT VERIFIED.';
  for(const [label,n] of [['Safer two-leg',2],['Balanced three-leg',3],['Four-leg',4],['Five-leg',5]]){
  const card=node('section','');card.style.cssText='border:1px solid #415641;border-radius:12px;padding:14px;margin:12px 0;background:#131d16';card.append(node('h3',label));
- const byBook=new Map();for(const choice of choices){const group=byBook.get(choice.book)||[];group.push(choice);byBook.set(choice.book,group)}for(const group of byBook.values()){group.sort((a,b)=>{return (b.ev??-Infinity)-(a.ev??-Infinity)||b.p-a.p});const seen=new Set();for(let i=0;i<group.length;){if(seen.has(group[i].id))group.splice(i,1);else{seen.add(group[i].id);i++}}}const eligibleBooks=[...byBook.entries()].filter(([,group])=>group.filter(l=>Number.isFinite(l.ev)&&l.ev>0).length>=n).map(([book,group])=>[book,group.filter(l=>Number.isFinite(l.ev)&&l.ev>0)]).sort((a,b)=>{const score=g=>g.slice(0,n).reduce((v,l)=>v*decimalPrice(l.price)*l.mp,1);return score(b[1])-score(a[1])});const legs=eligibleBooks.length?eligibleBooks[0][1].slice(0,n):[];if(legs.length<n){card.append(node('p','UNAVAILABLE — insufficient positive-model-EV games quoted by the SAME sportsbook; no fallback to market-only picks'));out.append(card);continue}
+ const byBook=new Map();for(const choice of choices){const group=byBook.get(choice.book)||[];group.push(choice);byBook.set(choice.book,group)}for(const group of byBook.values()){group.sort((a,b)=>{return (b.ev??-Infinity)-(a.ev??-Infinity)||b.p-a.p});const seen=new Set();for(let i=0;i<group.length;){if(seen.has(group[i].id)||seen.has(group[i].team))group.splice(i,1);else{seen.add(group[i].id);seen.add(group[i].team);i++}}}const eligibleBooks=[...byBook.entries()].filter(([,group])=>group.filter(l=>Number.isFinite(l.ev)&&l.ev>0).length>=n).map(([book,group])=>[book,group.filter(l=>Number.isFinite(l.ev)&&l.ev>0)]).sort((a,b)=>{const score=g=>g.slice(0,n).reduce((v,l)=>v*decimalPrice(l.price)*l.mp,1);return score(b[1])-score(a[1])});const legs=eligibleBooks.length?eligibleBooks[0][1].slice(0,n):[];if(legs.length<n){card.append(node('p','UNAVAILABLE — insufficient positive-model-EV games quoted by the SAME sportsbook; no fallback to market-only picks'));out.append(card);continue}
  const ul=document.createElement('ul');let joint=1,decimal=1;const books=new Set(legs.map(x=>x.book));for(const l of legs){joint*=l.p;decimal*=l.price<0?1+100/-l.price:1+l.price/100;ul.append(node('li',l.team+' ML · '+l.book+' '+(l.price>0?'+':'')+l.price+' · model '+(100*l.mp).toFixed(1)+'% · no-vig '+(100*l.p).toFixed(1)+'% · single-leg EV '+(100*l.ev).toFixed(1)+'%'))}card.append(ul);
  const modelPs=legs.map(l=>model.get(l.id+'|'+l.team));const hasModel=modelPs.every(p=>Number.isFinite(p)&&p>0&&p<1);const rand=seeded(2166136261+n);let successes=0;for(let i=0;i<simulations;i++){if(legs.every((l,k)=>rand()<(hasModel?modelPs[k]:l.p)))successes++}const mc=successes/simulations;const se=Math.sqrt(mc*(1-mc)/simulations);
  card.append(node('p',hasModel?'10,000-draw independently calibrated model Monte Carlo: '+(mc*100).toFixed(2)+'% (95% simulation interval ±'+(196*se).toFixed(2)+' percentage points; assumes independent games, correlation unverified).':'10,000-draw independent-market Monte Carlo: '+(mc*100).toFixed(2)+'% (market-implied probabilities only; NOT an independently calibrated forecast).'));
@@ -200,6 +241,7 @@ async function refresh(){
  }
  if(!choices.length)out.append(node('p','No eligible same-day moneylines. Fresh paired bookmaker odds are required; no fabricated picks.'));
  }catch(err){status.textContent='LIVE NBA PARLAYS UNAVAILABLE — '+err.message;out.append(node('p','No live parlay recommendations without a valid odds feed. Archived paper-test scenarios follow, if available.'));await showPaperSandbox()}
+ finally{pending=false}
 }
 document.getElementById('nba-ml-refresh')?.addEventListener('click',refresh);refresh();
 })();

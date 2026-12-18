@@ -15,17 +15,17 @@ EVIDENCE_CHECKS = {
 def audit(odds, model, now, schedule=None, archive=None, evidence=None):
     report = {"status": "not_bet_eligible", "checked_at": now.isoformat(), "checks": {}}
     checks = report["checks"]
-    def fresh(obj, key):
+    def fresh(obj, key, minutes=150):
         try:
             stamp = dt.datetime.fromisoformat(obj[key].replace("Z", "+00:00"))
-            return stamp.tzinfo is not None and 0 <= (now - stamp).total_seconds() <= 150 * 60
+            return stamp.tzinfo is not None and 0 <= (now - stamp).total_seconds() <= minutes * 60
         except (ValueError, TypeError, KeyError, AttributeError):
             return False
 
-    checks["odds_fresh"] = odds.get("status") == "ok" and fresh(odds, "fetched_at")
-    checks["model_fresh_and_calibrated"] = model.get("status") == "validated" and model.get("calibration_passed") is True and fresh(model, "generated_at")
+    checks["odds_fresh"] = odds.get("status") == "ok" and fresh(odds, "fetched_at", 15)
+    checks["model_fresh_and_calibrated"] = model.get("status") == "validated" and model.get("calibration_passed") is True and fresh(model, "generated_at", 15)
     schedule, archive = schedule or {}, archive or {}
-    checks["schedule_evidence_fresh"] = schedule.get("status") == "ok" and fresh(schedule, "fetched_at")
+    checks["schedule_evidence_fresh"] = schedule.get("status") == "ok" and fresh(schedule, "fetched_at", 120)
     checks["pregame_odds_archiving_active"] = archive.get("status") == "ok" and fresh(archive, "captured_at") and len(archive.get("rows", [])) > 0
 
     # Existing research outputs must never be silently promoted to certified bets.

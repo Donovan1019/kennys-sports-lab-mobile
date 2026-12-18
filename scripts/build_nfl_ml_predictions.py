@@ -66,7 +66,8 @@ def build(odds, inputs, now):
         margin = strength(home) - strength(away) + 1.5
         p_home = 1 / (1 + math.exp(-max(-30, min(30, margin / 10))))
         for team, probability in ((home, p_home), (away, 1 - p_home)):
-            predictions.append({"event_id": str(eid), "team": team,
+            predictions.append({"event_id": str(eid), "team": team, "event": event,
+                                "commence_time": kickoff.isoformat(),
                                 "win_probability": round(probability, 6),
                                 "sample_games": len(history[team])})
     return {"status": "research_only", "sport": "americanfootball_nfl",

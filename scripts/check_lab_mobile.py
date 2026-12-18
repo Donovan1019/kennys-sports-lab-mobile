@@ -65,6 +65,39 @@ def check():
             page.locator('.quote-controls select[aria-label="All players"]').select_option('Test Player')
             assert page.locator('.quote-board').evaluate('(e)=>e.scrollWidth<=e.clientWidth+1')
             print('Verified market tabs',sport)
+        # Exercise two-book projections with a controlled clock and expire them on screen.
+        now = datetime.now(timezone.utc)
+        page.clock.install(time=now)
+        tip = (now + timedelta(hours=2)).isoformat()
+        stamp = now.isoformat()
+        quotes, sides = [], []
+        for book in ('draftkings', 'fanduel'):
+            for team, price, prob in [('Away', -160, .65), ('Home', 140, .35)]:
+                shared = dict(event_id='one',event='Away @ Home',bookmaker=book,price=price,
+                              commence_time=tip,updated_at=stamp)
+                quotes.append(dict(shared,market='h2h',selection=team))
+                sides.append(dict(shared,team=team,model_probability=prob,mc_probability=prob,
+                                  single_leg_ev=0,stress_ev_minus_3pp=0))
+        feeds = {
+            'basketball_nba': dict(status='ok', sport='basketball_nba', fetched_at=stamp,
+                                   source='sportsgameodds-v2', odds=quotes),
+            'nba_ml_betting_readiness': dict(status='not_bet_eligible',checks={}),
+            'nba_ml_simulation_audit': dict(status='simulated_not_bet_eligible', draws=10000,
+                                            games=sides, parlays=[], generated_at=stamp,
+                                            odds_fetched_at=stamp, model_generated_at=stamp)
+        }
+        for name,payload in feeds.items():
+            page.route(base+'feed/'+name+'.json?*',reply(payload))
+        page.route(base+'ml-test', lambda route:route.fulfill(content_type='text/html',
+                   body='<p id="nba-ml-status"></p><section id="nba-ml-cards"></section>'))
+        page.goto(base+'ml-test')
+        page.add_script_tag(url=base+'nba_ml_parlays.js')
+        page.get_by_text('Projected game winners',exact=False).wait_for()
+        assert 'NO BET-CERTIFIED PARLAY' in page.locator('#nba-ml-status').inner_text()
+        page.clock.fast_forward(901000)
+        page.get_by_text('ODDS FEED STALE',exact=False).wait_for()
+        assert 'Projected game winners' not in page.locator('#nba-ml-cards').inner_text()
+        print('Verified two-book projection and 15-minute expiry')
         browser.close()
     server.shutdown()
 

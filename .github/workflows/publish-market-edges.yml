@@ -74,6 +74,8 @@ jobs:
             echo "::endgroup::"
           done
           cat data/market_refresh_results.txt
+      - name: Rebuild comparisons from published inputs after every successful refresh
+        run: |
           python -m scripts.build_model_market_decisions
           python -m scripts.three_sport_pipeline_health
       - name: Materialize independent model-market input contract without false certification

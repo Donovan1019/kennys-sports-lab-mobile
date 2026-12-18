@@ -52,7 +52,7 @@ def build(odds, history, now):
         # Baseline margin-only model, intentionally not calibrated to sportsbook prices.
         p=1/(1+math.exp(-max(-20,min(20,(hr-ar+2.5)/12))))
         for team,prob in ((home,p),(away,1-p)):
-            predictions.append({'event_id':eid,'team':team,'win_probability':round(prob,6),'sample_games':hn if team==home else an})
+            predictions.append({'event_id':eid,'team':team,'event':event,'commence_time':tip.isoformat(),'win_probability':round(prob,6),'sample_games':hn if team==home else an})
     return {'generated_at':now.isoformat(),'status':'RESEARCH_ONLY' if predictions else 'UNAVAILABLE','model':'independent-score-margin-shrinkage-baseline','source':'ESPN completed NCAA MBB scores, 30-day historical lookback; no bookmaker prices in probability inputs','calibration_status':'UNVERIFIED','lineup_status':'UNVERIFIED','bet_eligible':False,'predictions':predictions}
 def main():
     now=datetime.now(timezone.utc)
