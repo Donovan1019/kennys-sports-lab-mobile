@@ -42,3 +42,11 @@ test('no-vig consensus expires and needs two complete books',()=>{
   assert.equal(consensus(both,now+900000).home,null);
   assert.equal(consensus(both.concat(row),now).home,null);
 });
+test('Clippers use their full name only in NBA and cannot alias the Lakers',()=>{
+  const la={...game,away:'LA Clippers'};
+  const odds=[{...row,event:'Los Angeles Clippers @ Hosts'}];
+  const join=(g,sport)=>select([g],sport,id,tip,odds,now);
+  assert.deepEqual(join(la,'basketball_nba'),odds);
+  assert.deepEqual(join({...la,away:'LA Lakers'},'basketball_nba'),[]);
+  assert.deepEqual(join(la,'basketball_ncaab'),[]);
+});

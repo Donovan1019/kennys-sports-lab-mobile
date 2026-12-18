@@ -29,6 +29,7 @@ def check():
                 assert page.locator('.lab-markets').evaluate('(e)=>e.scrollWidth<=e.clientWidth+1')
                 page.locator('.lab-markets select').select_option('game')
             width = page.evaluate('document.documentElement.scrollWidth')
+            assert width<=391, (path,width)
             print(path, width, 'px')
         for sport, ids in {
             'NBA': [3059318,3908809,3202,5041939], 'NFL':[4429615,3916655,4379399,3045282,4612826,3138826],
@@ -42,6 +43,8 @@ def check():
         # Use isolated fixtures to test different schedule and price identifiers.
         from datetime import datetime, timezone, timedelta
         from urllib.parse import urlencode
+        def reply(obj):
+            return lambda route: route.fulfill(json=obj)
         for sport in ('basketball_nba','americanfootball_nfl','icehockey_nhl','basketball_ncaab'):
             now=datetime.now(timezone.utc)
             tip=(now+timedelta(hours=1)).isoformat()
@@ -53,7 +56,7 @@ def check():
             data={sport+'_line_movement':dict(current_slate=[game]),sport:feed,
                   sport.split('_')[1]+'_props':dict(feed,source='sportsgameodds-v2-player-props',odds=[prop])}
             for name, payload in data.items():
-                page.route(base+'feed/'+name+'.json',lambda route, obj=payload:route.fulfill(json=obj))
+                page.route(base+'feed/'+name+'.json',reply(payload))
             page.goto(base+'matchup.html?'+urlencode(dict(sport=sport,event='espn-1',start=tip)),wait_until='domcontentloaded')
             page.locator('#cockpit-nav button',has_text='Markets').click()
             page.locator('.quote-line',has_text='Visitors').wait_for()

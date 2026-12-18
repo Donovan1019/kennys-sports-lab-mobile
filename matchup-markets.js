@@ -4,7 +4,9 @@
     2393: 'Middle Tennessee State Blue Raiders', 2755: 'Grambling St Tigers',
     2739: 'Wisconsin Green Bay Phoenix', 155: 'North Dakota Fighting Sioux',
     2447: 'Nicholls State Colonels', 2277: 'Houston Baptist Huskies',
-    2253: 'Grand Canyon Antelopes'
+    2253: 'Grand Canyon Antelopes', 2571: 'South Dakota St.', 232: 'College of Charleston',
+    2729: 'William And Mary Tribe', 27: 'California Riverside Highlanders',
+    2031: 'Arkansas Little Rock Trojans', 2608: "St Mary's Gaels", 23: 'San Jose State'
   };
   const norm = value => typeof value === 'string'
     ? value.toLowerCase().replace(/[.’']/g, '').replace(/\s+/g, ' ').trim() : '';
@@ -14,6 +16,7 @@
   const start = r => time(r.commence_time ?? r.start_time ?? r.event_start);
   function names(game, side, sport) {
     const values = [game[side]];
+    if (sport === 'basketball_nba' && game[side]==='LA Clippers') values.push('Los Angeles Clippers');
     if (sport === 'basketball_ncaab') {
       const labels = game.team_aliases?.[side];
       if (Array.isArray(labels)) values.push(...labels.slice(1));
@@ -89,6 +92,8 @@
   }
   const api = {select, quotes, consensus, recent, names, norm};
   if (typeof module !== 'undefined') { module.exports = api; return; }
+  window.KSLMarketIdentity=api;
+  if (!document.getElementById('match-panel')) return;
   const params = new URLSearchParams(location.search), sport = params.get('sport'),
     id = params.get('event'), tip = time(params.get('start'));
   if (!['basketball_nba','basketball_ncaab','americanfootball_nfl','icehockey_nhl'].includes(sport)) return;
