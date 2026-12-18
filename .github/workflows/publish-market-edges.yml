@@ -28,6 +28,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # A queued workflow_run can point to the commit before the previous batch.
+          ref: main
           persist-credentials: true
       - uses: actions/setup-python@v5
         with:
@@ -36,8 +38,18 @@ jobs:
         run: |
           bash scripts/test_publish_snapshot.sh
           python -m unittest discover -s tests -p 'test_availability.py'
+      - name: Check for an existing fresh batch before a code-triggered refresh
+        if: github.event_name == 'push'
+        id: reuse
+        run: |
+          python - <<'PY'
+          import os
+          from scripts.four_sport_odds_coverage import audit
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              print('current=' + str(audit()['status'] == 'COMPLETE').lower(), file=out)
+          PY
       - name: Refresh game and player prices in the same four-sport batch
-        if: ${{ github.event_name != 'workflow_run' }}
+        if: ${{ github.event_name != 'workflow_run' && steps.reuse.outputs.current != 'true' }}
         env:
           SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
           SGO_PLAYER_PROPS: 'true'
