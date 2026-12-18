@@ -113,6 +113,14 @@ def normalize(payload, sport, now=None, diagnostics=None):
     return rows
 
 
+def window_days(sport, batch):
+    # Friday mornings can be more than 24 hours from the first NFL kickoff.
+    # Match the player feed horizon without increasing the one-page batch limit.
+    if not batch:
+        return 7
+    return 3 if sport == "americanfootball_nfl" else 1
+
+
 def main():
     key = os.getenv("SPORTSGAMEODDS_API_KEY")
     sport = os.getenv("ODDS_SPORT", "basketball_nba")
@@ -128,7 +136,7 @@ def main():
     params = urllib.parse.urlencode({
         "leagueID": LEAGUES[sport], "type": "match", "started": "false",
         "oddsAvailable": "true", "bookmakerID": ",".join(BOOKS),
-        "startsAfter": now.isoformat(), "startsBefore": (now + timedelta(days=1 if batch else 7)).isoformat(),
+        "startsAfter": now.isoformat(), "startsBefore": (now + timedelta(days=window_days(sport, batch))).isoformat(),
         "limit": "24" if batch else "100", "includeAltLines": "false",
     })
     req = urllib.request.Request(

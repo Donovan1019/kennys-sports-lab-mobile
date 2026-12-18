@@ -3,12 +3,22 @@ on:
   push:
     paths:
       - 'scripts/build_model_market_decisions.py'
+      - 'scripts/simulate_nba_ml.py'
+      - 'scripts/refresh_nba_ml_research_audit.py'
+      - 'tests/test_nba_ml_simulation.py'
+      - 'nba_ml_parlays.js'
+      - '.github/workflows/publish-market-edges.yml'
       - 'scripts/test_model_market_decisions.py'
       - '.github/workflows/refresh-odds.yml'
       - '.github/workflows/cross-sport-market-decisions.yml'
   pull_request:
     paths:
       - 'scripts/build_model_market_decisions.py'
+      - 'scripts/simulate_nba_ml.py'
+      - 'scripts/refresh_nba_ml_research_audit.py'
+      - 'tests/test_nba_ml_simulation.py'
+      - 'nba_ml_parlays.js'
+      - '.github/workflows/publish-market-edges.yml'
       - 'scripts/test_model_market_decisions.py'
       - '.github/workflows/refresh-odds.yml'
       - '.github/workflows/cross-sport-market-decisions.yml'
@@ -25,3 +35,5 @@ jobs:
           python-version: '3.12'
       - run: python -m py_compile scripts/build_model_market_decisions.py scripts/test_model_market_decisions.py
       - run: python -m unittest scripts.test_model_market_decisions scripts.test_model_market_pricing -v
+      - run: python -m unittest discover -s tests -p 'test_nba_ml_*.py'
+      - run: node --check nba_ml_parlays.js

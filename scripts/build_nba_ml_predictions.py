@@ -55,7 +55,7 @@ def schedule_input(schedule, odds, now):
             if row.get("market")!="h2h" or row.get("event")!=name or not row.get("event_id"):continue
             try:
                 other=dt.datetime.fromisoformat(row["commence_time"].replace("Z","+00:00"))
-                if abs((tip-other).total_seconds())<=1800:matches.add(row["event_id"])
+                if tip == other:matches.add(row["event_id"])
             except (KeyError,ValueError,TypeError):continue
         eid=next(iter(matches)) if len(matches)==1 else "espn:"+event["event_id_espn"]
         rows.append({"market":"h2h","event_id":eid,"event":name,"commence_time":tip.isoformat()})
