@@ -1,6 +1,7 @@
 (()=>{
   'use strict';
   const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll('[data-goal]')];
+  const club=document.body.dataset.club==='1000', targets=club?[1000]:Ladder.targets, baseGoal=targets[0];
   const books={draftkings:'DraftKings',fanduel:'FanDuel',betmgm:'BetMGM',onyx:'Onyx'};
   const pct=v=>(100*v).toFixed(1)+'%', signed=n=>(n>0?'+':'')+n;
   const time=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET';
@@ -12,7 +13,7 @@
   };
   function group(cls,...items){const box=node('div',null,cls);box.append(...items);return box}
   function stat(label,value){return group('',node('span',label),node('b',value))}
-  let data,view,goal=100,timer,deadline=0,etag,modified,shown;
+  let data,view,goal=baseGoal,timer,deadline=0,etag,modified,shown;
   function payout(t){
     const stake=Number($('stake').value);
     if(!Number.isFinite(stake)||stake<0||!Number.isFinite(stake*t.product))return 'Check your stake.';
@@ -54,7 +55,7 @@
       group('line',node('div','+'+t.odds,'big lime'),node('b',books[t.book]+' · '+t.legs.length+' props')),
       node('small','Calculated price · Combined offer unverified'),
       group('stats',stat('Model estimate',pct(t.p)),stat('Fair odds',signed(t.fair)),stat('Est. EV',pct(t.ev))),
-      node('p','20,000 trials · '+pct(t.sim)+' simulated hits · '+pct(t.stress)+' stressed','meta'));
+      node('p',t.trials.toLocaleString()+' trials · '+pct(t.sim)+' simulated hits · '+pct(t.stress)+' stressed','meta'));
     if(!archive){
       const amount=node('p',payout(t),'bet');
       amount.id='payout';head.append(amount);
@@ -79,15 +80,15 @@
     const now=Date.now(),book=$('book').value,size=Number($('size').value);
     $('date').textContent=new Date(now).toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'long',month:'short',day:'numeric'})+' ET';
     const stamp=Date.parse(data?.generated),valid=data?.schema===1&&data.date===Ladder.day(now)&&stamp<=now&&Array.isArray(data.legs);
-    const results=valid?view.get(now,book,size):Ladder.targets.map(target=>({target}));
-    if(auto)goal=results.find(x=>x.legs)?.target||100;
+    const results=valid?view.get(now,book,size):targets.map(target=>({target}));
+    if(auto)goal=results.find(x=>x.legs)?.target||baseGoal;
     buttons.forEach((b,i)=>{
       const t=results[i];b.setAttribute('aria-pressed',String(t.target===goal));
       b.querySelector('small').textContent=t.legs?'+'+t.odds+' · '+t.legs.length+' legs':'Pass';
     });
     $('archive').hidden=true;$('past').replaceChildren();$('coverage').replaceChildren();
     const ticket=results.find(t=>t.target===goal);
-    $('update').textContent=valid?'Published '+time(stamp)+' · '+results.filter(t=>t.legs).length+' of 3 targets matched':'UNAVAILABLE · Waiting for today’s published prop research.';
+    $('update').textContent=valid?'Published '+time(stamp)+' · '+results.filter(t=>t.legs).length+' of '+targets.length+' targets matched':'UNAVAILABLE · Waiting for today’s published prop research.';
     if(valid){
       if(data.legs.length&&data.legs.every(r=>r.until<=now)){
         $('update').textContent='Prices expired · Last research '+time(stamp)+' · Waiting for a fresh market batch.';
@@ -114,7 +115,7 @@
     else{
       shown=null;
       const pass=node('article',null,'box');
-      pass.append(node('h2',(valid?'Pass':'Unavailable')+' · +'+goal),node('p',valid?'No current combination of '+(size||'2–4')+' eligible props at one book reached +'+goal+' to +'+(goal+24)+'.':'No current ticket can be verified.'));
+      pass.append(node('h2',(valid?'Pass':'Unavailable')+' · +'+goal),node('p',valid?'No current combination of '+(size||(club?'3–8':'2–4'))+' eligible props at one book reached +'+goal+' to +'+(goal+(club?200:24))+'.':'No current ticket can be verified.'));
       $('ticket').replaceChildren(pass);
       if(valid){
         const prior=view.get(now,book,size,true).find(t=>t.target===goal);
@@ -159,7 +160,7 @@
         return;
       }
       const initial=!data;
-      data=result;view=Ladder.createView(result);render(auto||initial);
+      data=result;view=Ladder.createView(result,club);render(auto||initial);
     }catch{
       // A connection error never changes the expiry of a prior quote.
       $('notice').hidden=false;
