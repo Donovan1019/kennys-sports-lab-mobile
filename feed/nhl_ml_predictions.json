@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T08:58:53.069484+00:00",
+  "generated_at": "2026-12-18T17:27:13.648085+00:00",
   "model": "independent-poisson-research-baseline",
   "status": "RESEARCH_ONLY",
   "predictions": [
@@ -162,6 +162,26 @@
       "data_quality": "RESEARCH_ONLY_GOALS_PER_GAME",
       "away_sample_games": 11,
       "home_sample_games": 9
+    },
+    {
+      "event_id": "6ZjjfopkSm9Du3DD76YJ",
+      "event": "Boston Bruins @ New Jersey Devils",
+      "commence_time": "2026-12-19T17:00:00.000Z",
+      "status": "RESEARCH_ONLY",
+      "home_win_probability": 0.638486738047747,
+      "away_win_probability": 0.361513261952253,
+      "goalie_status": "UNVERIFIED",
+      "simulation_status": "RESEARCH_ONLY",
+      "simulation_home_probability": 0.63855,
+      "simulation_standard_error": 0.003397086233082699,
+      "simulation_iterations": 20000,
+      "simulation_model_gap": 6.32619522529243e-05,
+      "calibration_status": "UNVERIFIED",
+      "goalie_impact_status": "UNAVAILABLE",
+      "source": "ESPN completed game scores; 23-day lookback; shrinkage to 3.0 goals/game; NOT shot-quality xG",
+      "data_quality": "RESEARCH_ONLY_GOALS_PER_GAME",
+      "away_sample_games": 11,
+      "home_sample_games": 11
     }
   ]
 }
