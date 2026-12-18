@@ -25,13 +25,27 @@
     }
     return {trials,sim:wins/trials,stress:stress/trials};
   }
+  const identity=r=>JSON.stringify([r.league,r.game,r.start,r.team,r.opponent,r.id,r.market,r.side,r.line]);
+  const ticketKey=legs=>JSON.stringify(legs.map(identity).sort());
+  function comparison(legs,all){
+    const prices=[];
+    for(const [book,pool] of all){
+      const rows=legs.map(leg=>pool.get(identity(leg)));
+      // Duplicate or mismatched quotes cannot contribute to a book estimate.
+      if(!rows.every(Boolean))continue;
+      const product=rows.reduce((d,r)=>d*decimal(r.price),1);
+      prices.push({book,odds:Math.round(100*(product-1)),prices:rows.map(r=>r.price),
+        until:Math.min(...rows.map(r=>r.until))});
+    }
+    return prices.sort((a,b)=>b.odds-a.odds);
+  }
   function rank(data,now=Date.now(),book='',count=0){
     const result=targets.map(target=>({target}));
     const today=day(now), stamp=Date.parse(data?.generated);
     if(!Number.isFinite(stamp)||stamp>now||data?.date!==today||!Array.isArray(data.legs))return result;
-    const books=new Map();
+    const books=new Map(),all=new Map();
     for(const r of data.legs){
-      if(!r||!['draftkings','fanduel','betmgm','onyx'].includes(r.book)||(book&&book!==r.book)||
+      if(!r||!['draftkings','fanduel','betmgm','onyx'].includes(r.book)||
         !r.game||!r.league||typeof r.player!=='string'||!r.player||!r.id||!r.team||!r.opponent||!r.market||r.team===r.opponent||
         !['Over','Under'].includes(r.side)||!(r.line>0&&r.line%1===.5)||
         !Number.isInteger(r.price)||Math.abs(r.price)<100||Math.abs(r.price)>=100000||
@@ -39,8 +53,12 @@
         !(r.observed<=stamp && now-r.observed<900000 && r.until>now && r.start>now)||
         !Number.isFinite(r.start)||day(r.start)!==today||!Number.isFinite(r.p)||r.p<.54||r.p>=1||
         !(r.n>=8)||r.p*decimal(r.price)<=1||r.status!=='RESEARCH')continue;
-      if(!books.has(r.book))books.set(r.book,[]);
-      books.get(r.book).push(r);
+      if(!all.has(r.book))all.set(r.book,new Map());
+      const pool=all.get(r.book),id=identity(r);
+      pool.set(id,pool.has(id)?null:r);
+    }
+    for(const [name,rows] of all){
+      if(!book||name===book)books.set(name,[...rows.values()].filter(Boolean));
     }
     for(const pool of books.values()){
       // Shortlist per game and price band to bound work on phones.
@@ -59,8 +77,9 @@
           for(const row of result){
             if(100*(d-1)+1e-8<row.target||odds>=row.target+25)continue;
             const score=legs.reduce((a,l)=>a+Math.log(l.score),0);
-            if(!row.legs||score>row.score||(score===row.score&&odds<row.odds)){
-              Object.assign(row,{legs,score,odds,p,ev:d*p-1,book:legs[0].book,
+            const same=row.legs&&score===row.score&&ticketKey(row.legs)===ticketKey(legs);
+            if(!row.legs||score>row.score||(score===row.score&&(same?d>row.product:odds<row.odds))){
+              Object.assign(row,{legs,score,odds,p,product:d,ev:d*p-1,book:legs[0].book,
                 fair:Math.round(p>=.5?-100*p/(1-p):100*(1-p)/p)});
             }
           }
@@ -77,7 +96,14 @@
       }
       walk(0,[],1,1,new Set());
     }
-    for(const row of result)if(row.legs)Object.assign(row,simulate(row.legs));
+    for(const row of result)if(row.legs){
+      const lower=row.legs.reduce((p,r)=>p*(r.p-.03),1);
+      Object.assign(row,simulate(row.legs),{
+        comparison:comparison(row.legs,all),
+        minimum:Math.max(row.target,Math.ceil(100*(1/lower-1))),
+        lowerEV:lower*row.product-1,
+      });
+    }
     return result;
   }
   const api={rank,decimal,day,targets};

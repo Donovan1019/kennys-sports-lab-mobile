@@ -56,7 +56,8 @@ test('real collector format binds the schedule, log, same line and over/under',(
     d=>d.stats.players[0].games[0].game_id='1',d=>d.stats.players.push(d.stats.players[0]),
     d=>d.stats.players[0].games.slice(0,5).forEach(g=>g.values.Minutes=5),
     d=>d.stats.players[0].games.forEach(g=>g.date='2026-12-19'),
-    d=>d.injuries={published_at:iso(now),games:[{home:'Hosts',away:'Visitors',date_et:day(now),
+    d=>d.injuries={schema:1,source:'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_01_00PM.pdf',
+      published_at:iso(now),games:[{clock_et:'08:00',home:'Hosts',away:'Visitors',date_et:day(now),
       teams:{Hosts:{submitted:true,players:[{player:'Test Player',status:'Out'}]}}}]}]){
     const input=fixture();change(input);assert.equal(analyze('nba',input,now).legs.length,0,String(change));
   }
@@ -72,4 +73,42 @@ test('NHL abbreviations require unique current roster confirmation',()=>{
   assert.equal(legs(),1);
   d.roster.rosters[1].players.push({id:'3',displayName:'Tim Player'});
   assert.equal(legs(),0);
+});
+test('exact ticket comparison never mixes books, changes lines or reuses expired offers',()=>{
+  const first=[leg(1,-240),leg(2,-240)],second=first.map(r=>({...r,book:'draftkings',price:-230}));
+  const check=more=>rank(data(first.concat(more)),now)[0];
+  const best=check(second);
+  assert.equal(best.book,'draftkings');
+  assert.deepEqual(best.comparison.map(r=>r.odds),[106,101]);
+  assert.equal(best.minimum,100);
+  assert.ok(best.lowerEV<best.ev);
+  const locked=rank(data(first.concat(second)),now,'fanduel')[0];
+  assert.equal(locked.book,'fanduel');assert.equal(locked.comparison.length,2);
+  for(const edit of [{market:'Assists'},{side:'Under'},{line:18.5},{id:'nba/10'},{start:start+1},
+    {game:'g10'},{team:'Hosts'},{until:now},{price:0},{status:'UNAVAILABLE'}]){
+    const t=rank(data(first.concat([second[0],{...second[1],...edit}])),now,'fanduel')[0];
+    assert.equal(t.comparison.length,1);
+  }
+  assert.equal(check(second.concat(second[0])).comparison.length,1);
+  const thin=rank(data(first.map(r=>({...r,p:.71}))),now)[0];
+  assert.ok(thin.minimum>thin.odds&&thin.lowerEV<0);
+});
+test('only a dated NBA document can support reported availability, and ESPN flags veto',()=>{
+  const d=fixture(),run=()=>analyze('nba',d,now);
+  const row={player:'Test Player',player_id:'1',status:'Available'};
+  const game={home:'Hosts',away:'Visitors',clock_et:'08:00',date_et:day(now),teams:{Hosts:{submitted:true,players:[row]}}};
+  d.injuries={schema:1,source:'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_01_00PM.pdf',
+    published_at:iso(now),games:[game]};
+  assert.equal(run().legs[0].available,'Reported available');
+  game.clock_et='09:00';assert.equal(run().legs[0].available,'Availability unverified');
+  game.clock_et='08:00';row.status='Questionable';assert.equal(run().summary.excluded,1);
+  row.status='Available';
+  d.listings={source:'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries',
+    league:'nba',checked:iso(now),teams:{Hosts:[{name:'Test Player Jr.',status:'Day-To-Day'}]}};
+  assert.equal(run().legs.length,0);
+  d.listings.checked=iso(now-1800001);assert.equal(run().legs.length,1);
+  d.listings.checked=iso(now);d.listings.teams={Visitors:[{name:'Test Player',status:'Out'}]};
+  assert.equal(run().legs.length,1);
+  d.injuries.source='https://example.org/report.pdf';
+  assert.equal(run().legs[0].available,'Availability unverified');
 });

@@ -20,6 +20,11 @@
       node('div',r.side+' '+r.line+' '+r.market,'bet'),node('small',r.event),
       node('p',r.hits+'/'+r.n+' hits · '+r.last+'/5 recent · '+r.projection.toFixed(1)+' average','lime'),
       node('small',r.available+' · Price observed '+time(r.observed)));
+    if(r.official&&/^https:\/\/ak-static\.cms\.nba\.com\/referee\/injury\/Injury-Report_[0-9_APM-]+\.pdf$/.test(r.official)){
+      const report=node('a','NBA report · '+time(r.officialAt)+' ↗');
+      report.href=r.official;report.rel='noopener';report.target='_blank';section.append(report);
+    }
+    section.append(node('small',r.screenAt?'ESPN team list checked '+time(r.screenAt)+' · No matching flag.':'ESPN team list unavailable.'));
     const d=node('details');
     d.append(node('summary','Leg '+(i+1)+' evidence'),
       node('p','Estimated '+pct(r.p)+' · Break-even '+pct(r.cost)+' · No-vig market '+pct(r.marketP)),
@@ -48,7 +53,19 @@
       group('stats',stat('Model estimate',pct(t.p)),stat('Fair odds',signed(t.fair)),stat('Est. EV',pct(t.ev))),
       node('p','20,000 trials · '+pct(t.sim)+' simulated hits · '+pct(t.stress)+' stressed','meta'));
     if(!archive)head.append(node('p',money(stake*factor)+' return · '+money(stake*(factor-1))+' profit if all hit','bet'));
-    head.append(node('small','Assumes independent games. Check active status and final book price.'));
+    if(!archive){
+      const check=node('details',null,'compare');
+      check.append(node('summary','Compare exact lines · '+t.comparison.length+(t.comparison.length===1?' book':' books')));
+      for(const c of t.comparison){
+        check.append(group('row',node('b',books[c.book]),node('strong',signed(c.odds),'price')),
+          node('small',c.prices.map(signed).join('  /  ')+' · Expires '+time(c.until)));
+      }
+      check.append(node('p','Minimum combined price '+signed(t.minimum)+' · Stressed EV '+pct(t.lowerEV)),
+        node('small','This threshold meets the target and covers break-even after lowering each estimate by 3 percentage points. Only exact qualifying lines at a single book are included.'));
+      head.append(check);
+      if(t.lowerEV<0)head.append(node('p','Below stressed break-even at this price.','warn'));
+    }
+    head.append(node('small','Assumes independent games. Active lineups and book acceptance remain unverified.'));
     article.append(head,...t.legs.map((r,i)=>leg(r,i,archive)));return article;
   }
   function render(auto=false){
@@ -69,7 +86,14 @@
       if(data.legs.length&&data.legs.every(r=>r.until<=now)){
         $('update').textContent='Prices expired · Last research '+time(stamp)+' · Waiting for a fresh market batch.';
       }
-      for(const row of data.coverage)$('coverage').append(group('row',node('b',row.league),node('small',row.count+' quotes · '+row.qualified+' qualified · '+row.reason)));
+      for(const row of data.coverage){
+        const info=node('div');
+        info.append(node('small',row.count+' quotes · '+row.qualified+' qualified · '+row.reason));
+        if(row.officialAt)info.append(node('small','Official NBA report · '+time(row.officialAt)));
+        if(row.count)info.append(node('small',(row.screenAt?'ESPN checked '+time(row.screenAt):'ESPN screen unavailable')+
+          ' · '+(row.excluded||0)+' players excluded on status'));
+        $('coverage').append(group('row',node('b',row.league),info));
+      }
       $('coverage').prepend(node('p','Counts at publication · '+time(stamp)));
     }
     if(ticket.legs)$('ticket').replaceChildren(show(ticket));

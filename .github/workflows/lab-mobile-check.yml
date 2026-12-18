@@ -10,6 +10,10 @@ on:
       - 'three_sport_market_health.js'
       - 'player-exhibit.js'
       - 'scripts/check_lab_mobile.py'
+      - 'ladder-*.js'
+      - 'scripts/build_ladder.cjs'
+      - 'tests/ladder-up.test.cjs'
+      - 'scripts/ladder_reports.py'
       - '.github/workflows/lab-mobile-check.yml'
   workflow_dispatch:
 permissions:
@@ -22,5 +26,13 @@ jobs:
       - uses: actions/checkout@v4
       - run: node --test tests/lab-quotes.test.cjs tests/matchup-markets.test.cjs
       - run: node scripts/test_nfl_matchup_runtime.cjs
+      - name: Check current league injury listings and the official NBA report
+        run: |
+          python3 -m unittest discover -s tests -p 'test_ladder_reports.py'
+          python3 -m unittest discover -s tests -p 'test_nba_game_reports.py'
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y poppler-utils || echo "::warning::Official PDF parser unavailable"
+          fi
+          python3 -m scripts.ladder_reports
       - run: python -m pip install playwright==1.51.0
       - run: python -u scripts/check_lab_mobile.py

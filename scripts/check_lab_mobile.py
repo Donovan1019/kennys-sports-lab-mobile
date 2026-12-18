@@ -127,7 +127,9 @@ def check():
         page.locator('[data-goal="300"]').click()
         page.locator('#size').select_option('4')
         assert page.locator('#ticket .leg').count()==4
-        page.locator('#ticket summary').first.click()
+        page.locator('#ticket .compare summary').click()
+        assert 'Minimum combined price' in page.locator('#ticket .compare').inner_text()
+        page.locator('#ticket .leg summary').first.click()
         assert page.evaluate('document.documentElement.scrollWidth')<=391
         page.locator('#book').select_option('draftkings')
         assert 'Pass' in page.locator('#ticket').inner_text()

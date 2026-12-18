@@ -41,15 +41,47 @@ function history(player,metric,league,today,now){
   if(league!=='nfl'&&records.length&&now-Date.parse(records[0].date)>14*24*hours)return [];
   return records.slice(0,20);
 }
+const teamKey=s=>key(s)==='losangelesclippers'?'laclippers':key(s);
+const playerKey=s=>key(norm(s).replace(/\s+(jr|sr|ii|iii|iv)$/,''));
+const clocks=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:true});
+const espn={nba:'basketball/nba',nhl:'hockey/nhl',nfl:'football/nfl',ncaab:'basketball/mens-college-basketball'};
+function officialReport(report,now){
+  const root='https://ak-static.cms.nba.com/referee/injury/Injury-Report_';
+  if(report?.schema!==1||!Array.isArray(report.games)||!recent(report.published_at,now,4*hours))return false;
+  const stamp=Date.parse(report.published_at);
+  return report.source===root+day(stamp)+'_'+clocks.format(stamp).replace(':','_').replace(/\s/g,'')+'.pdf';
+}
 function availability(report,game,player,team,now){
-  const today=day(now);
-  if(!recent(report?.published_at,now,4*hours))return 'Availability unverified';
-  const matches=(report.games||[]).filter(x=>x.date_et===today&&x.home===game.home&&x.away===game.away);
-  const t=matches.length===1&&matches[0].teams?.[team];
-  if(!t?.submitted||!Array.isArray(t.players))return 'Availability unverified';
-  const entries=t.players.filter(x=>key(x.player)===key(player.name)||String(x.player_id)===String(player.id));
+  const unknown='Availability unverified';
+  if(!officialReport(report,now))return unknown;
+  const matches=report.games.filter(x=>x?.date_et===day(now)&&x.clock_et===clocks.format(Date.parse(game.event_start)).slice(0,5)&&
+    teamKey(x.home)===teamKey(game.home)&&teamKey(x.away)===teamKey(game.away));
+  if(matches.length!==1)return unknown;
+  const groups=Object.entries(matches[0].teams||{}).filter(([label])=>teamKey(label)===teamKey(team));
+  const t=groups.length===1&&groups[0][1];
+  if(t?.submitted!==true||!Array.isArray(t.players))return unknown;
+  const entries=t.players.filter(x=>x&&((x.player_id!=null&&String(x.player_id)===String(player.id))||
+    playerKey(x.player)===playerKey(player.name)));
   if(!entries.length)return 'Not listed on submitted report';
-  return entries.length===1&&entries[0].status==='Available'?'Reported available':null;
+  const entry=entries[0];
+  return entries.length===1&&entry.status==='Available'&&key(entry.player)===key(player.name)&&
+    (entry.player_id==null||String(entry.player_id)===String(player.id))?'Reported available':null;
+}
+function riskIndex(league,report,now){
+  if(report?.league!==league||!espn[league]||!recent(report.checked,now,30*60000)||
+    report.source!=='https://site.api.espn.com/apis/site/v2/sports/'+espn[league]+'/injuries')return new Map();
+  const index=new Map();
+  for(const [team,rows] of Object.entries(report.teams||{})){
+    if(!teamKey(team)||!Array.isArray(rows))continue;
+    const group=index.get(teamKey(team))||new Set();
+    for(const r of rows){
+      if(!playerKey(r?.name)||!norm(r.status))continue;
+      group.add(playerKey(r.name));
+      if(r.id&&['nba','ncaab'].includes(league))group.add('id:'+r.id);
+    }
+    if(group.size)index.set(teamKey(team),group);
+  }
+  return index;
 }
 // An abbreviated official box score needs a unique full-name roster match.
 function nhlIdentity(name,team,roster,now){
@@ -75,6 +107,10 @@ function analyze(league,data,now){
   if(!stats||!Array.isArray(stats.players)||stats.source!==(sources[league]||'espn-public-boxscore')||
     (stats.sport&&stats.sport!==league)||!recent(stats.fetched_at,now,48*hours))return done('No current verified game logs');
   if(league==='nfl'&&data.audit?.status!=='SOURCE_PROVENANCE_VERIFIED')return done('NFL game logs unverified');
+  const risks=riskIndex(league,data.listings,now),excluded=new Set();
+  summary.listedTeams=risks.size;
+  if(risks.size)summary.screenAt=data.listings.checked;
+  if(league==='nba'&&officialReport(injuries,now))summary.officialAt=injuries.published_at;
   const byName=new Map();
   for(const p of stats.players){
     if(!p?.id||!key(p.name)||!Array.isArray(p.games))continue;
@@ -117,8 +153,13 @@ function analyze(league,data,now){
       const player=players[0];
       // No receiver markets without route and cornerback evidence.
       if(league==='nfl'&&(['WR','TE'].includes(player.position)||['Receiving yards','Receptions'].includes(metric)))continue;
-      const available=availability(injuries,g,{...player,name:a.player},g[side],now);
-      if(!available)continue;
+      const available=availability(league==='nba'?injuries:null,g,{...player,name:a.player},g[side],now);
+      const flags=risks.get(teamKey(g[side]));
+      if(!available||flags?.has(playerKey(a.player))||flags?.has('id:'+player.id)){
+        excluded.add(player.id);
+        continue;
+      }
+      const official=available!=='Availability unverified'?injuries.source:null;
       const logs=history(player,metric,league,today,now),n=logs.length;
       if(n<8)continue;
       const usage=logs.map(x=>x.usage).filter(Number.isFinite);
@@ -141,7 +182,8 @@ function analyze(league,data,now){
         legs.push({league:summary.league,sport,game:g.event_id,event:r.event,team:g[side],opponent:g[other],
           id:league+'/'+player.id,player:r.player,book:r.bookmaker,market:metric,side:r.selection,line:r.point,
           price:r.price,start,observed,until:Math.min(start,observed+900000),p,cost,marketP,projection,
-          n,hits,last,values:logs.slice(0,10).map(x=>x.value),latest:logs[0].date,role,available,
+          n,hits,last,values:logs.slice(0,10).map(x=>x.value),latest:logs[0].date,role,available,official,
+          officialAt:official?injuries.published_at:null,screenAt:flags?data.listings.checked:null,
           vs:opponents.length?{hits:opponents.filter(hit).length,n:opponents.length}:null,
           allowed:allowed.length>=5?{avg:mean(allowed),n:allowed.length}:null,
           source:stats.source,provider:feed.source,historyAt:stats.fetched_at,
@@ -150,20 +192,24 @@ function analyze(league,data,now){
       }
     }
   }
+  summary.excluded=excluded.size;
   summary.qualified=legs.length;
   return done(legs.length?'Screened':summary.count?'No paired lines passed the evidence and value checks':'No matching fresh player lines');
 }
 function main(){
   const read=k=>{try{return JSON.parse(fs.readFileSync(path.join('feed',k+'.json'),'utf8'))}catch{return null}};
+  const check=k=>{try{return JSON.parse(fs.readFileSync(path.join('data','ladder_checks',k+'.json'),'utf8'))}catch{return null}};
   const now=Date.now(),out={schema:1,date:day(now),generated:new Date(now).toISOString(),legs:[],coverage:[]};
   for(const [league,slug] of Object.entries(sports)){
     const feed=read(league+'_props');
     try{
       const {legs,summary}=analyze(league,{feed,stats:feed&&read(league==='nhl'?'nhl_official_player_stats':league+'_player_stats'),
-        roster:league==='nhl'&&read('team_directory_nhl'),injuries:feed&&read(league+'_injury_reports'),calendar:feed&&read(slug+'_line_movement'),
+        roster:league==='nhl'&&read('team_directory_nhl'),listings:feed&&check(league),
+        injuries:league==='nba'&&[check('nba_official'),read('nba_injury_reports')].filter(r=>officialReport(r,now))
+          .sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))[0],calendar:feed&&read(slug+'_line_movement'),
         results:feed&&read(league+'_completed_games'),audit:league==='nfl'&&read('nfl_player_stats_audit')},now);
       out.coverage.push(summary);out.legs.push(...legs);
-      console.log(league,summary.count,summary.pairs,summary.qualified,summary.reason);
+      console.log(league,summary.count,summary.pairs,summary.qualified,summary.reason,'risk exclusions',summary.excluded??0,summary.officialAt||'');
     }catch(error){
       console.warn(league,error.message);
       out.coverage.push({league:league.toUpperCase(),reason:'Invalid input',qualified:0,count:0});

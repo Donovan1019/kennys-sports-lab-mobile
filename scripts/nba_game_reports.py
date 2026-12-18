@@ -147,13 +147,13 @@ def read(url, limit):
         return data
 
 
-def generate():
+def generate(dest=None):
     now=datetime.now(timezone.utc)
     local=now.astimezone(EAST)
     season=local.year if local.month>=9 else local.year-1
     index=f"https://official.nba.com/nba-injury-report-{season}-{str(season+1)[-2:]}-season/"
     html=read(index,4_000_000).decode("utf-8")
-    dest=ROOT/"nba_injury_reports.json"
+    dest=dest or ROOT/"nba_injury_reports.json"
     existing=json.loads(dest.read_text()) if dest.exists() else {}
     directory=json.loads((ROOT/"team_directory_nba.json").read_text())
     for published,url in candidates(html,now)[:3]:
