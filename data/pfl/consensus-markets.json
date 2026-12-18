@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "source": "ufcalendar-consensus-matched",
-  "generatedAt": "2026-12-18T20:33:52.776Z",
-  "matched": 10,
-  "unmatched": 4,
+  "generatedAt": "2026-12-18T21:34:12.301Z",
+  "matched": 8,
+  "unmatched": 6,
   "rows": [
     {
       "totalRounds": [],
@@ -14,7 +14,7 @@
       "book": null,
       "bookVerified": false,
       "bettingReady": false,
-      "recordedAt": "2026-12-18T20:20:47.120Z",
+      "recordedAt": "2026-12-18T21:20:47.229Z",
       "sources": 12,
       "markets": [
         {
@@ -23,10 +23,10 @@
         },
         {
           "selection": "Andreeas Binder",
-          "american": 234
+          "american": 235
         }
       ],
-      "fairProbabilityA": 0.7167
+      "fairProbabilityA": 0.7173
     },
     {
       "totalRounds": [],
@@ -99,29 +99,6 @@
     },
     {
       "totalRounds": [],
-      "fightId": "pfl-401931775",
-      "eventId": "pfl-lyon-lapilus-vs-mckee",
-      "sourceFightId": 93563,
-      "source": "ufcalendar-consensus",
-      "book": null,
-      "bookVerified": false,
-      "bettingReady": false,
-      "recordedAt": "2026-12-18T18:50:52.554Z",
-      "sources": 12,
-      "markets": [
-        {
-          "selection": "Bafode Gassama",
-          "american": -375
-        },
-        {
-          "selection": "Coby Bradford",
-          "american": 277
-        }
-      ],
-      "fairProbabilityA": 0.7485
-    },
-    {
-      "totalRounds": [],
       "fightId": "pfl-401935636",
       "eventId": "pfl-lyon-lapilus-vs-mckee",
       "sourceFightId": 93720,
@@ -129,7 +106,7 @@
       "book": null,
       "bookVerified": false,
       "bettingReady": false,
-      "recordedAt": "2026-12-18T20:20:36.825Z",
+      "recordedAt": "2026-12-18T20:50:38.696Z",
       "sources": 12,
       "markets": [
         {
@@ -138,33 +115,10 @@
         },
         {
           "selection": "Bryce Meredith",
-          "american": -233
+          "american": -234
         }
       ],
-      "fairProbabilityA": 0.3371
-    },
-    {
-      "totalRounds": [],
-      "fightId": "pfl-401936457",
-      "eventId": "pfl-lyon-lapilus-vs-mckee",
-      "sourceFightId": 94119,
-      "source": "ufcalendar-consensus",
-      "book": null,
-      "bookVerified": false,
-      "bettingReady": false,
-      "recordedAt": "2026-12-18T19:20:38.887Z",
-      "sources": 12,
-      "markets": [
-        {
-          "selection": "Ciaran Clarke",
-          "american": 119
-        },
-        {
-          "selection": "Gocha Shainidze",
-          "american": -150
-        }
-      ],
-      "fairProbabilityA": 0.4322
+      "fairProbabilityA": 0.3368
     },
     {
       "totalRounds": [],
@@ -190,19 +144,7 @@
       "fairProbabilityA": 0.6542
     },
     {
-      "totalRounds": [
-        {
-          "line": 1.5,
-          "over": {
-            "american": -130
-          },
-          "under": {
-            "american": 100
-          },
-          "recordedAt": "2026-12-18T19:20:25.557Z",
-          "sources": 4
-        }
-      ],
+      "totalRounds": [],
       "fightId": "pfl-401935639",
       "eventId": "pfl-lyon-lapilus-vs-mckee",
       "sourceFightId": 93873,
@@ -258,11 +200,19 @@
       "reason": "NO_EXACT_MATCH"
     },
     {
+      "fightId": 93563,
+      "reason": "STALE_CONSENSUS"
+    },
+    {
       "fightId": 95605,
       "reason": "NO_EXACT_MATCH"
     },
     {
       "fightId": 93422,
+      "reason": "STALE_CONSENSUS"
+    },
+    {
+      "fightId": 94119,
       "reason": "STALE_CONSENSUS"
     }
   ],
