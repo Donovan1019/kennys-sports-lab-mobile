@@ -1,6 +1,7 @@
 import unittest
+from unittest.mock import patch
 from datetime import timedelta
-from scripts.nba_game_reports import collect, candidates, stamp, page_rows
+from scripts.nba_game_reports import collect, candidates, stamp, page_rows, public_reports
 
 NOW=stamp("2026-12-16_09_00PM")
 URL="https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_09_00PM.pdf"
@@ -51,3 +52,32 @@ class Games(unittest.TestCase):
         self.assertEqual(candidates(URL.replace("nba.com","example.com"),NOW),[])
         with self.assertRaises(ValueError):
             list(page_rows(fixture(),NOW+timedelta(minutes=15)))
+
+
+    def test_direct_public_report_times_when_index_unavailable(self):
+        for failure in [OSError('Index unavailable'), ValueError('No index')]:
+            with patch('scripts.nba_game_reports.read',side_effect=failure):
+                now=stamp('2026-12-18_12_07AM')
+                links=public_reports('index',now)
+                self.assertEqual(len(links),5)
+                self.assertTrue(links[0][1].endswith('2026-12-18_12_00AM.pdf'))
+                self.assertTrue(links[1][1].endswith('2026-12-17_11_45PM.pdf'))
+                for when,url in links:
+                    self.assertEqual(candidates(url,now),[(when,url)])
+        with patch('scripts.nba_game_reports.read',return_value=URL.encode()):
+            self.assertEqual(public_reports('index',NOW),[(NOW,URL)])
+
+
+    def test_discard_ambiguous_prose_but_keep_unambiguous_status(self):
+        extra = ('<word xMin="426" yMin="154">Smith, Ana</word>'
+                 '<word xMin="587" yMin="154">Available</word>'
+                 '<word xMin="667" yMin="141">Wrapped detail</word>')
+        xml=fixture().replace('</page>',extra+'</page>',1)
+        rows=list(page_rows(xml,NOW))
+        self.assertEqual(rows[0],(*A[:5],''))
+        self.assertEqual(rows[1],('','','','Smith, Ana','Available',''))
+        self.assertEqual(rows[2],B)
+        game=collect(rows,TEAMS,NOW,URL)['games'][0]
+        self.assertEqual([x['status'] for x in game['teams'][A[2]]['players']],['Out','Available'])
+        with self.assertRaises(ValueError):
+            list(page_rows(xml.replace('Wrapped detail','NOT YET SUBMITTED'),NOW))

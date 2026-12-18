@@ -23,14 +23,14 @@ input,select{display:block;margin-top:5px;font-size:15px;border:1px solid #34473
 .big{font-size:35px;font-weight:850;letter-spacing:-.04em}.warn{font-size:12px;font-weight:750;color:#ffd18c}
 .stats{border-block:1px solid #374832;padding:13px 0;margin:13px 0}.stats span{font-size:11px;color:#bccaba;display:block}
 .stats b{font-size:18px}.leg{padding:16px;border-top:1px solid #2f4132}.line{align-items:flex-start}
-.price{font-weight:800;font-size:19px;color:#baff55}.bet{font-weight:650;margin:4px 0}.row{padding:6px 0}
+.compare{margin:10px 0;padding:12px 0;border-block:1px solid #374832}.compare p{margin-top:10px}.row>div{text-align:right}.price{font-weight:800;font-size:19px;color:#baff55}.bet{font-weight:650;margin:4px 0}.row{padding:6px 0}
 .leg summary{padding:12px 0 0}.leg p{margin:6px 0}.box{padding:14px}.box p{margin-top:9px}
 summary{font-weight:700;cursor:pointer;font-size:14px}details[open] summary{margin-bottom:10px}
 .form{display:flex;gap:3px;margin:9px 0}.form span{flex:1;text-align:center;padding:6px 0;font:600 11px system-ui;border-radius:5px;background:#342820;color:#ffd3ab}
 .form .hit{background:#233c21;color:#c5ff91}#archive{margin-top:8px}#reload{margin-top:14px}
 [hidden]{display:none!important}@media(max-width:360px){main{padding-inline:10px}.stats b{font-size:15px}.leg,.overview{padding:12px}header svg{width:70px}}
 </style>
-<script defer src="./ladder-engine.js?v=1"></script><script defer src="./ladder-up.js?v=1"></script>
+<script defer src="./ladder-engine.js?v=2"></script><script defer src="./ladder-up.js?v=2"></script>
 </head>
 <body><main>
 <nav><a href="./index.html">‹ Home</a><a href="./top-3-consensus.html">Pro Picks</a><a aria-current="page" href="./ladder-up.html">Ladder Up</a></nav>
@@ -55,6 +55,8 @@ summary{font-weight:700;cursor:pointer;font-size:14px}details[open] summary{marg
 <p>Each target accepts a calculated price from the target through 24 points above it. The model checks upcoming events today in Eastern time, matches teams and start times, and requires both sides of a half-point player line at one book. A price expires after 15 minutes or at game time.</p>
 <p>Each leg needs at least 8 prior appearances, 60% hits in up to 20 games, 3 hits in the last 5 and an average on the selected side. The estimate adds 2 hits and 2 misses to reduce small-sample extremes. It must beat the break-even price. Large market disagreements, unstable recorded workloads and flagged absences are excluded. NFL receiving props require separate coverage evidence.</p>
 <p>The search shortlists up to 5 price bands per game and 18 games per book. It favors higher estimates after a sample-size and form penalty. Each ticket uses different games, teams and players. Targets may share legs with one another.</p>
+<p>Fresh NBA team reports must match the date, matchup and scheduled time. An unresolved listing on the team’s ESPN injury list also excludes that player. Missing reports and unlisted players do not confirm participation.</p>
+<p>Book comparisons use the same game, player, side, market and line for every leg. Prices are calculated from screened singles. The book may offer a different combined price or reject the combination.</p>
 <p>20,000 trials assume independent games. The stress test subtracts 3 percentage points per leg. The estimated return, fair price and expected value use multiplied probabilities and prices. Correlation, actual combined offers, injury updates, starters and settlement rules remain unverified. These estimates have no validated win guarantee.</p>
 </details>
 <button id="reload">Check latest published lines</button>

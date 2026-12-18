@@ -37,6 +37,26 @@ def candidates(html, now):
     return sorted(found, reverse=True)
 
 
+def public_reports(index, now):
+    """Use the dated public PDFs if the season index is unavailable or stale."""
+    try:
+        linked = candidates(read(index, 4_000_000).decode("utf-8"), now)
+    except (OSError, ValueError) as err:
+        print("NBA season index unavailable:", type(err).__name__)
+        linked = []
+    if linked and now - linked[0][0] < timedelta(minutes=30):
+        return linked[:3]
+    utc = now.astimezone(timezone.utc)
+    quarter = utc.replace(minute=(utc.minute//15)*15, second=0, microsecond=0)
+    choices = set(linked[:2])
+    for delta in [0, 15, 30, 45, 60]:
+        published = (quarter - timedelta(minutes=delta)).astimezone(EAST)
+        path = published.strftime("%Y-%m-%d_%I_%M%p")
+        url = f"https://ak-static.cms.nba.com/referee/injury/Injury-Report_{path}.pdf"
+        choices.add((published, url))
+    return sorted(choices, reverse=True)
+
+
 def page_rows(xml, published):
     """Separate table cells by x position. Wrap reasons onto the closest player row on the same page."""
     pages = ET.fromstring(xml).findall(".//{*}page")
@@ -76,13 +96,22 @@ def page_rows(xml, published):
                 rows.append((y,cells,[]))
             if reason:
                 reasons.append((y,reason))
+        # A wrapped diagnosis can land between two unambiguous status rows.
+        # Suppress the page's prose in that case. Never drop a submission marker.
+        redact = False
         for y,reason in reasons:
             near = sorted((abs(y-r[0]),i) for i,r in enumerate(rows))
             if not near or near[0][0]>19 or (len(near)>1 and near[0][0]==near[1][0]):
-                raise ValueError("Ambiguous report reason")
+                if "SUBMITTED" in reason or "NOT YET" in reason:
+                    raise ValueError("Ambiguous submission status")
+                redact = True
+                continue
             rows[near[0][1]][2].append(reason)
         for _,row,reason in rows:
-            yield (*row, " ".join(reason))
+            note = " ".join(reason)
+            if redact and note != "NOT YET SUBMITTED":
+                note = ""
+            yield (*row, note)
 
 
 def collect(rows, directory, published, url):
@@ -119,7 +148,7 @@ def collect(rows, directory, published, url):
             team = expected[0]
             entries = game["teams"][name] = {"submitted":reason!="NOT YET SUBMITTED","players":[]}
         if not team:
-            raise ValueError("No team context")
+            raise ValueError("No team context for "+repr((when,pair,name,raw,status)))
         if not raw and not status and reason=="NOT YET SUBMITTED" and name:
             continue
         if not raw or status not in STATES or not entries["submitted"]:
@@ -147,16 +176,15 @@ def read(url, limit):
         return data
 
 
-def generate():
+def generate(dest=None):
     now=datetime.now(timezone.utc)
     local=now.astimezone(EAST)
     season=local.year if local.month>=9 else local.year-1
     index=f"https://official.nba.com/nba-injury-report-{season}-{str(season+1)[-2:]}-season/"
-    html=read(index,4_000_000).decode("utf-8")
-    dest=ROOT/"nba_injury_reports.json"
+    dest=dest or ROOT/"nba_injury_reports.json"
     existing=json.loads(dest.read_text()) if dest.exists() else {}
     directory=json.loads((ROOT/"team_directory_nba.json").read_text())
-    for published,url in candidates(html,now)[:3]:
+    for published,url in public_reports(index,now):
         if existing.get("published_at") and published<=datetime.fromisoformat(existing["published_at"]):
             print("Retaining latest validated report",existing["published_at"])
             return

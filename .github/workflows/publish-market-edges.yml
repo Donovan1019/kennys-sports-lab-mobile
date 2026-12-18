@@ -7,6 +7,7 @@ on:
       - 'home_best_moneyline_parlay.js'
       - 'ladder-engine.js'
       - 'scripts/build_ladder.cjs'
+      - 'scripts/ladder_reports.py'
       - '.github/workflows/publish-market-edges.yml'
   workflow_dispatch:
   workflow_run:
@@ -132,6 +133,14 @@ jobs:
         shell: bash
         run: |
           python -m scripts.join_verified_markets
+      - name: Check current league injury listings and the official NBA report
+        run: |
+          python3 -m unittest discover -s tests -p 'test_ladder_reports.py'
+          python3 -m unittest discover -s tests -p 'test_nba_game_reports.py'
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y poppler-utils || echo "::warning::Official PDF parser unavailable"
+          fi
+          python3 -m scripts.ladder_reports
       - name: Research Ladder Up from the same player and game batch
         run: |
           node --test tests/ladder-up.test.cjs
