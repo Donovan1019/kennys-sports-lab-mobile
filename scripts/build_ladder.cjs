@@ -1,0 +1,183 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const {rank,decimal,day}=require('../ladder-engine.js');
+const {quotes,norm,recent}=require('../matchup-markets.js');
+const sports={nba:'basketball_nba',nhl:'icehockey_nhl',nfl:'americanfootball_nfl',
+  ncaab:'basketball_ncaab',wnba:'basketball_wnba',mlb:'baseball_mlb',
+  ncaaf:'americanfootball_ncaaf',ufc:'mma_mixed_martial_arts',pfl:'mma_pfl',epl:'soccer_epl'};
+const labels={points:'Points',assists:'Assists',rebounds:'Rebounds',threes:'Threes',goals:'Goals',
+  shots_on_goal:'Shots on goal',points_rebounds:'Points + Rebounds',points_assists:'Points + Assists',
+  rebounds_assists:'Rebounds + Assists',points_rebounds_assists:'Points + Rebounds + Assists',
+  pass_yds:'Passing yards',rush_yds:'Rushing yards',pass_tds:'Passing touchdowns',
+  receptions:'Receptions',reception_yds:'Receiving yards',hits:'Hits',strikeouts:'Strikeouts',
+  total_bases:'Total bases',takedowns:'Takedowns',significant_strikes:'Significant strikes',shots:'Shots'};
+const sources={nba:'espn-public-boxscore',nhl:'nhl-official-boxscore',ncaab:'ESPN college box scores',nfl:'nflverse-stats-player-week'};
+const mean=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
+const key=x=>norm(x).replace(/[^a-z0-9]/g,'');
+const hours=3600000;
+function history(player,metric,league,today,now){
+  const records=[],seen=new Set();
+  for(const g of player.games||[]){
+    if(!g?.values)continue;
+    const id=g.game_id||g.event_id;
+    if(!id)continue;
+    let date=String(g.date||'').slice(0,10);
+    if(league==='nfl'){
+      const season=Number(today.slice(0,4))-(Number(today.slice(5,7))<3?1:0);
+      if(g.season!==season||g.season_type!=='REG'||!Number.isInteger(g.week)||g.week<1||g.week>18)continue;
+      date=season+' W'+String(g.week).padStart(2,'0');
+    }else if(!/^\d{4}-\d\d-\d\d$/.test(date)||date>=today||
+      !(Date.parse(date)>=now-145*24*hours))continue;
+    const parts=metric.split(' + ').map(k=>g.values[k]);
+    if(!parts.every(v=>Number.isFinite(v)&&v>=0))continue;
+    if(seen.has(id))return [];
+    seen.add(id);
+    const usage=league==='nfl'?(metric.startsWith('Passing')?'Pass Attempts':metric.startsWith('Rushing')?'Rush Attempts':'Targets'):'Minutes';
+    const value=parts.reduce((a,b)=>a+b,0);
+    if(g.values.Minutes===0)continue;
+    records.push({date,value,usage:g.values[usage],unit:usage,vs:g.opponent_abbr});
+  }
+  records.sort((a,b)=>b.date.localeCompare(a.date));
+  if(league!=='nfl'&&records.length&&now-Date.parse(records[0].date)>14*24*hours)return [];
+  return records.slice(0,20);
+}
+function availability(report,game,player,team,now){
+  const today=day(now);
+  if(!recent(report?.published_at,now,4*hours))return 'Availability unverified';
+  const matches=(report.games||[]).filter(x=>x.date_et===today&&x.home===game.home&&x.away===game.away);
+  const t=matches.length===1&&matches[0].teams?.[team];
+  if(!t?.submitted||!Array.isArray(t.players))return 'Availability unverified';
+  const entries=t.players.filter(x=>key(x.player)===key(player.name)||String(x.player_id)===String(player.id));
+  if(!entries.length)return 'Not listed on submitted report';
+  return entries.length===1&&entries[0].status==='Available'?'Reported available':null;
+}
+// An abbreviated official box score needs a unique full-name roster match.
+function nhlIdentity(name,team,roster,now){
+  if(!recent(roster?.generated_at,now,48*hours))return '';
+  const teams=roster.teams.filter(t=>key(t.displayName)===key(team));
+  if(teams.length!==1)return '';
+  const initials=x=>key(x)[0]+key(x.split(/\s+/).slice(1).join(' '));
+  const matches=(roster.rosters[teams[0].id]?.players||[]).filter(p=>p.id&&p.displayName&&
+    initials(p.displayName)===initials(name));
+  return matches.length===1&&key(matches[0].displayName)===key(name)?initials(name):'';
+}
+function analyze(league,data,now){
+  const sport=sports[league], {feed,stats,injuries,calendar,results}=data;
+  const today=day(now),summary={league:league.toUpperCase(),count:0,pairs:0,qualified:0};
+  const legs=[];
+  const done=reason=>({summary:{...summary,reason},legs});
+  if(!feed)return done('No integrated player lines');
+  if(feed.status!=='ok'||feed.sport!==sport||!Array.isArray(feed.odds))return done('Unverified player feed');
+  const scheduled=(calendar?.current_slate||[]).filter(g=>g?.schedule_source==='ESPN scoreboard'&&
+    Date.parse(g.event_start)>now&&day(Date.parse(g.event_start))===today);
+  if(!scheduled.length)return done('No remaining games on the verified ET schedule');
+  if(!recent(feed.fetched_at,now))return done('Prices expired');
+  if(!stats||!Array.isArray(stats.players)||stats.source!==(sources[league]||'espn-public-boxscore')||
+    (stats.sport&&stats.sport!==league)||!recent(stats.fetched_at,now,48*hours))return done('No current verified game logs');
+  if(league==='nfl'&&data.audit?.status!=='SOURCE_PROVENANCE_VERIFIED')return done('NFL game logs unverified');
+  const byName=new Map();
+  for(const p of stats.players){
+    if(!p?.id||!key(p.name)||!Array.isArray(p.games))continue;
+    const k=key(p.name);
+    if(!byName.has(k))byName.set(k,[]);
+    byName.get(k).push(p);
+  }
+  for(const g of scheduled){
+    const start=Date.parse(g.event_start);
+    const rows=quotes(scheduled,sport,String(g.event_id),start,feed,true,now);
+    const pairs=new Map();
+    for(const r of rows){
+      if(!recent(r.updated_at,now)||r.point%1!==.5||!key(r.player)||!r.player_id)continue;
+      const k=JSON.stringify([r.event_id,r.team,r.player_id,key(r.player),r.market,r.point,r.bookmaker]);
+      if(!pairs.has(k))pairs.set(k,[]);
+      pairs.get(k).push(r);
+      summary.count++;
+    }
+    for(const pair of pairs.values()){
+      if(pair.length!==2||pair[0].selection===pair[1].selection)continue;
+      const [a,b]=pair, metric=labels[a.market.slice(7)];
+      const overround=1/decimal(a.price)+1/decimal(b.price);
+      if(!metric||overround<1||overround>1.2)continue;
+      summary.pairs++;
+      const side=a.event.split(' @ ')[0]===a.team?'away':'home',other=side==='away'?'home':'away';
+      const code=side=>{
+        const c=g.team_aliases?.[side]?.[0];
+        return league==='nhl'?({NJ:'NJD',TB:'TBL',SJ:'SJS',LA:'LAK',WSH:'WSH',UTAH:'UTA'}[c]||c):c;
+      };
+      const abbr=code(side),opp=code(other);
+      let possible=byName.get(key(a.player))||[];
+      if(league==='nhl'&&!possible.length){
+        const short=nhlIdentity(a.player,g[side],data.roster,now);
+        possible=(byName.get(short)||[]).filter(p=>/^[A-Z]\.\s/i.test(p.name));
+      }
+      const players=possible.filter(p=>league==='ncaab' ?
+        p.team_id!=null&&String(p.team_id)===String(g.espn_team_ids?.[side]):
+        key(p.team)&&[key(g[side]),key(abbr)].includes(key(p.team)));
+      if(players.length!==1)continue;
+      const player=players[0];
+      // No receiver markets without route and cornerback evidence.
+      if(league==='nfl'&&(['WR','TE'].includes(player.position)||['Receiving yards','Receptions'].includes(metric)))continue;
+      const available=availability(injuries,g,{...player,name:a.player},g[side],now);
+      if(!available)continue;
+      const logs=history(player,metric,league,today,now),n=logs.length;
+      if(n<8)continue;
+      const usage=logs.map(x=>x.usage).filter(Number.isFinite);
+      const role=usage.length>=8?{unit:logs[0].unit,last:mean(usage.slice(0,5)),prior:mean(usage.slice(5))}:null;
+      if(role&&role.prior>0&&Math.abs(role.last/role.prior-1)>.35)continue;
+      const opponents=logs.filter(x=>opp&&x.vs===opp);
+      const allowed=results?.source==='espn-public-completed-league-games'&&recent(results.fetched_at,now,72*hours)?
+        results.games.filter(x=>Date.parse(x.date)<now&&Date.parse(x.date)>now-100*24*hours&&
+          [x.home,x.away].includes(g[other])).sort((x,y)=>Date.parse(y.date)-Date.parse(x.date))
+          .slice(0,10).map(x=>x.home===g[other]?x.away_score:x.home_score).filter(Number.isFinite):[];
+      for(const r of pair){
+        const hit=x=>r.selection==='Over'?x.value>r.point:x.value<r.point;
+        const hits=logs.filter(hit).length,last=logs.slice(0,5).filter(hit).length;
+        const p=(hits+2)/(n+4),cost=1/decimal(r.price),marketP=cost/overround;
+        const projection=mean(logs.map(x=>x.value));
+        if(last<3||hits/n<.60||p<.54||p<=cost||p-marketP>.19||!hit({value:projection}))continue;
+        if(opponents.length>=3&&opponents.filter(hit).length/opponents.length<.4)continue;
+        const observed=Math.min(...pair.map(x=>Date.parse(x.updated_at)));
+        const uncertainty=Math.sqrt(p*(1-p)/(n+4));
+        legs.push({league:summary.league,sport,game:g.event_id,event:r.event,team:g[side],opponent:g[other],
+          id:league+'/'+player.id,player:r.player,book:r.bookmaker,market:metric,side:r.selection,line:r.point,
+          price:r.price,start,observed,until:Math.min(start,observed+900000),p,cost,marketP,projection,
+          n,hits,last,values:logs.slice(0,10).map(x=>x.value),latest:logs[0].date,role,available,
+          vs:opponents.length?{hits:opponents.filter(hit).length,n:opponents.length}:null,
+          allowed:allowed.length>=5?{avg:mean(allowed),n:allowed.length}:null,
+          source:stats.source,provider:feed.source,historyAt:stats.fetched_at,
+          score:p-uncertainty-(last<4?.015:0)-(available==='Availability unverified'?.01:0),
+          status:'RESEARCH'});
+      }
+    }
+  }
+  summary.qualified=legs.length;
+  return done(legs.length?'Screened':summary.count?'No paired lines passed the evidence and value checks':'No matching fresh player lines');
+}
+function main(){
+  const read=k=>{try{return JSON.parse(fs.readFileSync(path.join('feed',k+'.json'),'utf8'))}catch{return null}};
+  const now=Date.now(),out={schema:1,date:day(now),generated:new Date(now).toISOString(),legs:[],coverage:[]};
+  for(const [league,slug] of Object.entries(sports)){
+    const feed=read(league+'_props');
+    try{
+      const {legs,summary}=analyze(league,{feed,stats:feed&&read(league==='nhl'?'nhl_official_player_stats':league+'_player_stats'),
+        roster:league==='nhl'&&read('team_directory_nhl'),injuries:feed&&read(league+'_injury_reports'),calendar:feed&&read(slug+'_line_movement'),
+        results:feed&&read(league+'_completed_games'),audit:league==='nfl'&&read('nfl_player_stats_audit')},now);
+      out.coverage.push(summary);out.legs.push(...legs);
+      console.log(league,summary.count,summary.pairs,summary.qualified,summary.reason);
+    }catch(error){
+      console.warn(league,error.message);
+      out.coverage.push({league:league.toUpperCase(),reason:'Invalid input',qualified:0,count:0});
+    }
+  }
+  const tickets=rank(out,now);
+  console.log('Ladder Up',tickets.map(t=>[t.target,t.odds??'PASS',t.legs?.length||0]));
+  const prior=read('ladder_up');
+  if(!out.legs.length&&prior?.schema===1&&prior.date===out.date&&prior.legs?.length&&
+      prior.legs.every(r=>r.until<=now)&&out.coverage.some(r=>r.reason==='Prices expired')){
+    console.log('Preserving expired research with its original publication time');
+    return;
+  }
+  fs.writeFileSync('feed/ladder_up.json',JSON.stringify(out)+'\n');
+}
+if(require.main===module)main();
+module.exports={analyze,history,availability};
