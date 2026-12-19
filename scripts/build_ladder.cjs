@@ -2,10 +2,11 @@
 const fs=require('node:fs'),path=require('node:path');
 const {rank,decimal,day}=require('../ladder-engine.js');
 const {quotes,norm,recent}=require('../matchup-markets.js');
+const gamesEngine=require('./ladder_games.cjs');
 const sports={nba:'basketball_nba',nhl:'icehockey_nhl',nfl:'americanfootball_nfl',
   ncaab:'basketball_ncaab',wnba:'basketball_wnba',mlb:'baseball_mlb',
   ncaaf:'americanfootball_ncaaf',ufc:'mma_mixed_martial_arts',pfl:'mma_pfl',epl:'soccer_epl'};
-const labels={points:'Points',assists:'Assists',rebounds:'Rebounds',threes:'Threes',goals:'Goals',
+const labels={points_alternate:'Points',points:'Points',assists:'Assists',rebounds:'Rebounds',threes:'Threes',goals:'Goals',
   shots_on_goal:'Shots on goal',points_rebounds:'Points + Rebounds',points_assists:'Points + Assists',
   rebounds_assists:'Rebounds + Assists',points_rebounds_assists:'Points + Rebounds + Assists',
   pass_yds:'Passing yards',rush_yds:'Rushing yards',pass_tds:'Passing touchdowns',
@@ -45,7 +46,7 @@ function history(player,metric,league,today,now){
 const teamKey=s=>key(s)==='losangelesclippers'?'laclippers':key(s);
 const playerKey=s=>key(norm(s).replace(/\s+(jr|sr|ii|iii|iv)$/,''));
 const clocks=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:true});
-const espn={nba:'basketball/nba',nhl:'hockey/nhl',nfl:'football/nfl',ncaab:'basketball/mens-college-basketball'};
+const espn={wnba:'basketball/wnba',mlb:'baseball/mlb',ncaaf:'football/college-football',epl:'soccer/eng.1',nba:'basketball/nba',nhl:'hockey/nhl',nfl:'football/nfl',ncaab:'basketball/mens-college-basketball'};
 function officialReport(report,now){
   const root='https://ak-static.cms.nba.com/referee/injury/Injury-Report_';
   if(report?.schema!==1||!Array.isArray(report.games)||!recent(report.published_at,now,4*hours))return false;
@@ -154,7 +155,7 @@ function analyze(league,data,now){
     const pairs=new Map();
     for(const r of rows){
       if(!recent(r.updated_at,now)||r.point%1!==.5||!key(r.player)||!r.player_id)continue;
-      const k=JSON.stringify([r.event_id,r.team,r.player_id,key(r.player),r.market,r.point,r.bookmaker]);
+      const k=JSON.stringify([r.event_id,r.team,r.player_id,key(r.player),r.market.replace(/_alternate$/,''),r.point,r.bookmaker]);
       if(!pairs.has(k))pairs.set(k,[]);
       pairs.get(k).push(r);
       summary.count++;
@@ -243,6 +244,14 @@ function updateClubRecord(records,out,ticket,read){
     for(const leg of record.legs){
       if(leg.result!=='PENDING')continue;
       const league=leg.league.toLowerCase();
+      if(leg.kind==='game'){
+        for(const suffix of ['_ladder_finals','_completed_games']){
+          if(leg.result!=='PENDING')break;
+          if(!byLeague.has(league+suffix))byLeague.set(league+suffix,read(league+suffix));
+          gamesEngine.settle(leg,byLeague.get(league+suffix),out.generated);
+        }
+        continue;
+      }
       if(!byLeague.has(league))byLeague.set(league,read(league==='nhl'?'nhl_official_player_stats':league+'_player_stats'));
       const stats=byLeague.get(league);
       if(!sources[league]||stats?.source!==sources[league]||!Array.isArray(stats.players)||
@@ -270,10 +279,30 @@ function updateClubRecord(records,out,ticket,read){
   if(ticket.legs&&!records.some(r=>r.date===out.date)){
     records.push({date:out.date,generated:out.generated,book:ticket.book,odds:ticket.odds,
       p:ticket.p,stress:ticket.legs.reduce((p,l)=>p*(l.p-.03),1),result:'PENDING',
-      legs:ticket.legs.map(({league,game,start,event,team,oppCode,id,player,market,side,line,price,p,observed})=>
-        ({league,game,start,event,team,oppCode,id,player,market,side,line,price,p,observed,result:'PENDING'}))});
+      legs:ticket.legs.map(({kind,league,game,start,event,team,opponent,oppCode,id,player,market,side,line,price,p,observed})=>
+        ({kind,league,game,start,event,team,opponent,oppCode,id,player,market,side,line,price,p,observed,result:'PENDING'}))});
   }
   return records;
+}
+function gameContext(league,game,now,report,stats,listings){
+  if(league==='nba'){
+    const rotation=[];
+    for(const side of ['away','home']){
+      const context={};
+      availability(report,game,{name:'',id:''},game[side],now,context);
+      if(!context.team||!Array.isArray(stats?.players)||stats.source!==sources.nba||!recent(stats.fetched_at,now,48*hours))
+        return {blocked:true};
+      rotation.push(...rotationRisks(context.team.players,stats.players,
+        [key(game[side]),key(game.team_aliases?.[side]?.[0])],day(now),now));
+    }
+    return {available:'Both team reports checked',rotation,official:report.source,officialAt:report.published_at,
+      blocked:rotation.length>0};
+  }
+  if(['ufc','pfl'].includes(league))return {blocked:game.confirmed!==true,screenAt:game.checked,
+    available:'Scheduled bout · both fighters matched'};
+  const flags=riskIndex(league,listings,now);
+  const checked=[game.home,game.away].every(t=>flags.has(teamKey(t)));
+  return {screenAt:checked?listings.checked:null,available:checked?'Team reports present · impact unverified':'Team availability unverified'};
 }
 function main(){
   const read=k=>{try{return JSON.parse(fs.readFileSync(path.join('feed',k+'.json'),'utf8'))}catch{return null}};
@@ -282,11 +311,26 @@ function main(){
   for(const [league,slug] of Object.entries(sports)){
     const feed=read(league+'_props');
     try{
-      const {legs,summary}=analyze(league,{feed,stats:feed&&read(league==='nhl'?'nhl_official_player_stats':league+'_player_stats'),
-        roster:league==='nhl'&&read('team_directory_nhl'),listings:feed&&check(league),
-        injuries:league==='nba'&&[check('nba_official'),read('nba_injury_reports')].filter(r=>officialReport(r,now))
-          .sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))[0],calendar:feed&&read(slug+'_line_movement'),
-        results:feed&&read(league+'_completed_games'),audit:league==='nfl'&&read('nfl_player_stats_audit')},now);
+      const stats=(feed||league==='nba')&&read(league==='nhl'?'nhl_official_player_stats':league+'_player_stats');
+      const listings=check(league),calendar=read(slug+'_line_movement');
+      const injuries=league==='nba'&&[check('nba_official'),read('nba_injury_reports')].filter(r=>officialReport(r,now))
+        .sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))[0];
+      const results=read(league+'_completed_games');
+      const {legs,summary}=analyze(league,{feed,stats,injuries,calendar,results,listings,
+        roster:league==='nhl'&&read('team_directory_nhl'),audit:league==='nfl'&&read('nfl_player_stats_audit')},now);
+      try{
+        const staged=check(league+'_schedule');
+        const finals=[read(league+'_ladder_finals'),results].filter(Boolean)
+          .sort((a,b)=>Date.parse(b.fetched_at)-Date.parse(a.fetched_at))[0];
+        const prices=['ufc','pfl'].includes(league)?
+          [read('ladder_mma'),read('mma_mixed_martial_arts')].filter(Boolean).sort((a,b)=>Date.parse(b.fetched_at)-Date.parse(a.fetched_at))[0]:read(slug);
+        const alts=check(slug+'_alts');
+        if(prices&&alts?.sport===slug&&alts.source===prices.source&&alts.fetched_at===prices.fetched_at)
+          prices.odds=prices.odds.concat(alts.odds);
+        const extra=gamesEngine.build(league,prices?.sport==='mma_mixed_martial_arts'&&league==='pfl'?prices.sport:slug,
+          staged||calendar,prices,finals,now,g=>gameContext(league,g,now,injuries,stats,listings));
+        summary.games=extra.summary;legs.push(...extra.legs);
+      }catch(error){summary.games={reason:'Invalid game data'};console.warn(league,error.message)}
       out.coverage.push(summary);out.legs.push(...legs);
       console.log(league,summary.count,summary.pairs,summary.qualified,summary.reason,'risk exclusions',summary.excluded??0,summary.officialAt||'');
     }catch(error){
