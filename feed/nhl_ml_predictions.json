@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T22:49:44.749947+00:00",
+  "generated_at": "2026-12-19T23:07:13.628758+00:00",
   "model": "independent-poisson-research-baseline",
   "status": "RESEARCH_ONLY",
   "predictions": [
@@ -202,6 +202,26 @@
       "data_quality": "RESEARCH_ONLY_GOALS_PER_GAME",
       "away_sample_games": 10,
       "home_sample_games": 11
+    },
+    {
+      "event_id": "Ri6GSK1xfoVi8PedLd0a",
+      "event": "Los Angeles Kings @ Buffalo Sabres",
+      "commence_time": "2026-12-20T23:00:00.000Z",
+      "status": "RESEARCH_ONLY",
+      "home_win_probability": 0.4999999999999998,
+      "away_win_probability": 0.5000000000000002,
+      "goalie_status": "UNVERIFIED",
+      "simulation_status": "RESEARCH_ONLY",
+      "simulation_home_probability": 0.5031,
+      "simulation_standard_error": 0.003535465952318025,
+      "simulation_iterations": 20000,
+      "simulation_model_gap": 0.0031000000000002137,
+      "calibration_status": "UNVERIFIED",
+      "goalie_impact_status": "UNAVAILABLE",
+      "source": "ESPN completed game scores; 23-day lookback; shrinkage to 3.0 goals/game; NOT shot-quality xG",
+      "data_quality": "RESEARCH_ONLY_GOALS_PER_GAME",
+      "away_sample_games": 10,
+      "home_sample_games": 10
     }
   ]
 }
