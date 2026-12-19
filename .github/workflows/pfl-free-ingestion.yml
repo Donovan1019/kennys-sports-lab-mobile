@@ -35,7 +35,7 @@ jobs:
           ufccal_key: ${{ secrets.ufccal_key }}
         run: |
           test -n "$CITO_API_KEY" || { echo "CITO_API_KEY not configured"; exit 1; }
-          test -n "$ufccal_key" || { echo "ufccal_key not configured"; exit 1; }
+          test -n "$ufccal_key" || echo "::warning::UFCalendar unavailable. Retaining Cito and alternate coverage."
       - name: Fetch PFL cards from free Cito allocation
         env:
           CITO_API_KEY: ${{ secrets.CITO_API_KEY }}
@@ -149,7 +149,8 @@ jobs:
           done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pfl.html data/pfl/events.json data/pfl/ufcalendar-odds.json data/pfl/consensus-markets.json data/pfl/parlay-candidates.json data/pfl/bout-readiness.json data/pfl/odds-validation.json data/pfl/model-market-intake.json data/pfl/historical-features.json data/pfl/projections.json
+          git add pfl.html
+          git add data/pfl/events.json data/pfl/ufcalendar-odds.json data/pfl/consensus-markets.json data/pfl/parlay-candidates.json data/pfl/bout-readiness.json data/pfl/odds-validation.json data/pfl/model-market-intake.json data/pfl/historical-features.json data/pfl/projections.json
           if git diff --cached --quiet; then echo "PFL public snapshots unchanged"; exit 0; fi
           git commit -m "data(pfl): publish validated public snapshots [skip ci]"
           if [ "$GITHUB_REF_NAME" = main ]; then

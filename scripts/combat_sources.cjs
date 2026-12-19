@@ -42,6 +42,11 @@ async function ufcData(card,key,now=Date.now(),call=request,firstLook=true){
  api.schedule=result.data;
  const bouts=(api.schedule?.bouts||[]).filter(b=>active(b)&&instant(b.starts_at)>now&&
    /^UFC\b/i.test(b.event_name)&&f.some(x=>scheduleMatch(x,b)&&order(x.names,b)));
+ console.log('FighterAPI UFC schedule and card IDs',JSON.stringify({
+   listed:api.schedule?.bouts?.length||0,
+   matchingIds:(api.schedule?.bouts||[]).filter(b=>f.some(x=>x.id===String(b.bout_id))).length,
+   exact:bouts.length
+ }));
  const first=bouts.slice().sort((a,b)=>instant(a.starts_at)-instant(b.starts_at))[0];
  if(!first)return api;
  const eventId=String(first.event_id);
@@ -52,6 +57,10 @@ async function ufcData(card,key,now=Date.now(),call=request,firstLook=true){
  try{
    api.odds=(await call('get_odds',{league:'mma',event_id:eventId},key)).data;
    api.oddsEventId=eventId;
+   console.log('FighterAPI UFC book coverage',JSON.stringify({
+     bouts:api.odds?.bouts?.length||0,
+     entries:(api.odds?.bouts||[]).reduce((n,b)=>n+(b.books?.length||0),0)
+   }));
  }catch(e){console.warn('::warning::FighterAPI UFC card odds unavailable',Number(e.status)||'no response')}
  return api;
 }
