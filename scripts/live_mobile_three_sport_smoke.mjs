@@ -7,6 +7,43 @@ const browser = await chromium.launch({ headless: true });
 const failures = [];
 const results = [];
 try {
+  // Check the candidate homepage before Pages has deployed the PR.
+  const home = await browser.newPage({ isMobile: true, hasTouch: true });
+  try {
+    await home.route(/^https?:/, route => route.abort());
+    await home.goto(new URL('../index.html', import.meta.url).href);
+    const header = home.locator('.lab-app-header');
+    const players = header.getByRole('link', { name: 'Players', exact: true });
+    const menu = header.getByRole('link', { name: 'All tools' });
+    for (const width of [320, 360, 375, 390, 414, 430, 768, 1280]) {
+      await home.setViewportSize({ width, height: 900 });
+      // The center grid cell is wider than its text.
+      const title = await header.locator('strong').evaluate(node => {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        return range.getBoundingClientRect().toJSON();
+      });
+      const left = await menu.boundingBox();
+      const right = await players.boundingBox();
+      if (!left || !right || left.x < 0 || left.x + left.width >= title.left ||
+          Math.abs(title.left + title.width / 2 - width / 2) > 1 ||
+          title.right >= right.x || right.x + right.width > width || right.height < 44)
+        failures.push('Home header alignment at ' + width + 'px');
+      if (width === 430 || width === 320)
+        await header.screenshot({ path: out + '/home-header-' + width + '.png' });
+    }
+    await home.setViewportSize({ width: 430, height: 932 });
+    await menu.tap();
+    if (!await home.locator('#lab-tools').evaluate(node => node.open))
+      failures.push('Home menu did not open');
+    await players.tap();
+    await home.waitForURL('**/players.html');
+    await home.getByRole('heading', { name: 'Players', exact: true }).waitFor();
+  } catch (error) {
+    failures.push('Home header: ' + error.message);
+  } finally {
+    await home.close();
+  }
   for (const sport of ['nba', 'nfl', 'nhl', 'ncaab']) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
     const errors = [];
