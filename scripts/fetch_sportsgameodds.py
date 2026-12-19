@@ -208,7 +208,7 @@ def main():
         "leagueID": LEAGUES[sport], "type": "match", "started": "false",
         "oddsAvailable": "true", "bookmakerID": ",".join(BOOKS),
         "startsAfter": now.isoformat(), "startsBefore": (now + timedelta(days=window_days(sport, batch))).isoformat(),
-        "limit": "24" if batch else "100", "includeAltLines": "false",
+        "limit": "24" if batch else "100", "includeAltLines": "true" if os.getenv("SGO_PLAYER_PROPS") == "true" else "false",
     })
     req = urllib.request.Request(
         "https://api.sportsgameodds.com/v2/events?" + params,
