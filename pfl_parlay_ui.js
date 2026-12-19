@@ -19,6 +19,10 @@ function render(){
  const [min,max]=target==='any'?[0,Infinity]:target.split('-').map(Number);
  const p=templates.find(x=>valid(x)&&x.legs===legs&&x.strategy===strategy&&(x.market||'ml')===market&&x.targetOdds===target&&
  Number.isFinite(x.referenceDecimalOdds)&&100*(x.referenceDecimalOdds-1)>=min&&100*(x.referenceDecimalOdds-1)<=max);
+ if(!p&&!templates.length){
+   el('parlay-result').textContent='No eligible preview. Each leg needs a confirmed upcoming fight and a current consensus price. No verified betting combination is available.';
+   return;
+ }
  if(!p){el('parlay-result').textContent=expired&&templates.length===0?'Reference prices expired or a fight is no longer confirmed upcoming. Previews are disabled until the next scheduled refresh.':'No fresh '+(market==='totals'?'Total Rounds':'Moneyline')+' combination matches '+legs+' legs, '+strategy.toUpperCase()+' and '+(target==='any'?'any odds':('+'+target.replace('-', ' to +')))+'. Try Any available or another leg count. No out-of-range ticket will be substituted.';return;}
  const box=el('parlay-result');box.replaceChildren();
  const title=document.createElement('strong');title.textContent='MARKET REFERENCE ONLY — NOT A BETTING RECOMMENDATION';box.append(title);

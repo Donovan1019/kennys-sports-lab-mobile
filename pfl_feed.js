@@ -22,7 +22,8 @@ async function read(){
    const b=scheduled.get(String(m.fightId)),v=verified.get(String(m.fightId));
    return b && v?.identityAndHistoryVerified===true && v.eventId===b.eventId &&
      b.fighters.every((f,i)=>v.fighters?.[i]===f.slug) &&
-     m.bookVerified===true && m.boutVerified===true && m.settlementVerified===true &&
+     m.bookVerified===true && m.boutVerified===true && ((m.market==='ml' && b.fighters.some(f=>[f.name,f.slug].includes(m.selection))) ||
+       (m.market==='total' && m.settlementVerified===true && m.line>0 && m.line<b.scheduledRounds)) &&
      Number.isInteger(m.odds) && Math.abs(m.odds)>=100 && C.fresh(m.oddsTimestamp,now,15);
  });
  return {snapshot,boutReadiness,marketIntake,history,projections:checkedProjections,consensus:get(consensus),matchedConsensus:get(matchedConsensus),markets,errors:{events:events.status==='rejected'?String(events.reason):null,readiness:readiness.status==='rejected'?String(readiness.reason):null,intake:intake.status==='rejected'?String(intake.reason):null,history:features.status==='rejected'?String(features.reason):null,projections:projections.status==='rejected'?String(projections.reason):null,consensus:consensus.status==='rejected'?String(consensus.reason):null,matchedConsensus:matchedConsensus.status==='rejected'?String(matchedConsensus.reason):null},bettingReady:false};

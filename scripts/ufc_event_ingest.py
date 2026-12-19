@@ -22,6 +22,8 @@ def _name(competitor):
 def inactive(row):
     status = row.get("status") or {}
     kind = status.get("type", status) if isinstance(status, dict) else {"name": str(status)}
+    if not isinstance(kind, dict):
+        kind = {"name": str(kind)}
     label = (str(kind.get("name", "")) + " " + str(kind.get("description", ""))).upper()
     return (kind.get("completed") is True or kind.get("state") in ("in", "post") or
             any(word in label for word in ("CANCEL", "POSTPON", "FINAL", "IN_PROGRESS", "SUSPEND", "NO CONTEST")))

@@ -107,7 +107,7 @@ article.append(make('p','1 · Career: UFC historical rounds '+na+' / '+nb+' · s
 article.append(make('p','2 · Opponent strength: '+(ea?'historical Elo available':'opponent-adjusted evidence UNAVAILABLE')));
 article.append(make('p','3 · Sparse-data research prior: '+f.red+' '+pct(p)+' / '+f.blue+' '+pct(1-p)+(weight===0?' · NEUTRAL PRIOR, no fighter evidence':' · uncalibrated, uncertain')));
 article.append(make('p','4 · Style and duration simulation: UNAVAILABLE · trained finish hazards and opponent-adjusted style inputs missing'));
-article.append(make('p','5 · Odds/EV: RESEARCH ONLY · no calibrated model EV · '+(Date.now()-Date.parse(odds.fetched_at)<900000?'recent saved odds':'stale saved odds')));
+article.append(make('p','5 · Odds/EV: RESEARCH ONLY · no calibrated model EV · '+(KSLCombat.provider(odds)&&KSLCombat.fresh(odds.fetched_at,Date.now(),15)&&odds.odds.some(q=>KSLCombat.matches(f,q)&&KSLCombat.fresh(q.updated_at,Date.now(),15))?'recent matched quote':'no current matched price')));
 }
 state.textContent=total+' fights audited · '+missing+' lack paired UFC round histories · '+(baseline.pre_update_evaluated_fights||0)+' independently evaluated pre-update Elo forecasts · 0 model-verified bets.';
 }catch(e){state.textContent='UNAVAILABLE — '+e.message}finally{refresh.disabled=false}

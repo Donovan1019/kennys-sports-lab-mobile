@@ -20,6 +20,14 @@ class UFCIngestTests(unittest.TestCase):
         self.assertFalse(result[0]["bet_eligible"])
         self.assertFalse(result[0]["odds_verified"])
         self.assertIsNone(result[0]["scheduled_rounds"])
+    def test_skip_results_and_postponed_or_live_bouts_even_with_future_clock(self):
+        scheduled = bout("1", "2026-10-24T22:00:00Z")
+        for state in [{"name":"STATUS_POSTPONED"}, {"state":"in"}, {"completed":True}, {"state":"post"}]:
+            cancelled = dict(scheduled, status={"type": state})
+            self.assertEqual(parse({"events":[{"competitions":[cancelled]}]}, NOW), [])
+        scheduled["competitors"][0]["winner"] = True
+        self.assertEqual(parse({"events":[{"competitions":[scheduled]}]}, NOW), [])
+
     def test_empty_feed_is_safe(self):
         self.assertEqual(parse({}, NOW), [])
     def test_ignores_naive_dates(self):

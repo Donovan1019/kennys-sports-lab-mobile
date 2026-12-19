@@ -13,6 +13,7 @@ with sync_playwright() as pw:
     for sport in ['ufc','pfl']:
         url = base+'/'+sport+'.html?check='+str(time.time_ns())
         assert page.goto(url).ok
+        assert page.evaluate('''()=>{const ids=[...document.querySelectorAll('[id]')].map(x=>x.id);return ids.length===new Set(ids).size}''')
         if sport == 'ufc':
             page.wait_for_function("""() => window.KSLCombat &&
                 !/Loading/i.test(document.querySelector('#ufc-current-card-status').innerText) &&
@@ -52,7 +53,26 @@ with sync_playwright() as pw:
         print(sport,'mobile width',width,'cards',n,'errors',errors)
         assert width<=392 and not errors
     if base.startswith('http://127.0.0.1'):
-        page.route('**/data/pfl/events.json*',lambda route:route.abort())
+        # Exercise an actual future DK pair, a stale price and an unrelated MMA fight.
+        import datetime as dt
+        origin=dt.datetime.now(dt.timezone.utc)
+        def stamp(minutes):
+            return (origin+dt.timedelta(minutes=minutes)).isoformat()
+        matchup=dict(id='fixture',red='A One',blue='B Two',start_time=stamp(300),event='Test')
+        card=dict(sport='UFC',generated_at=stamp(-2),fights=[matchup])
+        quote=dict(event_id='x',market='h2h',event='A One @ B Two',commence_time=stamp(300),price=-110,bookmaker='draftkings',updated_at=stamp(-3))
+        quotes=[dict(quote,selection=name) for name in ['A One','B Two']]
+        quotes.append(dict(quote,event_id='y',event='A One @ C Three',selection='C Three'))
+        quotes.append(dict(quote,event_id='z',selection='A One',updated_at=stamp(-21)))
+        odds=dict(source='sportsgameodds-v2',sport='mma_mixed_martial_arts',status='ok',odds=quotes,fetched_at=stamp(-1))
+        page.route('**/feed/ufc_research.json*',lambda route:route.fulfill(json=card))
+        page.route('**/feed/mma_mixed_martial_arts.json*',lambda route:route.fulfill(json=odds))
+        page.goto(base+'/ufc.html')
+        page.wait_for_function("()=>document.querySelector('#ksl-shared-odds [role=status]').textContent.includes('2 fresh saved selections · 1 stale saved selections')")
+        assert 'C Three' not in page.inner_text('#ksl-shared-odds')
+        assert not errors, errors
+        page.goto(base+'/pfl.html')
+        page.route('**/data/pfl/events.json*' ,lambda route:route.abort())
         page.reload()
         page.wait_for_function("()=>document.querySelector('#feed-status').textContent.includes('UNAVAILABLE')")
         assert page.locator('#fight-board article').count()==0
