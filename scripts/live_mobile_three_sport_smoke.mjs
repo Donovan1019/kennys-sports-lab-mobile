@@ -103,6 +103,10 @@ try {
     await club.locator('#club-record summary').first().tap();
     await club.getByText(/No settled tickets yet/).waitFor({timeout:5000});
     await club.locator('#book').selectOption('');
+    fixture.legs[0].start=now+300000;
+    await club.reload();
+    await club.getByText(/within 5 minutes of start/).waitFor({timeout:5000});
+    if(await club.locator('#ticket .leg').count())failures.push('Club exposed a locked game');
     fixture.legs.forEach(l=>l.until=now-1);
     await club.reload();
     await club.getByText(/Prices expired · Last research/).waitFor({timeout:5000});

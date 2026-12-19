@@ -132,6 +132,11 @@
       }
       $('coverage').prepend(node('p',club?'Quotes at publication · Qualified now for selected books':'Counts at publication · '+time(stamp)));
     }
+    if(club&&valid){
+      const closed=data.legs.filter(r=>r.start<=now+Ladder.clubLimits.lockMs);
+      if(closed.length)$('club-screen').append(node('small',
+        'Games excluded '+new Set(closed.map(r=>r.game)).size+' · Started or within 5 minutes of start.'));
+    }
     if(ticket.legs){
       const keep=shown&&shown.legs.length===ticket.legs.length&&shown.legs.every((leg,i)=>leg===ticket.legs[i]);
       const opened=keep?[...$('ticket').querySelectorAll('details')].map(d=>d.open):[];
@@ -145,7 +150,7 @@
       shown=null;
       const pass=node('article',null,'box');
       pass.append(node('h2',(valid?'Pass':'Unavailable')+' · +'+goal),node('p',valid?'No current combination of '+(size||(club?'3–5':'2–4'))+' eligible props at one book reached +'+goal+' to +'+(club?Ladder.clubLimits.ceiling:goal+24)+'.':'No current ticket can be verified.'));
-      if(club&&valid&&book==='onyx'&&!data.legs.some(r=>r.book==='onyx'&&r.until>now&&r.start>now))
+      if(club&&valid&&book==='onyx'&&!data.legs.some(r=>r.book==='onyx'&&r.until>now&&r.start>now+Ladder.clubLimits.lockMs))
         pass.append(node('p','No current Onyx props in this feed. Other books cannot verify an Onyx ticket.','warn'));
       $('ticket').replaceChildren(pass);
       if(valid&&!club){
@@ -176,8 +181,8 @@
       list.replaceChildren();
       for(const r of rows.slice(-14).reverse()){
         const entry=node('details');
-        entry.append(node('summary',r.date+' · '+books[r.book]+' '+signed(r.odds)+' · '+r.result));
-        for(const l of r.legs)entry.append(node('p',l.player+' · '+l.side+' '+l.line+' '+l.market+' · '+l.result+
+        entry.append(node('summary','History only · '+r.date+' · '+books[r.book]+' '+signed(r.odds)+' · '+r.result));
+        for(const l of r.legs)entry.append(node('p',(Number.isFinite(l.start)?time(l.start)+' · ':'')+l.player+' · '+l.side+' '+l.line+' '+l.market+' · '+l.result+
           (Number.isFinite(l.actual)?' ('+l.actual+')':'')));
         list.append(entry);
       }
@@ -232,6 +237,21 @@
     if(shown)$('payout').textContent=payout(shown);
   };
   $('reload').onclick=()=>load();
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();load()}});
+  function resume(){
+    if(document.hidden)return;
+    render();
+    load();
+  }
+  document.addEventListener('visibilitychange',resume);
+  if(club){
+    window.addEventListener('pagehide',()=>{
+      clearTimeout(timer);
+      shown=null;
+      $('ticket').replaceChildren();
+      buttons.forEach(b=>b.querySelector('small').textContent='Checking');
+    });
+    window.addEventListener('pageshow',e=>{if(e.persisted)resume()});
+    window.addEventListener('focus',()=>{if(!document.hidden&&Date.now()>=deadline)render()});
+  }
   setInterval(()=>{if(!document.hidden)load()},90000);load(true);
 })();
