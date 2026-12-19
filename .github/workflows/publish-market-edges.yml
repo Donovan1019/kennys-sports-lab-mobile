@@ -7,6 +7,8 @@ on:
       - 'home_best_moneyline_parlay.js'
       - 'ladder-engine.js'
       - 'scripts/build_ladder.cjs'
+      - 'scripts/ladder_games.cjs'
+      - 'scripts/ladder_slate.py'
       - 'scripts/ladder_reports.py'
       - '.github/workflows/publish-market-edges.yml'
   workflow_dispatch:
@@ -95,6 +97,7 @@ jobs:
             echo "::endgroup::"
           done
           cat data/market_refresh_results.txt
+          python -m scripts.ladder_slate --extra-prices
       - name: Rebuild comparisons from published inputs after every successful refresh
         run: |
           python -m scripts.build_model_market_decisions
@@ -140,6 +143,7 @@ jobs:
           if ! command -v pdftotext >/dev/null; then
             sudo apt-get update -qq && sudo apt-get install -y poppler-utils || echo "::warning::Official PDF parser unavailable"
           fi
+          python3 -m scripts.ladder_slate
           python3 -m scripts.ladder_reports
       - name: Research Ladder Up from the same player and game batch
         run: |
