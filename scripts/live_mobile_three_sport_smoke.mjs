@@ -16,8 +16,13 @@ try {
     const players = header.getByRole('link', { name: 'Players', exact: true });
     const menu = header.getByRole('link', { name: 'All tools' });
     const start = home.getByRole('link', { name: /Master Refresh.*All modules.*Start/i });
-    if (await start.getAttribute('href') !== 'https://github.com/Donovan1019/kennys-sports-lab-mobile/actions/workflows/master-sports-refresh.yml')
-      failures.push('Master refresh must open the all-module workflow');
+    const direct = home.getByRole('link', { name: /Already signed in.*Open workflow/i });
+    const workflowUrl = 'https://github.com/Donovan1019/kennys-sports-lab-mobile/actions/workflows/master-sports-refresh.yml';
+    const login = new URL(await start.getAttribute('href'));
+    if (login.origin !== 'https://github.com' || login.pathname !== '/login' ||
+        login.searchParams.get('return_to') !== workflowUrl ||
+        await direct.getAttribute('href') !== workflowUrl)
+      failures.push('Both GitHub sign-in and direct access must lead to Master Sports Refresh');
     for (const width of [320, 360, 375, 390, 414, 430, 768, 1280]) {
       await home.setViewportSize({ width, height: 900 });
       // The center grid cell is wider than its text.
@@ -33,17 +38,27 @@ try {
           title.right >= right.x || right.x + right.width > width || right.height < 44)
         failures.push('Home header alignment at ' + width + 'px');
       const bar = await start.boundingBox();
+      const alt = await direct.boundingBox();
       const top = await header.boundingBox();
       const board = await home.locator('#command2036').boundingBox();
-      if (!bar || bar.y < top.y + top.height || bar.y + bar.height > board.y ||
+      if (!bar || !alt || bar.y < top.y + top.height || bar.y + bar.height > alt.y ||
+          alt.y + alt.height > board.y || alt.height < 44 || alt.x < 0 || alt.x + alt.width > width ||
           bar.x < 0 || bar.x + bar.width > width || bar.height < 44 ||
           await start.evaluate(node => node.scrollWidth > node.clientWidth))
         failures.push('Master refresh position at ' + width + 'px');
       if (width === 430 || width === 320)
         await home.screenshot({ path: out + '/home-header-' + width + '.png',
-          clip: { x: 0, y: 0, width, height: Math.ceil(bar.y + bar.height + 8) } });
+          clip: { x: 0, y: 0, width, height: Math.ceil(alt.y + alt.height + 8) } });
     }
     await home.setViewportSize({ width: 430, height: 932 });
+    // Exercise the handoff without signing in or launching a real refresh.
+    for (const link of [start, direct]) {
+      await link.evaluate(node => node.addEventListener('click', e => e.preventDefault(), {once:true}));
+      await link.tap();
+      if (!/Run workflow/.test(await home.locator('#master-progress').innerText()))
+        failures.push('Missing GitHub confirmation instructions after tapping a refresh link');
+      await home.locator('#master-progress').evaluate(node => node.replaceChildren());
+    }
     await menu.tap();
     if (!await home.locator('#lab-tools').evaluate(node => node.open))
       failures.push('Home menu did not open');
