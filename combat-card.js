@@ -45,7 +45,8 @@
         seen.add(b.id);
         if(b.startTime && !(stamp(b.startTime)>now)) continue;
         const starts = stamp(b.startTime || e.startTime || e.date);
-        const pre = e.status==='scheduled' && fresh(snapshot.retrievedAt,now) &&
+        const alt=root.KSLCombatDisplay?.lookup({...b,date},now);
+        const pre = !alt?.dataset.conflict && (!alt||stamp(alt.dataset.start)>now) && e.status==='scheduled' && fresh(snapshot.retrievedAt,now) &&
           (Number.isFinite(starts)?starts>now:date>today);
         rows.push({...b,eventId:e.id,eventName:e.name,date,pre});
       }
