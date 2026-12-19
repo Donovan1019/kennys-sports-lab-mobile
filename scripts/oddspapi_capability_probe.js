@@ -12,10 +12,17 @@ function get(path,key,params={}){
   });req.on('timeout',()=>req.destroy(Error('timeout')));req.on('error',reject);
  });
 }
+function active(payload){
+ if(!Array.isArray(payload?.subscriptions))return payload?.subscription||payload?.active_subscription||payload?.activeSubscription||payload;
+ const matches=payload.subscriptions.filter(s=>s?.is_active===true&&
+   (!payload.current_subscription_id||s.subscription_id===payload.current_subscription_id));
+ return matches.length===1?matches[0]:null;
+}
 function usage(payload){
- const sub=payload?.subscription||payload?.active_subscription||payload?.activeSubscription||payload;
+ const sub=active(payload);
+ if(![sub?.request_limit,sub?.request_count].every(v=>typeof v==='number'||(typeof v==='string'&&/^[0-9]+$/.test(v))))return null;
  const limit=Number(sub?.request_limit),count=Number(sub?.request_count);
- return Number.isFinite(limit)&&Number.isFinite(count)?{limit,count,remaining:limit-count}:null;
+ return Number.isSafeInteger(limit)&&Number.isSafeInteger(count)&&limit>0&&count>=0?{limit,count,remaining:limit-count}:null;
 }
 async function main(){
  const key=process.env.ODDSPAPI_API_KEY;
@@ -25,6 +32,9 @@ async function main(){
   if(account.status!==200){console.log('ODDSPAPI_CAPABILITY '+JSON.stringify({status:'AUTH_UNVERIFIED',httpStatus:account.status,errorCode:String(account.data?.error?.code||account.data?.code||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,50)}));process.exitCode=1;return}
   const u=usage(account.data);
   console.log('ODDSPAPI_ACCOUNT '+JSON.stringify({status:'AUTHENTICATED',usage:u}));
+  if(process.env.ODDSPAPI_MMA_FREE_CHECK==='true'){
+   await require('./oddspapi_mma_probe').check(active(account.data),u,(path,params)=>get(path,key,params));
+  }
   if(process.env.ODDSPAPI_CAPABILITY_PROBE!=='true'){console.log('ODDSPAPI_CAPABILITY '+JSON.stringify({status:'BILLABLE_PROBE_DISABLED'}));return}
   if(!u||u.remaining<15){console.log('ODDSPAPI_CAPABILITY '+JSON.stringify({status:'BUDGET_GUARD',remaining:u?.remaining??null}));return}
   const books=await get('bookmakers',key);
@@ -39,4 +49,4 @@ async function main(){
  }catch{console.log('ODDSPAPI_CAPABILITY '+JSON.stringify({status:'NETWORK_OR_SCHEMA_ERROR'}));process.exitCode=1}
 }
 if(require.main===module)main();
-module.exports={usage};
+module.exports={usage,active};
