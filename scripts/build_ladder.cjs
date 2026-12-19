@@ -52,7 +52,28 @@ function officialReport(report,now){
   const stamp=Date.parse(report.published_at);
   return report.source===root+day(stamp)+'_'+clocks.format(stamp).replace(':','_').replace(/\s/g,'')+'.pdf';
 }
-function availability(report,game,player,team,now){
+// A missing box score cannot distinguish a DNP from missing coverage.
+function rotationRisks(entries,players,teams,today,now){
+  const risks=[];
+  for(const row of entries){
+    if(row?.status==='Available'||/^G League - (Two-Way|On Assignment)$/i.test(row?.reason||''))continue;
+    const matches=players.filter(p=>p&&teams.includes(key(p.team))&&
+      (row?.player_id!=null?String(p.id)===String(row.player_id):
+        row?.player&&playerKey(p.name)===playerKey(row.player)));
+    const p=matches.length===1?matches[0]:null;
+    const avg=metric=>{
+      const logs=p?history(p,metric,'nba',today,now).filter(g=>now-Date.parse(g.date)<=30*24*hours).slice(0,10):[];
+      return logs.length>=3?mean(logs.map(g=>g.value)):null;
+    };
+    const minutes=avg('Minutes'),points=avg('Points'),assists=avg('Assists');
+    const major=minutes>=30||points>=18||assists>=6;
+    if(major||[minutes,points,assists].includes(null)||!row?.status)
+      risks.push((row?.player||'Unknown teammate')+' · '+(row?.status||'unknown')+
+        (major?' · key role':' · role unverified'));
+  }
+  return risks;
+}
+function availability(report,game,player,team,now,context){
   const unknown='Availability unverified';
   if(!officialReport(report,now))return unknown;
   const matches=report.games.filter(x=>x?.date_et===day(now)&&x.clock_et===clocks.format(Date.parse(game.event_start)).slice(0,5)&&
@@ -61,6 +82,7 @@ function availability(report,game,player,team,now){
   const groups=Object.entries(matches[0].teams||{}).filter(([label])=>teamKey(label)===teamKey(team));
   const t=groups.length===1&&groups[0][1];
   if(t?.submitted!==true||!Array.isArray(t.players))return unknown;
+  if(context)context.team=t;
   const entries=t.players.filter(x=>x&&((x.player_id!=null&&String(x.player_id)===String(player.id))||
     playerKey(x.player)===playerKey(player.name)));
   if(!entries.length)return 'Not listed on submitted report';
@@ -119,7 +141,7 @@ function analyze(league,data,now){
   summary.listedTeams=risks.size;
   if(risks.size)summary.screenAt=data.listings.checked;
   if(league==='nba'&&officialReport(injuries,now))summary.officialAt=injuries.published_at;
-  const byName=new Map();
+  const rotations=new Map(),byName=new Map();
   for(const p of stats.players){
     if(!p?.id||!key(p.name)||!Array.isArray(p.games))continue;
     const k=key(p.name);
@@ -161,7 +183,8 @@ function analyze(league,data,now){
       const player=players[0];
       // No receiver markets without route and cornerback evidence.
       if(league==='nfl'&&(['WR','TE'].includes(player.position)||['Receiving yards','Receptions'].includes(metric)))continue;
-      const available=availability(league==='nba'?injuries:null,g,{...player,name:a.player},g[side],now);
+      const context={};
+      const available=availability(league==='nba'?injuries:null,g,{...player,name:a.player},g[side],now,context);
       const flags=risks.get(teamKey(g[side]));
       if(!available||flags?.has(playerKey(a.player))||flags?.has('id:'+player.id)){
         excluded.add(player.id);
@@ -170,6 +193,8 @@ function analyze(league,data,now){
       const official=available!=='Availability unverified'?injuries.source:null;
       const logs=history(player,metric,league,today,now),n=logs.length;
       if(n<8)continue;
+      if(official&&!rotations.has(context.team))
+        rotations.set(context.team,rotationRisks(context.team.players,stats.players,[key(g[side]),key(abbr)],today,now));
       const usage=logs.map(x=>x.usage).filter(Number.isFinite);
       const role=usage.length>=8?{unit:logs[0].unit,last:mean(usage.slice(0,5)),prior:mean(usage.slice(5))}:null;
       if(role&&role.prior>0&&Math.abs(role.last/role.prior-1)>.35)continue;
@@ -193,6 +218,7 @@ function analyze(league,data,now){
           oppCode:opp,n,hits,last,values:logs.slice(0,10).map(x=>x.value),latest:logs[0].date,role,available,official,
           ...(metric==='Threes'?{attempts:workload(logs,'attempts')}:{}),
           ...(league==='nhl'?{ice:workload(logs,'ice')}:{}),
+          rotation:official?rotations.get(context.team):undefined,
           officialAt:official?injuries.published_at:null,screenAt:flags?data.listings.checked:null,
           vs:opponents.length?{hits:opponents.filter(hit).length,n:opponents.length}:null,
           allowed:allowed.length>=5?{avg:mean(allowed),n:allowed.length}:null,
