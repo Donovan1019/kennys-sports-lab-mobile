@@ -49,6 +49,15 @@ with sync_playwright() as pw:
             page.click('#generate-parlay')
             print('PFL parlay',page.inner_text('#parlay-result')[:170])
             assert page.inner_text('#parlay-result').strip()
+        page.wait_for_function("()=>document.querySelector('#fight-sources').innerText.includes('matched')")
+        print('Alternate coverage',sport,page.inner_text('#fight-sources').replace('\n',' '))
+        if sport=='pfl':
+            page.select_option('#only-ready','all')
+            page.select_option('#market','all')
+        target='#fight-board' if sport=='pfl' else '#ufc-current-card-list'
+        print('Rendered reference rows',sport,page.locator(target+' .fight-price').count())
+        assert page.locator(target+' [data-conflict] .fight-price').count()==0
+        assert page.locator(target+' .fight-price').count()==page.locator(target+' .fight-price .fight-stamp').count()
         width=page.evaluate('document.documentElement.scrollWidth')
         print(sport,'mobile width',width,'cards',n,'errors',errors)
         assert width<=392 and not errors

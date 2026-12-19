@@ -2,6 +2,7 @@
 const root=document.getElementById('ksl-shared-odds');if(!root)return;
 const make=(tag,value)=>{const n=document.createElement(tag);if(value!==undefined)n.textContent=value;return n};
 root.append(make('h2','DraftKings / FanDuel · Saved Sportsbook Prices'));
+const alternate=make('a','See FighterAPI prices and rounds on the fight card ↑');alternate.href='#fight-sources';root.append(alternate);
 root.append(make('p','Saved authorized sportsbook quotes are not live. Prices may change; historical or stale quotes are never betting recommendations.'));
 const status=make('p','Loading sportsbook snapshot…');status.setAttribute('role','status');root.append(status);
 const refresh=make('button','Reload saved odds');refresh.type='button';refresh.style.cssText='padding:10px 14px;margin:6px 0 14px;border-radius:8px;cursor:pointer';root.append(refresh);

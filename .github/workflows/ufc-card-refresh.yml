@@ -2,7 +2,7 @@ name: Refresh UFC public fight card
 on:
   push:
     branches: [main]
-    paths: ['scripts/ufc_event_ingest.py', '.github/workflows/ufc-card-refresh.yml']
+    paths: ['scripts/ufc_event_ingest.py', 'scripts/combat_sources.cjs', '.github/workflows/ufc-card-refresh.yml']
   schedule:
     - cron: '40 14 * * *'
     - cron: '40 20 * * *'
@@ -54,11 +54,27 @@ jobs:
           python -m scripts.ufc_join_all_stats
           python scripts/ufc_research_monte_carlo.py
           python -m unittest discover -s tests -p test_ufc_joined_feed_integrity.py
+      - name: Cross-check UFC schedule and quotes with FighterAPI
+        env:
+          FIGHTERAPI_API_KEY: ${{ secrets.fighterapi_apikey }}
+        run: node scripts/combat_sources.cjs ufc
+      - name: Check alternate free reference catalogs on integration updates
+        if: github.event_name == 'push'
+        env:
+          THERUNDOWN_API_KEY: ${{ secrets.THERUNDOWN_API_KEY }}
+        run: |
+          if [ -z "$THERUNDOWN_API_KEY" ]; then
+            echo "TheRundown catalog unavailable without a configured key"
+          elif python scripts/ufc_therundown_free_probe.py >/dev/null; then
+            python -c 'import json; d=json.load(open("/tmp/ufc_therundown_catalog.json")); print("Free TheRundown catalog counts", {k:len(v) for k,v in d.items() if isinstance(v,list)})'
+          else
+            echo "::warning::TheRundown catalog unavailable"
+          fi
       - name: Commit changed UFC research outputs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add feed/ufc_research.json feed/ufc_tidytuesday_research.json feed/ufc_elo_projections.json feed/ufc_simulations.json feed/ufc_historical_backfill.json feed/ufc_winner_history.json backtests/reports/ufc_elo_baseline.json backtests/reports/ufc_holdout_readiness.json backtests/reports/ufc_data_health.json
+          git add ufc.html feed/ufc_research.json feed/ufc_tidytuesday_research.json feed/ufc_elo_projections.json feed/ufc_simulations.json feed/ufc_historical_backfill.json feed/ufc_winner_history.json backtests/reports/ufc_elo_baseline.json backtests/reports/ufc_holdout_readiness.json backtests/reports/ufc_data_health.json
           git add feed/ufc_fighter_stats_mirror.json feed/ufc_unified_research.json feed/ufc_joined_stats.json feed/ufc_research_monte_carlo.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh UFC research data [skip ci]"

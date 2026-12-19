@@ -115,6 +115,8 @@ function render(){
    const assess=boutAssessment(f),card=document.createElement('article');card.className='ksl-ufc-projection-card';
    const title=document.createElement('h3');title.textContent=f.red+' vs '+f.blue;card.append(title);
    add(card,'Card time ET',eastern(f.start_time));
+   const reference=window.KSLCombatDisplay?.view(f);
+   if(reference)card.append(reference);
    add(card,'Research assessment',assess.modelPick?assess.decision:'Independent winner prediction: insufficient matched fighter history');
    add(card,'Market favorite (not model)',assess.marketPick?assess.marketPick+' · '+assess.marketPct.toFixed(1)+'% no-vig':'No fresh complete two-sided quote');
    const detail=document.createElement('details');detail.className='ufc-fight-evidence';const summary=document.createElement('summary');summary.textContent='Expand model evidence, sportsbook odds and audit';detail.append(summary);card.append(detail);

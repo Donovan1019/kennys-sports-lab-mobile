@@ -13,7 +13,8 @@ function render(){
  const ready=$('only-ready').value==='ready';
  const history=feed.history?.bouts||[], odds=feed.consensus;
  const errors=(odds?.cards||[]).filter(c=>c.error);
- const reason=!odds?'Odds feed unavailable':errors.some(c=>c.error==='HTTP 429')?'UFCalendar rate limit · odds unavailable':
+ window.KSLCombatDisplay?.summary(rows);
+ const reason=!odds?'Odds feed unavailable':errors.some(c=>c.error==='HTTP 429')?'UFCalendar rate limit · consensus paused':
  errors.length?'UFCalendar unavailable':!C.fresh(odds.retrievedAt,now,120)?'Consensus snapshot expired':'Consensus is separate from sportsbook prices';
  let prices=[],sim=0,verified=0;
  for(const b of rows){
@@ -54,26 +55,29 @@ function render(){
   main.append(node('small',b.eventName,'ksl-pfl-eyebrow'),node('h3',b.fighters.map(x=>x.name).join(' vs ')),
     muted([b.date,b.weightClass,b.scheduledRounds?b.scheduledRounds+' rounds':'Rounds unverified'].filter(Boolean).join(' · ')));
   const details=node('div','','ksl-pfl-predictions');
-  if(!b.pre)details.append(node('strong',stale?'STALE SCHEDULE':'START STATUS UNVERIFIED','ksl-pfl-prediction-pending'));
+  const ref=window.KSLCombatDisplay?.view(b,market,now);
+  if(ref)main.append(ref);
+  if(!b.pre)details.append(node('strong',stale?'STALE SCHEDULE':'PREMATCH MODEL LOCKED','ksl-pfl-prediction-pending'));
   for(const [i,f] of b.fighters.entries()){
    const r=b.records[i];
    details.append(node('div',f.name+' · '+(r?r.wins+'W – '+r.losses+'L in '+r.verifiedFights+' verified fights':'History unavailable'),'ksl-pfl-muted'));
   }
   if(market!=='total'&&!b.model)details.append(muted('Winner unavailable · '+(!b.pre?'prematch lock':b.coverage<3?'at least three verified fights needed per fighter':'projection inputs unverified')));
-  if(market!=='ml')details.append(muted('Total rounds unavailable · no validated finish-time distribution'));
+  if(market!=='ml')details.append(muted('Round prediction unavailable · no validated finish-time distribution'));
   main.append(details);
   const shown=b.lines.filter(m=>market==='all'||m.market===market);
-  if(!shown.length)lines.append(muted('No verified '+(market==='ml'?'moneyline':market==='total'?'total rounds':'sportsbook')+' prices'));
+  if(!shown.length&&!ref?.querySelector('.fight-price'))lines.append(muted('No verified '+(market==='ml'?'moneyline':market==='total'?'total rounds':'sportsbook')+' prices'));
   for(const m of shown)lines.append(node('p',m.book+' · '+m.selection+' '+(m.line??'')+' '+fmt(m.odds)+' · '+m.oddsTimestamp));
-  card.append(main,lines);board.append(card);
+  card.append(main);if(lines.childElementCount)card.append(lines);board.append(card);
  }
 }
 for(const id of ['fight-search','market','sort','only-ready'])$(id).addEventListener('input',render);
 KSLPFLFeed.load().then(data=>{
  if(!Array.isArray(data.snapshot?.events))throw Error('Missing PFL schedule');
- feed=data;render();setInterval(render,60000);
+ feed=data;render();setInterval(render,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 }).catch(()=>{
  $('feed-status').textContent='SCHEDULE UNAVAILABLE';
+ if($('fight-sources'))$('fight-sources').textContent='Alternate comparisons locked until the primary schedule is verified.';
  $('fight-board').replaceChildren(muted('Could not verify the current PFL card. Check the official PFL schedule below.'));
 });
 })();
