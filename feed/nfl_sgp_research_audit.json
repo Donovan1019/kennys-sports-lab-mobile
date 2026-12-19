@@ -1,78 +1,78 @@
 {
-  "generated_at": "2026-12-19T18:56:40.031Z",
+  "generated_at": "2026-12-19T22:37:50.295Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "games_examined": 30,
+  "games_examined": 28,
   "combinations_examined": 200,
-  "simulated": 86,
-  "blocked": 114,
+  "simulated": 102,
+  "blocked": 98,
   "reasons": {
-    "Fewer than five complete same-game samples": 114
+    "Fewer than five complete same-game samples": 98
   },
   "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
     {
-      "event": "Seattle Seahawks @ Philadelphia Eagles",
-      "kickoff": "2026-12-19T22:00:00Z",
+      "event": "Chicago Bears @ Buffalo Bills",
+      "kickoff": "2026-12-20T01:20:00Z",
       "legs": [
         {
-          "player": "Sam Darnold",
-          "market": "player_pass_yds",
+          "player": "Caleb Williams",
+          "market": "player_rush_yds",
           "selection": "Over",
-          "point": 210.5
+          "point": 17.5
         },
         {
-          "player": "Cooper Kupp",
+          "player": "Kyle Monangai",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 16.5
+          "point": 7.5
         }
       ],
-      "joint_rate": 0.5985,
+      "joint_rate": 0.424,
       "trials": 2000,
-      "paired_events": 24
+      "paired_events": 21
     },
     {
-      "event": "Seattle Seahawks @ Philadelphia Eagles",
-      "kickoff": "2026-12-19T22:00:00Z",
+      "event": "Chicago Bears @ Buffalo Bills",
+      "kickoff": "2026-12-20T01:20:00Z",
       "legs": [
         {
-          "player": "Cooper Kupp",
+          "player": "D'Andre Swift",
+          "market": "player_rush_yds",
+          "selection": "Over",
+          "point": 46.5
+        },
+        {
+          "player": "Kyle Monangai",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 16.5
-        },
-        {
-          "player": "Jaxon Smith-Njigba",
-          "market": "player_receptions",
-          "selection": "Over",
-          "point": 6.5
+          "point": 7.5
         }
       ],
-      "joint_rate": 0.565,
+      "joint_rate": 0.412,
       "trials": 2000,
-      "paired_events": 28
+      "paired_events": 22
     },
     {
-      "event": "Seattle Seahawks @ Philadelphia Eagles",
-      "kickoff": "2026-12-19T22:00:00Z",
+      "event": "Chicago Bears @ Buffalo Bills",
+      "kickoff": "2026-12-20T01:20:00Z",
       "legs": [
         {
-          "player": "Sam Darnold",
-          "market": "player_pass_yds",
+          "player": "Caleb Williams",
+          "market": "player_pass_tds",
           "selection": "Over",
-          "point": 210.5
+          "point": 1.5
         },
         {
-          "player": "Jaxon Smith-Njigba",
-          "market": "player_receptions",
+          "player": "Luther Burden III",
+          "market": "player_reception_yds",
           "selection": "Over",
-          "point": 6.5
+          "point": 58.5
         }
       ],
-      "joint_rate": 0.5585,
+      "joint_rate": 0.4085,
       "trials": 2000,
-      "paired_events": 24
+      "paired_events": 20
     }
   ]
 }
