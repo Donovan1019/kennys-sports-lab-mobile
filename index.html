@@ -79,7 +79,9 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #8de
   text-transform:uppercase;letter-spacing:.05em;font-size:14px;font-weight:900
 }
 #start-master:active strong{transform:translateY(1px);box-shadow:none}
-#master-progress:not(:empty){padding:10px 4px 0;color:#d3edba;font-size:13px}
+#master-direct{display:flex;gap:6px;justify-content:center;align-items:center;min-height:44px;font-size:13px;text-decoration:none;color:#c1cfbc}
+#master-direct strong{color:var(--lab-lime,#baff55);text-decoration:underline;text-underline-offset:3px}
+#master-progress:not(:empty){padding:0 4px 8px;color:#d3edba;font-size:13px}
 #master-progress a{color:inherit}
 @media(max-width:380px){#start-master svg{display:none}#start-master{gap:6px;padding-left:10px}}
 </style>
@@ -93,13 +95,14 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #8de
   <a class="lab-players" href="./players.html">Players</a>
 </header>
 <div class="master-refresh">
-  <a id="start-master" href="https://github.com/Donovan1019/kennys-sports-lab-mobile/actions/workflows/master-sports-refresh.yml" target="_blank" rel="noopener noreferrer">
+  <a id="start-master" href="https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2FDonovan1019%2Fkennys-sports-lab-mobile%2Factions%2Fworkflows%2Fmaster-sports-refresh.yml" target="_blank" rel="noopener noreferrer">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M21 3v6h-6M3 21v-6h6M3.5 9a9 9 0 0 1 17-1M20.5 15a9 9 0 0 1-17 1"/>
     </svg>
-    <span>Master Refresh<small>All modules · Confirm on GitHub</small></span>
+    <span>Master Refresh<small>All modules · Sign in to GitHub</small></span>
     <strong>Start <span aria-hidden="true">↗</span></strong>
   </a>
+  <a id="master-direct" href="https://github.com/Donovan1019/kennys-sports-lab-mobile/actions/workflows/master-sports-refresh.yml" target="_blank" rel="noopener noreferrer">Already signed in? <strong>Open workflow ↗</strong></a>
   <div role="status" id="master-progress"></div>
 </div>
 <nav class="lab-bottom" aria-label="Main navigation"><a href="./index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12 M12 20V4 M19 20V9"/></svg>Analysis</a><a href="./top-3-consensus.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M22 21v-2a4 4 0 0 0-3-4 M16 3a4 4 0 0 1 0 8"/></svg>Pro Picks</a><a href="./ev-picks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h8l-1 8 11-12h-8z"/></svg>EV Picks</a><a href="./strategy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a5 5 0 0 0-6 6L3 17a2 2 0 0 0 3 3l5-5a5 5 0 0 0 6-6l-4 4-3-3 4-4z"/></svg>Strategy</a><a href="./results.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l7-7 4 4 7-8 M15 7h6v6"/></svg>Bankroll</a></nav>
@@ -114,7 +117,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #8de
 <script defer src="./matchup-markets.js?v=1218"></script><script defer src="./home_model_decisions.js?v=1218"></script>
 <script defer src="./market_edge_scanner.js?v=20261111"></script>
 <script defer src="./pipeline_status.js?v=20261206-health"></script>
-<script defer src="./home_refresh_all.js?v=20261219-master"></script>
+<script defer src="./home_refresh_all.js?v=20261219-signin"></script>
 <script defer src="./team_identity.js?v=1216a"></script>
 <script defer src="./matchup-first.js?v=athlete-27"></script>
 <script defer src="./analysis-schedule.js?v=1218"></script><script defer src="./lab2036.js?v=1"></script><script defer src="https://cdn.jsdelivr.net/npm/babylonjs@8.32.0/babylon.js"></script><script defer src="./spatial-engine.js?v=1216a"></script>

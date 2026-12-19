@@ -33,22 +33,25 @@ button.addEventListener('click',refreshPublishedFeeds);
 refreshPublishedFeeds();
 // Opening GitHub is not a dispatch. Show only a new run confirmed by GitHub on return.
 const start = document.getElementById('start-master');
+const direct = document.getElementById('master-direct');
 const progress = document.getElementById('master-progress');
-if (start && progress) {
+if (start && direct && progress) {
   let openedAt = 0, timer, attempt = 0;
-  start.addEventListener('click', () => {
+  function beginTracking() {
     clearTimeout(timer);
     openedAt = Date.now();
     attempt = 0;
-    progress.textContent = 'Choose Run workflow on GitHub to confirm.';
-  });
+    progress.textContent = 'On GitHub, tap Run workflow, keep main selected and confirm. If the button is missing, sign in here with an account that has write access.';
+  }
+  start.addEventListener('click', beginTracking);
+  direct.addEventListener('click', beginTracking);
   async function checkRun() {
     clearTimeout(timer);
     if (!openedAt || document.hidden) return;
     const since = openedAt;
     const request = ++attempt;
     const link = document.createElement('a');
-    link.href = start.href;
+    link.href = direct.href;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     try {
@@ -57,10 +60,10 @@ if (start && progress) {
       const run = (await response.json()).workflow_runs?.[0];
       if (since !== openedAt || request !== attempt) return;
       if (!run || !(Date.parse(run.created_at) >= Math.floor(since / 1000) * 1000)) {
-        link.textContent = 'No new run confirmed · Open GitHub ↗';
+        link.textContent = 'No new run yet. Open the workflow after signing in ↗';
         if (request < 3) timer = setTimeout(checkRun, 15000);
       } else {
-        link.href = new URL('../runs/' + run.id, start.href).href;
+        link.href = new URL('../runs/' + run.id, direct.href).href;
         if (run.status === 'completed') {
           openedAt = 0;
           link.textContent = run.conclusion === 'success' ? 'Refresh finished · View run ↗' : 'Refresh ' + run.conclusion + ' · View details ↗';
