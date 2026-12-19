@@ -43,18 +43,21 @@
   function screenClub(r,now){
     const {n,hits,values,role,marketP}=r;
     const hit=v=>r.side==='Over'?v>r.line:v<r.line;
-    if(!Number.isInteger(n)||n<12||n>20||!Number.isInteger(hits)||hits>n||hits/n<.6||
+    if(!Number.isInteger(n)||n<16||n>20||!Number.isInteger(hits)||hits>n||hits/n<.70||
        !Array.isArray(values)||values.length!==10||!values.every(v=>Number.isFinite(v)&&v>=0)||
        r.last!==values.slice(0,5).filter(hit).length||r.last<4||
        !Number.isFinite(r.projection)||!hit(r.projection))return 'Form';
     const ten=values.filter(hit).length;
-    if(ten<7||hits<ten||hits>ten+n-10)return 'Form';
+    if(ten<8||hits<ten||hits>ten+n-10)return 'Form';
+    if((hits-ten)/(n-10)<.60)return 'Earlier games';
     const recent=(value,ms)=>Date.parse(value)<=now&&now-Date.parse(value)<=ms;
     if(!recent(r.historyAt,48*3600000))return 'Game logs';
     if(r.league==='NBA'){
       if(!['Reported available','Not listed on submitted report'].includes(r.available)||
          !r.official?.startsWith?.('https://ak-static.cms.nba.com/referee/injury/Injury-Report_')||
-         !recent(r.officialAt,4*3600000))return 'NBA report';
+         !recent(r.officialAt,3600000))return 'NBA report';
+      if(!Array.isArray(r.rotation))return 'Missing teammate check';
+      if(r.rotation.length)return 'Rotation risk';
     }else if(!recent(r.screenAt,1800000))return 'Injury screen';
     const stable=x=>Number.isFinite(x?.last)&&Number.isFinite(x?.prior)&&x.prior>0&&
       Math.abs(x.last/x.prior-1)<=.20;
@@ -158,13 +161,14 @@
       pool.set(id,pool.has(id)?null:r);
     }
     if(club){
-      const audit={eligible:0,rejected:{},byLeague:{}};
+      const audit={eligible:0,rejected:{},byLeague:{},rotation:{}};
       result[0].audit=audit;
       for(const [name,rows] of all)for(const [id,r] of rows){
         const checked=r?screenClub(r,now):'Duplicate quote';
         const ok=typeof checked!=='string';
         rows.set(id,ok?checked:null);
         if(book&&name!==book)continue;
+        if(checked==='Rotation risk')audit.rotation[r.team]=r.rotation;
         if(ok){
           audit.eligible++;
           audit.byLeague[r.league]=(audit.byLeague[r.league]||0)+1;
@@ -190,7 +194,7 @@
     const cache=new Map();
     const events=[...new Set(data.legs.flatMap(r=>r?[r.until,r.start,r.observed+900000,
       ...(club?[Date.parse(r.historyAt)+48*3600000+1, r.league==='NBA'?
-        Date.parse(r.officialAt)+4*3600000+1:Date.parse(r.screenAt)+1800000+1]:[])]:[])
+        Date.parse(r.officialAt)+3600000+1:Date.parse(r.screenAt)+1800000+1]:[])]:[])
       .filter(Number.isFinite))].sort((a,b)=>a-b);
     const stamp=Date.parse(data.generated);
     let last=-Infinity,next=-Infinity,date;
