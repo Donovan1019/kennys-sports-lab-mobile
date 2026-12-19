@@ -22,6 +22,7 @@ LEAGUES = {
     "americanfootball_nfl": "NFL",
     "americanfootball_ncaaf": "NCAAF",
     "basketball_nba": "NBA",
+    "basketball_wnba": "WNBA",
     "basketball_ncaab": "NCAAB",
     "baseball_mlb": "MLB",
     "icehockey_nhl": "NHL",
@@ -88,26 +89,32 @@ def normalize(payload, sport, now=None, diagnostics=None):
                 quote = quotes.get(book)
                 if not isinstance(quote, dict) or quote.get("available") is not True:
                     continue
-                counts["available_book_quotes"] += 1
-                price = american(quote.get("odds"))
-                if price is None:
-                    continue
-                point = None
-                if point_field:
-                    try:
-                        point = float(quote[point_field])
-                    except (TypeError, ValueError, KeyError):
+                primary = quote
+                alternatives = primary.get("altLines") if point_field else None
+                for quote in [primary] + (alternatives if isinstance(alternatives,list) else []):
+                    if not isinstance(quote,dict) or quote.get("available") is not True:
                         continue
-                    if not -10000 < point < 10000:
+                    counts["available_book_quotes"] += 1
+                    price = american(quote.get("odds"))
+                    if price is None:
                         continue
-                counts["valid_price_quotes"] += 1
-                rows.append({
-                    "event": away + " @ " + home, "event_id": str(event_id),
-                    "commence_time": kickoff, "sport": sport, "market": market,
-                    "description": None, "player": None, "selection": selection,
-                    "point": point, "price": price, "bookmaker": book,
-                    "updated_at": quote.get("lastUpdatedAt"),
-                })
+                    point = None
+                    if point_field:
+                        try:
+                            point = float(quote[point_field])
+                        except (TypeError, ValueError, KeyError):
+                            continue
+                        if not -10000 < point < 10000:
+                            continue
+                    counts["valid_price_quotes"] += 1
+                    rows.append({
+                        "event": away + " @ " + home, "event_id": str(event_id),
+                        "commence_time": kickoff, "sport": sport, "market": market,
+                        "description": None, "player": None, "selection": selection,
+                        "point": point, "price": price, "bookmaker": book,
+                        "updated_at": quote.get("lastUpdatedAt") or primary.get("lastUpdatedAt"),
+                        **({"alternate": True} if quote is not primary else {}),
+                    })
     rows = fresh_rows(upcoming_rows(rows, now), now)
     counts["eligible_after_time_checks"] = len(rows)
     if diagnostics is not None:
@@ -208,7 +215,7 @@ def main():
         "leagueID": LEAGUES[sport], "type": "match", "started": "false",
         "oddsAvailable": "true", "bookmakerID": ",".join(BOOKS),
         "startsAfter": now.isoformat(), "startsBefore": (now + timedelta(days=window_days(sport, batch))).isoformat(),
-        "limit": "24" if batch else "100", "includeAltLines": "false",
+        "limit": "24" if batch else "100", "includeAltLines": "true" if batch else "false",
     })
     req = urllib.request.Request(
         "https://api.sportsgameodds.com/v2/events?" + params,
@@ -258,6 +265,14 @@ def main():
         "markets_requested": sorted(requested), "fetched_at": now.isoformat(),
         "odds": rows,
     }
+    # Keep alternates out of primary-line consensus and movement feeds.
+    if batch:
+        Path("data/ladder_checks").mkdir(parents=True,exist_ok=True)
+        Path("data/ladder_checks",sport+"_alts.json").write_text(json.dumps(
+            dict(output,odds=[row for row in rows if row.get("alternate")])))
+        output["odds"] = [row for row in rows if not row.get("alternate")]
+        if not output["odds"]:
+            return 1
     path = Path("feed") / (sport + ".json")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
