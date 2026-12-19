@@ -15,6 +15,9 @@ try {
     const header = home.locator('.lab-app-header');
     const players = header.getByRole('link', { name: 'Players', exact: true });
     const menu = header.getByRole('link', { name: 'All tools' });
+    const start = home.getByRole('link', { name: /Master Refresh.*All modules.*Start/i });
+    if (await start.getAttribute('href') !== 'https://github.com/Donovan1019/kennys-sports-lab-mobile/actions/workflows/master-sports-refresh.yml')
+      failures.push('Master refresh must open the all-module workflow');
     for (const width of [320, 360, 375, 390, 414, 430, 768, 1280]) {
       await home.setViewportSize({ width, height: 900 });
       // The center grid cell is wider than its text.
@@ -29,8 +32,16 @@ try {
           Math.abs(title.left + title.width / 2 - width / 2) > 1 ||
           title.right >= right.x || right.x + right.width > width || right.height < 44)
         failures.push('Home header alignment at ' + width + 'px');
+      const bar = await start.boundingBox();
+      const top = await header.boundingBox();
+      const board = await home.locator('#command2036').boundingBox();
+      if (!bar || bar.y < top.y + top.height || bar.y + bar.height > board.y ||
+          bar.x < 0 || bar.x + bar.width > width || bar.height < 44 ||
+          await start.evaluate(node => node.scrollWidth > node.clientWidth))
+        failures.push('Master refresh position at ' + width + 'px');
       if (width === 430 || width === 320)
-        await header.screenshot({ path: out + '/home-header-' + width + '.png' });
+        await home.screenshot({ path: out + '/home-header-' + width + '.png',
+          clip: { x: 0, y: 0, width, height: Math.ceil(bar.y + bar.height + 8) } });
     }
     await home.setViewportSize({ width: 430, height: 932 });
     await menu.tap();

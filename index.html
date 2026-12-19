@@ -62,6 +62,26 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #8de
   font-weight:700;
   color:var(--lab-lime, #baff55);
 }
+.master-refresh{max-width:1100px;margin:12px auto 0;padding:0 15px}
+#start-master{
+  display:flex;align-items:center;gap:10px;padding:8px 9px 8px 14px;
+  background:linear-gradient(120deg,#182519,#0d140f);
+  border:1px solid #46613b;border-radius:15px;
+  box-shadow:inset 0 1px #dfffba20,0 4px 12px #0004;
+  color:#f1f6ef;text-decoration:none;font-size:16px;font-weight:800;line-height:1.25
+}
+#start-master svg{flex:none;color:var(--lab-lime,#baff55)}
+#start-master small{display:block;margin-top:3px;color:#c1cfbc;font-size:12px;font-weight:500}
+#start-master strong{
+  flex:none;margin-left:auto;display:flex;gap:7px;align-items:center;justify-content:center;
+  min-height:44px;padding:0 clamp(12px,4vw,24px);border-radius:10px;
+  background:var(--lab-lime,#baff55);color:#0b1207;box-shadow:inset 0 1px #fff8,0 2px 0 #608c2c;
+  text-transform:uppercase;letter-spacing:.05em;font-size:14px;font-weight:900
+}
+#start-master:active strong{transform:translateY(1px);box-shadow:none}
+#master-progress:not(:empty){padding:10px 4px 0;color:#d3edba;font-size:13px}
+#master-progress a{color:inherit}
+@media(max-width:380px){#start-master svg{display:none}#start-master{gap:6px;padding-left:10px}}
 </style>
 <link rel="stylesheet" href="./mobile-foundation.css?v=20261207-charcoal">
 <link rel="stylesheet" href="./matchup-first.css?v=20261207-charcoal">
@@ -71,7 +91,18 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #8de
   <a href="#lab-tools" onclick="document.getElementById('lab-tools').open=true" aria-label="All tools">☰</a>
   <strong>KSL / 2036</strong>
   <a class="lab-players" href="./players.html">Players</a>
-</header><nav class="lab-bottom" aria-label="Main navigation"><a href="./index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12 M12 20V4 M19 20V9"/></svg>Analysis</a><a href="./top-3-consensus.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M22 21v-2a4 4 0 0 0-3-4 M16 3a4 4 0 0 1 0 8"/></svg>Pro Picks</a><a href="./ev-picks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h8l-1 8 11-12h-8z"/></svg>EV Picks</a><a href="./strategy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a5 5 0 0 0-6 6L3 17a2 2 0 0 0 3 3l5-5a5 5 0 0 0 6-6l-4 4-3-3 4-4z"/></svg>Strategy</a><a href="./results.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l7-7 4 4 7-8 M15 7h6v6"/></svg>Bankroll</a></nav>
+</header>
+<div class="master-refresh">
+  <a id="start-master" href="https://github.com/Donovan1019/kennys-sports-lab-mobile/actions/workflows/master-sports-refresh.yml" target="_blank" rel="noopener noreferrer">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 3v6h-6M3 21v-6h6M3.5 9a9 9 0 0 1 17-1M20.5 15a9 9 0 0 1-17 1"/>
+    </svg>
+    <span>Master Refresh<small>All modules · Confirm on GitHub</small></span>
+    <strong>Start <span aria-hidden="true">↗</span></strong>
+  </a>
+  <div role="status" id="master-progress"></div>
+</div>
+<nav class="lab-bottom" aria-label="Main navigation"><a href="./index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12 M12 20V4 M19 20V9"/></svg>Analysis</a><a href="./top-3-consensus.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M22 21v-2a4 4 0 0 0-3-4 M16 3a4 4 0 0 1 0 8"/></svg>Pro Picks</a><a href="./ev-picks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h8l-1 8 11-12h-8z"/></svg>EV Picks</a><a href="./strategy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a5 5 0 0 0-6 6L3 17a2 2 0 0 0 3 3l5-5a5 5 0 0 0 6-6l-4 4-3-3 4-4z"/></svg>Strategy</a><a href="./results.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l7-7 4 4 7-8 M15 7h6v6"/></svg>Bankroll</a></nav>
 <main>
 <section id="command2036"><small>KENNY’S SPORTS LAB / 2036</small><section id="arena-preview" aria-label="Upcoming matchups" hidden>
 <div class="fixture-head"><button type="button" aria-label="Previous matchup">‹</button>
@@ -83,7 +114,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #8de
 <script defer src="./matchup-markets.js?v=1218"></script><script defer src="./home_model_decisions.js?v=1218"></script>
 <script defer src="./market_edge_scanner.js?v=20261111"></script>
 <script defer src="./pipeline_status.js?v=20261206-health"></script>
-<script defer src="./home_refresh_all.js?v=20261216-workflow-id&amp;theme=1217markets"></script>
+<script defer src="./home_refresh_all.js?v=20261219-master"></script>
 <script defer src="./team_identity.js?v=1216a"></script>
 <script defer src="./matchup-first.js?v=athlete-27"></script>
 <script defer src="./analysis-schedule.js?v=1218"></script><script defer src="./lab2036.js?v=1"></script><script defer src="https://cdn.jsdelivr.net/npm/babylonjs@8.32.0/babylon.js"></script><script defer src="./spatial-engine.js?v=1216a"></script>
