@@ -11,7 +11,7 @@ let fights=[],eloById=new Map(),statsByName=new Map(),profileByName=new Map(),od
 const norm=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
 function eastern(s){const d=new Date(s);return Number.isFinite(d.getTime())?d.toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):'UNVERIFIED'}
 const fmt=p=>Number.isFinite(p)&&(p<=-100||p>=100)?(p>0?'+':'')+p:'—';
-const validQuote=q=>q&&['draftkings','fanduel'].includes(q.bookmaker)&&Number.isFinite(q.price)&&(q.price<=-100||q.price>=100)&&Number.isFinite(Date.parse(q.commence_time))&&Date.parse(q.commence_time)>Date.now()&&Number.isFinite(Date.parse(q.updated_at))&&Date.parse(q.updated_at)<=Date.now()&&Date.now()-Date.parse(q.updated_at)<=6*60*60*1000&&Number.isFinite(Date.parse(oddsFetched))&&Date.parse(oddsFetched)<=Date.now()&&Date.now()-Date.parse(oddsFetched)<=6*60*60*1000&&Date.parse(q.updated_at)<=Date.parse(oddsFetched)&&Date.parse(oddsFetched)<Date.parse(q.commence_time)&&!!q.event_id;
+const validQuote=q=>q&&['draftkings','fanduel'].includes(q.bookmaker)&&Number.isFinite(q.price)&&(q.price<=-100||q.price>=100)&&Number.isFinite(Date.parse(q.commence_time))&&Date.parse(q.commence_time)>Date.now()&&Number.isFinite(Date.parse(q.updated_at))&&Date.parse(q.updated_at)<=Date.now()&&Date.now()-Date.parse(q.updated_at)<=15*60*1000&&Number.isFinite(Date.parse(oddsFetched))&&Date.parse(oddsFetched)<=Date.now()&&Date.now()-Date.parse(oddsFetched)<=15*60*1000&&Date.parse(q.updated_at)<=Date.parse(oddsFetched)&&Date.parse(oddsFetched)<Date.parse(q.commence_time)&&!!q.event_id;
 function implied(a){return a<0?(-a)/((-a)+100):100/(a+100)}
 function quoteGroup(f,book){const target=[norm(f.red),norm(f.blue)];return odds.filter(q=>{if(q.market!=='h2h'||q.bookmaker!==book||!validQuote(q)||!target.includes(norm(q.selection)))return false;const sides=String(q.event||'').split(/\s+@\s+|\s+vs\.?\s+|\s+v\.?\s+/i).map(norm);return sides.length===2&&sides.every(n=>target.includes(n))&&sides[0]!==sides[1]&&Math.abs(Date.parse(q.commence_time)-Date.parse(f.start_time))<=90*60*1000;});}
 function marketBaseline(f,fighter){const results=[];for(const book of ['draftkings','fanduel']){const rows=quoteGroup(f,book),a=rows.find(q=>norm(q.selection)===norm(fighter)),other=rows.find(q=>norm(q.selection)===norm(fighter===f.red?f.blue:f.red));if(a&&other&&a.event_id===other.event_id&&a.event===other.event&&a.commence_time===other.commence_time&&norm(a.selection)!==norm(other.selection)&&Math.abs(Date.parse(a.updated_at)-Date.parse(other.updated_at))<=15*60*1000){const p=implied(a.price),q=implied(other.price);const total=p+q;if(total>=1&&total<=1.35)results.push({book,price:a.price,novig:p/(p+q),timestamp:a.updated_at})}}return results}
@@ -108,13 +108,13 @@ function boutAssessment(f){
 }
 function render(){
  tbody.replaceChildren();cards.replaceChildren();
- const chosen=fights.filter(f=>!bout.value||String(f.id)===bout.value);
+ const chosen=fights.filter(f=>KSLCombat.upcoming(f)&&(!bout.value||String(f.id)===bout.value));
  let matched=0,priced=0;
  const add=(parent,label,value)=>{const line=document.createElement('div');line.className='ksl-ufc-projection-field';const k=document.createElement('span');k.textContent=label;const v=document.createElement('strong');v.textContent=value;line.append(k,v);parent.append(line)};
  for(const f of chosen){
    const assess=boutAssessment(f),card=document.createElement('article');card.className='ksl-ufc-projection-card';
    const title=document.createElement('h3');title.textContent=f.red+' vs '+f.blue;card.append(title);
-   add(card,'Start ET',eastern(f.start_time));
+   add(card,'Card time ET',eastern(f.start_time));
    add(card,'Research assessment',assess.modelPick?assess.decision:'Independent winner prediction: insufficient matched fighter history');
    add(card,'Market favorite (not model)',assess.marketPick?assess.marketPick+' · '+assess.marketPct.toFixed(1)+'% no-vig':'No fresh complete two-sided quote');
    const detail=document.createElement('details');detail.className='ufc-fight-evidence';const summary=document.createElement('summary');summary.textContent='Expand model evidence, sportsbook odds and audit';detail.append(summary);card.append(detail);
@@ -152,12 +152,12 @@ Promise.all([get('./feed/ufc_research.json'),get('./feed/ufc_elo_projections.jso
 if(data.sport!=='UFC'||!Array.isArray(data.fights))throw Error('Invalid UFC card feed');
 const cardGenerated=Date.parse(data.generated_at),cardAgeHours=Number.isFinite(cardGenerated)?(Date.now()-cardGenerated)/3600000:null;
 const cardFeedState=cardAgeHours===null||cardAgeHours<0?'CARD FEED TIMESTAMP UNVERIFIED':cardAgeHours>24?'STALE CARD FEED ('+cardAgeHours.toFixed(1)+'h old)':'Card feed updated '+cardAgeHours.toFixed(1)+'h ago';
-if(elo&&elo.sport==='UFC'&&Array.isArray(elo.projections))for(const item of elo.projections)if(item?.fight_id)eloById.set(String(item.fight_id),item);
+if(elo&&KSLCombat.fresh(elo.as_of)&&elo.sport==='UFC'&&Array.isArray(elo.projections))for(const item of elo.projections)if(item?.fight_id)eloById.set(String(item.fight_id),item);
 if(stats&&stats.sport==='UFC'&&Array.isArray(stats.fighters)){statsSource=String(stats.source||'unverified');statsRetrieved=stats.retrieved_at||null;for(const f of stats.fighters){if(!f.name)continue;profileByName.set(norm(f.name),f);if(f.status==='MATCHED_HISTORICAL_STATS')statsByName.set(norm(f.name),f)}}
-if(book&&book.sport==='mma_mixed_martial_arts'&&book.source==='the-odds-api-v4'&&book.status==='ok'&&Array.isArray(book.odds)&&Number.isFinite(Date.parse(book.fetched_at))&&Date.parse(book.fetched_at)<=Date.now()&&Date.now()-Date.parse(book.fetched_at)<=6*60*60*1000){odds=book.odds;oddsFetched=book.fetched_at}
-fights=data.fights.filter(f=>f&&f.red&&f.blue&&f.id&&Number.isFinite(Date.parse(f.start_time))&&Date.parse(f.start_time)>Date.now()-36*60*60*1000).sort((a,b)=>Date.parse(a.start_time)-Date.parse(b.start_time));
+if(KSLCombat.provider(book)&&book.status==='ok'&&Array.isArray(book.odds)&&Number.isFinite(Date.parse(book.fetched_at))&&Date.parse(book.fetched_at)<=Date.now()&&Date.now()-Date.parse(book.fetched_at)<=15*60*1000){odds=book.odds;oddsFetched=book.fetched_at}
+fights=(KSLCombat.fresh(data.generated_at)?data.fights:[]).filter(f=>KSLCombat.upcoming(f)).sort((a,b)=>Date.parse(a.start_time)-Date.parse(b.start_time));
 for(const f of fights){const o=document.createElement('option');o.value=String(f.id);o.textContent=f.red+' vs '+f.blue+' · '+eastern(f.start_time);bout.append(o)}
-p.textContent=cardFeedState+'. Scheduled fights remain visible for 36 hours after listed start; this does not verify whether a fight is live or completed. Historical strike projections are selected by default. Select another market to view available historical stats. Moneyline model is an independent uncalibrated historical striking/takedown/Elo heuristic when both fighters have data; sportsbook no-vig probability is shown separately. Strike/grappling figures are survival-adjusted research expectations using an illustrative, untrained 18% per-round finish hazard, not validated bout-specific duration or opponent-adjusted forecasts. DK / FD prices are timestamp-validated pre-fight snapshots, NOT a guarantee of currently executable odds; confirm current odds before any bet. No validated prop hit probabilities. Last odds capture: '+(oddsFetched?eastern(oddsFetched):'unavailable')+'.';
-render();
+p.textContent=cardFeedState+'. Upcoming bouts only. Times are broadcast segments in ET. Historical strike projections are selected by default. Select another market to view available historical stats. Moneyline model is an independent uncalibrated historical striking/takedown/Elo heuristic when both fighters have data; sportsbook no-vig probability is shown separately. Strike/grappling figures are survival-adjusted research expectations using an illustrative, untrained 18% per-round finish hazard, not validated bout-specific duration or opponent-adjusted forecasts. DK / FD prices are timestamp-validated pre-fight snapshots, NOT a guarantee of currently executable odds; confirm current odds before any bet. No validated prop hit probabilities. Last odds capture: '+(oddsFetched?eastern(oddsFetched):'unavailable')+'.';
+render();setInterval(render,60000);
 }).catch(e=>{count.textContent='UNAVAILABLE — '+e.message});
 })();

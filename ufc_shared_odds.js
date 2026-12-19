@@ -11,22 +11,27 @@ const body=make('tbody');table.append(body);wrap.append(table);root.append(wrap)
 const fmt=p=>Number.isFinite(p)&&(p<=-100||p>=100)?(p>0?'+':'')+p:'—';
 const et=ts=>new Date(ts).toLocaleString('en-US',{timeZone:'America/New_York',timeZoneName:'short'});
 const FRESH_MS=15*60*1000;
-function validTime(value,now){const t=Date.parse(value);return Number.isFinite(t)&&t<=now+60000?t:null}
+function validTime(value,now){const t=Date.parse(value);return Number.isFinite(t)&&t<=now?t:null}
 async function load(){
 refresh.disabled=true;status.textContent='Loading saved sportsbook snapshot…';body.replaceChildren();
 try{
 const response=await fetch('./feed/mma_mixed_martial_arts.json?reload='+Date.now(),{cache:'no-store'});
 if(!response.ok)throw Error('Published UFC sportsbook file unavailable (HTTP '+response.status+')');
 const d=await response.json();
-if(d.sport!=='mma_mixed_martial_arts'||d.source!=='the-odds-api-v4'||d.status!=='ok'||!Array.isArray(d.odds))throw Error('Unverified UFC sportsbook feed');
+if(!KSLCombat.provider(d))throw Error('Unverified UFC sportsbook feed');
+const cardResponse=await fetch('./feed/ufc_research.json',{cache:'no-store'});
+if(!cardResponse.ok)throw Error('UFC card unavailable');
+const card=await cardResponse.json();
+if(!KSLCombat.fresh(card.generated_at)||!Array.isArray(card.fights))throw Error('UFC card stale or invalid');
 const now=Date.now(),snapshot=validTime(d.fetched_at,now);
 if(snapshot===null)throw Error('Invalid or future-dated sportsbook snapshot');
 const grouped=new Map();let rejected=0;
 for(const q of d.odds){
 if(!['draftkings','fanduel'].includes(q.bookmaker)||!Number.isFinite(q.price)||(q.price>-100&&q.price<100)||!q.event_id||!q.selection||!q.market){rejected++;continue}
-const start=validTime(q.commence_time,now),updated=validTime(q.updated_at,now);
-if(start===null||updated===null){rejected++;continue}
+const start=KSLCombat.stamp(q.commence_time),updated=validTime(q.updated_at,now);
+if(!Number.isFinite(start)||updated===null||updated>snapshot){rejected++;continue}
 if(start<=now)continue;
+if(card.fights.filter(f=>KSLCombat.matches(f,q,now)).length!==1){rejected++;continue}
 const k=JSON.stringify([q.event_id,q.market,q.selection,q.point??null]);
 if(!grouped.has(k))grouped.set(k,{});grouped.get(k)[q.bookmaker]=q;
 }

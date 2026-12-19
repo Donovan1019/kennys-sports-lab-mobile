@@ -27,6 +27,10 @@ async function loadPipeline(){
     if(!response.ok)throw Error('Report not published yet (HTTP '+response.status+')');
     const data=await response.json();
     if(data.sport!=='UFC'||data.bet_eligible!==false||!Array.isArray(data.fights))throw Error('Invalid research-only report');
+    const schedule=await get('./feed/ufc_research.json');
+    if(!KSLCombat.fresh(schedule.generated_at))throw Error('Card snapshot expired');
+    const active=schedule.fights.filter(f=>KSLCombat.upcoming(f));
+    if(data.fights.length!==active.length || !data.fights.every(p=>active.some(f=>KSLCombat.same(f,p))))throw Error('Research is awaiting the latest card');
     pipelineRows.replaceChildren();
     const c=data.coverage||{};
     pipelineState.textContent=data.fights.length+' matchups · '+(c.historical_per_round_available??'?')+' historical fighter-rate profiles · '+(c.count_simulations_available??0)+' research simulations · NOT BET ELIGIBLE';
@@ -84,7 +88,7 @@ const elos=new Map((elo.projections||[]).map(x=>[String(x.fight_id),x]));
 const records=new Map((history.fighters||[]).map(x=>[normalized(x.name),x]));
 const auditMeta=make('p','Research gates: missing pre-UFC career records, missing verified opponent-specific style features, no calibrated bout-level simulation, and no point-in-time validated EV. Historical model results must not be marketed as live betting signals.');readiness.append(auditMeta);
 let total=0,missing=0;
-for(const f of card.fights.filter(x=>x.red&&x.blue&&Date.parse(x.start_time)>Date.now()-36*3600000)){
+for(const f of card.fights.filter(x=>KSLCombat.fresh(card.generated_at)&&KSLCombat.upcoming(x))){
 total++;const a=profiles.get(normalized(f.red)),b=profiles.get(normalized(f.blue)),e=elos.get(String(f.id));
 const na=a?.career_round_totals?.round_rows||0,nb=b?.career_round_totals?.round_rows||0;
 const both=na>0&&nb>0;if(!both)missing++;

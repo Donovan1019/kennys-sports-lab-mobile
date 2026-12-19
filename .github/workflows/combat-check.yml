@@ -1,0 +1,29 @@
+name: UFC and PFL mobile integrity
+on:
+  pull_request:
+    paths: ['ufc*', 'pfl*', 'combat-card.js', 'scripts/ufc*', 'scripts/pfl*', 'scripts/check_combat_mobile.py', 'tests/combat-card.test.cjs', '.github/workflows/combat-check.yml', '.github/workflows/ufc-card-refresh.yml', '.github/workflows/pfl-free-ingestion.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify combat data contracts
+        run: |
+          node --test tests/combat-card.test.cjs
+          for file in tests/pfl_*.test.js; do node "$file"; done
+          python -m unittest discover -s tests -p test_ufc_event_ingest.py
+          python -m unittest discover -s tests -p test_ufc_research_monte_carlo.py
+      - name: Check mobile boards, controls and missing schedule
+        run: |
+          python -m pip install -q playwright==1.51.0
+          python -m http.server 8754 --bind 127.0.0.1 >/tmp/serve.log 2>&1 &
+          trap 'kill $!' EXIT
+          python scripts/check_combat_mobile.py http://127.0.0.1:8754
