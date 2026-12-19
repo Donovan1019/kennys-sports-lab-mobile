@@ -56,6 +56,9 @@ with sync_playwright() as pw:
             page.select_option('#market','all')
         target='#fight-board' if sport=='pfl' else '#ufc-current-card-list'
         print('Rendered reference rows',sport,page.locator(target+' .fight-price').count())
+        if sport=='ufc':
+            print('Alternate UFC estimates',page.locator(target+' [data-elo]').count(),'distance',page.locator(target+' [data-distance]').count())
+            assert page.locator(target+' .fight-model').count()==page.locator('#ufc-comparison-list .fight-model').count()
         assert page.locator(target+' [data-conflict] .fight-price').count()==0
         assert page.locator(target+' .fight-price').count()==page.locator(target+' .fight-price .fight-stamp').count()
         width=page.evaluate('document.documentElement.scrollWidth')

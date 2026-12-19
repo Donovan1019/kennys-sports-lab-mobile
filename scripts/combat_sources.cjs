@@ -11,7 +11,27 @@ const integer=x=>Number.isInteger(x)&&Math.abs(x)>=100&&Math.abs(x)<=100000;
 const price=x=>x>0?'+'+x:String(x);
 const implied=x=>x<0?-x/(100-x):100/(100+x);
 const books=['Onyx','DraftKings','FanDuel','BetMGM','BetOnline'];
-const active=b=>b?.status==='scheduled'&&!b.winner&&!b.method&&!b.end_round&&!b.end_clock;
+// On UFC schedules method may be a pre-fight model object. A result string
+// or any positive completion signal still takes precedence over a scheduled label.
+const projectedMethod=m=>m?.model==='ufc-method'&&typeof m==='object'&&!Array.isArray(m);
+const active=b=>['scheduled','upcoming'].includes(b?.status)&&!b.winner&&!b.method_display&&
+  (!b.method||projectedMethod(b.method))&&!b.end_round&&!b.end_clock&&!b.duration_seconds&&!b.completed;
+const probability=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=1;
+const pct=x=>(x*100).toFixed(1)+'%';
+function forecast(f,b){
+ const win=b.win_prob,m=b.method;
+ let content='';
+ if(win?.model==='elo-ufc-pregame'&&probability(win.fighter_a)&&probability(win.fighter_b)&&
+    Math.abs(win.fighter_a+win.fighter_b-1)<0.001){
+   const p=order(f.names,b)===1?[win.fighter_a,win.fighter_b]:[win.fighter_b,win.fighter_a];
+   content+='<div class="fight-sides" data-elo="true">'+f.names.map((n,i)=>'<span>'+esc(n)+'<b>'+pct(p[i])+'</b></span>').join('')+'</div>';
+ }
+ if(projectedMethod(m)&&probability(m.goes_the_distance)){
+   content+='<div data-distance="true">Goes the distance '+pct(m.goes_the_distance)+' · Inside distance '+pct(1-m.goes_the_distance)+'</div>';
+ }
+ if(!content)return '';
+ return '<div class="fight-model"><strong>FighterAPI · research estimates</strong>'+content+'<small>External model · calibration unverified</small></div>';
+}
 const instant=x=>C.stamp(x);
 const order=(names,b)=>{
  const left=norm(b?.fighter_a_name),right=norm(b?.fighter_b_name);
@@ -45,7 +65,10 @@ async function ufcData(card,key,now=Date.now(),call=request,firstLook=true){
  console.log('FighterAPI UFC schedule and card IDs',JSON.stringify({
    listed:api.schedule?.bouts?.length||0,
    matchingIds:(api.schedule?.bouts||[]).filter(b=>f.some(x=>x.id===String(b.bout_id))).length,
-   exact:bouts.length
+   exact:bouts.length,
+   scheduled:(api.schedule?.bouts||[]).filter(b=>f.some(x=>x.id===String(b.bout_id))&&active(b)).length,
+   names:(api.schedule?.bouts||[]).filter(b=>f.some(x=>x.id===String(b.bout_id)&&order(x.names,b))).length,
+   methodModels:(api.schedule?.bouts||[]).filter(b=>projectedMethod(b.method)).length
  }));
  const first=bouts.slice().sort((a,b)=>instant(a.starts_at)-instant(b.starts_at))[0];
  if(!first)return api;
@@ -90,7 +113,7 @@ function market(book,f,side,b,now){
  return html;
 }
 function panels(sport,card,api,now=Date.now()){
- const counts={schedule:0,matched:0,conflicts:0,upcoming:0,moneylines:0,totals:0};
+ const counts={schedule:0,matched:0,conflicts:0,upcoming:0,moneylines:0,totals:0,winModels:0,distanceModels:0};
  const html=[];
  if(api?.league!==(sport==='ufc'?'mma':'pfl')||!C.fresh(api.retrievedAt,now))return {counts,html:''};
  const schedule=Array.isArray(api.schedule?.bouts)?api.schedule.bouts:[];
@@ -122,10 +145,13 @@ function panels(sport,card,api,now=Date.now()){
        prices+=market(list[0],f,order(f.names,row),b,now);
      }
    }
+   const research=future&&sport==='ufc'?forecast(f,b):'';
+   if(research.includes('data-elo'))counts.winModels++;
+   if(research.includes('data-distance'))counts.distanceModels++;
    counts.moneylines+=(prices.match(/data-kind="ml"/g)||[]).length;
    counts.totals+=(prices.match(/data-kind="total"/g)||[]).length;
    html.push('<aside class="fight-reference" '+attrs+' data-start="'+esc(b.starts_at)+'"><strong>'+esc(label)+'</strong>'+
-     '<small class="fight-segment"></small>'+prices+'</aside>');
+     '<small class="fight-segment"></small>'+research+prices+'</aside>');
  }
  return {counts,html:html.join('')};
 }
@@ -140,7 +166,7 @@ async function main(sport){
  }else{
    const checked=page.match(/id="combat-source" data-checked="([^"]+)"/)?.[1];
    const fights=bases('ufc',card,now);
-   const sameCard=fights.length&&fights.every(f=>page.includes('data-bout="'+esc(f.id)+'" data-day="'+esc(f.date)+'" data-left="'+norm(f.names[0])+'" data-right="'+norm(f.names[1])+'"'));
+   const sameCard=!page.includes('data-conflict="true"')&&fights.length&&fights.every(f=>page.includes('data-bout="'+esc(f.id)+'" data-day="'+esc(f.date)+'" data-left="'+norm(f.names[0])+'" data-right="'+norm(f.names[1])+'"'));
    if(sameCard&&C.fresh(checked,now,6*60)){console.log('Reuse recent UFC card comparison');return}
    try{api=await ufcData(card,process.env.FIGHTERAPI_API_KEY,now,request,!sameCard)}
    catch(e){console.warn('::warning::FighterAPI UFC schedule unavailable',Number(e.status)||'no response');return}
