@@ -1,20 +1,20 @@
 {
   "date": "2026-12-18",
-  "updated_at": "2026-12-18T21:41:48.372911+00:00",
+  "updated_at": "2026-12-19T00:12:43.251316+00:00",
   "providers": {
     "puckcast": {
       "status": "UNVERIFIED",
-      "matched": 7,
+      "matched": 4,
       "scheduled": 8
     },
     "puckpreview": {
       "status": "UNVERIFIED",
-      "matched": 7,
+      "matched": 4,
       "scheduled": 8
     },
     "valuepuck": {
       "status": "UNVERIFIED",
-      "matched": 7,
+      "matched": 4,
       "scheduled": 8
     },
     "moneypuck": {
@@ -23,12 +23,12 @@
     },
     "dimers": {
       "status": "UNVERIFIED",
-      "matched": 7,
+      "matched": 4,
       "scheduled": 8
     },
     "kennys": {
       "status": "UNVERIFIED",
-      "matched": 7,
+      "matched": 4,
       "scheduled": 8
     }
   },
@@ -49,9 +49,9 @@
       "away": "NSH",
       "home": "NYR",
       "start": "2026-12-19T00:00:00Z",
-      "state": "FUT",
-      "away_score": null,
-      "home_score": null,
+      "state": "LIVE",
+      "away_score": 0,
+      "home_score": 0,
       "models": {
         "puckcast": {
           "home_probability": 0.4801,
@@ -95,9 +95,9 @@
       "away": "DET",
       "home": "PHI",
       "start": "2026-12-19T00:00:00Z",
-      "state": "FUT",
-      "away_score": null,
-      "home_score": null,
+      "state": "LIVE",
+      "away_score": 1,
+      "home_score": 0,
       "models": {
         "puckcast": {
           "home_probability": 0.5953,
@@ -141,9 +141,9 @@
       "away": "SEA",
       "home": "PIT",
       "start": "2026-12-19T00:00:00Z",
-      "state": "FUT",
-      "away_score": null,
-      "home_score": null,
+      "state": "LIVE",
+      "away_score": 0,
+      "home_score": 1,
       "models": {
         "puckcast": {
           "home_probability": 0.601,
@@ -187,7 +187,7 @@
       "away": "MTL",
       "home": "BUF",
       "start": "2026-12-19T00:30:00Z",
-      "state": "FUT",
+      "state": "PRE",
       "away_score": null,
       "home_score": null,
       "models": {
@@ -199,22 +199,22 @@
         "puckpreview": {
           "home_probability": 0.53,
           "away_probability": 0.47,
-          "updated_at": "2026-12-18T21:41:48.372911+00:00"
+          "updated_at": "2026-12-19T00:12:43.251316+00:00"
         },
         "valuepuck": {
           "home_probability": 0.52,
           "away_probability": 0.48,
-          "updated_at": "2026-12-18T21:41:48.372911+00:00"
+          "updated_at": "2026-12-19T00:12:43.251316+00:00"
         },
         "dimers": {
-          "home_probability": 0.498,
-          "away_probability": 0.502,
-          "updated_at": "2026-12-18T21:41:48.372911+00:00"
+          "home_probability": 0.5,
+          "away_probability": 0.5,
+          "updated_at": "2026-12-19T00:12:43.251316+00:00"
         },
         "kennys": {
           "home_probability": 0.6152758733800557,
           "away_probability": 0.38472412661994426,
-          "updated_at": "2026-12-18T21:36:00.027912+00:00",
+          "updated_at": "2026-12-18T23:45:44.306451+00:00",
           "simulation_iterations": 20000,
           "simulation_home_probability": 0.6155,
           "calibration_status": "UNVERIFIED",
@@ -222,9 +222,9 @@
         }
       },
       "consensus": {
-        "home_probability": 0.5359551746760112,
+        "home_probability": 0.5363551746760111,
         "home_votes": 4,
-        "away_votes": 1,
+        "away_votes": 0,
         "models": 5
       }
     },
@@ -245,22 +245,22 @@
         "puckpreview": {
           "home_probability": 0.65,
           "away_probability": 0.35,
-          "updated_at": "2026-12-18T21:41:48.372911+00:00"
+          "updated_at": "2026-12-19T00:12:43.251316+00:00"
         },
         "valuepuck": {
           "home_probability": 0.63,
           "away_probability": 0.37,
-          "updated_at": "2026-12-18T21:41:48.372911+00:00"
+          "updated_at": "2026-12-19T00:12:43.251316+00:00"
         },
         "dimers": {
-          "home_probability": 0.6266266266266266,
-          "away_probability": 0.3733733733733734,
-          "updated_at": "2026-12-18T21:41:48.372911+00:00"
+          "home_probability": 0.6256256256256256,
+          "away_probability": 0.3743743743743744,
+          "updated_at": "2026-12-19T00:12:43.251316+00:00"
         },
         "kennys": {
           "home_probability": 0.4148724963733491,
           "away_probability": 0.5851275036266509,
-          "updated_at": "2026-12-18T21:36:00.027912+00:00",
+          "updated_at": "2026-12-18T23:45:44.306451+00:00",
           "simulation_iterations": 20000,
           "simulation_home_probability": 0.4076,
           "calibration_status": "UNVERIFIED",
@@ -268,7 +268,7 @@
         }
       },
       "consensus": {
-        "home_probability": 0.6044398245999951,
+        "home_probability": 0.604239624399795,
         "home_votes": 4,
         "away_votes": 1,
         "models": 5
@@ -291,22 +291,22 @@
         "puckpreview": {
           "home_probability": 0.39,
           "away_probability": 0.61,
-          "updated_at": "2026-12-18T21:41:48.372911+00:00"
+          "updated_at": "2026-12-19T00:12:43.251316+00:00"
         },
         "valuepuck": {
           "home_probability": 0.49,
           "away_probability": 0.51,
-          "updated_at": "2026-12-18T21:41:48.372911+00:00"
+          "updated_at": "2026-12-19T00:12:43.251316+00:00"
         },
         "dimers": {
-          "home_probability": 0.4874874874874875,
-          "away_probability": 0.5125125125125125,
-          "updated_at": "2026-12-18T21:41:48.372911+00:00"
+          "home_probability": 0.488,
+          "away_probability": 0.512,
+          "updated_at": "2026-12-19T00:12:43.251316+00:00"
         },
         "kennys": {
           "home_probability": 0.4962555082491521,
           "away_probability": 0.5037444917508479,
-          "updated_at": "2026-12-18T21:36:00.027912+00:00",
+          "updated_at": "2026-12-18T23:45:44.306451+00:00",
           "simulation_iterations": 20000,
           "simulation_home_probability": 0.50145,
           "calibration_status": "UNVERIFIED",
@@ -314,7 +314,7 @@
         }
       },
       "consensus": {
-        "home_probability": 0.47710859914732795,
+        "home_probability": 0.4772111016498304,
         "home_votes": 1,
         "away_votes": 4,
         "models": 5
@@ -337,22 +337,22 @@
         "puckpreview": {
           "home_probability": 0.5579999999999999,
           "away_probability": 0.44200000000000006,
-          "updated_at": "2026-12-18T21:41:48.372911+00:00"
+          "updated_at": "2026-12-19T00:12:43.251316+00:00"
         },
         "valuepuck": {
           "home_probability": 0.59,
           "away_probability": 0.41000000000000003,
-          "updated_at": "2026-12-18T21:41:48.372911+00:00"
+          "updated_at": "2026-12-19T00:12:43.251316+00:00"
         },
         "dimers": {
-          "home_probability": 0.6116116116116116,
-          "away_probability": 0.3883883883883884,
-          "updated_at": "2026-12-18T21:41:48.372911+00:00"
+          "home_probability": 0.609,
+          "away_probability": 0.391,
+          "updated_at": "2026-12-19T00:12:43.251316+00:00"
         },
         "kennys": {
           "home_probability": 0.623613835223879,
           "away_probability": 0.37638616477612097,
-          "updated_at": "2026-12-18T21:36:00.027912+00:00",
+          "updated_at": "2026-12-18T23:45:44.306451+00:00",
           "simulation_iterations": 20000,
           "simulation_home_probability": 0.6246,
           "calibration_status": "UNVERIFIED",
@@ -360,7 +360,7 @@
         }
       },
       "consensus": {
-        "home_probability": 0.5984850893670981,
+        "home_probability": 0.5979627670447758,
         "home_votes": 5,
         "away_votes": 0,
         "models": 5
