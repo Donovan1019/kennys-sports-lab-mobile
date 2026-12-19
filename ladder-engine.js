@@ -38,6 +38,39 @@
     }
     return prices.sort((a,b)=>b.odds-a.odds);
   }
+  // Club-only screen. Keep the shared feed and lower Ladder rungs unchanged.
+  const clubLimits={min:3,max:5,ceiling:1100,minStressROI:.05};
+  function screenClub(r,now){
+    const {n,hits,values,role,marketP}=r;
+    const hit=v=>r.side==='Over'?v>r.line:v<r.line;
+    if(!Number.isInteger(n)||n<12||n>20||!Number.isInteger(hits)||hits>n||hits/n<.6||
+       !Array.isArray(values)||values.length!==10||!values.every(v=>Number.isFinite(v)&&v>=0)||
+       r.last!==values.slice(0,5).filter(hit).length||r.last<4||
+       !Number.isFinite(r.projection)||!hit(r.projection))return 'Form';
+    const ten=values.filter(hit).length;
+    if(ten<7||hits<ten||hits>ten+n-10)return 'Form';
+    const recent=(value,ms)=>Date.parse(value)<=now&&now-Date.parse(value)<=ms;
+    if(!recent(r.historyAt,48*3600000))return 'Game logs';
+    if(r.league==='NBA'){
+      if(!['Reported available','Not listed on submitted report'].includes(r.available)||
+         !r.official?.startsWith?.('https://ak-static.cms.nba.com/referee/injury/Injury-Report_')||
+         !recent(r.officialAt,4*3600000))return 'NBA report';
+    }else if(!recent(r.screenAt,1800000))return 'Injury screen';
+    const stable=x=>Number.isFinite(x?.last)&&Number.isFinite(x?.prior)&&x.prior>0&&
+      Math.abs(x.last/x.prior-1)<=.20;
+    if(r.league==='NHL'){
+      if(!stable(r.ice))return 'Ice time';
+    }else if(!stable(role))return 'Workload';
+    if(r.market==='Threes'&&!stable(r.attempts))return 'Three-point attempts';
+    // Limit the influence of short histories discovered by screening many players.
+    // This is a conservative assumption, not a fitted or calibrated probability.
+    const cost=1/decimal(r.price),history=(hits+2)/(n+4);
+    if(!Number.isFinite(marketP)||marketP<=0||marketP>cost+1e-9||cost/marketP>1.2+1e-9||
+       Math.abs(history-r.p)>1e-8||history-marketP>.19)return 'Market evidence';
+    const p=(n*history+20*marketP)/(n+20);
+    if(p-.03<=cost)return 'Price after stress';
+    return {...r,historyP:history,cost,p,ten,score:(p-.03)/cost};
+  }
   // Search the complete book. Ignoring conflicts in the bounds can only
   // overestimate the score range or widen the possible price range.
   function search(pool,result,count,club=false){
@@ -45,7 +78,7 @@
       leg:r,price:decimal(r.price),weight:Math.log(r.score),game:r.league+'|'+r.game,
       team:r.league+'|'+r.team,opponent:r.league+'|'+r.opponent,name:r.player.toLowerCase()
     })).sort((a,b)=>b.weight-a.weight||b.price-a.price);
-    const limit=Math.min(count||(club?8:4),rows.length);
+    const limit=Math.min(count||(club?clubLimits.max:4),rows.length);
     if(limit<2)return;
     const bounds=Array.from({length:limit+1},()=>({
       low:new Float64Array(rows.length+1).fill(Infinity),
@@ -82,8 +115,9 @@
         const s=score+r.weight,prob=p*r.leg.p;
         if(left===1){
           const odds=Math.round(100*(d-1));
-          if(club && (d*prob<=1 || chosen.reduce((v,x)=>v*(x.leg.p-.03),1)*(r.leg.p-.03)*d<=1))continue;
-          if(d+1e-10<low||odds>row.target+(club?200:24))continue;
+          // Club scores add log returns. Use the quoted whole American price for the floor.
+          if(club && Math.exp(s)*Math.min(1,(1+odds/100)/d)<1+clubLimits.minStressROI)continue;
+          if(d+1e-10<low||odds>(club?clubLimits.ceiling:row.target+24))continue;
           if(!row.legs||s>row.score+1e-12||(Math.abs(s-row.score)<1e-12&&d>row.product+1e-12)){
             const legs=chosen.map(x=>x.leg);legs.push(r.leg);
             Object.assign(row,{legs,score:s,odds,p:prob,product:d,ev:d*prob-1,book:r.leg.book,
@@ -96,12 +130,13 @@
         }
       }
     }
-    for(const row of result)for(let n=count||(club?3:2);n<=limit;n++){
-      walk(0,n,1,0,1,row,1+row.target/100,1+(row.target+(club?200.5:24.5))/100);
+    for(const row of result)for(let n=count||(club?clubLimits.min:2);n<=limit;n++){
+      walk(0,n,1,0,1,row,1+row.target/100,1+((club?clubLimits.ceiling:row.target+24)+.5)/100);
     }
   }
   function rank(data,now=Date.now(),book='',count=0,club=false){
     const result=(club?[1000]:targets).map(target=>({target}));
+    if(club&&count!==0&&(!Number.isInteger(count)||count<clubLimits.min||count>clubLimits.max))return result;
     const today=day(now), stamp=Date.parse(data?.generated);
     if(!Number.isFinite(stamp)||stamp>now||data?.date!==today||!Array.isArray(data.legs))return result;
     const all=new Map(),dates=new Map();
@@ -122,6 +157,20 @@
       const pool=all.get(r.book),id=identity(r);
       pool.set(id,pool.has(id)?null:r);
     }
+    if(club){
+      const audit={eligible:0,rejected:{},byLeague:{}};
+      result[0].audit=audit;
+      for(const [name,rows] of all)for(const [id,r] of rows){
+        const checked=r?screenClub(r,now):'Duplicate quote';
+        const ok=typeof checked!=='string';
+        rows.set(id,ok?checked:null);
+        if(book&&name!==book)continue;
+        if(ok){
+          audit.eligible++;
+          audit.byLeague[r.league]=(audit.byLeague[r.league]||0)+1;
+        }else audit.rejected[checked]=(audit.rejected[checked]||0)+1;
+      }
+    }
     for(const [name,rows] of all){
       if(!book||name===book)search([...rows.values()].filter(Boolean),result,count,club);
     }
@@ -129,7 +178,7 @@
       const lower=row.legs.reduce((p,r)=>p*(r.p-.03),1);
       Object.assign(row,simulate(row.legs,club?100000:trials),{
         comparison:comparison(row.legs,all),
-        minimum:Math.max(row.target,Math.ceil(100*(1/lower-1))),
+        minimum:Math.max(row.target,Math.ceil(100*((club?1+clubLimits.minStressROI:1)/lower-1))),
         lowerEV:lower*row.product-1,
       });
     }
@@ -139,7 +188,9 @@
   // change of Eastern date invalidates every cached filter and comparison.
   function createView(data,club=false){
     const cache=new Map();
-    const events=[...new Set(data.legs.flatMap(r=>r?[r.until,r.start,r.observed+900000]:[])
+    const events=[...new Set(data.legs.flatMap(r=>r?[r.until,r.start,r.observed+900000,
+      ...(club?[Date.parse(r.historyAt)+48*3600000+1, r.league==='NBA'?
+        Date.parse(r.officialAt)+4*3600000+1:Date.parse(r.screenAt)+1800000+1]:[])]:[])
       .filter(Number.isFinite))].sort((a,b)=>a-b);
     const stamp=Date.parse(data.generated);
     let last=-Infinity,next=-Infinity,date;
@@ -153,14 +204,14 @@
       last=now;
       const key=[book,count,archive].join('|');
       if(!cache.has(key)){
-        const source=archive?{...data,legs:data.legs.filter(r=>r&&r.start>now)}:data;
-        cache.set(key,rank(source,archive?stamp:now,book,count,club));
+        const source=archive&&!club?{...data,legs:data.legs.filter(r=>r&&r.start>now)}:data;
+        cache.set(key,rank(source,archive&&!club?stamp:now,book,count,club));
       }
       return cache.get(key);
     }
     return {get,next:()=>next};
   }
-  const api={rank,decimal,day,targets,createView};
+  const api={rank,decimal,day,targets,createView,clubLimits,screenClub};
   if(typeof module!=='undefined')module.exports=api;
   else root.Ladder=api;
 })(globalThis);
