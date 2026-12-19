@@ -39,7 +39,7 @@
     return prices.sort((a,b)=>b.odds-a.odds);
   }
   // Club-only screen. Keep the shared feed and lower Ladder rungs unchanged.
-  const clubLimits={min:3,max:5,ceiling:1100,minStressROI:.05};
+  const clubLimits={min:3,max:5,ceiling:1100,minStressROI:.05,lockMs:5*60000};
   function screenClub(r,now){
     const {n,hits,values,role,marketP}=r;
     const hit=v=>r.side==='Over'?v>r.line:v<r.line;
@@ -153,7 +153,7 @@
         !['Over','Under'].includes(r.side)||!(r.line>0&&r.line%1===.5)||
         !Number.isInteger(r.price)||Math.abs(r.price)<100||Math.abs(r.price)>=100000||
         !Number.isFinite(r.observed)||!Number.isFinite(r.until)||!Number.isFinite(r.score)||r.score<=0||
-        r.until>r.observed+900000||!(r.observed<=stamp && now-r.observed<900000 && r.until>now && r.start>now)||
+        r.until>r.observed+900000||!(r.observed<=stamp && now-r.observed<900000 && r.until>now && r.start>now+(club?clubLimits.lockMs:0))||
         !Number.isFinite(r.start)||!onSlate(r.start)||!Number.isFinite(r.p)||r.p<.54||r.p>=1||
         !(r.n>=8)||r.p*decimal(r.price)<=1||r.status!=='RESEARCH')continue;
       if(!all.has(r.book))all.set(r.book,new Map());
@@ -193,7 +193,7 @@
   function createView(data,club=false){
     const cache=new Map();
     const events=[...new Set(data.legs.flatMap(r=>r?[r.until,r.start,r.observed+900000,
-      ...(club?[Date.parse(r.historyAt)+48*3600000+1, r.league==='NBA'?
+      ...(club?[r.start-clubLimits.lockMs,Date.parse(r.historyAt)+48*3600000+1, r.league==='NBA'?
         Date.parse(r.officialAt)+3600000+1:Date.parse(r.screenAt)+1800000+1]:[])]:[])
       .filter(Number.isFinite))].sort((a,b)=>a-b);
     const stamp=Date.parse(data.generated);
