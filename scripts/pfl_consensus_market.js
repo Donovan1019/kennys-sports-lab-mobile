@@ -7,12 +7,16 @@ function build(events,snapshot,now=Date.now()){
  const rows=[],unmatched=[],seen=new Set();
  for(const card of snapshot.cards||[]){
   const date=String(card.data?.event?.starts_at||'').slice(0,10);
-  const candidates=(events.events||[]).filter(e=>String(e.date).slice(0,10)===date);
+  const start=Date.parse(card.data?.event?.starts_at);
+  if(!Number.isFinite(start)||start<=now)continue;
+  const candidates=(events.events||[]).filter(e=>String(e.date).slice(0,10)===date &&
+    (!e.status||e.status==='scheduled') && (!e.startTime||Date.parse(e.startTime)>now));
   for(const item of card.data?.fights||[]){
    const names=[norm(item.fighter_a?.name),norm(item.fighter_b?.name)];
-   if(names.some(n=>!n)){unmatched.push({fightId:item.fight_id,reason:'MISSING_FIGHTER'});continue}
-   const matches=candidates.flatMap(e=>(e.bouts||[]).filter(b=>b.status==='scheduled'&&
-     (b.fighters||[]).length===2&&b.fighters.every(f=>names.includes(norm(f.name||f.slug))))
+   if(names[0]===names[1]||names.some(n=>!n)){unmatched.push({fightId:item.fight_id,reason:'MISSING_FIGHTER'});continue}
+   const matches=candidates.flatMap(e=>(e.bouts||[]).filter(b=>b.status==='scheduled'&&!b.method&&!b.resultRound&&!b.resultTime&&!b.winnerFighterSlug&&
+     (!b.startTime||Date.parse(b.startTime)>now)&&
+     (b.fighters||[]).length===2&&new Set(b.fighters.map(f=>norm(f.name||f.slug))).size===2&&b.fighters.every(f=>names.includes(norm(f.name||f.slug))))
      .map(b=>({event:e,bout:b})));
    if(matches.length!==1){unmatched.push({fightId:item.fight_id,reason:matches.length?'AMBIGUOUS_MATCH':'NO_EXACT_MATCH'});continue}
    const {event,bout}=matches[0],p=item.consensus;

@@ -14,8 +14,20 @@ near(poissonTail(0,0.5),0);
 near(poissonTail(1000,999.5),0.5,0.03);
 assert.equal(poissonTail(-1,0.5),null);
 assert.equal(poissonTail(Number.NaN,0.5),null);
-assert.ok(source.includes('Date.now()-Date.parse(q.updated_at)<=6*60*60*1000'),'reject stale individual quotes');
-assert.ok(source.includes('Date.now()-Date.parse(book.fetched_at)<=6*60*60*1000'),'reject stale odds snapshots');
+const guard=source.match(/const validQuote=(.*);/)[1];
+const at=Date.parse('2026-12-19T12:00:00Z');
+const stamp=minutes=>new Date(at+minutes*60000).toISOString();
+function valid(age,snapshot){
+ const context={oddsFetched:stamp(-snapshot),Date:{parse:Date.parse,now:()=>at}};
+ const quote=vm.runInNewContext('('+guard+')',context);
+ return quote({bookmaker:'draftkings',price:-110,event_id:'fixture',commence_time:stamp(200),updated_at:stamp(-age)});
+}
+assert.ok(valid(15,15));
+assert.ok(!valid(16,1),'reject stale individual quotes');
+assert.ok(!valid(16,16),'reject stale snapshots');
+assert.ok(!valid(-1,0),'reject future quotes');
+assert.ok(!valid(1,5),'reject quotes later than their snapshot');
+assert.ok(source.includes('Date.now()-Date.parse(book.fetched_at)<=15*60*1000'),'reject stale odds snapshots');
 console.log('UFC probability math and quote-freshness tests passed');
 
 assert.ok(source.includes('f.scheduled_rounds===5?5:f.scheduled_rounds===3?3:null'),'research counts must respect scheduled rounds');

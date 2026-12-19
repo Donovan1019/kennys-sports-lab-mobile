@@ -7,6 +7,7 @@ on:
     workflows:
       - Publish team directories and rosters
       - Publish Four-Sport Market Edges
+      - Refresh UFC public fight card
       - PFL Free API Ingestion (Manual + Publish)
       - NBA PRA Event Odds Refresh
       - NHL Comparison Batch
@@ -91,8 +92,19 @@ jobs:
         run: |
           set -euo pipefail
           base="${PAGE_URL%/}"
-          for path in index.html nfl.html gameday.html nfl_matchup_advanced.js nfl_prediction_engine.js matchup.html spatial-engine.js fusion-intelligence.js model-space.js market-space.js matchup-markets.js matchup-tabs.js players.html lab-theme.css ladder-up.html ladder-up.js ladder-engine.js feed/ladder_up.json; do
+          for path in index.html ufc.html pfl.html combat-card.js feed/ufc_research.json data/pfl/events.json nfl.html gameday.html nfl_matchup_advanced.js nfl_prediction_engine.js matchup.html spatial-engine.js fusion-intelligence.js model-space.js market-space.js matchup-markets.js matchup-tabs.js players.html lab-theme.css ladder-up.html ladder-up.js ladder-engine.js feed/ladder_up.json; do
             url="$base/$path"
             echo "Checking $url"
             curl --fail --location --silent --show-error --retry 5 --retry-delay 5 --retry-all-errors --max-time 30 --output /dev/null "$url"
           done
+      - name: Verify deployed combat boards after a card refresh
+        if: github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Refresh UFC public fight card' || github.event.workflow_run.name == 'PFL Free API Ingestion (Manual + Publish)')
+        env:
+          PAGE_URL: ${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}
+        run: |
+          python -m pip install -q playwright==1.51.0
+          for delay in 0 10 30; do
+            sleep "$delay"
+            if python scripts/check_combat_mobile.py "$PAGE_URL"; then exit 0; fi
+          done
+          exit 1

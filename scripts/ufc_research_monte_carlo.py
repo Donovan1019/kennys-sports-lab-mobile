@@ -29,6 +29,9 @@ def main():
     actual=[str(f["fight_id"]) for f in src["fights"]]
     if set(actual)!=expected or len(actual)!=len(expected):
         raise ValueError("Joined stats do not match current UFC card; refresh joined feed before publishing")
+    sides={str(f["id"]):(f["red"],f["blue"]) for f in card["fights"]}
+    if any(sides[str(f["fight_id"])]!=(f["red"],f["blue"]) for f in src["fights"]):
+        raise ValueError("Fighter substitution or corner order changed; rebuild joined stats")
     rows=run(src["fights"])
     out={"schema":"ufc-hypothetical-monte-carlo-v1","sport":"UFC","research_only":True,"bet_eligible":False,"card_generated_at":card.get("generated_at"),"trials_per_fight":10000,"scenario_count":sum(x["status"]=="HYPOTHETICAL_RESEARCH_ONLY" for x in rows),"validated_full_fight_simulations":0,"fights":rows}
     (ROOT/"feed/ufc_research_monte_carlo.json").write_text(json.dumps(out,indent=2)+"\n")

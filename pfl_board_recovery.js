@@ -1,43 +1,79 @@
-/* PFL board recovery: schedule is independent of enrichment and betting feed. */
-(()=>{'use strict';
-const byId=id=>document.getElementById(id);
-const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const day=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-const eligible=(e,b)=>e.status==='scheduled'&&b.status==='scheduled'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date||'')&&e.date>=day()&&!b.winnerFighterSlug&&!b.method&&!b.resultRound;
-let bouts=[],enrichment=null,hydrated=false;
-function model(b){
- const p=(enrichment?.projections?.bouts||[]).find(x=>String(x.boutId)===String(b.id)&&x.available===true);
- let winner='<div class="ksl-pfl-prediction-pending">MODEL WINNER: PENDING <small>Verified fighter history insufficient</small></div>';
- if(p&&Array.isArray(p.fighters)&&p.fighters.length===2&&Number.isFinite(p.probabilityA)&&Number.isFinite(p.probabilityB)&&Math.abs(p.probabilityA+p.probabilityB-1)<.02){
- const first=p.probabilityA>=p.probabilityB;const name=(b.fighters||[])[first?0:1]?.name||p.fighters[first?0:1];const probability=Math.max(p.probabilityA,p.probabilityB);
- winner='<div class="ksl-pfl-prediction-win"><span>MODEL PREDICTED WINNER · EXPLORATORY</span><strong>'+escape(name)+'</strong><small>'+(probability*100).toFixed(1)+'% · uncalibrated</small></div>';
- }
- return '<div class="ksl-pfl-predictions">'+winner+'<div class="ksl-pfl-prediction-pending">TOTAL ROUNDS: MODEL PENDING <small>Validated finish-time distribution unavailable</small></div></div>';
-}
+/* A schedule is useful even when history, prices or projections fail independently. */
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), C=KSLCombat;
+const node=(tag,value,cls)=>{const el=document.createElement(tag);el.textContent=value;if(cls)el.className=cls;return el};
+const muted=s=>node('small',s,'ksl-pfl-muted');
+const fmt=x=>x>0?'+'+x:String(x);
+let feed;
 function render(){
- const q=(byId('fight-search')?.value||'').trim().toLowerCase(),only=byId('only-ready')?.value||'all',sort=byId('sort')?.value||'date';
- let visible=bouts.filter(b=>[b.eventName,...(b.fighters||[]).map(x=>x.name)].join(' ').toLowerCase().includes(q));
- if(only==='ready')visible=[]; // No calibrated model + verified sportsbook markets currently available.
- if(sort==='date')visible.sort((a,b)=>a.date.localeCompare(b.date));
- const board=byId('fight-board');if(!board)return;
- if(!hydrated)return; // Keep the HTML-rendered schedule until a successful fetch. 
- board.innerHTML=visible.length?visible.map(b=>'<article class="ksl-pfl-fight" data-fight-id="'+escape(b.id)+'"><div><small class="ksl-pfl-eyebrow">'+escape(b.eventName)+'</small><h3>'+escape((b.fighters||[]).map(x=>x.name||x.slug).join(' vs '))+'</h3><small class="ksl-pfl-muted">'+escape(b.date)+' · '+escape(b.scheduledRounds||'—')+' rounds</small>'+model(b)+'</div><div class="ksl-pfl-fightmarket"><span class="ksl-pfl-muted">No sportsbook-verified betting markets</span></div></article>').join(''):'<p class="ksl-pfl-muted">'+(only==='ready'?'No verified betting-ready fights currently available. Choose All fights to view the schedule.':'No upcoming scheduled fights match this view. Completed events are excluded.')+'</p>';
+ if(!feed)return;
+ const now=Date.now(), rows=C.pflBouts(feed.snapshot,now), stale=!C.fresh(feed.snapshot.retrievedAt,now);
+ const market=$('market').value, sort=$('sort').value, q=$('fight-search').value.trim().toLowerCase();
+ const ready=$('only-ready').value==='ready';
+ const history=feed.history?.bouts||[], odds=feed.consensus;
+ const errors=(odds?.cards||[]).filter(c=>c.error);
+ const reason=!odds?'Odds feed unavailable':errors.some(c=>c.error==='HTTP 429')?'UFCalendar rate limit · odds unavailable':
+ errors.length?'UFCalendar unavailable':!C.fresh(odds.retrievedAt,now,120)?'Consensus snapshot expired':'Consensus is separate from sportsbook prices';
+ let prices=[],sim=0,verified=0;
+ for(const b of rows){
+  const h=history.find(x=>x.boutId===b.id && x.eventId===b.eventId);
+  b.records=b.fighters.map(f=>h?.fighters?.find(v=>v.slug===f.slug));
+  b.coverage=Math.min(...b.records.map(r=>r?.verifiedFights||0));
+  if(b.coverage>=3)verified++;
+  b.model=b.pre && feed.projections?.bouts?.find(p=>p.boutId===b.id&&p.available);
+  if(b.model)sim++;
+  b.lines=feed.markets.filter(m=>b.pre && m.fightId===b.id && C.fresh(m.oddsTimestamp,now,15));
+  prices.push(...b.lines);
+  b.edges=b.lines.filter(m=>m.bettingReady===true && m.modelCalibrated===true && m.simulationVerified===true && Number.isFinite(m.ev)&&m.ev>0);
+  b.best=Math.max(-Infinity,...b.edges.map(m=>m.ev));
+ }
+ $('fight-count').textContent=rows.length;
+ $('fight-label').textContent=rows.some(b=>!b.pre)?'Listed bouts · start status unverified for some fights':'Upcoming scheduled bouts';
+ $('ml-count').textContent=prices.filter(m=>m.market==='ml').length;
+ $('totals-count').textContent=prices.filter(m=>m.market==='total').length;
+ $('edge-count').textContent=rows.reduce((n,b)=>n+b.edges.length,0);
+ const time=Number.isFinite(C.stamp(feed.snapshot.retrievedAt))?new Date(feed.snapshot.retrievedAt).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/New_York'})+' ET':'unverified time';
+ $('feed-status').textContent=(stale?'STALE · ':'')+'Cito · '+time;
+ $('pfl-note').textContent=reason+' · '+verified+' of '+rows.length+' matchups have at least three verified fights per fighter.'+(rows.some(b=>!b.pre)?' Listed matchups with unconfirmed starts may already be underway. Prematch outputs are locked for those fights.':'');
+ $('card-state').textContent=stale?'STALE':rows.length+' LISTED';
+ $('history-state').textContent=feed.history?verified+' SUFFICIENT':'UNAVAILABLE';
+ $('odds-state').textContent=prices.length+' VERIFIED';
+ $('sim-state').textContent=sim+' EXPLORATORY';
+ $('coverage-label').textContent=reason+' · '+sim+' of '+rows.length+' matchups with exploratory simulations';
+ $('coverage-bar').style.width=(rows.length?100*sim/rows.length:0)+'%';
+ const visible=rows.filter(b=>(!ready||b.edges.length)&&[b.eventName,...b.fighters.map(f=>f.name)].join(' ').toLowerCase().includes(q));
+ visible.sort((a,b)=>(sort==='confidence'?b.coverage-a.coverage:sort==='ev'?b.best-a.best:0)||a.date.localeCompare(b.date));
+ const board=$('fight-board');board.replaceChildren();
+ if(!visible.length)board.append(muted(ready?'No verified betting-ready fights. Choose All fights for the schedule.':q?'No match for this search.':'No scheduled bouts in the latest card. Completed fights are excluded.'));
+ for(const b of visible){
+  const card=node('article','','ksl-pfl-fight'), main=node('div',''), lines=node('div','','ksl-pfl-fightmarket');
+  card.dataset.fightId=b.id;
+  card.dataset.market=market;
+  card.dataset.prematch=String(b.pre);
+  main.append(node('small',b.eventName,'ksl-pfl-eyebrow'),node('h3',b.fighters.map(x=>x.name).join(' vs ')),
+    muted([b.date,b.weightClass,b.scheduledRounds?b.scheduledRounds+' rounds':'Rounds unverified'].filter(Boolean).join(' · ')));
+  const details=node('div','','ksl-pfl-predictions');
+  if(!b.pre)details.append(node('strong',stale?'STALE SCHEDULE':'START STATUS UNVERIFIED','ksl-pfl-prediction-pending'));
+  for(const [i,f] of b.fighters.entries()){
+   const r=b.records[i];
+   details.append(node('div',f.name+' · '+(r?r.wins+'W – '+r.losses+'L in '+r.verifiedFights+' verified fights':'History unavailable'),'ksl-pfl-muted'));
+  }
+  if(market!=='total'&&!b.model)details.append(muted('Winner unavailable · '+(!b.pre?'prematch lock':b.coverage<3?'at least three verified fights needed per fighter':'projection inputs unverified')));
+  if(market!=='ml')details.append(muted('Total rounds unavailable · no validated finish-time distribution'));
+  main.append(details);
+  const shown=b.lines.filter(m=>market==='all'||m.market===market);
+  if(!shown.length)lines.append(muted('No verified '+(market==='ml'?'moneyline':market==='total'?'total rounds':'sportsbook')+' prices'));
+  for(const m of shown)lines.append(node('p',m.book+' · '+m.selection+' '+(m.line??'')+' '+fmt(m.odds)+' · '+m.oddsTimestamp));
+  card.append(main,lines);board.append(card);
+ }
 }
-function hydrate(snapshot){
- if(!snapshot||!Array.isArray(snapshot.events))throw Error('Invalid event schedule');
- const next=snapshot.events.flatMap(e=>(e.bouts||[]).filter(b=>eligible(e,b)).map(b=>({...b,eventName:e.name,date:e.date})));
- bouts=next;hydrated=true;
- byId('fight-count').textContent=String(bouts.length);
- byId('fight-label').textContent='Upcoming scheduled bouts only';
- byId('ml-count').textContent='0';byId('totals-count').textContent='0';byId('edge-count').textContent='0';
- byId('feed-status').textContent='UPCOMING '+bouts.length+' · VERIFIED BOOK ODDS 0';
- render();
-}
-for(const id of ['fight-search','market','sort','only-ready'])byId(id)?.addEventListener('input',render);
-fetch('./data/pfl/events.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(hydrate).catch(err=>{
- byId('feed-status').textContent='STATIC SCHEDULE · LIVE REFRESH UNAVAILABLE';
- byId('coverage-label').textContent='Schedule refresh failed: '+err.message+'; showing last published schedule if available.';
- // The HTML fallback is intentionally preserved.
+for(const id of ['fight-search','market','sort','only-ready'])$(id).addEventListener('input',render);
+KSLPFLFeed.load().then(data=>{
+ if(!Array.isArray(data.snapshot?.events))throw Error('Missing PFL schedule');
+ feed=data;render();setInterval(render,60000);
+}).catch(()=>{
+ $('feed-status').textContent='SCHEDULE UNAVAILABLE';
+ $('fight-board').replaceChildren(muted('Could not verify the current PFL card. Check the official PFL schedule below.'));
 });
-if(window.KSLPFLFeed?.load)window.KSLPFLFeed.load().then(feed=>{enrichment=feed; if(hydrated)render();byId('history-state').textContent=feed.history?'HISTORY LOADED':'HISTORY UNAVAILABLE';byId('odds-state').textContent='0 VERIFIED';byId('sim-state').textContent=(feed.projections?.available||0)+' EXPLORATORY';}).catch(()=>{});
 })();

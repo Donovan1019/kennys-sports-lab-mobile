@@ -7,7 +7,7 @@ function attach(){
  const board=$('fight-board');if(!board)return;
  for(const card of board.querySelectorAll('article.ksl-pfl-fight')){
   const id=card.getAttribute('data-fight-id')||card.dataset.fightId;
-  if(!id)continue;
+  if(!id||card.dataset.market==='total'||!loaded||!projections.has(id)||card.dataset.prematch!=='true')continue;
   const existing=card.querySelector('.ksl-pfl-sim-result');
   if(existing){run(id,existing);continue;}
   const wrap=document.createElement('div');wrap.className='ksl-pfl-simulator';

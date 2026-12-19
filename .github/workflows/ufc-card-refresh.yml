@@ -1,5 +1,8 @@
 name: Refresh UFC public fight card
 on:
+  push:
+    branches: [main]
+    paths: ['scripts/ufc_event_ingest.py', '.github/workflows/ufc-card-refresh.yml']
   schedule:
     - cron: '40 14 * * *'
     - cron: '40 20 * * *'
@@ -38,14 +41,28 @@ jobs:
         run: |
           python scripts/ufc_tidytuesday_import.py --output feed/ufc_tidytuesday_research.json
           python -m scripts.ufc_elo_card_projections
+      - name: Refresh public fighter histories for this exact card
+        run: |
+          if python scripts/ufc_public_mirror_ingest.py --output /tmp/ufc_mirror.json && python -c 'import json; assert any(x.get("status")=="MATCHED_HISTORICAL_STATS" for x in json.load(open("/tmp/ufc_mirror.json"))["fighters"])'; then
+            mv /tmp/ufc_mirror.json feed/ufc_fighter_stats_mirror.json
+          else
+            echo "::warning::Public fighter histories unavailable. Retaining timestamped histories for matching names only."
+          fi
+      - name: Join this card and regenerate research scenarios before publication
+        run: |
+          python scripts/ufc_projection_coverage_audit.py --pipeline-output feed/ufc_unified_research.json
+          python -m scripts.ufc_join_all_stats
+          python scripts/ufc_research_monte_carlo.py
+          python -m unittest discover -s tests -p test_ufc_joined_feed_integrity.py
       - name: Commit changed UFC research outputs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add feed/ufc_research.json feed/ufc_tidytuesday_research.json feed/ufc_elo_projections.json feed/ufc_simulations.json feed/ufc_historical_backfill.json feed/ufc_winner_history.json backtests/reports/ufc_elo_baseline.json backtests/reports/ufc_holdout_readiness.json backtests/reports/ufc_data_health.json
+          git add feed/ufc_fighter_stats_mirror.json feed/ufc_unified_research.json feed/ufc_joined_stats.json feed/ufc_research_monte_carlo.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh UFC research data [skip ci]"
-            git push
+            bash scripts/publish_snapshot.sh
           else
             echo "No UFC research changes to commit"
           fi

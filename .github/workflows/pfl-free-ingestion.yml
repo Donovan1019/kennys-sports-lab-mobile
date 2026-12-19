@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/pfl_coverage_audit.js']
+    paths: ['scripts/pfl_coverage_audit.js', 'scripts/pfl_acquire.js', 'scripts/pfl_ufcalendar_acquire.js', 'scripts/pfl_consensus_market.js']
   schedule:
     - cron: '17 4,16 * * *'
 concurrency:
@@ -17,6 +17,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -121,6 +123,20 @@ jobs:
           node tests/pfl_coverage_audit.test.js
           node scripts/pfl_coverage_audit.js data/pfl/events.json data/pfl/ufcalendar-events.json | tee data/pfl/coverage-audit.json
           test "${PIPESTATUS[0]}" -eq 0
+      - name: Report separate schedule, model and odds availability
+        if: success()
+        run: |
+          node - <<'JS'
+          const schedule=require('./data/pfl/events.json');
+          const odds=require('./data/pfl/ufcalendar-odds.json');
+          const projections=require('./data/pfl/projections.json');
+          const prices=require('./data/pfl/odds-validation.json');
+          if(!schedule.events.length)throw Error('Empty Cito response. Prior schedule retained.');
+          const scheduled=schedule.events.flatMap(e=>e.bouts).filter(b=>b.status==='scheduled').length;
+          console.log({scheduled, projections:projections.available, verified:prices.accepted.length,
+            providerErrors:odds.cards.filter(c=>c.error).map(c=>c.error)});
+          if(!prices.accepted.length)console.warn('::warning::No verified PFL sportsbook prices. Recommendations locked.');
+          JS
       - name: Publish validated public PFL snapshots for site consumption
         if: success()
         run: |

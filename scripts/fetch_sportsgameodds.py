@@ -116,6 +116,8 @@ def normalize(payload, sport, now=None, diagnostics=None):
 def window_days(sport, batch):
     # Friday mornings can be more than 24 hours from the first NFL kickoff.
     # Match the player feed horizon without increasing the one-page batch limit.
+    if sport == "mma_mixed_martial_arts":
+        return 35  # UFC frequently takes a multi-week break between cards.
     if not batch:
         return 7
     return 3 if sport == "americanfootball_nfl" else 1
@@ -137,7 +139,7 @@ def main():
         "leagueID": LEAGUES[sport], "type": "match", "started": "false",
         "oddsAvailable": "true", "bookmakerID": ",".join(BOOKS),
         "startsAfter": now.isoformat(), "startsBefore": (now + timedelta(days=window_days(sport, batch))).isoformat(),
-        "limit": "24" if batch else "100", "includeAltLines": "false",
+        "limit": "24" if batch or sport == "mma_mixed_martial_arts" else "100", "includeAltLines": "false",
     })
     req = urllib.request.Request(
         "https://api.sportsgameodds.com/v2/events?" + params,

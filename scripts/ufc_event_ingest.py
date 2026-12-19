@@ -19,15 +19,27 @@ def _name(competitor):
     team = competitor.get("team") or {}
     return (athlete.get("displayName") or competitor.get("displayName") or team.get("displayName") or "").strip()
 
+def inactive(row):
+    status = row.get("status") or {}
+    kind = status.get("type", status) if isinstance(status, dict) else {"name": str(status)}
+    if not isinstance(kind, dict):
+        kind = {"name": str(kind)}
+    label = (str(kind.get("name", "")) + " " + str(kind.get("description", ""))).upper()
+    return (kind.get("completed") is True or kind.get("state") in ("in", "post") or
+            any(word in label for word in ("CANCEL", "POSTPON", "FINAL", "IN_PROGRESS", "SUSPEND", "NO CONTEST")))
+
+
 def parse(payload, now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     fights, seen = [], set()
     for event in payload.get("events", []):
         event_name = event.get("name") or event.get("shortName") or "UFC event"
         for competition in event.get("competitions", []):
+            if inactive(event) or inactive(competition):
+                continue
             fight_id = str(competition.get("id") or "")
             competitors = competition.get("competitors") or []
-            if len(competitors) != 2:
+            if len(competitors) != 2 or any(c.get("winner") is True for c in competitors):
                 continue
             names = [_name(c) for c in competitors]
             if not all(names) or names[0] == names[1]:
@@ -56,20 +68,25 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
     try:
         payload = get_json()
-        fights = parse(payload, now)
+        fights = [f for f in parse(payload, now) if dt.datetime.fromisoformat(f["start_time"]) > now]
+        if not fights and OUTPUT.exists():
+            saved = json.loads(OUTPUT.read_text())
+            if any(dt.datetime.fromisoformat(f["start_time"]) > now for f in saved["fights"]):
+                if not payload.get("events") or not any(e.get("competitions") for e in payload["events"]):
+                    raise ValueError("Empty provider card while future bouts remain; retaining prior timestamps")
     except Exception as exc:
         raise SystemExit("UFC feed refresh failed; existing file preserved: " + str(exc))
     result = {"schema": 1, "sport": "UFC", "source": "ESPN public UFC scoreboard",
               "generated_at": now.isoformat(), "fights": fights, "fighters": [], "bet_eligible": False,
               "integrity": {"fight_card_only": True, "odds": "UNAVAILABLE", "simulations": "UNAVAILABLE",
                             "fighter_history": "UNAVAILABLE", "event_coverage": "ESPN returned events only; not a complete calendar",
-                            "past_start_retention_hours": 36,
+                            "past_start_retention_hours": 0,
                             "live_or_completed_status_verified": False}}
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     tmp = OUTPUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     os.replace(tmp, OUTPUT)
-    print(f"Saved {len(fights)} scheduled UFC bouts (including past 36h); live/results unverified")
+    print(f"Saved {len(fights)} upcoming UFC bouts; live/results unverified")
 
 if __name__ == "__main__":
     main()
