@@ -1,10 +1,10 @@
 {
   "date": "2026-12-18",
-  "generated_at": "2026-12-18T01:28:40.903364+00:00",
+  "generated_at": "2026-12-19T01:14:31.921046+00:00",
   "sports": {
     "NFL": {
       "status": "OUTCOMES_UNVERIFIED",
-      "saved_quotes": 264,
+      "saved_quotes": 2079,
       "eligible_predictions": 96,
       "research_only_predictions": 96,
       "bet_eligible_predictions": 0,
@@ -15,7 +15,7 @@
     },
     "NBA": {
       "status": "OUTCOMES_UNVERIFIED",
-      "saved_quotes": 2254,
+      "saved_quotes": 6610,
       "eligible_predictions": 10,
       "research_only_predictions": 10,
       "bet_eligible_predictions": 0,
@@ -25,23 +25,48 @@
       "pending": 10
     },
     "NHL": {
-      "status": "OUTCOMES_UNVERIFIED",
-      "saved_quotes": 3750,
+      "status": "PARTIALLY_SETTLED_MONEYLINES",
+      "saved_quotes": 5411,
       "eligible_predictions": 166,
       "research_only_predictions": 166,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 0,
-      "settled": [],
-      "pending": 166
+      "graded": 4,
+      "settled": [
+        {
+          "event": "Chicago Blackhawks @ Ottawa Senators",
+          "market": "h2h",
+          "selection": "Ottawa Senators",
+          "outcome": "loss"
+        },
+        {
+          "event": "Chicago Blackhawks @ Ottawa Senators",
+          "market": "h2h",
+          "selection": "Chicago Blackhawks",
+          "outcome": "win"
+        },
+        {
+          "event": "Chicago Blackhawks @ Ottawa Senators",
+          "market": "h2h",
+          "selection": "Ottawa Senators",
+          "outcome": "loss"
+        },
+        {
+          "event": "Chicago Blackhawks @ Ottawa Senators",
+          "market": "h2h",
+          "selection": "Chicago Blackhawks",
+          "outcome": "win"
+        }
+      ],
+      "pending": 162
     }
   },
   "summary": {
-    "verified_picks": 0,
-    "wins": 0,
-    "losses": 0,
+    "verified_picks": 4,
+    "wins": 2,
+    "losses": 2,
     "pushes": 0,
     "roi": null,
-    "hit_rate": null
+    "hit_rate": 0.5
   }
 }
