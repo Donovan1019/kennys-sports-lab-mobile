@@ -213,3 +213,51 @@ test('Club locks the whole card five minutes before tip even with unexpired pric
   assert.equal(replacement.legs.length,4);
   assert.ok(replacement.legs.every(r=>r.game!=='g1'));
 });
+const gameBuilder=require('../scripts/ladder_games.cjs');
+function gameFixture(){
+  const d=fixture();
+  const feed={...d.feed,source:'sportsgameodds-v2',odds:[]};
+  for(const [market,selections,points] of [
+    ['h2h',['Hosts','Visitors'],[null,null]],['spreads',['Hosts','Visitors'],[-2.5,2.5]],
+    ['spreads',['Hosts','Visitors'],[-3.5,3.5]],['totals',['Over','Under'],[195.5,195.5]]]){
+    for(let i=0;i<2;i++)feed.odds.push({event:'Visitors @ Hosts',event_id:'book',market,bookmaker:'draftkings',
+      updated_at:iso(now),commence_time:iso(start),selection:selections[i],point:points[i],price:i?100:-120});
+  }
+  const games=Array.from({length:20},(_,i)=>{
+    const win=![1,6,11,14,17].includes(i);
+    return {event_id:String(i+1),date:iso(now-(i+1)*86400000),home:i%2?'Else':'Hosts',
+      away:i%2?'Visitors':'Other',home_score:win?110:91,away_score:100};
+  });
+  const results={source:'espn-public-completed-league-games',league:'nba',fetched_at:iso(now),games};
+  const build=()=>gameBuilder.build('nba',feed.sport,d.calendar,feed,results,now,()=>({
+    available:'Both team reports checked',rotation:[],official:clubLeg(1).official,officialAt:iso(now)}));
+  return {feed,results,build};
+}
+test('Game pairs preserve alternate spreads, require opposite sides and support mixed cards',()=>{
+  const {build,feed,results}=gameFixture();
+  const {legs}=build();
+  assert.deepEqual(legs.map(x=>x.market),['Moneyline','Spread','Spread','Total']);
+  assert.ok(legs.every(x=>screenClub(x,now).p));
+  const mix=four().slice(1).map(x=>({...x,book:'draftkings',league:'NCAAB'}));
+  assert.ok(clubRank([...legs,...mix]).legs);
+  assert.ok(!clubRank([...legs,...mix.slice(1)]).legs);
+  feed.odds[3].point=-2.5;
+  assert.equal(build().legs.length,3);
+  feed.odds[0].updated_at=iso(now-900001);
+  assert.equal(build().legs.length,2);
+  results.games.push(results.games[0]);
+  assert.equal(build().legs.length,0);
+});
+test('Settlement requires the same event and time, respects signed spreads and totals',()=>{
+  const {build,results}=gameFixture(),legs=build().legs;
+  const game={event_id:'espn',home:'Hosts',away:'Visitors',date:iso(start),home_score:100,away_score:97};
+  const finals={...results,games:[game],fetched_at:iso(start+4*3600000)};
+  const grade=x=>gameBuilder.settle(x,finals,finals.fetched_at);
+  legs.forEach(grade);assert.deepEqual(legs.map(x=>x.result),['W','W','L','W']);
+  const wrong={...legs[0],result:'PENDING',start:start+1};grade(wrong);assert.equal(wrong.result,'PENDING');
+});
+test('Alternate player points use the actual quoted threshold',()=>{
+  const d=fixture();
+  d.feed.odds.forEach(r=>r.market='player_points_alternate');
+  assert.equal(analyze('nba',d,now).legs[0].line,19.5);
+});
