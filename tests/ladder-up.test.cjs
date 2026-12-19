@@ -198,3 +198,18 @@ test('Club rejects short hot streaks, stale reports and disrupted rotations',()=
   row.status='Available';
   assert.deepEqual(check(),[]);
 });
+test('Club locks the whole card five minutes before tip even with unexpired prices',()=>{
+  const legs=four();
+  legs[0].start=now+360000;
+  const view=createView(data(legs),true);
+  assert.ok(view.get(now)[0].legs);
+  assert.equal(view.next(),now+60000);
+  assert.ok(view.get(now+59999)[0].legs);
+  for(const elapsed of [60000,360000,360001]){
+    assert.ok(!view.get(now+elapsed)[0].legs);
+    assert.ok(!view.get(now+elapsed,'fanduel',4,true)[0].legs);
+  }
+  const replacement=clubRank([...legs.slice(1),{...legs[0],start:now-1},clubLeg(5)]);
+  assert.equal(replacement.legs.length,4);
+  assert.ok(replacement.legs.every(r=>r.game!=='g1'));
+});
