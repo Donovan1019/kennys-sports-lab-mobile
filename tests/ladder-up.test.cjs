@@ -112,3 +112,69 @@ test('only a dated NBA document can support reported availability, and ESPN flag
   d.injuries.source='https://example.org/report.pdf';
   assert.equal(run().legs[0].available,'Availability unverified');
 });
+
+const {createView,screenClub}=require('../ladder-engine.js');
+const {updateClubRecord}=require('../scripts/build_ladder.cjs');
+const clubLeg=(i,price=-120)=>({...leg(i,price),n:20,hits:15,p:17/24,last:4,
+  marketP:.52,values:[22,18,22,24,21,20,23,17,22,18],projection:21,
+  role:{unit:'Minutes',last:29,prior:30},available:'Not listed on submitted report',
+  official:'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_01_00PM.pdf',
+  officialAt:iso(now),historyAt:iso(now),screenAt:iso(now)});
+const four=()=>[1,2,3,4].map(i=>clubLeg(i));
+const clubRank=(legs,count=0)=>rank(data(legs),now,'',count,true)[0];
+test('Club ranks stressed returns, never pads to six or reuses expired lines',()=>{
+  const legs=four(),t=clubRank(legs);
+  assert.equal(t.legs.length,4);assert.equal(t.trials,100000);
+  assert.ok(t.lowerEV>=.05&&t.odds>=t.minimum&&t.odds<=1100);
+  assert.ok(t.legs.every(l=>l.p<l.historyP&&l.p-.03>l.cost));
+  assert.equal(legs[0].p,17/24);
+  const other=legs.map(l=>({...l,book:'draftkings',price:-121,marketP:.521}));
+  assert.ok(clubRank(other).p>t.p);
+  assert.equal(clubRank([...legs,...other]).book,'fanduel');
+  for(const n of [2,6,7,8,20])assert.ok(!clubRank(legs,n).legs);
+  assert.ok(!clubRank(legs.map(l=>({...l,price:-110}))).legs);
+  for(const patch of [{book:'onyx'},{game:'g2'},{id:'nba/2'},{team:'Away2'},{role:null},
+    {role:{last:19,prior:30}},{official:null},{last:3},{historyAt:iso(now-49*3600000)},
+    {market:'Threes'},{n:10},{marketP:.42},{until:now}]){
+    assert.ok(!clubRank([{...legs[0],...patch},...legs.slice(1)]).legs,JSON.stringify(patch));
+  }
+  const view=createView(data(legs),true);
+  assert.ok(view.get(now)[0].legs);
+  assert.ok(!view.get(now+900001,'',0,true)[0].legs);
+  assert.ok(!view.get(now,'onyx')[0].legs);
+  const thin=legs.map(l=>({...l,p:16/24,hits:14,marketP:.49}));
+  assert.ok(!clubRank(thin).legs);
+});
+test('Club requires current injury evidence and sport-specific opportunity',()=>{
+  const a={...clubLeg(1),market:'Threes'};
+  assert.equal(screenClub(a,now),'Three-point attempts');
+  a.attempts={last:7,prior:7.2};assert.ok(screenClub(a,now).p);
+  const b={...clubLeg(2),league:'NHL',role:null,market:'Shots on goal'};
+  assert.equal(screenClub(b,now),'Ice time');
+  b.ice={last:18,prior:16};assert.ok(screenClub(b,now).p);
+  b.screenAt=iso(now-1800001);assert.equal(screenClub(b,now),'Injury screen');
+  const d=fixture();
+  d.feed.odds.forEach(q=>q.market='player_threes');
+  d.stats.players[0].games.forEach(g=>{g.values.Threes=g.values.Points;g.values['Three-point attempts']=30});
+  const result=()=>analyze('nba',d,now).legs[0].attempts;
+  assert.deepEqual(result(),{last:30,prior:30});
+  delete d.stats.players[0].games[0].values['Three-point attempts'];
+  assert.equal(result(),null);
+});
+test('Club paper history locks one card a day, requires complete matched results and does not regrade',()=>{
+  const legs=four(),t=clubRank(legs),d=data(legs),next=data([]);
+  next.date='2026-12-19';next.generated=iso(now+86400000);
+  const records=updateClubRecord([],d,t,()=>null);
+  updateClubRecord(records,d,{...t,odds:1099},()=>null);
+  assert.equal(records.length,1);assert.equal(records[0].odds,t.odds);
+  const stats={source:'espn-public-boxscore',fetched_at:next.generated,players:legs.map((l,i)=>({
+    id:i+1,games:[{date:d.date,game_id:l.game,values:{Points:i?20:18,Minutes:30}}]}))};
+  const missing=stats.players.pop();
+  updateClubRecord(records,next,{},()=>stats);assert.equal(records[0].result,'PENDING');
+  stats.players.push(missing);
+  updateClubRecord(records,next,{},()=>stats);assert.equal(records[0].result,'L');
+  stats.players[0].games[0].values.Points=22;
+  updateClubRecord(records,next,{},()=>stats);assert.equal(records[0].result,'L');
+  const wins=updateClubRecord([],d,t,()=>null);
+  updateClubRecord(wins,next,{},()=>stats);assert.equal(wins[0].result,'W');
+});

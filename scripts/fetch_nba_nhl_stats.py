@@ -53,6 +53,11 @@ def parse_summary(data,league,game_id,game_date):
                     else:
                         aliases={"G":"Goals","GOALS":"Goals","A":"Assists","AST":"Assists","PTS":"Points","SOG":"Shots on goal","SHOTS":"Shots on goal","SV":"Saves","SAVES":"Saves"}
                     metric=aliases.get(label)
+                    # ESPN often supplies a made-attempted pair. Never infer attempts from makes.
+                    if league=="nba" and metric=="Threes" and isinstance(raw,str):
+                        pair=raw.strip().split("-")
+                        if len(pair)==2 and all(x.isdecimal() for x in pair) and int(pair[0])<=int(pair[1])<100:
+                            stats["Three-point attempts"]=int(pair[1])
                     val=scalar(raw)
                     if metric and val is not None and 0<=val<1000:stats[metric]=val
                 if league=="nba":
@@ -121,6 +126,19 @@ def main():
             # Avoid refetching a game already present in the saved dataset.
             if any(league=="nhl" or value.get("season_type") in ("regular","postseason") for value in by_game.get(gid,[])):
                 skipped_existing+=1
+                if league=="nba" and (today-day).days<31:
+                    missing=[row for row in by_game[gid] if "Threes" in row["values"] and
+                             "Three-point attempts" not in row["values"] and row["values"].get("Minutes",0)>0]
+                    if missing:
+                        try:
+                            box=request(f"{base}/summary?event={gid}")
+                            fresh={r["id"]:r["values"] for r in parse_summary(box,league,gid,day.isoformat())}
+                            for row in missing:
+                                values=fresh.get(str(row["id"]),{})
+                                if "Three-point attempts" in values and values["Threes"]==row["values"]["Threes"]:
+                                    row["values"]["Three-point attempts"]=values["Three-point attempts"]
+                        except Exception as exc:
+                            errors.append({"event":gid,"error":type(exc).__name__})
                 continue
             try:
                 data=request(f"{base}/summary?event={gid}")

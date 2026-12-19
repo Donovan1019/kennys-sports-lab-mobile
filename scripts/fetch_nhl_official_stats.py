@@ -40,6 +40,10 @@ def parse_boxscore(payload,game_id,game_date):
                 for source,target in (("goals","Goals"),("assists","Assists"),("sog","Shots on goal"),("saves","Saves"),("blockedShots","Blocked shots"),("hits","Hits"),("powerPlayGoals","Power-play goals"),("powerPlayPoints","Power-play points"),("shotsAgainst","Shots against")):
                     v=integer(player.get(source))
                     if v is not None:vals[target]=v
+                clock=str(player.get("toi") or "").split(":")
+                if vals and len(clock)==2 and all(x.isdecimal() for x in clock) and int(clock[1])<60:
+                    minutes=int(clock[0])+int(clock[1])/60
+                    if 0<minutes<=120:vals["Time on ice"]=round(minutes,3)
                 if "Goals" in vals and "Assists" in vals:vals["Points"]=vals["Goals"]+vals["Assists"]
                 if "Goals" in vals:vals["Anytime goal"]=int(vals["Goals"]>=1)
                 if "Points" in vals:vals["Multi-point game"]=int(vals["Points"]>=2)
@@ -105,6 +109,19 @@ def main():
                         elif team==away:cached["opponent_abbr"]=home
             if str(gid) in existing_games:
                 skipped+=1
+                # Backfill only the missing workload field inside the normal lookback.
+                missing=[r for r in by_game.get(str(gid),[]) if r.get("position_group")!="goalies"
+                         and "Time on ice" not in r["values"]]
+                if missing and (date.today()-day).days<31:
+                    try:
+                        box=fetch(f"{BASE}/gamecenter/{gid}/boxscore")
+                        fresh={r["id"]:r for r in parse_boxscore(box,gid,day.isoformat())}
+                        for cached in missing:
+                            row=fresh.get(str(cached["id"]))
+                            if row and row["team"]==cached["team"] and "Time on ice" in row["values"]:
+                                cached["values"]["Time on ice"]=row["values"]["Time on ice"]
+                    except Exception as exc:
+                        errors.append({"game_id":gid,"error":str(exc)[:180]})
                 continue
             try:
                 box=fetch(f"{BASE}/gamecenter/{gid}/boxscore")

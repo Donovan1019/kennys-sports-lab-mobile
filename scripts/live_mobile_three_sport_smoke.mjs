@@ -70,6 +70,47 @@ try {
   } finally {
     await home.close();
   }
+  // Load the actual local Club assets with deterministic pregame and stale quote fixtures.
+  const club = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+  try {
+    const now = Date.parse('2026-12-18T19:00:00Z');
+    await club.clock.setFixedTime(now);
+    const et = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(now);
+    const fixture = {schema:1,date:et,generated:new Date(now).toISOString(),coverage:[],legs:[]};
+    const stamp = fixture.generated;
+    for(let i=1;i<=4;i++)fixture.legs.push({
+      game:'fixture'+i,team:'Team '+i,opponent:'Away '+i,id:'nba/'+i,player:'Player '+i,
+      league:'NBA',event:'Test game',book:'draftkings',market:'Points',line:19.5,side:'Over',
+      historyAt:stamp,officialAt:stamp,official:'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_01_00PM.pdf',
+      available:'Reported available',observed:now,until:now+900000,start:now+3600000,
+      n:20,hits:15,last:4,price:-120,marketP:.52,cost:120/220,projection:21,score:.6,p:17/24,
+      role:{unit:'Minutes',last:29,prior:30},values:[22,18,22,24,21,20,23,17,22,18],status:'RESEARCH'
+    });
+    await club.route('**/*',async route=>{
+      const name=new URL(route.request().url()).pathname.slice(1);
+      if(name==='feed/ladder_up.json')return route.fulfill({json:fixture});
+      if(name==='feed/club1000_history.json')return route.fulfill({json:[]});
+      if(['1000-club.html','ladder-up.js','ladder-engine.js','lab-theme.css'].includes(name))
+        return route.fulfill({path:name});
+      return route.abort();
+    });
+    await club.goto('https://club.test/1000-club.html');
+    await club.locator('#ticket .leg').first().waitFor({timeout:5000});
+    if(await club.locator('#ticket .leg').count()!==4||!await club.getByText('Stress EV',{exact:true}).isVisible())
+      failures.push('Club ticket missing its stress comparison');
+    await club.locator('#book').selectOption('onyx');
+    await club.getByText(/No current Onyx props/).waitFor({timeout:5000});
+    await club.locator('#club-record summary').first().tap();
+    await club.getByText(/No settled tickets yet/).waitFor({timeout:5000});
+    await club.locator('#book').selectOption('');
+    fixture.legs.forEach(l=>l.until=now-1);
+    await club.reload();
+    await club.getByText(/Prices expired · Last research/).waitFor({timeout:5000});
+    if(await club.locator('#ticket .leg').count()||await club.locator('#archive').isVisible())
+      failures.push('Club exposed a stale ticket');
+  } catch(error) {
+    failures.push('Club mobile: '+error.message);
+  } finally { await club.close(); }
   for (const sport of ['nba', 'nfl', 'nhl', 'ncaab']) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
     const errors = [];

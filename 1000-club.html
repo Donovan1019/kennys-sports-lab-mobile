@@ -30,16 +30,16 @@ summary{font-weight:700;cursor:pointer;font-size:14px}details[open] summary{marg
 .form .hit{background:#233c21;color:#c5ff91}#archive{margin-top:8px}#reload{margin-top:14px}
 [hidden]{display:none!important}@media(max-width:360px){main{padding-inline:10px}.stats b{font-size:15px}.leg,.overview{padding:12px}header svg{width:70px}}
 </style>
-<script defer src="./ladder-engine.js?v=4"></script><script defer src="./ladder-up.js?v=4"></script>
+<script defer src="./ladder-engine.js?v=club5"></script><script defer src="./ladder-up.js?v=club5"></script>
 </head>
 <body data-club="1000"><main>
 <nav><a href="./index.html">‹ Home</a><a href="./top-3-consensus.html">Pro Picks</a><a href="./ladder-up.html">Ladder Up</a><a aria-current="page" href="./1000-club.html">1000 Club</a></nav>
 <header><div><div class="eyebrow" id="date">Kenny’s Sports Lab</div><h1>1000 Club</h1></div>
 <svg viewBox="0 0 112 82" aria-hidden="true"><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#96ec44"/><stop offset="1" stop-color="#1a3618"/></linearGradient></defs><path d="M3 63h25V45h25V27h25V9h24v58H3Z" fill="url(#fade)" opacity=".58"/><path d="M3 63h25V45h25V27h25V9h24" fill="none" stroke="#baff55" stroke-width="5"/><path d="M3 75h99" stroke="#45632a" stroke-width="2"/></svg></header>
-<p class="help">Today’s player props · 3–8 legs · One book per ticket</p>
+<p class="help">3–5 player props · Separate games · One book</p>
 <div class="options">
-<label>Book<select id="book"><option value="">All books</option><option value="onyx">Onyx</option><option value="draftkings">DraftKings</option><option value="fanduel">FanDuel</option><option value="betmgm">BetMGM</option></select></label>
-<label>Legs<select id="size"><option value="0">Best fit</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+<label>Book<select id="book"><option value="">Best available</option><option value="onyx">Onyx</option><option value="draftkings">DraftKings</option><option value="fanduel">FanDuel</option><option value="betmgm">BetMGM</option></select></label>
+<label>Legs<select id="size"><option value="0">Best fit</option><option>3</option><option>4</option><option>5</option></select></label>
 <label>Stake $<input type="number" min="0" step=".01" id="stake" inputmode="decimal" value="10"></label>
 </div>
 <div class="steps" role="group" aria-label="Choose target odds">
@@ -47,16 +47,21 @@ summary{font-weight:700;cursor:pointer;font-size:14px}details[open] summary{marg
 </div>
 <div role="status" id="update">Checking today’s research…</div>
 <p id="notice" class="warn" role="status" hidden></p>
+<div id="club-screen" class="meta"></div>
 <div id="ticket" aria-live="polite"></div>
 <details id="archive" class="box" hidden><summary>Earlier research · prices expired</summary><div id="past"></div></details>
+<details class="box" id="club-record"><summary>1000 Club · Paper results</summary>
+<p id="club-stats">Waiting for graded tickets.</p>
+<p>One unit on the first qualifying model ticket per ET day at the calculated price. Only fully graded tickets count toward ROI. Missing or ambiguous results stay pending. This excludes personal wagers and changes made at the book.</p>
+<div id="club-days"></div></details>
 <details class="box"><summary>Sports and data coverage</summary><div id="coverage"></div></details>
 <details class="box"><summary>How the plays are researched</summary>
-<p>Each target accepts a calculated price from the target through 200 points above it. The model checks upcoming events today in Eastern time, matches teams and start times, and requires both sides of a half-point player line at one book. A price expires after 15 minutes or at game time.</p>
-<p>Each leg needs at least 8 prior appearances, 60% hits in up to 20 games, 3 hits in the last 5 and an average on the selected side. The estimate adds 2 hits and 2 misses to reduce small-sample extremes. It must beat the break-even price. Large market disagreements, unstable recorded workloads and flagged absences are excluded. NFL receiving props require separate coverage evidence.</p>
-<p>The search includes every qualifying game and line at each book. It favors higher estimates after adjustments for sample size, form and missing availability data. A tie goes to the higher calculated payout within the target range. Each ticket uses different games, teams and players. Targets may share legs with one another.</p>
-<p>Fresh NBA team reports must match the date, matchup and scheduled time. An unresolved listing on the team’s ESPN injury list also excludes that player. Missing reports and unlisted players do not confirm participation.</p>
-<p>Book comparisons use the same game, player, side, market and line for every leg. Prices are calculated from screened singles. The book may offer a different combined price or reject the combination.</p>
-<p>100,000 trials assume independent games. The stress test subtracts 3 percentage points per leg. The estimated return, fair price and expected value use multiplied probabilities and prices. Correlation, actual combined offers, injury updates, starters and settlement rules remain unverified. These estimates have no validated win guarantee.</p>
+<p>1000 Club looks for +1000 to +1100 from three to five props at one book, with separate games, teams and players. No moneylines or same-game additions. Changing a side, line or book requires a new calculation.</p>
+<p>Each prop must hit in at least 60% of 12–20 games, 4 of the last 5 and 7 of the last 10. The average must support the pick. Playing time or usage must stay within 20% of the earlier average. Threes require three-point attempts and NHL props require ice time over two five-game windows.</p>
+<p>NBA picks require a matching submitted team report within four hours. Other sports require an ESPN team injury check within 30 minutes. A clear report does not confirm that a player will start or play.</p>
+<p>We add two hits and two misses to the sample. We then blend that rate with the two-sided market probability after removing the book’s margin. The market gets the weight of 20 games. These are screening assumptions with no verified calibration.</p>
+<p>Each leg must still beat its price after a three-percentage-point drop. The ticket must retain at least 5% estimated return after that drop. We rank by stressed expected return at the quoted price. The model runs 100,000 trials assuming independent games. Book prices are calculated from singles. Confirm the exact combination and settlement terms at your book.</p>
+<p>Only today’s upcoming events in Eastern time qualify. Quotes expire within 15 minutes or at game time, whichever comes first. Expired tickets stay off this board.</p>
 </details>
 <button id="reload">Check latest published lines</button>
 </main></body></html>
