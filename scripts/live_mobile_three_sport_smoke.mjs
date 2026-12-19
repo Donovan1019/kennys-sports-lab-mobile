@@ -86,6 +86,8 @@ try {
       n:20,hits:15,last:4,price:-120,marketP:.52,cost:120/220,projection:21,score:.6,p:17/24,
       role:{unit:'Minutes',last:29,prior:30},values:[22,18,22,24,21,20,23,20,22,18],status:'RESEARCH'
     });
+    Object.assign(fixture.legs[0],{kind:'game',market:'Spread',line:-19.5,side:'Win',
+      counts:[10,10],rates:[.7,.8],available:'Both team reports checked',role:null});
     await club.route('**/*',async route=>{
       const name=new URL(route.request().url()).pathname.slice(1);
       if(name==='feed/ladder_up.json')return route.fulfill({json:fixture});
@@ -98,6 +100,7 @@ try {
     await club.locator('#ticket .leg').first().waitFor({timeout:5000});
     if(await club.locator('#ticket .leg').count()!==4||!await club.getByText('Stress EV',{exact:true}).isVisible())
       failures.push('Club ticket missing its stress comparison');
+    await club.getByText('Spread -19.5',{exact:true}).waitFor({timeout:5000});
     await club.locator('#book').selectOption('onyx');
     await club.getByText(/No current Onyx props/).waitFor({timeout:5000});
     await club.locator('#club-record summary').first().tap();
