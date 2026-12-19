@@ -4,7 +4,7 @@ import json, os, sys, urllib.parse, urllib.request, urllib.error
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-SPORTS={"americanfootball_nfl","americanfootball_ncaaf","basketball_nba","basketball_ncaab","baseball_mlb","icehockey_nhl","soccer_epl","mma_mixed_martial_arts"}
+SPORTS={"basketball_wnba","americanfootball_nfl","americanfootball_ncaaf","basketball_nba","basketball_ncaab","baseball_mlb","icehockey_nhl","soccer_epl","mma_mixed_martial_arts"}
 MARKETS={"h2h","spreads","totals"}
 BOOKS = ("fanduel", "draftkings", "betmgm")
 PROP_MARKETS={"player_pass_yds","player_pass_tds","player_rush_yds","player_reception_yds","player_receptions","player_anytime_td"}
@@ -141,10 +141,10 @@ def main():
         print("NFL odds response has no fresh pregame supported sportsbook moneylines; existing snapshot retained")
         return 1
     output={"source":"the-odds-api-v4","status":"ok","sport":sport,"markets_requested":markets.split(","),"fetched_at":datetime.now(timezone.utc).isoformat(),"remaining_credits":remaining,"odds":rows}
-    path=Path("feed") / (sport + ".json")
+    path=Path("feed") / ("ladder_mma.json" if sport=="mma_mixed_martial_arts" and os.getenv("LADDER_MMA")=="true" else sport+".json")
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    if sport != "mma_mixed_martial_arts":
+    if sport != "mma_mixed_martial_arts" and os.getenv("SGO_SKIP_LATEST")!="true":
         Path("feed/latest.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Saved",len(rows),"selections. Remaining free credits:",remaining)
     return 0
