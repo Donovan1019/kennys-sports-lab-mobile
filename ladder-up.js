@@ -19,14 +19,17 @@
     if(!Number.isFinite(stake)||stake<0||!Number.isFinite(stake*t.product))return 'Check your stake.';
     return money(stake*t.product)+' return · '+money(stake*(t.product-1))+' profit if all hit';
   }
+  const selection=r=>r.side==='Win'?r.market+(r.market==='Spread'?' '+signed(r.line):''):r.side+' '+r.line+' '+r.market;
   function leg(r,i,archive){
     const section=node('div',null,'leg');
     section.append(node('div',r.league+'  /  '+time(r.start)+'  /  '+books[r.book],'mini'),
       group('line',node('h3',r.player),node('span',signed(r.price),'price')),
-      node('div',r.side+' '+r.line+' '+r.market,'bet'),node('small',r.event),
+      node('div',selection(r),'bet'),node('small',r.event),
       node('p',r.hits+'/'+r.n+' hits · '+r.last+'/5 recent · '+r.projection.toFixed(1)+' average','lime'),
       node('small',r.available+' · Price observed '+time(r.observed)));
-    if(club){
+    if(r.kind==='game'){
+      section.append(node('small','Form by side · '+r.team+' '+pct(r.rates[0])+' ('+r.counts[0]+') · '+r.opponent+' '+pct(r.rates[1])+' ('+r.counts[1]+')'));
+    }else if(club){
       const workload=r.ice||r.role;
       section.append(node('small',r.ten+'/10 recent · '+(r.hits-r.ten)+'/'+(r.n-10)+' earlier · '+(r.ice?'Ice time':workload.unit)+' '+workload.last.toFixed(1)+' vs '+workload.prior.toFixed(1)+' prior'));
       if(r.attempts)section.append(node('small','Three-point attempts · '+r.attempts.last.toFixed(1)+' vs '+r.attempts.prior.toFixed(1)+' prior'));
@@ -35,7 +38,7 @@
       const report=node('a','NBA report · '+time(r.officialAt)+' ↗');
       report.href=r.official;report.rel='noopener';report.target='_blank';section.append(report);
     }
-    section.append(node('small',r.screenAt?'ESPN team list checked '+time(r.screenAt)+' · No matching flag.':'ESPN team list unavailable.'));
+    if(r.kind!=='game')section.append(node('small',r.screenAt?'ESPN team list checked '+time(r.screenAt)+' · No matching flag.':'ESPN team list unavailable.'));
     const d=node('details');
     d.append(node('summary','Leg '+(i+1)+' evidence'),
       node('p','Estimated '+pct(r.p)+' · Break-even '+pct(r.cost)+' · No-vig market '+pct(r.marketP)),
@@ -43,12 +46,14 @@
       node('small','Latest results first · Green means hit through '+r.latest));
     if(club)d.append(node('p','Smoothed history '+pct(r.historyP)+' · Market-adjusted '+pct(r.p)+' · Stressed '+pct(r.p-.03)));
     const strip=node('div',null,'form');
-    for(const v of r.values)strip.append(node('span',v,(r.side==='Over'?v>r.line:v<r.line)?'hit':''));
-    d.append(strip,node('p',club&&r.ice?'Ice time in minutes · Last five vs previous five.':r.role?r.role.unit+' per game · Last five '+r.role.last.toFixed(1)+' vs '+r.role.prior.toFixed(1)+' before that.':'Workload data unavailable.'),
+    for(const v of r.values)strip.append(node('span',v,(r.side==='Win'?v+r.line>0:r.side==='Over'?v>r.line:v<r.line)?'hit':''));
+    if(r.kind==='game')d.append(strip,node('p',r.market==='Total'?'Combined final scores.':'Margins from the selected side’s perspective. Opponent margins are reversed.'),
+      node('small',r.source+' · '+r.provider));
+    else d.append(strip,node('p',club&&r.ice?'Ice time in minutes · Last five vs previous five.':r.role?r.role.unit+' per game · Last five '+r.role.last.toFixed(1)+' vs '+r.role.prior.toFixed(1)+' before that.':'Workload data unavailable.'),
       node('p',r.vs?'Against '+r.opponent+' · '+r.vs.hits+'/'+r.vs.n+' hits in the sample.':'No verified head-to-head sample in these games.'),
       node('p',r.allowed?r.opponent+' allowed '+r.allowed.avg.toFixed(1)+' '+(r.league==='NHL'?'goals':'points')+' per game over '+r.allowed.n+' games.':'Opponent scoring history unavailable.'),
       node('small',r.source+' · '+r.provider));
-    if(!archive){
+    if(!archive&&r.kind!=='game'){
       const a=node('a','Open matchup ↗');
       a.href='./matchup.html?'+new URLSearchParams({sport:r.sport,event:r.game,start:new Date(r.start).toISOString()});
       d.append(a);
@@ -58,7 +63,7 @@
   function show(t,archive=false){
     const article=node('article'),head=node('div',null,'overview');
     head.append(node('div',archive?'EXPIRED · SNAPSHOT ONLY':'UNVERIFIED · RESEARCH ONLY','warn'),
-      group('line',node('div','+'+t.odds,'big lime'),node('b',books[t.book]+' · '+t.legs.length+' props')),
+      group('line',node('div','+'+t.odds,'big lime'),node('b',books[t.book]+' · '+t.legs.length+' legs')),
       node('small','Calculated price · Combined offer unverified'),
       group('stats',stat('Model estimate',pct(t.p)),stat('Fair odds',signed(t.fair)),stat('Est. EV',pct(t.ev))),
       node('p',t.trials.toLocaleString()+' trials · '+pct(t.sim)+' simulated hits · '+pct(t.stress)+' stressed','meta'));
@@ -124,10 +129,15 @@
       }
       for(const row of data.coverage){
         const info=node('div');
-        info.append(node('small',row.count+' quotes · '+(club?(audit?.byLeague[row.league]||0):row.qualified)+' qualified · '+row.reason));
+        info.append(node('small',row.count+' prop quotes · '+row.qualified+' passed first screen · '+row.reason));
+        if(row.games){
+          const markets=Object.entries(row.games.markets||{}).map(([k,v])=>k+' '+v).join(' · ');
+          info.append(node('small','Game markets · '+(row.games.pairs||0)+' paired lines · '+(markets||row.games.reason)));
+        }
         if(row.officialAt)info.append(node('small','Official NBA report · '+time(row.officialAt)));
         if(row.count)info.append(node('small',(row.screenAt?'ESPN checked '+time(row.screenAt):'ESPN screen unavailable')+
           ' · '+(row.excluded||0)+' players excluded on status'));
+        if(club)info.append(node('small',(audit?.byLeague[row.league]||0)+' eligible now · All markets','lime'));
         $('coverage').append(group('row',node('b',row.league),info));
       }
       $('coverage').prepend(node('p',club?'Quotes at publication · Qualified now for selected books':'Counts at publication · '+time(stamp)));
@@ -149,9 +159,9 @@
     else{
       shown=null;
       const pass=node('article',null,'box');
-      pass.append(node('h2',(valid?'Pass':'Unavailable')+' · +'+goal),node('p',valid?'No current combination of '+(size||(club?'3–5':'2–4'))+' eligible props at one book reached +'+goal+' to +'+(club?Ladder.clubLimits.ceiling:goal+24)+'.':'No current ticket can be verified.'));
+      pass.append(node('h2',(valid?'Pass':'Unavailable')+' · +'+goal),node('p',valid?'No current combination of '+(size||(club?'3–5':'2–4'))+' eligible selections at one book reached +'+goal+' to +'+(club?Ladder.clubLimits.ceiling:goal+24)+'.':'No current ticket can be verified.'));
       if(club&&valid&&book==='onyx'&&!data.legs.some(r=>r.book==='onyx'&&r.until>now&&r.start>now+Ladder.clubLimits.lockMs))
-        pass.append(node('p','No current Onyx props in this feed. Other books cannot verify an Onyx ticket.','warn'));
+        pass.append(node('p','No current Onyx props or game lines in this feed. Other books cannot verify an Onyx ticket.','warn'));
       $('ticket').replaceChildren(pass);
       if(valid&&!club){
         const prior=view.get(now,book,size,true).find(t=>t.target===goal);
@@ -182,7 +192,7 @@
       for(const r of rows.slice(-14).reverse()){
         const entry=node('details');
         entry.append(node('summary','History only · '+r.date+' · '+books[r.book]+' '+signed(r.odds)+' · '+r.result));
-        for(const l of r.legs)entry.append(node('p',(Number.isFinite(l.start)?time(l.start)+' · ':'')+l.player+' · '+l.side+' '+l.line+' '+l.market+' · '+l.result+
+        for(const l of r.legs)entry.append(node('p',(Number.isFinite(l.start)?time(l.start)+' · ':'')+l.player+' · '+selection(l)+' · '+l.result+
           (Number.isFinite(l.actual)?' ('+l.actual+')':'')));
         list.append(entry);
       }
