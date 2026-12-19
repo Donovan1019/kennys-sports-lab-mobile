@@ -50,3 +50,19 @@ test('UFC uses mma, checks the active event and caps at a single card',async()=>
  assert.equal(locked.odds,undefined);
 });
 
+test('FighterAPI pregame method is a forecast, never a result or a price',async()=>{
+ const u={sport:'UFC',generated_at:stamp(-4),fights:[{id:'42',event:'UFC Test',red:'A One',blue:'B Two',start_time:stamp(110)}]};
+ const row={...b,event_name:'UFC Test',books:[book],
+  method:{model:'ufc-method',goes_the_distance:.45},
+  win_prob:{model:'elo-ufc-pregame',fighter_a:.63,fighter_b:.37}};
+ const api=await ufcData(u,'fixture',now,async()=>({data:{bouts:[row]},creditsRemaining:'40'}));
+ const r=panels('ufc',u,api,now);
+ assert.equal(r.counts.winModels,1);assert.equal(r.counts.distanceModels,1);
+ assert.equal(r.counts.moneylines,1);
+ assert.ok(r.html.includes('A One<b>37.0%')&&r.html.includes('Goes the distance 45.0%'));
+ for(const change of [{method:'kotko'},{status:'final'},{method_display:'Decision'},{winner:'1'},{end_round:1},{duration_seconds:300},{method:{model:'other'}}]){
+  const blocked=panels('ufc',u,{...api,schedule:{bouts:[{...row,...change}]}},now);
+  assert.equal(blocked.counts.winModels,0);
+  assert.equal(blocked.counts.moneylines,0);
+ }
+});
