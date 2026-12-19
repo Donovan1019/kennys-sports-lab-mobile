@@ -101,6 +101,18 @@ jobs:
             echo 'Primary odds provider failed; no compatible fallback for this sport/market'
             exit 1
           fi
+      - name: Report UFC sportsbook coverage independently of workflow status
+        if: env.ODDS_SPORT == 'mma_mixed_martial_arts'
+        env:
+          SGO_OK: ${{ steps.sgo.outputs.fetched }}
+          QUOTA_ENABLED: ${{ steps.quota.outputs.fetch }}
+        run: |
+          if [ "$SGO_OK" = true ] || [ "$QUOTA_ENABLED" = true ]; then
+            echo 'UFC odds snapshot collected. The board checks market freshness and identity again.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo '::warning::UFC odds UNAVAILABLE. No fresh matching DK/FD pair published.'
+            echo 'UFC odds UNAVAILABLE. Old prices are excluded from current selections.' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Capture game market pairs at provider observation time
         if: steps.sgo.outputs.fetched == 'true'
         run: |
