@@ -53,7 +53,7 @@ jobs:
           assert 'class="lab-bottom"' in page
           assert page.index('id="lab-tools"') < page.index('id="ksl-refresh-all"')
           assert 'home_refresh_all.js' in page
-          assert 'home_refresh_all.js?v=20261219-master' in page
+          assert 'home_refresh_all.js?v=20261219-signin' in page
           for marker in ('arena-teams', 'arena-time', 'arena-link', 'Previous matchup', 'Next matchup'):
               assert marker in page, marker
           scripts = ['team_identity.js','analysis-schedule.js','babylon.js','spatial-engine.js','arena-preview.js','module-launcher.js']
@@ -66,7 +66,10 @@ jobs:
           assert Path('.github/workflows', workflow).is_file()
           assert page.count('id="start-master"') == 1
           assert page.index('</header>') < page.index('id="start-master"') < page.index('id="command2036"')
-          assert f'href="https://github.com/Donovan1019/kennys-sports-lab-mobile/actions/workflows/{workflow}"' in page
+          from urllib.parse import quote
+          url = f'https://github.com/Donovan1019/kennys-sports-lab-mobile/actions/workflows/{workflow}'
+          assert f'id="master-direct" href="{url}"' in page
+          assert f'id="start-master" href="https://github.com/login?return_to={quote(url, safe="")}"' in page
           assert f'/actions/workflows/{workflow}/runs?' in refresh
           assert '/actions/workflows/446111641' not in page + refresh
           assert "results.style.display='none'" in refresh
