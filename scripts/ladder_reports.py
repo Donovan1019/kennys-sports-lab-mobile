@@ -8,7 +8,8 @@ from pathlib import Path
 from scripts import nba_game_reports as nba
 from scripts.fetch_nfl_injury_observations import parse
 
-LEAGUES = {'nba': ('basketball_nba', 'basketball/nba'),
+from scripts.ladder_slate import LEAGUES as SLATE
+LEAGUES = {**{k:SLATE[k] for k in ('mlb','wnba','ncaaf','epl')},'nba': ('basketball_nba', 'basketball/nba'),
            'nhl': ('icehockey_nhl', 'hockey/nhl'),
            'nfl': ('americanfootball_nfl', 'football/nfl'),
            'ncaab': ('basketball_ncaab', 'basketball/mens-college-basketball')}
@@ -27,8 +28,12 @@ def pending(league, now, root=FEED):
     slug = LEAGUES[league][0]
     prices = read(root / (league + '_props.json'))
     if prices.get('sport') != slug or prices.get('status') != 'ok' or not prices.get('odds'):
-        return False
+        prices = read(root / (slug + '.json'))
+        if prices.get('sport') != slug or prices.get('status') != 'ok' or not prices.get('odds'):
+            return False
     calendar = read(root / (slug + '_line_movement.json'))
+    if root==FEED:
+        calendar = read(WORK / (league + '_schedule.json')) or calendar
     for game in calendar.get('current_slate', []):
         if game.get('schedule_source') != 'ESPN scoreboard':
             continue

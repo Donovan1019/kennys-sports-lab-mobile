@@ -40,11 +40,18 @@
   }
   // Club-only screen. Keep the shared feed and lower Ladder rungs unchanged.
   const clubLimits={min:3,max:5,ceiling:1100,minStressROI:.05,lockMs:5*60000};
+  function validLine(r){
+    if(r.kind!=='game')return ['Over','Under'].includes(r.side)&&r.line>0&&r.line%1===.5;
+    if(r.market==='Total')return ['Over','Under'].includes(r.side)&&r.line>0&&r.line%1===.5;
+    return r.side==='Win'&&(r.market==='Spread'?Math.abs(r.line)%1===.5:
+      ['Moneyline','Fight winner'].includes(r.market)&&r.line===0);
+  }
   function screenClub(r,now){
     const {n,hits,values,role,marketP}=r;
-    const hit=v=>r.side==='Over'?v>r.line:v<r.line;
+    const game=r.kind==='game';
+    const hit=v=>r.side==='Win'?v+r.line>0:r.side==='Over'?v>r.line:v<r.line;
     if(!Number.isInteger(n)||n<16||n>20||!Number.isInteger(hits)||hits>n||hits/n<.70||
-       !Array.isArray(values)||values.length!==10||!values.every(v=>Number.isFinite(v)&&v>=0)||
+       !Array.isArray(values)||values.length!==10||!values.every(v=>Number.isFinite(v)&&(game||v>=0))||
        r.last!==values.slice(0,5).filter(hit).length||r.last<4||
        !Number.isFinite(r.projection)||!hit(r.projection))return 'Form';
     const ten=values.filter(hit).length;
@@ -53,7 +60,7 @@
     const recent=(value,ms)=>Date.parse(value)<=now&&now-Date.parse(value)<=ms;
     if(!recent(r.historyAt,48*3600000))return 'Game logs';
     if(r.league==='NBA'){
-      if(!['Reported available','Not listed on submitted report'].includes(r.available)||
+      if(!(game?['Both team reports checked']:['Reported available','Not listed on submitted report']).includes(r.available)||
          !r.official?.startsWith?.('https://ak-static.cms.nba.com/referee/injury/Injury-Report_')||
          !recent(r.officialAt,3600000))return 'NBA report';
       if(!Array.isArray(r.rotation))return 'Missing teammate check';
@@ -61,7 +68,11 @@
     }else if(!recent(r.screenAt,1800000))return 'Injury screen';
     const stable=x=>Number.isFinite(x?.last)&&Number.isFinite(x?.prior)&&x.prior>0&&
       Math.abs(x.last/x.prior-1)<=.20;
-    if(r.league==='NHL'){
+    if(game){
+      if(!Array.isArray(r.counts)||r.counts.length!==2||r.counts.some(x=>!Number.isInteger(x)||x<8||x>10)||
+        r.counts[0]+r.counts[1]!==n||!Array.isArray(r.rates)||r.rates.length!==2||
+        r.rates.some(x=>!Number.isFinite(x)||x<.6||x>1))return 'Two-sided form';
+    }else if(r.league==='NHL'){
       if(!stable(r.ice))return 'Ice time';
     }else if(!stable(role))return 'Workload';
     if(r.market==='Threes'&&!stable(r.attempts))return 'Three-point attempts';
@@ -150,7 +161,7 @@
     for(const r of data.legs){
       if(!r||!['draftkings','fanduel','betmgm','onyx'].includes(r.book)||
         !r.game||!r.league||typeof r.player!=='string'||!r.player||!r.id||!r.team||!r.opponent||!r.market||r.team===r.opponent||
-        !['Over','Under'].includes(r.side)||!(r.line>0&&r.line%1===.5)||
+        !validLine(r)||
         !Number.isInteger(r.price)||Math.abs(r.price)<100||Math.abs(r.price)>=100000||
         !Number.isFinite(r.observed)||!Number.isFinite(r.until)||!Number.isFinite(r.score)||r.score<=0||
         r.until>r.observed+900000||!(r.observed<=stamp && now-r.observed<900000 && r.until>now && r.start>now+(club?clubLimits.lockMs:0))||
