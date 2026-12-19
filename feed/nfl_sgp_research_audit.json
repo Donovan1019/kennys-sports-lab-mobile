@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T23:12:50.638Z",
+  "generated_at": "2026-12-19T18:56:40.031Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
   "games_examined": 30,
   "combinations_examined": 200,
-  "simulated": 88,
-  "blocked": 112,
+  "simulated": 86,
+  "blocked": 114,
   "reasons": {
-    "Fewer than five complete same-game samples": 112
+    "Fewer than five complete same-game samples": 114
   },
   "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
@@ -16,21 +16,21 @@
       "kickoff": "2026-12-19T22:00:00Z",
       "legs": [
         {
+          "player": "Sam Darnold",
+          "market": "player_pass_yds",
+          "selection": "Over",
+          "point": 210.5
+        },
+        {
           "player": "Cooper Kupp",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 15.5
-        },
-        {
-          "player": "Jaxon Smith-Njigba",
-          "market": "player_receptions",
-          "selection": "Over",
-          "point": 6.5
+          "point": 16.5
         }
       ],
-      "joint_rate": 0.596,
+      "joint_rate": 0.5985,
       "trials": 2000,
-      "paired_events": 29
+      "paired_events": 24
     },
     {
       "event": "Seattle Seahawks @ Philadelphia Eagles",
@@ -38,9 +38,9 @@
       "legs": [
         {
           "player": "Cooper Kupp",
-          "market": "player_receptions",
+          "market": "player_reception_yds",
           "selection": "Over",
-          "point": 1.5
+          "point": 16.5
         },
         {
           "player": "Jaxon Smith-Njigba",
@@ -49,9 +49,9 @@
           "point": 6.5
         }
       ],
-      "joint_rate": 0.561,
+      "joint_rate": 0.565,
       "trials": 2000,
-      "paired_events": 29
+      "paired_events": 28
     },
     {
       "event": "Seattle Seahawks @ Philadelphia Eagles",
@@ -61,18 +61,18 @@
           "player": "Sam Darnold",
           "market": "player_pass_yds",
           "selection": "Over",
-          "point": 212.5
+          "point": 210.5
         },
         {
-          "player": "Cooper Kupp",
-          "market": "player_reception_yds",
+          "player": "Jaxon Smith-Njigba",
+          "market": "player_receptions",
           "selection": "Over",
-          "point": 15.5
+          "point": 6.5
         }
       ],
-      "joint_rate": 0.538,
+      "joint_rate": 0.5585,
       "trials": 2000,
-      "paired_events": 26
+      "paired_events": 24
     }
   ]
 }
