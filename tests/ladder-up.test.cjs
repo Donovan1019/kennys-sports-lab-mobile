@@ -116,10 +116,10 @@ test('only a dated NBA document can support reported availability, and ESPN flag
 const {createView,screenClub}=require('../ladder-engine.js');
 const {updateClubRecord}=require('../scripts/build_ladder.cjs');
 const clubLeg=(i,price=-120)=>({...leg(i,price),n:20,hits:15,p:17/24,last:4,
-  marketP:.52,values:[22,18,22,24,21,20,23,17,22,18],projection:21,
+  marketP:.52,values:[22,18,22,24,21,20,23,20,22,18],projection:21,
   role:{unit:'Minutes',last:29,prior:30},available:'Not listed on submitted report',
   official:'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_01_00PM.pdf',
-  officialAt:iso(now),historyAt:iso(now),screenAt:iso(now)});
+  rotation:[],officialAt:iso(now),historyAt:iso(now),screenAt:iso(now)});
 const four=()=>[1,2,3,4].map(i=>clubLeg(i));
 const clubRank=(legs,count=0)=>rank(data(legs),now,'',count,true)[0];
 test('Club ranks stressed returns, never pads to six or reuses expired lines',()=>{
@@ -177,4 +177,24 @@ test('Club paper history locks one card a day, requires complete matched results
   updateClubRecord(records,next,{},()=>stats);assert.equal(records[0].result,'L');
   const wins=updateClubRecord([],d,t,()=>null);
   updateClubRecord(wins,next,{},()=>stats);assert.equal(wins[0].result,'W');
+});
+test('Club rejects short hot streaks, stale reports and disrupted rotations',()=>{
+  const a=clubLeg(1);
+  assert.equal(screenClub({...a,hits:15,last:5,values:Array(10).fill(22)},now),'Earlier games');
+  assert.equal(screenClub({...a,hits:13,last:5,values:Array(10).fill(22)},now),'Form');
+  assert.equal(screenClub({...a,rotation:undefined},now),'Missing teammate check');
+  assert.equal(screenClub({...a,officialAt:iso(now-3600001)},now),'NBA report');
+  const d=fixture(),row={player:'Creator',player_id:'2',status:'Out'};
+  const team={submitted:true,players:[row]};
+  d.injuries={schema:1,source:a.official,published_at:iso(now),games:[
+    {home:'Hosts',away:'Visitors',clock_et:'08:00',date_et:day(now),teams:{Hosts:team}}]};
+  const check=()=>analyze('nba',d,now).legs[0].rotation;
+  assert.match(check()[0],/unverified/);
+  d.stats.players.push({...d.stats.players[0],id:'2',name:'Creator'});
+  assert.match(check()[0],/key role/);
+  assert.equal(screenClub({...a,rotation:check()},now),'Rotation risk');
+  row.status='Questionable';
+  assert.ok(!clubRank([{...a,rotation:check()},...four().slice(1)]).legs);
+  row.status='Available';
+  assert.deepEqual(check(),[]);
 });

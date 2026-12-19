@@ -81,10 +81,10 @@ try {
     for(let i=1;i<=4;i++)fixture.legs.push({
       game:'fixture'+i,team:'Team '+i,opponent:'Away '+i,id:'nba/'+i,player:'Player '+i,
       league:'NBA',event:'Test game',book:'draftkings',market:'Points',line:19.5,side:'Over',
-      historyAt:stamp,officialAt:stamp,official:'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_01_00PM.pdf',
+      historyAt:stamp,rotation:[],officialAt:stamp,official:'https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-18_01_00PM.pdf',
       available:'Reported available',observed:now,until:now+900000,start:now+3600000,
       n:20,hits:15,last:4,price:-120,marketP:.52,cost:120/220,projection:21,score:.6,p:17/24,
-      role:{unit:'Minutes',last:29,prior:30},values:[22,18,22,24,21,20,23,17,22,18],status:'RESEARCH'
+      role:{unit:'Minutes',last:29,prior:30},values:[22,18,22,24,21,20,23,20,22,18],status:'RESEARCH'
     });
     await club.route('**/*',async route=>{
       const name=new URL(route.request().url()).pathname.slice(1);

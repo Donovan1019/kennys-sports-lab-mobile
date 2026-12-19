@@ -28,7 +28,7 @@
       node('small',r.available+' · Price observed '+time(r.observed)));
     if(club){
       const workload=r.ice||r.role;
-      section.append(node('small',r.ten+'/10 recent · '+(r.ice?'Ice time':workload.unit)+' '+workload.last.toFixed(1)+' vs '+workload.prior.toFixed(1)+' prior'));
+      section.append(node('small',r.ten+'/10 recent · '+(r.hits-r.ten)+'/'+(r.n-10)+' earlier · '+(r.ice?'Ice time':workload.unit)+' '+workload.last.toFixed(1)+' vs '+workload.prior.toFixed(1)+' prior'));
       if(r.attempts)section.append(node('small','Three-point attempts · '+r.attempts.last.toFixed(1)+' vs '+r.attempts.prior.toFixed(1)+' prior'));
     }
     if(r.official&&/^https:\/\/ak-static\.cms\.nba\.com\/referee\/injury\/Injury-Report_[0-9_APM-]+\.pdf$/.test(r.official)){
@@ -112,6 +112,8 @@
           const filters=node('details');
           filters.append(node('summary',label+' · Why others missed'),
             node('p',reasons.map(([reason,count])=>reason+' '+count).join(' · ')));
+          for(const [team,risks] of Object.entries(audit.rotation||{}))
+            filters.append(node('p',team+' · '+risks.join(' / ')));
           panel.append(filters);
         }else panel.append(node('small',label));
       }
