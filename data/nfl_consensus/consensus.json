@@ -1,80 +1,14 @@
 {
-  "generated_utc": "2026-12-19T21:45:11.633Z",
+  "generated_utc": "2026-12-19T22:42:07.883Z",
   "method": "Equal weight external models; uncalibrated; not independent",
   "coverage": {
-    "expected": 21,
-    "verified": 15,
-    "three_model": 15,
-    "scoring_simulation": 21,
-    "probability_simulation": 15
+    "expected": 20,
+    "verified": 14,
+    "three_model": 14,
+    "scoring_simulation": 20,
+    "probability_simulation": 14
   },
   "games": [
-    {
-      "scoring_simulation": {
-        "trials": 10000,
-        "home_wins": 2010,
-        "away_wins": 7990,
-        "ties": 0,
-        "home_probability": 0.201,
-        "away_probability": 0.799,
-        "tie_probability": 0,
-        "mean_home_score": 17.1012,
-        "mean_away_score": 24.8622,
-        "mean_total": 41.9634,
-        "margin_p10": -20,
-        "margin_p90": 4,
-        "total_p10": 29,
-        "total_p90": 57,
-        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
-        "as_of": "2026-12-19T18:21:40.955151+00:00"
-      },
-      "simulation": {
-        "trials": 10000,
-        "home_wins": 2203,
-        "away_wins": 7797,
-        "home_probability": 0.2203,
-        "method": "Bernoulli sampling of uncalibrated three-model mean; not independent predictive evidence"
-      },
-      "kenny": {
-        "name": "Kenny",
-        "status": "COMPLETE",
-        "home_probability": 0.290406,
-        "as_of": "2026-12-19T01:14:31.234042+00:00",
-        "research_only": true,
-        "home_margin": null
-      },
-      "comparison_probability": 0.21586866666666663,
-      "three_model_agreement": true,
-      "id": "401873125",
-      "home": "PHI",
-      "away": "SEA",
-      "kickoff": "2026-12-19T22:00Z",
-      "models": [
-        {
-          "name": "the_margin",
-          "status": "COMPLETE",
-          "home_probability": 0.206,
-          "home_margin": -10.71,
-          "as_of": "2026-12-19T16:02:25Z"
-        },
-        {
-          "name": "nfelo",
-          "status": "COMPLETE",
-          "home_probability": 0.1512,
-          "home_margin": -11.5,
-          "as_of": "2026-12-19T17:42:56Z"
-        }
-      ],
-      "status": "COMPLETE",
-      "home_probability": 0.17859999999999998,
-      "home_margin": -11.105,
-      "winner": "SEA",
-      "agreement": true,
-      "probability_gap": 0.05479999999999999,
-      "model_total": null,
-      "simulation_status": "COMPLETE",
-      "calibration_status": "UNVERIFIED"
-    },
     {
       "scoring_simulation": {
         "trials": 10000,
