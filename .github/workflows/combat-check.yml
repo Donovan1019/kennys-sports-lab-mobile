@@ -1,7 +1,7 @@
 name: UFC and PFL mobile integrity
 on:
   pull_request:
-    paths: ['ufc*', 'pfl*', 'combat-card.js', 'scripts/ufc*', 'scripts/pfl*', 'scripts/check_combat_mobile.py', 'tests/combat-card.test.cjs', '.github/workflows/combat-check.yml', '.github/workflows/ufc-card-refresh.yml', '.github/workflows/pfl-free-ingestion.yml']
+    paths: ['ufc*', 'pfl*', 'combat-card.js', 'scripts/ufc*', 'scripts/fetch_sportsgameodds.py', 'tests/test_combat_odds.py', 'scripts/pfl*', 'scripts/check_combat_mobile.py', 'tests/combat-card.test.cjs', '.github/workflows/combat-check.yml', '.github/workflows/ufc-card-refresh.yml', '.github/workflows/pfl-free-ingestion.yml']
 permissions:
   contents: read
 jobs:
@@ -18,6 +18,8 @@ jobs:
       - name: Verify combat data contracts
         run: |
           node --test tests/combat-card.test.cjs
+          node tests/ufc_prediction_math.test.js
+          python -m unittest discover -s tests -p test_combat_odds.py
           for file in tests/pfl_*.test.js; do node "$file"; done
           python -m unittest discover -s tests -p test_ufc_event_ingest.py
           python -m unittest discover -s tests -p test_ufc_research_monte_carlo.py

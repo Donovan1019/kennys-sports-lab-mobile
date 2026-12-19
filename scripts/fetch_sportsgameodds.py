@@ -5,6 +5,8 @@ One page per invocation to conserve event-object credits; UFC deployment trigger
 or stale quotes; never use consensus/fair odds as sportsbook prices.
 """
 import json
+import re
+import unicodedata
 import os
 import sys
 import urllib.error
@@ -116,11 +118,78 @@ def normalize(payload, sport, now=None, diagnostics=None):
 def window_days(sport, batch):
     # Friday mornings can be more than 24 hours from the first NFL kickoff.
     # Match the player feed horizon without increasing the one-page batch limit.
-    if sport == "mma_mixed_martial_arts":
-        return 35  # UFC frequently takes a multi-week break between cards.
     if not batch:
         return 7
     return 3 if sport == "americanfootball_nfl" else 1
+
+
+MMA = "mma_mixed_martial_arts"
+
+
+def ufc_query():
+    # A single capped page. UFC events do not require team-sport filters.
+    # Validate time, actual bookmaker and active card locally before publication.
+    return {"leagueID": "UFC", "started": "false", "oddsAvailable": "true", "limit": "24"}
+
+
+def ufc_problem(error):
+    """Report only fixed diagnostic labels. Never log a request, key or response body."""
+    try:
+        data = json.loads(error.read(4096))
+        message = str(data.get("error") or data.get("message") or "").lower()
+    except (ValueError, AttributeError, OSError):
+        return "UNAVAILABLE"
+    labels = []
+    for label, words in [
+        ("PLAN", ["subscription", "plan", "tier", "upgrade", "access", "entitled", "permission"]),
+        ("LEAGUE", ["league", "ufc", "mma"]),
+        ("NO_EVENTS", ["no event", "no data", "no match"]),
+        ("DATE", ["date", "startsafter", "startsbefore"]),
+        ("LIMIT", ["limit", "quota", "usage", "credit"]),
+        ("AUTH", ["api key", "apikey", "authorization"]),
+        ("BOOK", ["bookmaker"]),
+        ("PARAMETER", ["parameter", "invalid", "required", "query", "unsupported"]),
+    ]:
+        if any(word in message for word in words):
+            labels.append(label)
+    return "_".join(labels) or "UNAVAILABLE"
+
+
+def ufc_pairs(rows, card, now):
+    def name(value):
+        plain = unicodedata.normalize("NFKD", str(value or "")).lower()
+        return re.sub("[^a-z0-9]", "", plain)
+
+    def instant(value):
+        try:
+            dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+            return dt if dt.tzinfo else None
+        except ValueError:
+            return None
+
+    stamp = instant(card.get("generated_at"))
+    if card.get("sport") != "UFC" or not stamp or not timedelta(0) <= now-stamp <= timedelta(hours=24):
+        return []
+    groups = {}
+    for row in rows:
+        start, updated = instant(row.get("commence_time")), instant(row.get("updated_at"))
+        if not start or start <= now or not updated or not timedelta(0) <= now-updated <= timedelta(minutes=15):
+            continue
+        if row.get("bookmaker") not in BOOKS or row.get("market") != "h2h" or not row.get("event_id"):
+            continue
+        sides = {name(x) for x in row.get("event", "").split(" @ ")}
+        if len(sides) != 2 or "" in sides or name(row.get("selection")) not in sides:
+            continue
+        matches = [f for f in card.get("fights", []) if f.get("id") and
+                   {name(f.get("red")), name(f.get("blue"))} == sides and
+                   (t := instant(f.get("start_time"))) and t > now and
+                   abs(t-start) <= timedelta(minutes=90)]
+        if len(matches) != 1:
+            continue
+        key = (matches[0]["id"], row["bookmaker"], row["event_id"], start)
+        groups.setdefault(key, []).append(row)
+    return [row for pair in groups.values() if len(pair) == 2 and
+            len({name(r["selection"]) for r in pair}) == 2 for row in pair]
 
 
 def main():
@@ -135,11 +204,11 @@ def main():
         return 2
     now = datetime.now(timezone.utc)
     batch = os.getenv("SGO_BATCH") == "true" and LEAGUES[sport] in ("NBA", "NFL", "NHL", "NCAAB")
-    params = urllib.parse.urlencode({
+    params = urllib.parse.urlencode(ufc_query() if sport == MMA else {
         "leagueID": LEAGUES[sport], "type": "match", "started": "false",
         "oddsAvailable": "true", "bookmakerID": ",".join(BOOKS),
         "startsAfter": now.isoformat(), "startsBefore": (now + timedelta(days=window_days(sport, batch))).isoformat(),
-        "limit": "24" if batch or sport == "mma_mixed_martial_arts" else "100", "includeAltLines": "false",
+        "limit": "24" if batch else "100", "includeAltLines": "false",
     })
     req = urllib.request.Request(
         "https://api.sportsgameodds.com/v2/events?" + params,
@@ -149,7 +218,10 @@ def main():
         with urllib.request.urlopen(req, timeout=25) as response:
             payload = json.load(response)
     except urllib.error.HTTPError as error:
-        print("SportsGameOdds HTTP", error.code, "- existing snapshot retained")
+        if sport == MMA:
+            print(f"::warning::UFC odds unavailable (HTTP {error.code}, {ufc_problem(error)}). Prior snapshot retained.")
+        else:
+            print("SportsGameOdds HTTP", error.code, "- existing snapshot retained")
         return 1
     except (OSError, ValueError) as error:
         print("SportsGameOdds request failed:", type(error).__name__)
@@ -170,6 +242,14 @@ def main():
     except (ValueError, TypeError, KeyError) as error:
         print("SportsGameOdds normalization rejected:", type(error).__name__)
         return 1
+    if sport == MMA:
+        try:
+            card = json.loads(Path("feed/ufc_research.json").read_text())
+            rows = ufc_pairs(rows, card, now)
+            print("UFC exact fresh sportsbook pairs:", len(rows)//2)
+        except (OSError, ValueError, TypeError, AttributeError):
+            print("::warning::UFC schedule unverified. Retained old odds without updating their timestamp.")
+            return 1
     if not rows or not validate_rows(rows, sport, now) or (sport == "mma_mixed_martial_arts" and not validate_mma_pairs(rows, now)):
         print("SportsGameOdds: no eligible fresh pregame DK/FD quotes; existing snapshot retained")
         return 1

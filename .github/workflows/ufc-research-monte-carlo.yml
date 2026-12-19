@@ -10,13 +10,15 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: ufc-research-monte-carlo
+  group: ufc-public-card-refresh
   cancel-in-progress: false
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
