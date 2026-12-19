@@ -35,7 +35,8 @@ function history(player,metric,league,today,now){
     const usage=league==='nfl'?(metric.startsWith('Passing')?'Pass Attempts':metric.startsWith('Rushing')?'Rush Attempts':'Targets'):'Minutes';
     const value=parts.reduce((a,b)=>a+b,0);
     if(g.values.Minutes===0)continue;
-    records.push({date,value,usage:g.values[usage],unit:usage,vs:g.opponent_abbr});
+    records.push({date,value,usage:g.values[usage],unit:usage,vs:g.opponent_abbr,
+      attempts:g.values['Three-point attempts'],ice:g.values['Time on ice']});
   }
   records.sort((a,b)=>b.date.localeCompare(a.date));
   if(league!=='nfl'&&records.length&&now-Date.parse(records[0].date)>14*24*hours)return [];
@@ -92,6 +93,13 @@ function nhlIdentity(name,team,roster,now){
   const matches=(roster.rosters[teams[0].id]?.players||[]).filter(p=>p.id&&p.displayName&&
     initials(p.displayName)===initials(name));
   return matches.length===1&&key(matches[0].displayName)===key(name)?initials(name):'';
+}
+// Require two complete five-game windows. Never fill missing attempts/ice time with zero.
+function workload(logs,field){
+  const xs=logs.slice(0,10).map(x=>x[field]);
+  if(xs.length!==10||!xs.every((v,i)=>field==='ice'?Number.isFinite(v)&&v>0:
+    Number.isInteger(v)&&v>=logs[i].value))return null;
+  return {last:mean(xs.slice(0,5)),prior:mean(xs.slice(5))};
 }
 function analyze(league,data,now){
   const sport=sports[league], {feed,stats,injuries,calendar,results}=data;
@@ -182,7 +190,9 @@ function analyze(league,data,now){
         legs.push({league:summary.league,sport,game:g.event_id,event:r.event,team:g[side],opponent:g[other],
           id:league+'/'+player.id,player:r.player,book:r.bookmaker,market:metric,side:r.selection,line:r.point,
           price:r.price,start,observed,until:Math.min(start,observed+900000),p,cost,marketP,projection,
-          n,hits,last,values:logs.slice(0,10).map(x=>x.value),latest:logs[0].date,role,available,official,
+          oppCode:opp,n,hits,last,values:logs.slice(0,10).map(x=>x.value),latest:logs[0].date,role,available,official,
+          ...(metric==='Threes'?{attempts:workload(logs,'attempts')}:{}),
+          ...(league==='nhl'?{ice:workload(logs,'ice')}:{}),
           officialAt:official?injuries.published_at:null,screenAt:flags?data.listings.checked:null,
           vs:opponents.length?{hits:opponents.filter(hit).length,n:opponents.length}:null,
           allowed:allowed.length>=5?{avg:mean(allowed),n:allowed.length}:null,
@@ -195,6 +205,49 @@ function analyze(league,data,now){
   summary.excluded=excluded.size;
   summary.qualified=legs.length;
   return done(legs.length?'Screened':summary.count?'No paired lines passed the evidence and value checks':'No matching fresh player lines');
+}
+// Forward paper test. Lock the first default card each ET day, including its original price.
+// Grade only completed logs matched to the saved identity. Never re-select with later lines.
+function updateClubRecord(records,out,ticket,read){
+  if(!Array.isArray(records)||records.some(r=>!r?.date||!Array.isArray(r.legs)))
+    throw Error('Invalid 1000 Club history');
+  const byLeague=new Map();
+  for(const record of records){
+    if(record.date>=out.date||record.result!=='PENDING')continue;
+    for(const leg of record.legs){
+      if(leg.result!=='PENDING')continue;
+      const league=leg.league.toLowerCase();
+      if(!byLeague.has(league))byLeague.set(league,read(league==='nhl'?'nhl_official_player_stats':league+'_player_stats'));
+      const stats=byLeague.get(league);
+      if(!sources[league]||stats?.source!==sources[league]||!Array.isArray(stats.players)||
+         !(Date.parse(stats.fetched_at)>leg.start&&Date.parse(stats.fetched_at)<=Date.parse(out.generated)))continue;
+      const players=stats.players.filter(p=>league+'/'+p.id===leg.id);
+      if(players.length!==1||!Array.isArray(players[0].games))continue;
+      const games=players[0].games.filter(g=>{
+        if(league==='nhl')return g.date===record.date&&leg.oppCode&&g.opponent_abbr===leg.oppCode;
+        const id=String(g.game_id||g.event_id||'').replace(/^espn-/,'');
+        return id&&id===String(leg.game).replace(/^espn-/,'')&&(!g.date||g.date.slice(0,10)===record.date);
+      });
+      if(games.length!==1)continue;
+      const v=games[0].values;
+      if(!v||(league==='nba'&&!(v.Minutes>0))||v.Minutes===0)continue;
+      const parts=leg.market.split(' + ').map(k=>v[k]);
+      if(!parts.every(x=>Number.isFinite(x)&&x>=0))continue;
+      leg.actual=parts.reduce((a,b)=>a+b,0);
+      leg.result=(leg.side==='Over'?leg.actual>leg.line:leg.actual<leg.line)?'W':'L';
+    }
+    if(record.legs.every(l=>['W','L'].includes(l.result))){
+      record.result=record.legs.every(l=>l.result==='W')?'W':'L';
+      record.graded=out.generated;
+    }
+  }
+  if(ticket.legs&&!records.some(r=>r.date===out.date)){
+    records.push({date:out.date,generated:out.generated,book:ticket.book,odds:ticket.odds,
+      p:ticket.p,stress:ticket.legs.reduce((p,l)=>p*(l.p-.03),1),result:'PENDING',
+      legs:ticket.legs.map(({league,game,start,event,team,oppCode,id,player,market,side,line,price,p,observed})=>
+        ({league,game,start,event,team,oppCode,id,player,market,side,line,price,p,observed,result:'PENDING'}))});
+  }
+  return records;
 }
 function main(){
   const read=k=>{try{return JSON.parse(fs.readFileSync(path.join('feed',k+'.json'),'utf8'))}catch{return null}};
@@ -217,6 +270,12 @@ function main(){
   }
   const tickets=rank(out,now);
   console.log('Ladder Up',tickets.map(t=>[t.target,t.odds??'PASS',t.legs?.length||0]));
+  const club=rank(out,now,'',0,true)[0];
+  console.log('1000 Club',club.odds??'PASS',club.legs?.length||0,club.audit);
+  const recordPath=path.join('feed','club1000_history.json');
+  const records=fs.existsSync(recordPath)?JSON.parse(fs.readFileSync(recordPath,'utf8')):[];
+  updateClubRecord(records,out,club,read);
+  fs.writeFileSync(recordPath,JSON.stringify(records)+'\n');
   const prior=read('ladder_up');
   if(!out.legs.length&&prior?.schema===1&&prior.date===out.date&&prior.legs?.length&&
       prior.legs.every(r=>r.until<=now)&&out.coverage.some(r=>r.reason==='Prices expired')){
@@ -226,4 +285,4 @@ function main(){
   fs.writeFileSync('feed/ladder_up.json',JSON.stringify(out)+'\n');
 }
 if(require.main===module)main();
-module.exports={analyze,history,availability};
+module.exports={analyze,history,availability,updateClubRecord};
