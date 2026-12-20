@@ -53,6 +53,7 @@ async function scores(league,id){
     if(id!==request)return;
     const games=d.events.filter(e=>e?.status?.type?.state==='in');
     const stamp=time(Date.now());
+    if(typeof Finder!=='undefined')Finder.slate(league,id,d.events,paths[league],read);
     el('message').textContent='ESPN · Checked '+stamp+' · '+games.length+' in progress';
     for(const g of games){
       const card=add(el('scores'),'article','');
@@ -73,6 +74,7 @@ async function scores(league,id){
       if(id===request)el('message').textContent='Earlier ESPN snapshot · '+stamp+' · Tap Check snapshot for updated scores.';
     },120000);
   }catch{
+    if(id===request&&typeof Finder!=='undefined')Finder.failure();
     if(id===request)el('message').textContent='ESPN scores unavailable · Odds checked separately.';
   }
 }
@@ -83,6 +85,7 @@ el('check').onclick=async()=>{
   el('scores').replaceChildren();el('message').textContent='Checking scores…';
   feed=null;checked=false;render();
   add(el('markets'),'p','Checking published prices…');
+  if(typeof Finder!=='undefined')Finder.reset(league,id);
   scores(league,id);
   try{
     const d=await read('https://raw.githubusercontent.com/Donovan1019/kennys-sports-lab-mobile/main/feed/live/'+league+'.json?t='+Date.now());
@@ -92,6 +95,7 @@ el('check').onclick=async()=>{
          typeof r?.period==='string'&&typeof r.label==='string'&&Number.isFinite(r.at)&&Number.isInteger(r.price)&&
          Math.abs(r.price)>=100&&Math.abs(r.price)<100000&&g.start<r.at&&r.at<=d.generated)))throw Error('invalid');
     feed=d;
+    if(typeof Finder!=='undefined')Finder.odds(d);
   }catch(error){
     if(id!==request)return;
     problem=error.message==='404'?'No published '+league+' snapshot found. Use Request new odds for a manual batch.':
@@ -105,7 +109,8 @@ el('check').onclick=async()=>{
   }
 };
 el('league').onchange=()=>{
-  request++;clearTimeout(scoreTimer);el('check').disabled=false;
+  request++;if(typeof Finder!=='undefined')Finder.reset(el('league').value,request,true);
+  clearTimeout(scoreTimer);el('check').disabled=false;
   el('search').value='';el('kind').value='';
   checked=false;feed=null;periods();render();el('scores').replaceChildren();
   el('message').textContent='Tap Check snapshot for this sport.';
