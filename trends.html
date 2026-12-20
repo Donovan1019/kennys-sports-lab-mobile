@@ -121,7 +121,16 @@ async function load(){
     let d;
     if(url==='ncaaw_completed_games'){
       info.textContent='Checking seven weeks of ESPN women’s finals…';
-      d=await womensHistory(()=>id===token);
+      try{
+        const saved=await fetch('./data/wbb-defense.json',{cache:'no-store',signal:AbortSignal.timeout(10000)});
+        if(saved.ok)d=await saved.json();
+      }catch{}
+      if(!d||!collegeDefense(d,'NCAAW',Date.now()).length||Date.now()-Date.parse(d.fetched_at)>36*3600000){
+        try{
+          const fresh=await womensHistory(()=>id===token);
+          if(collegeDefense(fresh,'NCAAW',Date.now()).length)d=fresh;
+        }catch{if(!d)throw Error()}
+      }
     }else{
     const res=await fetch(url==='ncaab_completed_games'?'./data/ncaab_espn_history.json':'./feed/'+url+'.json',{cache:'no-store',signal:AbortSignal.timeout(20000)});
     if(!res.ok)throw Error();
