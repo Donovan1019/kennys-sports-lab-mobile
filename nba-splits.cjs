@@ -15,7 +15,7 @@ function parseBox(data,id){
       if(!a?.id||!a.displayName||seen.has(a.id))return;
       seen.add(a.id);
       const p={id:a.id,name:a.displayName,pos:a.position?.abbreviation||''};
-      if(row.didNotPlay===true||row.active===false){
+      if(row.didNotPlay===true){
         if(row.stats?.length&&Number(row.stats[0])>0)return;
         players.push({...p,out:true});continue;
       }
