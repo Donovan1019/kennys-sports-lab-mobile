@@ -30,7 +30,7 @@ summary{font-weight:700;cursor:pointer;font-size:14px}details[open] summary{marg
 .form .hit{background:#233c21;color:#c5ff91}#archive{margin-top:8px}#reload{margin-top:14px}
 [hidden]{display:none!important}@media(max-width:360px){main{padding-inline:10px}.stats b{font-size:15px}.leg,.overview{padding:12px}header svg{width:70px}}
 </style>
-<script defer src="./ladder-engine.js?v=near1"></script><script defer src="./trend-screen.js"></script><script defer src="./daily-props.js?v=v3"></script><script defer src="./ladder-up.js?v=near1"></script>
+<script defer src="./ladder-engine.js?v=near1"></script><script defer src="./trend-screen.js"></script><script defer src="./daily-props.js?v=aged1"></script><script defer src="./ladder-up.js?v=aged1"></script>
 </head>
 <body data-club="1000"><main>
 <nav><a href="./index.html">‹ Home</a><a href="./top-3-consensus.html">Pro Picks</a><a href="./ladder-up.html">Ladder Up</a><a aria-current="page" href="./1000-club.html">1000 Club</a><a href="./trends.html">Trends</a></nav>
@@ -56,7 +56,7 @@ summary{font-weight:700;cursor:pointer;font-size:14px}details[open] summary{marg
 <details id="auditPanel" class="box"><summary>NBA matchup filter · Paper results</summary>
 <p>First observed NBA lines with matchup evidence on standard Ladder Up and 1000 Club tickets. Each player, game, market, side and line counts once across books. This compares individual lines, not full tickets. Pending games, DNPs and pushes stay outside the hit rate.</p>
 <div id="auditList"></div></details><div id="ticket" aria-live="polite"></div>
-<details id="archive" class="box" hidden><summary>Earlier research · prices expired</summary><div id="past"></div></details>
+<details id="archive" class="box" hidden><summary>Earlier research · last recorded prices</summary><div id="past"></div></details>
 <details class="box" id="club-record"><summary>Paper history · Past selections only</summary>
 <p id="club-stats">Waiting for graded tickets.</p>
 <p>One unit on the first qualifying model ticket per ET day at the calculated price. Only fully graded tickets count toward ROI. Missing or ambiguous results stay pending. This excludes personal wagers and changes made at the book.</p>
@@ -71,7 +71,7 @@ summary{font-weight:700;cursor:pointer;font-size:14px}details[open] summary{marg
 <p>NBA picks require a matching submitted team report within one hour. We pass when a listed teammate has an unresolved or unavailable status and averages 30+ minutes, 18+ points or 6+ assists over up to 10 recent appearances. Missing role data also triggers a pass. G League assignments and two-way absences are excluded. Other sports require an ESPN team injury check within 30 minutes. A clear report does not confirm that a player will start or play.</p>
 <p>We add two hits and two misses to the sample. We then blend that rate with the two-sided market probability after removing the book’s margin. The market gets the weight of 20 games. These are screening assumptions with no verified calibration.</p>
 <p>Each leg must still beat its price after a three-percentage-point drop. The ticket must retain at least 5% estimated return after that drop. We rank by stressed expected return at the quoted price. The model runs 100,000 trials assuming independent games. Book prices are calculated from singles. Confirm the exact combination and settlement terms at your book.</p>
-<p>Only today’s upcoming events in Eastern time qualify. Quotes expire within 15 minutes or at game time, whichever comes first. Expired tickets stay off this board.</p>
+<p>Only today’s upcoming events in Eastern time qualify. Quotes expire within 15 minutes or at game time, whichever comes first. Earlier research stays visible until the first scheduled start.</p>
 </details>
-<button id="reload">Check latest published lines</button>
+<button id="reload">Refresh published lines</button>
 </main></body></html>

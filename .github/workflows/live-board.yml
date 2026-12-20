@@ -1,0 +1,32 @@
+name: Live markets (manual only)
+on:
+  workflow_dispatch:
+    inputs:
+      league:
+        description: One league, up to 10 events per request
+        type: choice
+        required: true
+        options: [NBA, NFL, NHL, MLB, WNBA, NCAAB, NCAAW, NCAAF, UFC, PFL]
+permissions:
+  contents: write
+concurrency: manual-live-board
+jobs:
+  snapshot:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      LEAGUE: ${{ inputs.league }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/live-board.test.cjs tests/quote-age.test.cjs
+      - run: node scripts/live-board.cjs
+        env:
+          SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "feed/live/$LEAGUE.json"
+          git commit -m "Live snapshot $LEAGUE"
+          git pull --rebase origin main
+          git push origin HEAD:main

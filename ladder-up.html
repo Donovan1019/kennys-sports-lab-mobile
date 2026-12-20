@@ -30,7 +30,7 @@ summary{font-weight:700;cursor:pointer;font-size:14px}details[open] summary{marg
 .form .hit{background:#233c21;color:#c5ff91}#archive{margin-top:8px}#reload{margin-top:14px}
 [hidden]{display:none!important}@media(max-width:360px){main{padding-inline:10px}.stats b{font-size:15px}.leg,.overview{padding:12px}header svg{width:70px}}
 </style>
-<script defer src="./ladder-engine.js?v=v3"></script><script defer src="./trend-screen.js"></script><script defer src="./daily-props.js?v=v3"></script><script defer src="./ladder-up.js?v=v3"></script>
+<script defer src="./ladder-engine.js?v=v3"></script><script defer src="./trend-screen.js"></script><script defer src="./daily-props.js?v=aged1"></script><script defer src="./ladder-up.js?v=aged1"></script>
 </head>
 <body><main>
 <nav><a href="./index.html">‹ Home</a><a href="./top-3-consensus.html">Pro Picks</a><a aria-current="page" href="./ladder-up.html">Ladder Up</a><a href="./1000-club.html">1000 Club</a><a href="./trends.html">Trends</a></nav>
@@ -56,7 +56,7 @@ summary{font-weight:700;cursor:pointer;font-size:14px}details[open] summary{marg
 <details id="auditPanel" class="box"><summary>NBA matchup filter · Paper results</summary>
 <p>First observed NBA lines with matchup evidence on standard Ladder Up and 1000 Club tickets. Each player, game, market, side and line counts once across books. This compares individual lines, not full tickets. Pending games, DNPs and pushes stay outside the hit rate.</p>
 <div id="auditList"></div></details><div id="ticket" aria-live="polite"></div>
-<details id="archive" class="box" hidden><summary>Earlier research · prices expired</summary><div id="past"></div></details>
+<details id="archive" class="box" hidden><summary>Earlier research · last recorded prices</summary><div id="past"></div></details>
 <details class="box"><summary>Sports and data coverage</summary><div id="coverage"></div></details>
 <details class="box"><summary>How the plays are researched</summary>
 <p>Model 3.0 uses constant per-minute production from the game sample and adjusts the last five games’ average minutes by three and five. These scenarios do not change estimated probabilities. Older samples use estimated minutes for display only. A positive margin favors the selected side.</p>
@@ -67,5 +67,5 @@ summary{font-weight:700;cursor:pointer;font-size:14px}details[open] summary{marg
 <p>Book comparisons use the same game, player, side, market and line for every leg. Prices are calculated from screened singles. The book may offer a different combined price or reject the combination.</p>
 <p>20,000 trials assume independent games. The stress test subtracts 3 percentage points per leg. The estimated return, fair price and expected value use multiplied probabilities and prices. Correlation, actual combined offers, injury updates, starters and settlement rules remain unverified. These estimates have no validated win guarantee.</p>
 </details>
-<button id="reload">Check latest published lines</button>
+<button id="reload">Refresh published lines</button>
 </main></body></html>

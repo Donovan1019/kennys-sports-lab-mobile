@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live!!! · Kenny’s Sports Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:760px;padding:22px 16px 80px;background:radial-gradient(ellipse at top right,#19331b,transparent 400px),#070a09;color:#edf6ef;font:16px/1.45 system-ui;overflow-wrap:anywhere}
+nav,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}nav{justify-content:space-between}a,h1,b{color:#baff55}h1{font-size:54px;letter-spacing:-3px;line-height:1;margin:32px 0 8px}h2{font-size:19px}small,p{color:#c2cfc5}button,select,article,details{background:#121915;color:inherit;border:1px solid #36493b;border-radius:14px;padding:13px;font:inherit;max-width:100%}select,button{flex:1;font-weight:bold;min-height:50px}button{background:#baff55;color:#081100;cursor:pointer}article,details{margin:14px 0;box-shadow:0 6px 16px #0006}summary{cursor:pointer}section p{border-top:1px solid #344339;padding-top:12px}#message{color:#ffd777}input{width:100%;background:#101612;color:white;padding:13px;margin:10px 0;border:1px solid #354539;border-radius:12px;font:inherit}
+</style></head><body>
+<nav><a href="./index.html">← Sports Lab</a><a href="./1000-club.html">1000 Club</a><a href="./ladder-up.html">Ladder Up</a></nav>
+<h1>LIVE!!!</h1><small>IN-GAME RESEARCH &nbsp; / &nbsp; MANUAL ONLY</small>
+<p>Check scores and the last published odds without using sportsbook API credits.</p>
+<div class="bar"><select id="league" aria-label="Sport"></select><button id="check">Check snapshot</button></div>
+<details><summary>Request new odds · uses credits</summary><p>Open the workflow, choose Run workflow and select the same league. One request covers up to 10 events. After it finishes, return and tap Check snapshot. Coverage varies by provider.</p>
+<a href="https://github.com/Donovan1019/kennys-sports-lab-mobile/actions/workflows/live-board.yml" target="_blank" rel="noopener">Open manual Live workflow ↗</a></details>
+<div id="message" role="status">Choose a sport and tap Check snapshot.</div>
+<div id="scores"></div>
+<h2>Sportsbook lines</h2>
+<div class="bar"><select aria-label="Period" id="period"></select><select id="kind" aria-label="Market"><option value="">All markets</option><option>Moneyline</option><option>Spread</option><option>Total</option><option>Player prop</option><option>Other</option></select></div>
+<input type="search" id="search" placeholder="Player, team, stat or book" aria-label="Search lines">
+<small>SportsGameOdds · Quotes expire locally after two minutes. Check game status and price at the book. No automatic updates.</small>
+<section id="markets" aria-live="polite"></section>
+<script src="./live.js"></script></body></html>

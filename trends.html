@@ -30,7 +30,7 @@ option{background:#101712}select,input{flex:1 1 140px}button{color:#caff81}artic
 <script src="./nba-research.js"></script>
 <script src="./college-defense.js"></script>
 <script src="./trend-teams.js"></script>
-<script src="./ladder-engine.js?v=v3"></script><script src="./daily-props.js?v=v3"></script>
+<script src="./ladder-engine.js?v=v3"></script><script src="./daily-props.js?v=aged1"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -95,13 +95,14 @@ function render(limit=30){
     context='Published '+stamp(data.generated)+' · ';
     const midnight=Date.parse(data.date+'T00:00:00Z')+86400000;
     next=[4,5].map(h=>midnight+h*3600000).find(t=>t>now&&Ladder.day(t)!==data.date)??Infinity;
-    for(const {r,note} of Ladder.rank(data,now).trends||[]){
+    for(const {r,note} of Ladder.rank(data,Date.parse(data.generated)).trends||[]){
+      if(r.start<=now)continue;
       if(sport.value&&r.league!==sport.value)continue;
       const rotation=rotationNote(r,now);
       if(rotation)next=Math.min(next,Date.parse(r.officialAt)+3600000);
-      items.push({rotation:rotation?rotation+' · Report '+stamp(r.officialAt):'',start:r.start,title:r.player+' · '+r.side+' '+r.line+' '+r.market,label:r.league+' · '+r.book+' '+(r.price>0?'+':'')+r.price,
-        body:note,flag:risk(r),foot:r.event+' · '+r.available+' · Observed '+stamp(r.observed)+' · Break-even '+(100/Ladder.decimal(r.price)).toFixed(1)+'%'});
-      next=Math.min(next,r.until,r.start,Date.parse(r.historyAt)+172800001);
+      items.push({state:quoteState(r,now),rotation:rotation?rotation+' · Report '+stamp(r.officialAt):'',start:r.start,title:r.player+' · '+r.side+' '+r.line+' '+r.market,label:r.league+' · '+r.book+' '+(r.price>0?'+':'')+r.price,
+        body:note,flag:risk(r),foot:'Snapshot · Min. odds '+(priceFloor([r])>0?'+':'')+priceFloor([r])+' · '+reportNote(r)+' · '+r.event+' · '+r.available+' · Observed '+stamp(r.observed)+' · Break-even '+(100/Ladder.decimal(r.price)).toFixed(1)+'%'});
+      next=Math.min(next,quoteState(r,now).next);
     }
     const box=add(rows,'details','');add(box,'summary','Sport coverage');
     for(const c of data.coverage||[])add(box,'p',c.league+' · '+(c.reason||String(c.qualified??0)+' qualified'));
@@ -113,6 +114,7 @@ function render(limit=30){
   info.textContent=context+(items.length?items.length+(props?(items.length===1?' player line':' player lines'):history?' historical changes':' fresh changes'):'No matching '+(props?'eligible props. Check sport coverage.':history?'archived changes.':'changes observed in the last 15 minutes.'));
   for(const x of items.slice(0,limit)){
     const card=add(rows,'article','');add(card,'small',x.label+' · '+stamp(x.start));add(card,'h3',x.title);
+    if(x.state)add(card,'p',x.state.label+' · Research only').style.color=x.state.color;
     add(card,'b',x.body);if(x.flag)add(add(card,'p',''),'strong',(props?'Trend Trap · ':'')+x.flag);
     if(x.rotation)add(card,'p',x.rotation);
     add(card,'small',x.foot);
@@ -153,7 +155,7 @@ async function load(){
     }
     const url=mode.selectedIndex===3?sport.value.toLowerCase()+'_completed_games':mode.selectedIndex?feeds[sport.value]+'_line_movement':'ladder_up';
     let d;
-    if(url==='ladder_up')d=await dailyProps();
+    if(url==='ladder_up'){d=await dailyProps();checkReport().then(()=>{if(id===token&&data)render()})}
     else if(url==='ncaaw_completed_games'){
       info.textContent='Checking seven weeks of ESPN women’s finals…';
       // Scheduled data commits can precede the Pages deployment.
