@@ -30,7 +30,7 @@ summary{font-weight:700;cursor:pointer;font-size:14px}details[open] summary{marg
 .form .hit{background:#233c21;color:#c5ff91}#archive{margin-top:8px}#reload{margin-top:14px}
 [hidden]{display:none!important}@media(max-width:360px){main{padding-inline:10px}.stats b{font-size:15px}.leg,.overview{padding:12px}header svg{width:70px}}
 </style>
-<script defer src="./ladder-engine.js?v=notes1"></script><script defer src="./trend-screen.js"></script><script defer src="./daily-props.js"></script><script defer src="./ladder-up.js?v=et4"></script>
+<script defer src="./ladder-engine.js?v=v3"></script><script defer src="./trend-screen.js"></script><script defer src="./daily-props.js?v=v3"></script><script defer src="./ladder-up.js?v=v3"></script>
 </head>
 <body data-club="1000"><main>
 <nav><a href="./index.html">‹ Home</a><a href="./top-3-consensus.html">Pro Picks</a><a href="./ladder-up.html">Ladder Up</a><a aria-current="page" href="./1000-club.html">1000 Club</a><a href="./trends.html">Trends</a></nav>
@@ -63,6 +63,8 @@ summary{font-weight:700;cursor:pointer;font-size:14px}details[open] summary{marg
 <div id="club-days"></div></details>
 <details class="box"><summary>Sports and data coverage</summary><div id="coverage"></div></details>
 <details class="box"><summary>How the plays are researched</summary>
+<p>Model 3.0 uses constant per-minute production from the game sample and adjusts the last five games’ average minutes by three and five. These scenarios do not change estimated probabilities. Older samples use estimated minutes for display only. A positive margin favors the selected side.</p>
+<p>Experimental NBA screen · With complete minute logs, skip a leg if at least half its recent hits won by 0.5 or less and three fewer minutes for an over or three extra minutes for an under erase the projected edge.</p>
 <p>1000 Club looks for +1000 to +1100 from three to five props at one book, with separate games, teams and players. No moneylines or same-game additions. Changing a side, line or book requires a new calculation.</p>
 <p>Each prop must hit in at least 70% of 16–20 games, 4 of the last 5, 8 of the last 10 and 60% of the games before those 10. The average must support the pick. Playing time or usage must stay within 20% of the earlier average. Threes require three-point attempts and NHL props require ice time over two five-game windows.</p>
 <p>NBA picks require a matching submitted team report within one hour. We pass when a listed teammate has an unresolved or unavailable status and averages 30+ minutes, 18+ points or 6+ assists over up to 10 recent appearances. Missing role data also triggers a pass. G League assignments and two-way absences are excluded. Other sports require an ESPN team injury check within 30 minutes. A clear report does not confirm that a player will start or play.</p>
