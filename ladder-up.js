@@ -26,6 +26,7 @@
       node('div',r.side+' '+r.line+' '+r.market,'bet'),node('small',r.event),
       node('p',r.hits+'/'+r.n+' hits · '+r.last+'/5 recent · '+r.projection.toFixed(1)+' average','lime'),
       node('small',r.available+' · Price observed '+time(r.observed)));
+    if(!archive&&r.splitNote)section.append(node('p',r.splitNote),node('small',r.splitFlag||'No historical conflict flagged'));
     if(!archive&&Ladder.trendNote){
       const note=Ladder.trendNote(r,Date.now());
       if(note)section.append(node('p','Trend Notes · '+note));
@@ -111,7 +112,7 @@
     $('date').textContent=new Date(now).toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'long',month:'short',day:'numeric'})+' ET';
     const stamp=Date.parse(data?.generated),valid=data?.schema===1&&data.date===Ladder.day(now)&&stamp<=now&&Array.isArray(data.legs);
     const results=valid?view.get(now,book,size):targets.map(target=>({target}));
-    showNotes(results.trends);
+    splitPanel(now,book);showNotes(results.trends);
     if(auto)goal=results.find(x=>x.legs)?.target||baseGoal;
     buttons.forEach((b,i)=>{
       const t=results[i];b.setAttribute('aria-pressed',String(t.target===goal));
@@ -179,7 +180,8 @@
         }
       }
     }
-    const next=valid?view.next():Infinity;
+    let next=valid?view.next():Infinity;
+    for(const r of enriched?.legs||[])if(r.splitFlag&&r.until>now)next=Math.min(next,r.until);
     const midnight=Date.parse(Ladder.day(now)+'T00:00:00Z')+86400000;
     const roll=[4,5].map(h=>midnight+h*3600000).find(t=>t>now&&Ladder.day(t)!==Ladder.day(now));
     deadline=Math.min(next,roll||now+3600000);
@@ -211,6 +213,19 @@
     }
   }
   if(club)$('club-record').addEventListener('toggle',()=>{if($('club-record').open)showRecord()});
+  let enriched;
+  function rebuild(){
+    const legs=enriched?.legs||data.legs;
+    const strict=$('splitMode').value==='strict';
+    view=Ladder.createView({...data,legs:strict?legs.filter(r=>!r.splitFlag):legs},club);
+  }
+  $('splitMode').onchange=()=>{if(data){rebuild();render()}};
+  function splitPanel(now,book){
+    const live=(enriched?.legs||[]).filter(r=>r.splitNote&&(!book||r.book===book)&&r.start>now+(club?300000:0)&&r.until>now&&r.observed<=now&&now-r.observed<900000);
+    const flags=live.filter(r=>r.splitFlag);
+    $('splitStatus').textContent=live.length?live.length+' quotes matched · '+flags.length+($('splitMode').value?' excluded':' flagged')+' before ticket checks · Latest game '+Ladder.day(enriched.latest):'No current matched evidence. Original checks apply.';
+    $('splitRows').replaceChildren(...flags.map(r=>node('p',r.player+' · '+books[r.book]+' · '+r.side+' '+r.line+' '+r.market+' · '+r.splitFlag+' · '+r.splitNote)));
+  }
   async function load(auto=false){
     if($('reload').disabled)return;
     $('reload').disabled=true;
@@ -241,7 +256,17 @@
         return;
       }
       const initial=!data;
-      data=result;view=Ladder.createView(result,club);render(auto||initial);
+      enriched=null;
+      if(result.legs.some(r=>r.league==='NBA'&&r.until>Date.now())){
+        for(const url of ['https://raw.githubusercontent.com/Donovan1019/kennys-sports-lab-mobile/main/data/nba-splits.json','./data/nba-splits.json']){
+          try{
+            const response=await fetch(url,{cache:'default',signal:AbortSignal.timeout(2500)});
+            if(response.ok)enriched=screenHistory(result,await response.json());
+            if(enriched)break;
+          }catch{}
+        }
+      }
+      data=result;rebuild();render(auto||initial);
     }catch{
       // A connection error never changes the expiry of a prior quote.
       $('notice').hidden=false;
