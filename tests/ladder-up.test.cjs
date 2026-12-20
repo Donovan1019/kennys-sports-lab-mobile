@@ -255,3 +255,22 @@ test('NBA opportunities require current verified tracking, unique team and playe
   assert.equal(chanceSample(d,'Test','POR',now+37*3600000),undefined);
   d.rows.push(d.rows[0]);assert.equal(chanceSample(d,'Test','POR',now),undefined);
 });
+
+test('Club near misses remain separate, respect filters and expire on the original clock',()=>{
+  const below=four().map(l=>({...l,price:-127}));
+  const above=four().map(l=>({...l,price:-115,book:'draftkings'}));
+  const both=data([...below,...above]);
+  const ticket=rank(both,now,'',0,true)[0];
+  assert.ok(!ticket.legs);
+  assert.equal(ticket.nearMiss.book,'draftkings');
+  assert.equal(ticket.nearMiss.trials,100000);
+  assert.ok(ticket.nearMiss.lowerEV>=.05);
+  assert.equal(updateClubRecord([],both,ticket,()=>null).length,0);
+  assert.ok(rank(both,now,'fanduel',4,true)[0].nearMiss.odds<1000);
+  assert.ok(!rank(both,now,'onyx',0,true)[0].nearMiss);
+  assert.ok(!rank(both,now,'',5,true)[0].nearMiss);
+  assert.ok(!rank(both,now+900001,'',0,true)[0].nearMiss);
+  assert.ok(!clubRank(four()).nearMiss);
+  assert.ok(!clubRank(below.map(l=>({...l,rotation:['Key player out']}))).nearMiss);
+  assert.ok(!clubRank(below.map(l=>({...l,game:'same'}))).nearMiss);
+});

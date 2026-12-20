@@ -158,7 +158,12 @@
       for(let i=start;i<=rows.length-left;i++){
         // Later suffixes have fewer choices, so the bounds only tighten.
         if(product*b.low[i]>high+1e-10||product*b.high[i]<low-1e-10)return;
-        if(row.legs){
+        if(row.near){
+          // Once a closer ticket exists, prune prices further away on either side.
+          const gap=row.gap??100;
+          if(product*b.low[i]>1+(clubLimits.ceiling+gap+.5)/100+1e-10||
+             product*b.high[i]<1+(1000-gap-.5)/100-1e-10)return;
+        }else if(row.legs){
           const best=score+b.score[i];
           if(best<row.score-1e-12||(Math.abs(best-row.score)<1e-12&&product*b.high[i]<=row.product+1e-12))return;
         }
@@ -169,7 +174,11 @@
           const odds=Math.round(100*(d-1));
           // Club scores add log returns. Use the quoted whole American price for the floor.
           if(club && Math.exp(s)*Math.min(1,(1+odds/100)/d)<1+clubLimits.minStressROI)continue;
-          if(d+1e-10<low||odds>(club?clubLimits.ceiling:row.target+24))continue;
+          if(row.near){
+            const gap=Math.max(1000-odds,odds-clubLimits.ceiling);
+            if(gap<=0||gap>100||gap>(row.gap??100))continue;
+            if(row.gap===undefined||gap<row.gap){row.gap=gap;row.score=-Infinity}
+          }else if(d+1e-10<low||odds>(club?clubLimits.ceiling:row.target+24))continue;
           if(!row.legs||s>row.score+1e-12||(Math.abs(s-row.score)<1e-12&&d>row.product+1e-12)){
             const legs=chosen.map(x=>x.leg);legs.push(r.leg);
             Object.assign(row,{legs,score:s,odds,p:prob,product:d,ev:d*prob-1,book:r.leg.book,
@@ -183,7 +192,8 @@
       }
     }
     for(const row of result)for(let n=count||(club?clubLimits.min:2);n<=limit;n++){
-      walk(0,n,1,0,1,row,1+row.target/100,1+((club?clubLimits.ceiling:row.target+24)+.5)/100);
+      if(row.near)walk(0,n,1,0,1,row,9.995,13.005);
+      else walk(0,n,1,0,1,row,1+row.target/100,1+((club?clubLimits.ceiling:row.target+24)+.5)/100);
     }
   }
   // Compare disjoint windows at this exact line, never add the split to the sample.
@@ -266,6 +276,17 @@
       search(pool,result,count,club);
     }
     Object.defineProperty(result,'trends',{value:trends.sort((a,b)=>a.r.start-b.r.start)});
+    // Keep out-of-range research off the official ticket and out of paper grading.
+    if(club&&!result[0].legs){
+      const candidate={target:1000,near:true};
+      for(const [name,rows] of all){
+        if(!book||name===book)search([...rows.values()].filter(Boolean),[candidate],count,true);
+      }
+      if(candidate.legs){
+        Object.assign(candidate,simulate(candidate.legs,100000),{lowerEV:Math.exp(candidate.score)-1});
+        result[0].nearMiss=candidate;
+      }
+    }
     for(const row of result)if(row.legs){
       const lower=row.legs.reduce((p,r)=>p*(r.p-.03),1);
       Object.assign(row,simulate(row.legs,club?100000:trials),{
