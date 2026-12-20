@@ -18,16 +18,22 @@ function snapshot(events,league,now){
       const team=id==='home'?home:id==='away'?away:id==='all'?'Game':null;
       if(!person&&!team)continue;
       for(const [book,q] of Object.entries(m.byBookmaker||{})){
-        const at=Date.parse(q?.lastUpdatedAt),price=Number(q?.odds);
-        if(!['draftkings','fanduel','betmgm','onyx'].includes(book)||q?.available!==true||
-          !(start<at&&at<=now&&now-at<120000)||!Number.isInteger(price)||Math.abs(price)<100||Math.abs(price)>=100000)continue;
-        const point=q.spread??q.overUnder;
-        if(['sp','ou'].includes(m.betTypeID)&&(point==null||String(point).trim()===''||!Number.isFinite(Number(point))))continue;
-        lines.push({book,price,at,period:m.periodID,kind:person?'Player prop':({ml:'Moneyline',sp:'Spread',ou:'Total'}[m.betTypeID]||'Other'),
-          label:[person||team,m.statID,m.betTypeID,m.sideID,point].filter(x=>x!=null).join(' · ')});
+        if(q?.available!==true)continue;
+        for(const offer of [q,...(Array.isArray(q.altLines)?q.altLines:[])]){
+          const at=Date.parse(offer?.lastUpdatedAt),price=Number(offer?.odds);
+          if(!['draftkings','fanduel','betmgm','onyx'].includes(book)||offer?.available!==true||
+            !(start<at&&at<=now&&now-at<120000)||!Number.isInteger(price)||Math.abs(price)<100||Math.abs(price)>=100000)continue;
+          const point=offer.spread??offer.overUnder;
+          const value=e.results?.[m.periodID]?.[id]?.[m.statID];
+          if(['sp','ou'].includes(m.betTypeID)&&(point==null||String(point).trim()===''||!Number.isFinite(Number(point))))continue;
+          lines.push({book,price,at,player:person,playerId:person?id:undefined,teamId:player?.teamID,
+            stat:m.statID,type:m.betTypeID,side:m.sideID,line:point==null?null:Number(point),
+            actual:Number.isFinite(value)?value:null,alternate:offer!==q,period:m.periodID,kind:person?'Player prop':({ml:'Moneyline',sp:'Spread',ou:'Total'}[m.betTypeID]||'Other'),
+            label:[person||team,m.statID,m.betTypeID,m.sideID,point].filter(x=>x!=null).join(' · ')});
+        }
       }
     }
-    games.push({event:e.eventID,title:away+' @ '+home,start,lines});
+    games.push({event:e.eventID,home,away,homeId:e.teams.home.teamID,awayId:e.teams.away.teamID,title:away+' @ '+home,start,lines});
   }
   return {league,generated:now,games};
 }
@@ -35,7 +41,7 @@ module.exports={snapshot};
 if(require.main===module)(async()=>{
   const league=process.env.LEAGUE,key=process.env.SPORTSGAMEODDS_API_KEY;
   if(!key||!leagues.includes(league))throw Error('Missing key or unsupported league');
-  const query=new URLSearchParams({leagueID:league,started:'true',ended:'false',oddsAvailable:'true',limit:'10'});
+  const query=new URLSearchParams({leagueID:league,started:'true',ended:'false',live:'true',includeAltLines:'true',oddsAvailable:'true',limit:'10'});
   const res=await fetch('https://api.sportsgameodds.com/v2/events?'+query,{headers:{'x-api-key':key},signal:AbortSignal.timeout(15000)});
   if(!res.ok)throw Error('Live provider HTTP '+res.status);
   const payload=await res.json();
