@@ -1,80 +1,14 @@
 {
-  "generated_utc": "2026-12-20T00:10:06.930Z",
+  "generated_utc": "2026-12-20T05:18:09.566Z",
   "method": "Equal weight external models; uncalibrated; not independent",
   "coverage": {
-    "expected": 20,
-    "verified": 14,
-    "three_model": 14,
-    "scoring_simulation": 20,
-    "probability_simulation": 14
+    "expected": 28,
+    "verified": 13,
+    "three_model": 13,
+    "scoring_simulation": 28,
+    "probability_simulation": 13
   },
   "games": [
-    {
-      "scoring_simulation": {
-        "trials": 10000,
-        "home_wins": 5993,
-        "away_wins": 3026,
-        "ties": 981,
-        "home_probability": 0.5993,
-        "away_probability": 0.3026,
-        "tie_probability": 0.0981,
-        "mean_home_score": 25.4095,
-        "mean_away_score": 22.9144,
-        "mean_total": 48.3239,
-        "margin_p10": -5,
-        "margin_p90": 9,
-        "total_p10": 37,
-        "total_p90": 64,
-        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
-        "as_of": "2026-12-19T18:21:40.955151+00:00"
-      },
-      "simulation": {
-        "trials": 10000,
-        "home_wins": 5950,
-        "away_wins": 4050,
-        "home_probability": 0.595,
-        "method": "Bernoulli sampling of uncalibrated three-model mean; not independent predictive evidence"
-      },
-      "kenny": {
-        "name": "Kenny",
-        "status": "COMPLETE",
-        "home_probability": 0.51753,
-        "as_of": "2026-12-19T01:14:31.234042+00:00",
-        "research_only": true,
-        "home_margin": null
-      },
-      "comparison_probability": 0.5875433333333333,
-      "three_model_agreement": true,
-      "id": "401873126",
-      "home": "BUF",
-      "away": "CHI",
-      "kickoff": "2026-12-20T01:20Z",
-      "models": [
-        {
-          "name": "the_margin",
-          "status": "COMPLETE",
-          "home_probability": 0.614,
-          "home_margin": 3.78,
-          "as_of": "2026-12-19T16:02:25Z"
-        },
-        {
-          "name": "nfelo",
-          "status": "COMPLETE",
-          "home_probability": 0.6311,
-          "home_margin": 3.5,
-          "as_of": "2026-12-19T17:42:56Z"
-        }
-      ],
-      "status": "COMPLETE",
-      "home_probability": 0.6225499999999999,
-      "home_margin": 3.6399999999999997,
-      "winner": "BUF",
-      "agreement": true,
-      "probability_gap": 0.017100000000000004,
-      "model_total": null,
-      "simulation_status": "COMPLETE",
-      "calibration_status": "UNVERIFIED"
-    },
     {
       "scoring_simulation": {
         "trials": 10000,
@@ -96,16 +30,16 @@
       },
       "simulation": {
         "trials": 10000,
-        "home_wins": 7958,
-        "away_wins": 2042,
-        "home_probability": 0.7958,
+        "home_wins": 7936,
+        "away_wins": 2064,
+        "home_probability": 0.7936,
         "method": "Bernoulli sampling of uncalibrated three-model mean; not independent predictive evidence"
       },
       "kenny": {
         "name": "Kenny",
         "status": "COMPLETE",
         "home_probability": 0.667131,
-        "as_of": "2026-12-19T01:14:31.234042+00:00",
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
         "research_only": true,
         "home_margin": null
       },
@@ -162,16 +96,16 @@
       },
       "simulation": {
         "trials": 10000,
-        "home_wins": 4899,
-        "away_wins": 5101,
-        "home_probability": 0.4899,
+        "home_wins": 4729,
+        "away_wins": 5271,
+        "home_probability": 0.4729,
         "method": "Bernoulli sampling of uncalibrated three-model mean; not independent predictive evidence"
       },
       "kenny": {
         "name": "Kenny",
         "status": "COMPLETE",
         "home_probability": 0.448631,
-        "as_of": "2026-12-19T01:14:31.234042+00:00",
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
         "research_only": true,
         "home_margin": null
       },
@@ -228,16 +162,16 @@
       },
       "simulation": {
         "trials": 10000,
-        "home_wins": 5632,
-        "away_wins": 4368,
-        "home_probability": 0.5632,
+        "home_wins": 5461,
+        "away_wins": 4539,
+        "home_probability": 0.5461,
         "method": "Bernoulli sampling of uncalibrated three-model mean; not independent predictive evidence"
       },
       "kenny": {
         "name": "Kenny",
         "status": "COMPLETE",
         "home_probability": 0.48028,
-        "as_of": "2026-12-19T01:14:31.234042+00:00",
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
         "research_only": true,
         "home_margin": null
       },
@@ -294,16 +228,16 @@
       },
       "simulation": {
         "trials": 10000,
-        "home_wins": 5875,
-        "away_wins": 4125,
-        "home_probability": 0.5875,
+        "home_wins": 5867,
+        "away_wins": 4133,
+        "home_probability": 0.5867,
         "method": "Bernoulli sampling of uncalibrated three-model mean; not independent predictive evidence"
       },
       "kenny": {
         "name": "Kenny",
         "status": "COMPLETE",
         "home_probability": 0.558787,
-        "as_of": "2026-12-19T01:14:31.234042+00:00",
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
         "research_only": true,
         "home_margin": null
       },
@@ -360,16 +294,16 @@
       },
       "simulation": {
         "trials": 10000,
-        "home_wins": 6841,
-        "away_wins": 3159,
-        "home_probability": 0.6841,
+        "home_wins": 6936,
+        "away_wins": 3064,
+        "home_probability": 0.6936,
         "method": "Bernoulli sampling of uncalibrated three-model mean; not independent predictive evidence"
       },
       "kenny": {
         "name": "Kenny",
         "status": "COMPLETE",
         "home_probability": 0.594451,
-        "as_of": "2026-12-19T01:14:31.234042+00:00",
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
         "research_only": true,
         "home_margin": null
       },
@@ -426,16 +360,16 @@
       },
       "simulation": {
         "trials": 10000,
-        "home_wins": 6475,
-        "away_wins": 3525,
-        "home_probability": 0.6475,
+        "home_wins": 6499,
+        "away_wins": 3501,
+        "home_probability": 0.6499,
         "method": "Bernoulli sampling of uncalibrated three-model mean; not independent predictive evidence"
       },
       "kenny": {
         "name": "Kenny",
         "status": "COMPLETE",
         "home_probability": 0.580548,
-        "as_of": "2026-12-19T01:14:31.234042+00:00",
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
         "research_only": true,
         "home_margin": null
       },
@@ -492,16 +426,16 @@
       },
       "simulation": {
         "trials": 10000,
-        "home_wins": 4019,
-        "away_wins": 5981,
-        "home_probability": 0.4019,
+        "home_wins": 4040,
+        "away_wins": 5960,
+        "home_probability": 0.404,
         "method": "Bernoulli sampling of uncalibrated three-model mean; not independent predictive evidence"
       },
       "kenny": {
         "name": "Kenny",
         "status": "COMPLETE",
         "home_probability": 0.414091,
-        "as_of": "2026-12-19T01:14:31.234042+00:00",
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
         "research_only": true,
         "home_margin": null
       },
@@ -558,16 +492,16 @@
       },
       "simulation": {
         "trials": 10000,
-        "home_wins": 4868,
-        "away_wins": 5132,
-        "home_probability": 0.4868,
+        "home_wins": 4911,
+        "away_wins": 5089,
+        "home_probability": 0.4911,
         "method": "Bernoulli sampling of uncalibrated three-model mean; not independent predictive evidence"
       },
       "kenny": {
         "name": "Kenny",
         "status": "COMPLETE",
         "home_probability": 0.388601,
-        "as_of": "2026-12-19T01:14:31.234042+00:00",
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
         "research_only": true,
         "home_margin": null
       },
@@ -633,7 +567,7 @@
         "name": "Kenny",
         "status": "COMPLETE",
         "home_probability": 0.399171,
-        "as_of": "2026-12-19T01:14:31.234042+00:00",
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
         "research_only": true,
         "home_margin": null
       },
@@ -690,16 +624,16 @@
       },
       "simulation": {
         "trials": 10000,
-        "home_wins": 2799,
-        "away_wins": 7201,
-        "home_probability": 0.2799,
+        "home_wins": 2857,
+        "away_wins": 7143,
+        "home_probability": 0.2857,
         "method": "Bernoulli sampling of uncalibrated three-model mean; not independent predictive evidence"
       },
       "kenny": {
         "name": "Kenny",
         "status": "COMPLETE",
         "home_probability": 0.354426,
-        "as_of": "2026-12-19T01:14:31.234042+00:00",
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
         "research_only": true,
         "home_margin": null
       },
@@ -756,16 +690,16 @@
       },
       "simulation": {
         "trials": 10000,
-        "home_wins": 6368,
-        "away_wins": 3632,
-        "home_probability": 0.6368,
+        "home_wins": 6316,
+        "away_wins": 3684,
+        "home_probability": 0.6316,
         "method": "Bernoulli sampling of uncalibrated three-model mean; not independent predictive evidence"
       },
       "kenny": {
         "name": "Kenny",
         "status": "COMPLETE",
         "home_probability": 0.548379,
-        "as_of": "2026-12-19T01:14:31.234042+00:00",
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
         "research_only": true,
         "home_margin": null
       },
@@ -822,16 +756,16 @@
       },
       "simulation": {
         "trials": 10000,
-        "home_wins": 5120,
-        "away_wins": 4880,
-        "home_probability": 0.512,
+        "home_wins": 5160,
+        "away_wins": 4840,
+        "home_probability": 0.516,
         "method": "Bernoulli sampling of uncalibrated three-model mean; not independent predictive evidence"
       },
       "kenny": {
         "name": "Kenny",
         "status": "COMPLETE",
         "home_probability": 0.471528,
-        "as_of": "2026-12-19T01:14:31.234042+00:00",
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
         "research_only": true,
         "home_margin": null
       },
@@ -888,16 +822,16 @@
       },
       "simulation": {
         "trials": 10000,
-        "home_wins": 6901,
-        "away_wins": 3099,
-        "home_probability": 0.6901,
+        "home_wins": 6907,
+        "away_wins": 3093,
+        "home_probability": 0.6907,
         "method": "Bernoulli sampling of uncalibrated three-model mean; not independent predictive evidence"
       },
       "kenny": {
         "name": "Kenny",
         "status": "COMPLETE",
         "home_probability": 0.601183,
-        "as_of": "2026-12-19T01:14:31.234042+00:00",
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
         "research_only": true,
         "home_margin": null
       },
@@ -957,7 +891,7 @@
         "name": "Kenny",
         "status": "COMPLETE",
         "home_probability": 0.359465,
-        "as_of": "2026-12-19T01:14:31.234042+00:00",
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
         "research_only": true,
         "home_margin": null
       },
@@ -1014,7 +948,7 @@
         "name": "Kenny",
         "status": "COMPLETE",
         "home_probability": 0.583498,
-        "as_of": "2026-12-19T01:14:31.234042+00:00",
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
         "research_only": true,
         "home_margin": null
       },
@@ -1071,7 +1005,7 @@
         "name": "Kenny",
         "status": "COMPLETE",
         "home_probability": 0.450715,
-        "as_of": "2026-12-19T01:14:31.234042+00:00",
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
         "research_only": true,
         "home_margin": null
       },
@@ -1128,7 +1062,7 @@
         "name": "Kenny",
         "status": "COMPLETE",
         "home_probability": 0.567354,
-        "as_of": "2026-12-19T01:14:31.234042+00:00",
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
         "research_only": true,
         "home_margin": null
       },
@@ -1185,7 +1119,7 @@
         "name": "Kenny",
         "status": "COMPLETE",
         "home_probability": 0.341145,
-        "as_of": "2026-12-19T01:14:31.234042+00:00",
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
         "research_only": true,
         "home_margin": null
       },
@@ -1242,7 +1176,7 @@
         "name": "Kenny",
         "status": "COMPLETE",
         "home_probability": 0.5784,
-        "as_of": "2026-12-19T01:14:31.234042+00:00",
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
         "research_only": true,
         "home_margin": null
       },
@@ -1258,6 +1192,519 @@
           "status": "COMPLETE",
           "home_probability": 0.7303,
           "home_margin": 8.09,
+          "as_of": "2026-12-19T16:02:25Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "UNAVAILABLE"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "home_probability": null,
+      "home_margin": null,
+      "winner": null,
+      "agreement": null,
+      "probability_gap": null,
+      "model_total": null,
+      "simulation_status": "UNAVAILABLE",
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 2469,
+        "away_wins": 7359,
+        "ties": 172,
+        "home_probability": 0.2469,
+        "away_probability": 0.7359,
+        "tie_probability": 0.0172,
+        "mean_home_score": 19.4359,
+        "mean_away_score": 24.6795,
+        "mean_total": 44.1154,
+        "margin_p10": -18,
+        "margin_p90": 5,
+        "total_p10": 32,
+        "total_p90": 54,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-19T18:21:40.955151+00:00"
+      },
+      "simulation": null,
+      "kenny": {
+        "name": "Kenny",
+        "status": "COMPLETE",
+        "home_probability": 0.393876,
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
+        "research_only": true,
+        "home_margin": null
+      },
+      "comparison_probability": null,
+      "three_model_agreement": null,
+      "id": "401873146",
+      "home": "ATL",
+      "away": "TB",
+      "kickoff": "2026-12-27T18:00Z",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.3865,
+          "home_margin": -3.8,
+          "as_of": "2026-12-19T16:02:25Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "UNAVAILABLE"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "home_probability": null,
+      "home_margin": null,
+      "winner": null,
+      "agreement": null,
+      "probability_gap": null,
+      "model_total": null,
+      "simulation_status": "UNAVAILABLE",
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 5324,
+        "away_wins": 4044,
+        "ties": 632,
+        "home_probability": 0.5324,
+        "away_probability": 0.4044,
+        "tie_probability": 0.0632,
+        "mean_home_score": 22.7621,
+        "mean_away_score": 22.5196,
+        "mean_total": 45.2817,
+        "margin_p10": -13,
+        "margin_p90": 11,
+        "total_p10": 35,
+        "total_p90": 55,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-19T18:21:40.955151+00:00"
+      },
+      "simulation": null,
+      "kenny": {
+        "name": "Kenny",
+        "status": "COMPLETE",
+        "home_probability": 0.465597,
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
+        "research_only": true,
+        "home_margin": null
+      },
+      "comparison_probability": null,
+      "three_model_agreement": null,
+      "id": "401873150",
+      "home": "MIA",
+      "away": "LAC",
+      "kickoff": "2026-12-27T18:00Z",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.4538,
+          "home_margin": -1.53,
+          "as_of": "2026-12-19T16:02:25Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "UNAVAILABLE"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "home_probability": null,
+      "home_margin": null,
+      "winner": null,
+      "agreement": null,
+      "probability_gap": null,
+      "model_total": null,
+      "simulation_status": "UNAVAILABLE",
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 6387,
+        "away_wins": 2976,
+        "ties": 637,
+        "home_probability": 0.6387,
+        "away_probability": 0.2976,
+        "tie_probability": 0.0637,
+        "mean_home_score": 24.9188,
+        "mean_away_score": 21.079,
+        "mean_total": 45.9978,
+        "margin_p10": -5,
+        "margin_p90": 13,
+        "total_p10": 33,
+        "total_p90": 64,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-19T18:21:40.955151+00:00"
+      },
+      "simulation": null,
+      "kenny": {
+        "name": "Kenny",
+        "status": "COMPLETE",
+        "home_probability": 0.564382,
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
+        "research_only": true,
+        "home_margin": null
+      },
+      "comparison_probability": null,
+      "three_model_agreement": null,
+      "id": "401873148",
+      "home": "NO",
+      "away": "ARI",
+      "kickoff": "2026-12-27T18:00Z",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.7175,
+          "home_margin": 7.58,
+          "as_of": "2026-12-19T16:02:25Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "UNAVAILABLE"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "home_probability": null,
+      "home_margin": null,
+      "winner": null,
+      "agreement": null,
+      "probability_gap": null,
+      "model_total": null,
+      "simulation_status": "UNAVAILABLE",
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 4473,
+        "away_wins": 5073,
+        "ties": 454,
+        "home_probability": 0.4473,
+        "away_probability": 0.5073,
+        "tie_probability": 0.0454,
+        "mean_home_score": 23.5189,
+        "mean_away_score": 24.2253,
+        "mean_total": 47.7442,
+        "margin_p10": -13,
+        "margin_p90": 12,
+        "total_p10": 36,
+        "total_p90": 59,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-19T18:21:40.955151+00:00"
+      },
+      "simulation": null,
+      "kenny": {
+        "name": "Kenny",
+        "status": "COMPLETE",
+        "home_probability": 0.438144,
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
+        "research_only": true,
+        "home_margin": null
+      },
+      "comparison_probability": null,
+      "three_model_agreement": null,
+      "id": "401873151",
+      "home": "NYJ",
+      "away": "NE",
+      "kickoff": "2026-12-27T18:00Z",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.3396,
+          "home_margin": -5.45,
+          "as_of": "2026-12-19T16:02:25Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "UNAVAILABLE"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "home_probability": null,
+      "home_margin": null,
+      "winner": null,
+      "agreement": null,
+      "probability_gap": null,
+      "model_total": null,
+      "simulation_status": "UNAVAILABLE",
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 5910,
+        "away_wins": 4090,
+        "ties": 0,
+        "home_probability": 0.591,
+        "away_probability": 0.409,
+        "tie_probability": 0,
+        "mean_home_score": 25.1196,
+        "mean_away_score": 22.1979,
+        "mean_total": 47.3175,
+        "margin_p10": -9,
+        "margin_p90": 16,
+        "total_p10": 36,
+        "total_p90": 61,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-19T18:21:40.955151+00:00"
+      },
+      "simulation": null,
+      "kenny": {
+        "name": "Kenny",
+        "status": "COMPLETE",
+        "home_probability": 0.489954,
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
+        "research_only": true,
+        "home_margin": null
+      },
+      "comparison_probability": null,
+      "three_model_agreement": null,
+      "id": "401873144",
+      "home": "PIT",
+      "away": "CAR",
+      "kickoff": "2026-12-27T18:00Z",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.6234,
+          "home_margin": 4.14,
+          "as_of": "2026-12-19T16:02:25Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "UNAVAILABLE"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "home_probability": null,
+      "home_margin": null,
+      "winner": null,
+      "agreement": null,
+      "probability_gap": null,
+      "model_total": null,
+      "simulation_status": "UNAVAILABLE",
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 2127,
+        "away_wins": 6961,
+        "ties": 912,
+        "home_probability": 0.2127,
+        "away_probability": 0.6961,
+        "tie_probability": 0.0912,
+        "mean_home_score": 19.3598,
+        "mean_away_score": 23.9754,
+        "mean_total": 43.3352,
+        "margin_p10": -13,
+        "margin_p90": 2,
+        "total_p10": 33,
+        "total_p90": 54,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-19T18:21:40.955151+00:00"
+      },
+      "simulation": null,
+      "kenny": {
+        "name": "Kenny",
+        "status": "COMPLETE",
+        "home_probability": 0.443202,
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
+        "research_only": true,
+        "home_margin": null
+      },
+      "comparison_probability": null,
+      "three_model_agreement": null,
+      "id": "401873149",
+      "home": "BAL",
+      "away": "CLE",
+      "kickoff": "2026-12-27T18:00Z",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.5312,
+          "home_margin": 1.03,
+          "as_of": "2026-12-19T16:02:25Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "UNAVAILABLE"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "home_probability": null,
+      "home_margin": null,
+      "winner": null,
+      "agreement": null,
+      "probability_gap": null,
+      "model_total": null,
+      "simulation_status": "UNAVAILABLE",
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 4958,
+        "away_wins": 4438,
+        "ties": 604,
+        "home_probability": 0.4958,
+        "away_probability": 0.4438,
+        "tie_probability": 0.0604,
+        "mean_home_score": 28.5249,
+        "mean_away_score": 28.2253,
+        "mean_total": 56.7502,
+        "margin_p10": -9,
+        "margin_p90": 10,
+        "total_p10": 43,
+        "total_p90": 70,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-19T18:21:40.955151+00:00"
+      },
+      "simulation": null,
+      "kenny": {
+        "name": "Kenny",
+        "status": "COMPLETE",
+        "home_probability": 0.541572,
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
+        "research_only": true,
+        "home_margin": null
+      },
+      "comparison_probability": null,
+      "three_model_agreement": null,
+      "id": "401873152",
+      "home": "LV",
+      "away": "TEN",
+      "kickoff": "2026-12-27T21:05Z",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.4922,
+          "home_margin": -0.26,
+          "as_of": "2026-12-19T16:02:25Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "UNAVAILABLE"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "home_probability": null,
+      "home_margin": null,
+      "winner": null,
+      "agreement": null,
+      "probability_gap": null,
+      "model_total": null,
+      "simulation_status": "UNAVAILABLE",
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 4374,
+        "away_wins": 5014,
+        "ties": 612,
+        "home_probability": 0.4374,
+        "away_probability": 0.5014,
+        "tie_probability": 0.0612,
+        "mean_home_score": 22.4049,
+        "mean_away_score": 23.2077,
+        "mean_total": 45.6126,
+        "margin_p10": -12,
+        "margin_p90": 11,
+        "total_p10": 34,
+        "total_p90": 55,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-19T18:21:40.955151+00:00"
+      },
+      "simulation": null,
+      "kenny": {
+        "name": "Kenny",
+        "status": "COMPLETE",
+        "home_probability": 0.461232,
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
+        "research_only": true,
+        "home_margin": null
+      },
+      "comparison_probability": null,
+      "three_model_agreement": null,
+      "id": "401873153",
+      "home": "KC",
+      "away": "SF",
+      "kickoff": "2026-12-27T21:25Z",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.4255,
+          "home_margin": -2.48,
+          "as_of": "2026-12-19T16:02:25Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "UNAVAILABLE"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "home_probability": null,
+      "home_margin": null,
+      "winner": null,
+      "agreement": null,
+      "probability_gap": null,
+      "model_total": null,
+      "simulation_status": "UNAVAILABLE",
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 3782,
+        "away_wins": 5907,
+        "ties": 311,
+        "home_probability": 0.3782,
+        "away_probability": 0.5907,
+        "tie_probability": 0.0311,
+        "mean_home_score": 25.67,
+        "mean_away_score": 29.6667,
+        "mean_total": 55.3367,
+        "margin_p10": -19,
+        "margin_p90": 12,
+        "total_p10": 43,
+        "total_p90": 70,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-19T18:21:40.955151+00:00"
+      },
+      "simulation": null,
+      "kenny": {
+        "name": "Kenny",
+        "status": "COMPLETE",
+        "home_probability": 0.35128,
+        "as_of": "2026-12-20T00:54:13.118522+00:00",
+        "research_only": true,
+        "home_margin": null
+      },
+      "comparison_probability": null,
+      "three_model_agreement": null,
+      "id": "401873154",
+      "home": "DAL",
+      "away": "JAC",
+      "kickoff": "2026-12-28T01:20Z",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.3243,
+          "home_margin": -6,
           "as_of": "2026-12-19T16:02:25Z"
         },
         {
