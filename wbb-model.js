@@ -67,3 +67,16 @@ function evaluate(model,k,[line,p,q]){
  })
 }
 if(typeof module!=='undefined')module.exports={historyFor,simulate,markets,evaluate}
+
+// Require a 2% baseline return and nonnegative EV after an adverse shift.
+function screen(r){
+ const pass=reason=>({reason})
+ if(!r||![r.win,r.push,r.ev,r.low].every(Number.isFinite)||r.win<=0||r.win+r.push>=1)return pass('Unstable probability estimate')
+ if(Math.abs(r.win/(1-r.push)-r.novig)>.20)return pass('Model and book differ by over 20 points · Verify inputs')
+ const profit=(1-r.push+.02)/r.win-1
+ const minimum=profit>=1?Math.ceil(profit*100-1e-9):Math.ceil(-100/profit-1e-9)
+ if(r.ev<.02)return pass('Below 2% model EV')
+ if(r.low<=0)return pass('Edge disappears under a four-point swing')
+ return {minimum}
+}
+if(typeof module!=='undefined')module.exports.screen=screen

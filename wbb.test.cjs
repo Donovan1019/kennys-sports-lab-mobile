@@ -16,3 +16,11 @@ for(const k of [1,2]){
 }
 assert.equal(markets({pointSpread:{home:side(-2),away:side(3)}})[1][0],null)
 assert.equal(historyFor({events:[{date:'2099-01-01',id:'1'}]},'2',Date.now()).length,0)
+const {screen}=require('./wbb-model.js')
+const candidate={win:.55,push:0,ev:.05,low:.01}
+assert.equal(screen(candidate).minimum,-117)
+assert.equal(screen({...candidate,win:.4,push:.1}).minimum,130)
+assert(screen({...candidate,low:-.01}).reason)
+assert(screen({...candidate,ev:.015}).reason)
+assert(screen({...candidate,win:1}).reason)
+assert(screen({...candidate,novig:.26}).reason)
