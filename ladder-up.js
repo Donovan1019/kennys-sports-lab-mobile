@@ -190,9 +190,9 @@
   async function showRecord(){
     const summary=$('club-stats'),list=$('club-days');
     try{
-      const res=await fetch('./feed/club1000_history.json',{cache:'no-cache',signal:AbortSignal.timeout(12000)});
-      if(!res.ok)throw Error();
-      const rows=await res.json();
+      let rows,local=false;
+      try{rows=await publishedJSON('club1000_history',true)}
+      catch{rows=await publishedJSON('club1000_history',false);local=true}
       if(!Array.isArray(rows)||rows.some(r=>!['W','L','PENDING'].includes(r.result)||
         !Number.isInteger(r.odds)||!Array.isArray(r.legs)||!books[r.book]))throw Error();
       const graded=rows.filter(r=>r.result!=='PENDING');
@@ -200,6 +200,7 @@
       const units=graded.reduce((n,r)=>n+(r.result==='W'?r.odds/100:-1),0);
       summary.textContent=(graded.length?wins+' W · '+(graded.length-wins)+' L · '+units.toFixed(2)+' units · '+pct(units/graded.length)+' paper ROI':'No settled tickets yet')+' · '+(rows.length-graded.length)+' pending';
       list.replaceChildren();
+      if(local)list.append(node('small','Site copy · Newer grades may be pending.'));
       for(const r of rows.slice(-14).reverse()){
         const entry=node('details');
         entry.append(node('summary','History only · '+r.date+' · '+books[r.book]+' '+signed(r.odds)+' · '+r.result));
