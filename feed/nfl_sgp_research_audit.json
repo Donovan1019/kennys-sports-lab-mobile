@@ -1,76 +1,77 @@
 {
-  "generated_at": "2026-12-20T18:57:18.723Z",
+  "generated_at": "2026-12-20T22:55:34.422Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "games_examined": 10,
+  "games_examined": 4,
   "combinations_examined": 200,
-  "simulated": 170,
-  "blocked": 30,
+  "simulated": 56,
+  "blocked": 144,
   "reasons": {
-    "Fewer than five complete same-game samples": 30
+    "Fewer than five complete same-game samples": 136,
+    "Player not uniquely matched: Justin Jefferson": 8
   },
   "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
     {
-      "event": "New York Jets @ Arizona Cardinals",
-      "kickoff": "2026-12-20T21:05:00Z",
+      "event": "Detroit Lions @ Minnesota Vikings",
+      "kickoff": "2026-12-21T01:20:00Z",
       "legs": [
         {
-          "player": "Omar Cooper Jr.",
-          "market": "player_receptions",
+          "player": "Jared Goff",
+          "market": "player_pass_yds",
           "selection": "Over",
-          "point": 2.5
+          "point": 238.5
         },
         {
-          "player": "Braelon Allen",
+          "player": "Jameson Williams",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 8.5
+          "point": 48.5
         }
       ],
-      "joint_rate": 0.8105,
+      "joint_rate": 0.5285,
       "trials": 2000,
-      "paired_events": 5
+      "paired_events": 21
     },
     {
-      "event": "New York Jets @ Arizona Cardinals",
-      "kickoff": "2026-12-20T21:05:00Z",
+      "event": "Detroit Lions @ Minnesota Vikings",
+      "kickoff": "2026-12-21T01:20:00Z",
       "legs": [
         {
-          "player": "Kenyon Sadiq",
+          "player": "Jared Goff",
+          "market": "player_pass_yds",
+          "selection": "Over",
+          "point": 245.5
+        },
+        {
+          "player": "Jameson Williams",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 15.5
-        },
-        {
-          "player": "Breece Hall",
-          "market": "player_receptions",
-          "selection": "Over",
-          "point": 2.5
+          "point": 48.5
         }
       ],
-      "joint_rate": 0.6435,
+      "joint_rate": 0.515,
       "trials": 2000,
-      "paired_events": 8
+      "paired_events": 21
     },
     {
-      "event": "New York Jets @ Arizona Cardinals",
-      "kickoff": "2026-12-20T21:05:00Z",
+      "event": "Detroit Lions @ Minnesota Vikings",
+      "kickoff": "2026-12-21T01:20:00Z",
       "legs": [
         {
-          "player": "Breece Hall",
-          "market": "player_receptions",
-          "selection": "Over",
-          "point": 2.5
-        },
-        {
-          "player": "Kenyon Sadiq",
-          "market": "player_receptions",
+          "player": "Kirk Cousins",
+          "market": "player_pass_tds",
           "selection": "Over",
           "point": 1.5
+        },
+        {
+          "player": "Cody White",
+          "market": "player_reception_yds",
+          "selection": "Over",
+          "point": 3.5
         }
       ],
-      "joint_rate": 0.629,
+      "joint_rate": 0.503,
       "trials": 2000,
       "paired_events": 8
     }
