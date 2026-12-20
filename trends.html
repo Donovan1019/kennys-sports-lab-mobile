@@ -121,10 +121,18 @@ async function load(){
     let d;
     if(url==='ncaaw_completed_games'){
       info.textContent='Checking seven weeks of ESPN women’s finals…';
-      try{
-        const saved=await fetch('./data/wbb-defense.json',{cache:'no-store',signal:AbortSignal.timeout(10000)});
-        if(saved.ok)d=await saved.json();
-      }catch{}
+      // Scheduled data commits can precede the Pages deployment.
+      for(const path of ['./data/wbb-defense.json','https://raw.githubusercontent.com/Donovan1019/kennys-sports-lab-mobile/main/data/wbb-defense.json']){
+        if(id!==token)return;
+        try{
+          const saved=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(10000)});
+          if(!saved.ok)continue;
+          const candidate=await saved.json();
+          if(!collegeDefense(candidate,'NCAAW',Date.now()).length)continue;
+          if(!d||Date.parse(candidate.fetched_at)>Date.parse(d.fetched_at))d=candidate;
+          if(Date.now()-Date.parse(d.fetched_at)<12*3600000)break;
+        }catch{}
+      }
       if(!d||!collegeDefense(d,'NCAAW',Date.now()).length||Date.now()-Date.parse(d.fetched_at)>36*3600000){
         try{
           const fresh=await womensHistory(()=>id===token);
