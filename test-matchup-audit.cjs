@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),update=require('./matchup-audit.cjs');
+const time=Date.parse('2026-12-17T20:00Z');
+const r={key:'test',game:'espn-1',team:'A',opponent:'B',start:time,saved:time-1000,id:'nba/2',market:'Points + Rebounds',line:15.5,side:'Under',result:'pending'};
+const p={id:'2',stats:[10,5,1]};
+const g={id:'1',date:new Date(time).toISOString(),teams:[{name:'A',players:[p]},{name:'B'}]};
+const run=(row=r,games=[g])=>update([{...row}],{},{generated:new Date(time+10000).toISOString(),games},time+20000)[0].result;
+assert.equal(run(),'hit');
+assert.equal(run({...r,side:'Over'}),'miss');
+assert.equal(run({...r,saved:time}),'pending');
+assert.equal(run({...r,id:'nba/9'}),'pending');
+assert.equal(run(r,[g,g]),'pending');
+p.out=true;assert.equal(run(),'DNP');
