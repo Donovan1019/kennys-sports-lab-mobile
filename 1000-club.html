@@ -30,7 +30,7 @@ summary{font-weight:700;cursor:pointer;font-size:14px}details[open] summary{marg
 .form .hit{background:#233c21;color:#c5ff91}#archive{margin-top:8px}#reload{margin-top:14px}
 [hidden]{display:none!important}@media(max-width:360px){main{padding-inline:10px}.stats b{font-size:15px}.leg,.overview{padding:12px}header svg{width:70px}}
 </style>
-<script defer src="./ladder-engine.js?v=notes1"></script><script defer src="./trend-screen.js"></script><script defer src="./ladder-up.js?v=splits2"></script>
+<script defer src="./ladder-engine.js?v=notes1"></script><script defer src="./trend-screen.js"></script><script defer src="./daily-props.js"></script><script defer src="./ladder-up.js?v=et3"></script>
 </head>
 <body data-club="1000"><main>
 <nav><a href="./index.html">‹ Home</a><a href="./top-3-consensus.html">Pro Picks</a><a href="./ladder-up.html">Ladder Up</a><a aria-current="page" href="./1000-club.html">1000 Club</a><a href="./trends.html">Trends</a></nav>
@@ -53,7 +53,9 @@ summary{font-weight:700;cursor:pointer;font-size:14px}details[open] summary{marg
 <label>Historical checks<select id="splitMode"><option value="">Show evidence</option><option value="strict">Exclude flagged lines</option></select></label>
 <small id="splitStatus">Waiting for eligible NBA lines.</small>
 <p>Experimental. Flags an over against a top-five scoring or stat defense by position, or an under against a bottom-five defense, when recent hits fall below 4/5. Also flags 40% or fewer hits without a listed-out teammate versus 60% or more together, with five games in each sample. Unmatched lines keep the original screen. Odds and model probabilities are unchanged.</p><div id="splitRows"></div></details>
-<div id="ticket" aria-live="polite"></div>
+<details id="auditPanel" class="box"><summary>NBA matchup filter · Paper results</summary>
+<p>First observed NBA lines with matchup evidence on standard Ladder Up and 1000 Club tickets. Each player, game, market, side and line counts once across books. This compares individual lines, not full tickets. Pending games, DNPs and pushes stay outside the hit rate.</p>
+<div id="auditList"></div></details><div id="ticket" aria-live="polite"></div>
 <details id="archive" class="box" hidden><summary>Earlier research · prices expired</summary><div id="past"></div></details>
 <details class="box" id="club-record"><summary>Paper history · Past selections only</summary>
 <p id="club-stats">Waiting for graded tickets.</p>

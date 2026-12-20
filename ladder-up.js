@@ -13,7 +13,7 @@
   };
   function group(cls,...items){const box=node('div',null,cls);box.append(...items);return box}
   function stat(label,value){return group('',node('span',label),node('b',value))}
-  let data,view,goal=baseGoal,timer,deadline=0,etag,modified,shown;
+  let data,view,goal=baseGoal,timer,deadline=0,shown;
   function payout(t){
     const stake=Number($('stake').value);
     if(!Number.isFinite(stake)||stake<0||!Number.isFinite(stake*t.product))return 'Check your stake.';
@@ -230,18 +230,7 @@
     if($('reload').disabled)return;
     $('reload').disabled=true;
     try{
-      // Keep the URL stable so unchanged publications can return HTTP 304.
-      const headers={};
-      if(etag)headers['If-None-Match']=etag;
-      else if(modified)headers['If-Modified-Since']=modified;
-      const res=await fetch('./feed/ladder_up.json',{cache:'no-cache',headers,signal:AbortSignal.timeout(12000)});
-      if(res.status===304&&data){
-        $('notice').hidden=true;
-        if(Date.now()>=deadline)render();
-        return;
-      }
-      if(!res.ok)throw Error('Unavailable');
-      const result=await res.json(),stamp=Date.parse(result.generated);
+      const result=await dailyProps(data),stamp=Date.parse(result.generated);
       if(result.schema!==1||!Number.isFinite(stamp)||stamp>Date.now()||stamp<Date.parse(data?.generated)||
         !Array.isArray(result.coverage)||!result.coverage.every(r=>r&&typeof r.league==='string')||
         !Array.isArray(result.legs)||result.date!==Ladder.day(stamp)||
@@ -249,10 +238,10 @@
           Number.isFinite(r.projection)&&Number.isFinite(r.marketP)&&Number.isFinite(r.cost)&&
           (!r.role||(Number.isFinite(r.role.last)&&Number.isFinite(r.role.prior)))&&
           (!r.allowed||Number.isFinite(r.allowed.avg))))throw Error('Invalid publication');
-      etag=res.headers.get('ETag');modified=res.headers.get('Last-Modified');
+
       $('notice').hidden=true;
       if(data?.generated===result.generated){
-        if(Date.now()>=deadline)render();
+        if(Date.now()>=deadline||data.date!==Ladder.day(Date.now()))render();
         return;
       }
       const initial=!data;

@@ -20,7 +20,9 @@ option{background:#101712}select,input{flex:1 1 140px}button{color:#caff81}artic
 </section>
 <section id="nbaPanel"></section>
 <p id="info" role="status"></p>
-<details><summary>Public betting · DraftKings</summary><p><a href="https://data.vsin.com/betting-splits/?source=DK&amp;view=all" target="_blank" rel="noopener">View ticket and handle percentages on VSiN ↗</a></p><small>Bet % counts tickets. Handle % measures dollars. These external figures do not affect selections.</small></details><div id="rows"></div>
+<details><summary>Public betting · DraftKings</summary><p><a href="https://data.vsin.com/betting-splits/?source=DK&amp;view=all" target="_blank" rel="noopener">View ticket and handle percentages on VSiN ↗</a></p><small>Bet % counts tickets. Handle % measures dollars. These external figures do not affect selections.</small></details><details id="auditPanel" class="box"><summary>NBA matchup filter · Paper results</summary>
+<p>First observed NBA lines with matchup evidence on standard Ladder Up and 1000 Club tickets. Each player, game, market, side and line counts once across books. This compares individual lines, not full tickets. Pending games, DNPs and pushes stay outside the hit rate.</p>
+<div id="auditList"></div></details><div id="rows"></div>
 <details><summary>How to read these notes</summary>
 <p>The player pool uses Ladder Up’s pre-screened picks. This favors recent hits and excludes most cold streaks. A flag means the last five look stronger than earlier results or workload moved against the pick. It does not change the model. Multiple books can list one selection.</p>
 <p>Market history compares first and latest recorded pregame observations. Moneyline figures show the home side’s probability after removing the bookmaker margin. Spreads use the home side. Public ticket and money percentages are unavailable. Historical prices are not verified closing lines.</p></details>
@@ -28,7 +30,7 @@ option{background:#101712}select,input{flex:1 1 140px}button{color:#caff81}artic
 <script src="./nba-research.js"></script>
 <script src="./college-defense.js"></script>
 <script src="./trend-teams.js"></script>
-<script src="./ladder-engine.js?v=notes1"></script>
+<script src="./ladder-engine.js?v=notes1"></script><script src="./daily-props.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -89,8 +91,10 @@ function render(limit=30){
   }
   if(props){
     const valid=data.schema===1&&data.date===Ladder.day(now)&&Date.parse(data.generated)<=now;
-    if(!valid){info.textContent='UNAVAILABLE · Player snapshot is outdated or invalid.';return}
+    if(!valid){info.textContent='Waiting for '+Ladder.day(now)+' ET. Latest publication '+stamp(data.generated)+'. Yesterday’s lines are hidden.';return}
     context='Published '+stamp(data.generated)+' · ';
+    const midnight=Date.parse(data.date+'T00:00:00Z')+86400000;
+    next=[4,5].map(h=>midnight+h*3600000).find(t=>t>now&&Ladder.day(t)!==data.date)??Infinity;
     for(const {r,note} of Ladder.rank(data,now).trends||[]){
       if(sport.value&&r.league!==sport.value)continue;
       const rotation=rotationNote(r,now);
@@ -115,7 +119,7 @@ function render(limit=30){
     if(!history&&!props)next=Math.min(next,x.last+900000,x.start);
   }
   if(items.length>limit)add(rows,'button','Show more').onclick=()=>render(limit+30);
-  if(Number.isFinite(next))timer=setTimeout(()=>render(limit),Math.max(10,next-now+1));
+  if(Number.isFinite(next))timer=setTimeout(()=>props&&Ladder.day(Date.now())!==data.date?load():render(limit),Math.max(10,next-now+1));
 }
 async function load(){
   clearTimeout(timer);const id=++token;data=null;rows.replaceChildren();info.textContent='Checking published data…';
@@ -149,7 +153,8 @@ async function load(){
     }
     const url=mode.selectedIndex===3?sport.value.toLowerCase()+'_completed_games':mode.selectedIndex?feeds[sport.value]+'_line_movement':'ladder_up';
     let d;
-    if(url==='ncaaw_completed_games'){
+    if(url==='ladder_up')d=await dailyProps();
+    else if(url==='ncaaw_completed_games'){
       info.textContent='Checking seven weeks of ESPN women’s finals…';
       // Scheduled data commits can precede the Pages deployment.
       for(const path of ['./data/wbb-defense.json','https://raw.githubusercontent.com/Donovan1019/kennys-sports-lab-mobile/main/data/wbb-defense.json']){
