@@ -94,3 +94,34 @@ function reportNote(r){
   const player=team.players.find(x=>x.player===r.player);
   return 'Newer NBA report · '+(player?'Recheck '+player.status:'No exact player listing')+' · '+new Date(at).toLocaleTimeString('en-US',{timeZone:'America/New_York'})+' ET';
 }
+
+// Recover prior publications only for the read-only pane. No provider calls.
+const earlierBatches=new WeakMap();
+function earlierResearch(current){
+  if(!earlierBatches.has(current))earlierBatches.set(current,(async()=>{
+    const repo='Donovan1019/kennys-sports-lab-mobile',file='feed/ladder_up.json';
+    const before=Date.parse(current.generated),out=[];
+    const read=async url=>{
+      const res=await fetch(url,{signal:AbortSignal.timeout(4000)});
+      if(!res.ok)throw Error('History unavailable');
+      return res.json();
+    };
+    try{
+      const commits=await read('https://api.github.com/repos/'+repo+'/commits?path='+file+'&per_page=5&until='+encodeURIComponent(current.generated));
+      for(const c of commits.slice(0,5)){
+        if(!/^[a-f0-9]{40}$/.test(c.sha)||Ladder.day(Date.parse(c.commit.committer.date))!==current.date)continue;
+        try{
+          const d=await read('https://raw.githubusercontent.com/'+repo+'/'+c.sha+'/'+file);
+          const stamp=Date.parse(d.generated);
+          if(d.schema===1&&d.modelVersion===Ladder.version&&d.date===current.date&&stamp<before&&
+             Ladder.day(stamp)===current.date&&Array.isArray(d.legs)&&d.legs.some(r=>r.start>Date.now())){
+            out.push(d);
+            if(out.length===3)break;
+          }
+        }catch{}
+      }
+    }catch{}
+    return out;
+  })());
+  return earlierBatches.get(current);
+}
