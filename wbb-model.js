@@ -7,7 +7,7 @@ function historyFor(schedule,id,now){
   const team=c.competitors.find(x=>x.team.id===id), opponent=c.competitors.find(x=>x.team.id!==id)
   const score=x=>Number(x?.score?.value??x?.score?.displayValue??x?.score)
   const a=score(team),b=score(opponent)
-  if([a,b].every(x=>Number.isInteger(x)&&x>0&&x<200)&&a!==b)games.set(e.id,{t,a,b,id:String(e.id),opp:String(opponent.team.id)})
+  if([a,b].every(x=>Number.isInteger(x)&&x>0&&x<200)&&a!==b)games.set(e.id,{t,a,b,id:String(e.id),period:c.status.period,opp:String(opponent.team.id)})
  }
  return [...games.values()].sort((a,b)=>b.t-a.t).slice(0,15)
 }

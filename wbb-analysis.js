@@ -1,23 +1,50 @@
 'use strict'
 const mean=xs=>xs.reduce((a,b)=>a+b,0)/xs.length
 function possessions(team){
- const stats=Object.fromEntries((team?.statistics||[]).map(s=>[s.name,s.displayValue]))
- const count=k=>/^\d+$/.test(stats[k])?Number(stats[k]):NaN
- const attempts=k=>Number(String(stats[k]).match(/^\d+\s*[-/]\s*(\d+)$/)?.[1])
- const tov=Number.isFinite(count('turnovers'))?count('turnovers'):count('totalTurnovers')
- const n=attempts('fieldGoalsMade-fieldGoalsAttempted')+.475*attempts('freeThrowsMade-freeThrowsAttempted')-count('offensiveRebounds')+tov
+ const stats={}
+ for(const s of team?.statistics||[]){
+  for(const k of [s.name,s.abbreviation,s.label,s.shortDisplayName]){
+   if(k)stats[k.toLowerCase().replace(/[^a-z]/g,'')]=String(s.displayValue??s.value).trim()
+  }
+ }
+ function count(...keys){
+  for(const k of keys)if(/^\d+(\.0+)?$/.test(stats[k]))return Number(stats[k])
+  return NaN
+ }
+ function attempts(key,abbr){
+  const n=count(key+'attempted',abbr+'a')
+  if(Number.isFinite(n))return n
+  for(const k of [key+'made'+key+'attempted',abbr,abbr+'m'+abbr+'a',key]){
+   const match=stats[k]?.match(/^\d+\s*(?:[-/–]|of)\s*(\d+)$/i)
+   if(match)return Number(match[1])
+  }
+  return NaN
+ }
+ const n=attempts('fieldgoals','fg')+.475*attempts('freethrows','ft')-count('offensiverebounds','oreb','off','or')+count('totalturnovers','turnovers','to','tov')
  return n>=35&&n<=130?n:null
 }
-function boxPace(data,g,id){
+function boxPace(data,g,id,diagnostic={}){
+ const fail=reason=>{diagnostic.reason=reason;return null}
  const c=data?.header?.competitions?.[0]
- if(String(c?.id)!==g.id||!c.status?.type?.completed||Number(c.status.period)!==4)return null
- const values=[id,g.opp].map(key=>possessions(data.boxscore?.teams?.find(x=>String(x.team.id)===key)))
- return values.every(Boolean)&&Math.abs(values[0]-values[1])<10?mean(values):null
+ if(!c)return fail('Summary unavailable')
+ if(String(c.id)!==g.id||c.status?.type?.completed===false)return fail('Final mismatch')
+ const period=Number(c.status?.period)||Number(g.period)||c.competitors?.[0]?.linescores?.length
+ if(period!==4)return fail('Regulation unconfirmed')
+ const values=[id,g.opp].map(key=>{
+  const team=data.boxscore?.teams?.find(x=>String(x.team.id)===key)
+  const direct=possessions(team)
+  if(direct)return direct
+  const line=data.boxscore?.players?.find(x=>String(x.team.id)===key)?.statistics?.[0]
+  if(!line?.totals?.length)return null
+  return possessions({statistics:line.totals.map((displayValue,i)=>({name:line.names?.[i],abbreviation:line.labels?.[i],displayValue}))})
+ })
+ if(!values.every(Boolean))return fail('Incomplete possession stats')
+ return Math.abs(values[0]-values[1])<10?mean(values):fail('Possession mismatch')
 }
 function profileFor(samples){
  const boxes=samples.filter(s=>s.pace>0)
  const rivals=samples.filter(s=>Number.isFinite(s.strength))
- return {boxes:boxes.length,rivals:rivals.length,
+ return {missing:[...new Set(samples.map(x=>x.reason).filter(Boolean))],boxes:boxes.length,rivals:rivals.length,
   strength:rivals.length>=3?mean(rivals.map(x=>x.strength)):null,
   pace:boxes.length>=3?mean(boxes.map(x=>x.pace)):null,
   off:boxes.length>=3?100*mean(boxes.map(x=>x.a))/mean(boxes.map(x=>x.pace)):null,

@@ -55,3 +55,7 @@ assert(!eligible(record(graded.slice(1))))
 assert(!eligible(record([])))
 assert(!eligible(record(graded.map(x=>({...x,prob:.9})))))
 assert.deepEqual(markets({moneyline:{home:{open:{odds:'+120'}},away:{open:{odds:'-150'}}}},'open')[0],[0,120,-150])
+const table={labels:['FG','FT','OREB','TO'],totals:['25-60','10-20','10','12']}
+const fallback={header:data.header,boxscore:{players:teams.map(x=>({team:x.team,statistics:[table]}))}}
+assert.equal(boxPace(fallback,{id:'1',opp:'a'},'h'),71.5)
+assert.equal(boxPace({...fallback,header:{competitions:[{...comp,status:{period:5}}]}},{id:'1',opp:'a'},'h'),null)
