@@ -26,6 +26,10 @@
       node('div',r.side+' '+r.line+' '+r.market,'bet'),node('small',r.event),
       node('p',r.hits+'/'+r.n+' hits · '+r.last+'/5 recent · '+r.projection.toFixed(1)+' average','lime'),
       node('small',r.available+' · Price observed '+time(r.observed)));
+    if(!archive&&Ladder.trendNote){
+      const note=Ladder.trendNote(r,Date.now());
+      if(note)section.append(node('p','Trend Notes · '+note));
+    }
     if(club){
       const workload=r.ice||r.role;
       section.append(node('small',r.ten+'/10 recent · '+(r.hits-r.ten)+'/'+(r.n-10)+' earlier · '+(r.ice?'Ice time':workload.unit)+' '+workload.last.toFixed(1)+' vs '+workload.prior.toFixed(1)+' prior'));
@@ -87,12 +91,27 @@
     head.append(node('small','Assumes independent games. Active lineups and book acceptance remain unverified.'));
     article.append(head,...t.legs.map((r,i)=>leg(r,i,archive)));return article;
   }
+  const board=node('details');
+  $('ticket').before(board);
+  function showNotes(rows=[]){
+    board.replaceChildren(node('summary','Trend Notes · '+rows.length+' prop lines'));
+    board.append(node('p','4–5 hits or 0–1 hits in the last five at today’s line. Includes singles outside tickets. Historical results only.'));
+    if(!rows.length)board.append(node('small','No qualifying current lines with verified recent logs for this book filter.'));
+    for(const {r,note} of rows){
+      const item=node('div',null,'leg');
+      item.append(node('small',r.league+' · '+time(r.start)+' · '+books[r.book]+' · Observed '+time(r.observed)),
+        node('h3',r.player+' · '+r.side+' '+r.line+' '+r.market+' ('+signed(r.price)+')'),
+        node('small',r.event),node('p',note),node('small',r.available+' · Break-even '+pct(1/Ladder.decimal(r.price))));
+      board.append(item);
+    }
+  }
   function render(auto=false){
     clearTimeout(timer);
     const now=Date.now(),book=$('book').value,size=Number($('size').value);
     $('date').textContent=new Date(now).toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'long',month:'short',day:'numeric'})+' ET';
     const stamp=Date.parse(data?.generated),valid=data?.schema===1&&data.date===Ladder.day(now)&&stamp<=now&&Array.isArray(data.legs);
     const results=valid?view.get(now,book,size):targets.map(target=>({target}));
+    showNotes(results.trends);
     if(auto)goal=results.find(x=>x.legs)?.target||baseGoal;
     buttons.forEach((b,i)=>{
       const t=results[i];b.setAttribute('aria-pressed',String(t.target===goal));
@@ -246,7 +265,7 @@
   if(club){
     window.addEventListener('pagehide',()=>{
       clearTimeout(timer);
-      shown=null;
+      shown=null;board.replaceChildren();
       $('ticket').replaceChildren();
       buttons.forEach(b=>b.querySelector('small').textContent='Checking');
     });
