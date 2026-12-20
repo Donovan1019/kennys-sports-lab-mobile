@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');
+const {teamTrends,rotationNote}=require('./trend-teams');
+const now=Date.UTC(2026,11,20),iso=t=>new Date(t).toISOString();
+const games=Array.from({length:11},(_,i)=>({event_id:String(i),date:iso(now-(i+1)*86400000),home:'A',away:'B',home_score:i%2?100:90,away_score:95}));
+const d={source:'espn-public-completed-league-games',fetched_at:iso(now),league:'nba',games};
+const rows=teamTrends(d,'NBA',now);
+assert.deepEqual(rows.map(x=>x.rank),[1,1]);
+assert.match(rows[0].lines[2],/0W 5L/);
+assert.match(rows[0].lines[3],/5W 0L/);
+assert.deepEqual(teamTrends(d,'NFL',now),[]);
+assert.deepEqual(teamTrends({...d,games:games.concat(games)},'NBA',now),[]);
+const player={league:'NBA',officialAt:iso(now),player:'A',team:'Home',rotation:['A · Out · key role','B · Out · key role']};
+assert.match(rotationNote(player,now),/B · Out/);
+assert.doesNotMatch(rotationNote(player,now),/A · Out/);
+assert.equal(rotationNote(player,now+3600000),'');
