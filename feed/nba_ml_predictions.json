@@ -1,65 +1,8 @@
 {
-  "status": "validated",
+  "status": "unavailable",
   "sport": "basketball_nba",
-  "generated_at": "2026-12-20T00:58:23.727172+00:00",
-  "calibration_passed": true,
-  "model_version": "elo-walkforward-v1-holdout-audit",
-  "validation_report": {
-    "walk_forward_games": 1479,
-    "brier": 0.21619,
-    "ece": 0.03677,
-    "method": "chronological Elo, 200-game burn-in, no odds inputs",
-    "holdout": {
-      "games": 336,
-      "start": "2026-10-29T00:00Z",
-      "end": "2026-12-19T01:00Z",
-      "brier": 0.23743,
-      "ece": 0.087759,
-      "constant_baseline_brier": 0.249779,
-      "beats_constant_baseline": true,
-      "method": "untouched chronological final 20%; pregame Elo; descriptive only"
-    },
-    "holdout_promotion_approved": false,
-    "holdout_review_reason": "Holdout metrics are descriptive; independent sportsbook price validation and injury availability remain unverified"
-  },
-  "training_cutoff": "2026-12-19T01:00Z",
-  "predictions": [
-    {
-      "event_id": "pJwa7Gyvk6a86zKIe2lj",
-      "team": "Dallas Mavericks",
-      "date_et": "2026-12-19",
-      "win_probability": 0.627994,
-      "event": "Chicago Bulls @ Dallas Mavericks",
-      "commence_time": "2026-12-20T01:00:00+00:00",
-      "prediction_created_at": "2026-12-20T00:58:23.727172+00:00"
-    },
-    {
-      "event_id": "pJwa7Gyvk6a86zKIe2lj",
-      "team": "Chicago Bulls",
-      "date_et": "2026-12-19",
-      "win_probability": 0.372006,
-      "event": "Chicago Bulls @ Dallas Mavericks",
-      "commence_time": "2026-12-20T01:00:00+00:00",
-      "prediction_created_at": "2026-12-20T00:58:23.727172+00:00"
-    },
-    {
-      "event_id": "fXvwc4a9VHLkUzty7tiE",
-      "team": "Denver Nuggets",
-      "date_et": "2026-12-19",
-      "win_probability": 0.453345,
-      "event": "Los Angeles Lakers @ Denver Nuggets",
-      "commence_time": "2026-12-20T02:00:00+00:00",
-      "prediction_created_at": "2026-12-20T00:58:23.727172+00:00"
-    },
-    {
-      "event_id": "fXvwc4a9VHLkUzty7tiE",
-      "team": "Los Angeles Lakers",
-      "date_et": "2026-12-19",
-      "win_probability": 0.546655,
-      "event": "Los Angeles Lakers @ Denver Nuggets",
-      "commence_time": "2026-12-20T02:00:00+00:00",
-      "prediction_created_at": "2026-12-20T00:58:23.727172+00:00"
-    }
-  ],
-  "schedule_source": "espn-public-scoreboard"
+  "generated_at": "2026-12-20T04:14:00.007075+00:00",
+  "calibration_passed": false,
+  "predictions": [],
+  "reason": "No eligible events"
 }
