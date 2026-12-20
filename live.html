@@ -3,18 +3,37 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;padding:22px 16px 80px;background:radial-gradient(ellipse at top right,#19331b,transparent 400px),#070a09;color:#edf6ef;font:16px/1.45 system-ui;overflow-wrap:anywhere}
 nav,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}nav{justify-content:space-between}a,h1,b{color:#baff55}h1{font-size:54px;letter-spacing:-3px;line-height:1;margin:32px 0 8px}h2{font-size:19px}small,p{color:#c2cfc5}button,select,article,details{background:#121915;color:inherit;border:1px solid #36493b;border-radius:14px;padding:13px;font:inherit;max-width:100%}select,button{flex:1;font-weight:bold;min-height:50px}button{background:#baff55;color:#081100;cursor:pointer}article,details{margin:14px 0;box-shadow:0 6px 16px #0006}summary{cursor:pointer}section p{border-top:1px solid #344339;padding-top:12px}#message{color:#ffd777}input{width:100%;background:#101612;color:white;padding:13px;margin:10px 0;border:1px solid #354539;border-radius:12px;font:inherit}
+#tabs{display:flex;overflow-x:auto;gap:7px;padding:10px 0;scrollbar-width:thin}
+#tabs button,.pin{flex:none;background:#16221c;color:#d2e5d8;font-size:14px;padding:9px 12px;min-height:43px;white-space:nowrap}
+#tabs button[aria-pressed=true],.pin[aria-pressed=true]{background:#baff55;color:#0c160f}
+#finder article{background:linear-gradient(145deg,#18271d,#0c100e);border-top-color:#4d7055}
+#finder h2{margin:5px 0}#finder p{padding-top:8px;margin:8px 0;font-size:14px}
+#finder .numbers{font-size:20px;color:#baff55;font-weight:750}
+#finder .risk{color:#ffd777}#finder small{display:block}
+#scores article{padding:10px 14px}#scores p,#scores h2{margin:3px 0}
+#scores{display:flex;overflow-x:auto;gap:10px}#scores article{flex:0 0 min(320px,94%)}
+#tabs button:focus-visible{outline:2px solid white}
 </style></head><body>
 <nav><a href="./index.html">← Sports Lab</a><a href="./1000-club.html">1000 Club</a><a href="./ladder-up.html">Ladder Up</a></nav>
 <h1>LIVE!!!</h1><small>IN-GAME RESEARCH &nbsp; / &nbsp; MANUAL ONLY</small>
-<p>Check scores and previously published prices for free. Only the manual workflow requests new odds.</p>
+<p>Check player stats, scores and published prices for free. Only the manual workflow requests new odds.</p>
 <div class="bar"><select id="league" aria-label="Sport"></select><button id="check">Check snapshot</button></div>
 <details><summary>Request new odds · uses credits</summary><p>Open the workflow, choose Run workflow and select the same league. One request covers up to 10 events. After it finishes, return and tap Check snapshot. Coverage varies by provider.</p>
 <a href="https://github.com/Donovan1019/kennys-sports-lab-mobile/actions/workflows/live-board.yml" target="_blank" rel="noopener">Open manual Live workflow ↗</a></details>
 <div id="message" role="status">Choose a sport and tap Check snapshot.</div>
 <div id="scores"></div>
+<h2>Live Prop Finder</h2>
+<div id="tabs" role="group" aria-label="Player research"></div>
+<input id="lookup" type="search" placeholder="Find a player, team or stat" aria-label="Search player research">
+<small id="health">Check snapshot to load in-game player stats.</small>
+<section id="finder" aria-live="polite"></section>
+<details><summary>How the estimates work</summary>
+<p>Research model v1 · Uncalibrated. Player Pulse uses public ESPN box scores. Basketball projections require at least eight earlier games with minutes. Remaining minutes blend the usual rotation with today’s playing time, reduced for foul or blowout risk. Rates blend current production with 32 minutes at the historical rate.</p>
+<p>Full-game basketball totals use 20,000 simulated regulation finishes per matched half-point line. The model varies minutes and scoring rate, then stresses playing time by three minutes and rate by 15%. It approximates counts and excludes overtime. Injury changes, actual substitutions and shot quality can be missing. No guaranteed outcomes.</p>
+<p>Top 10 prioritizes Onyx, then ranks estimated return within each group. Other books are references. Diamond requires two sides, a positive stressed return, at least 12 games, stable minutes and no risk flags. Mistakes highlights model disagreements only. Quarter and half markets use their own totals. Saved paper results are local to this browser and do not represent sportsbook settlement.</p></details>
 <h2>Sportsbook lines</h2>
 <div class="bar"><select aria-label="Period" id="period"></select><select id="kind" aria-label="Market"><option value="">All markets</option><option>Moneyline</option><option>Spread</option><option>Total</option><option>Player prop</option><option>Other</option></select></div>
 <input type="search" id="search" placeholder="Player, team, stat or book" aria-label="Search lines">
 <small>SportsGameOdds · Quotes expire locally after two minutes. Check game status and price at the book. No automatic updates.</small>
 <section id="markets" aria-live="polite"></section>
-<script src="./live.js?v=2"></script></body></html>
+<script src="./live-model.js?v=1"></script><script src="./live-finder.js?v=1"></script><script src="./live.js?v=3"></script></body></html>
