@@ -1,5 +1,5 @@
 {
-  "last_update": "2026-12-19T23:00:05.838Z",
+  "last_update": "2026-12-20T05:00:05.338Z",
   "games": [
     {
       "id": "2026_08_CAR_GB",
@@ -4876,59 +4876,16 @@
         "winner": "BUF",
         "status": "pick",
         "call": "BUF by 4.7",
-        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "reason": "Pregame projection retained at its original kickoff lock.",
         "split": false,
         "stale": false,
         "base": {
-          "away_score": 24.8,
-          "home_score": 29.5,
+          "away_score": 24.9,
+          "home_score": 29.6,
           "margin": 4.699999999999999,
-          "total": 54.3
+          "total": 54.5
         },
-        "adjustments": [
-          {
-            "type": "market",
-            "label": "Market comparison only",
-            "margin": 0,
-            "total": 0,
-            "note": "The betting line has zero score weight. Market movement is shown for comparison and never changes the projected scores.",
-            "checked_at": null
-          },
-          {
-            "type": "score_adjustment",
-            "label": "Fixed score adjustment",
-            "margin": 0,
-            "total": 0.2,
-            "away_delta": 0.1,
-            "home_delta": 0.1,
-            "note": "Small fixed owner-requested offsets; cosmetic adjustments, not a fitted accuracy improvement."
-          },
-          {
-            "type": "quarterback",
-            "label": "Quarterback availability",
-            "margin": 0,
-            "total": 0,
-            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
-            "checked_at": "2026-12-17T19:46:33.303Z"
-          },
-          {
-            "type": "injury",
-            "label": "Injury / roster news",
-            "margin": 0,
-            "total": 0,
-            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
-            "checked_at": "2026-12-17T19:46:33.303Z"
-          },
-          {
-            "type": "weather",
-            "label": "Kickoff weather",
-            "margin": 0,
-            "total": 0,
-            "note": "Weather has not been verified; no weather adjustment assigned.",
-            "checked_at": null,
-            "error": null
-          }
-        ],
+        "adjustments": [],
         "lineup": {
           "away_qb": "Caleb Williams (projected)",
           "home_qb": "Josh Allen (projected)",
@@ -4936,6 +4893,7 @@
         },
         "news": [],
         "context_checked_at": "2026-12-17T19:46:33.303Z",
+        "locked_at": "2026-12-17T20:04:30.089Z",
         "components": []
       },
       "away_final": null,
