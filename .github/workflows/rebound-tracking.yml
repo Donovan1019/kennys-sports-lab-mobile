@@ -1,0 +1,50 @@
+name: NBA rebound opportunities
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 11 * * *'
+  pull_request:
+    paths: ['rebound-tracking.cjs','.github/workflows/rebound-tracking.yml']
+  push:
+    branches: [main]
+    paths: ['rebound-tracking.cjs','.github/workflows/rebound-tracking.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: tracking
+        continue-on-error: true
+        run: node rebound-tracking.cjs
+      - uses: actions/upload-artifact@v4
+        if: steps.tracking.outcome == 'success' && github.event_name != 'pull_request'
+        with:
+          name: chances
+          path: feed/rebound_chances.json
+          retention-days: 1
+    outputs:
+      status: ${{ steps.tracking.outcome }}
+  publish:
+    needs: collect
+    if: needs.collect.outputs.status == 'success' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: chances
+          path: feed
+      - run: |
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add feed/rebound_chances.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Update NBA tracking samples'
+          git pull --rebase origin main
+          git push origin HEAD:main
