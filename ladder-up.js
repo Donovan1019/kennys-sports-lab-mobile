@@ -13,7 +13,7 @@
   };
   function group(cls,...items){const box=node('div',null,cls);box.append(...items);return box}
   function stat(label,value){return group('',node('span',label),node('b',value))}
-  let data,view,goal=baseGoal,timer,deadline=0,shown;
+  let source,data,view,goal=baseGoal,timer,deadline=0,shown;
   function payout(t){
     const stake=Number($('stake').value);
     if(!Number.isFinite(stake)||stake<0||!Number.isFinite(stake*t.product))return 'Check your stake.';
@@ -40,6 +40,10 @@
     });
     head.append(box);
   }
+  function badge(r){
+    const state=quoteState(r),el=node('p',state.label);
+    el.style.color=state.color;return el;
+  }
   function leg(r,i,archive){
     const section=node('div',null,'leg');
     section.append(node('div',r.league+'  /  '+time(r.start)+'  /  '+books[r.book],'mini'),
@@ -47,6 +51,7 @@
       node('div',r.side+' '+r.line+' '+r.market,'bet'),node('small',r.event),
       node('p',r.hits+'/'+r.n+' hits · '+r.last+'/5 recent · '+r.projection.toFixed(1)+' average','lime'),
       node('small',r.available+' · Price observed '+time(r.observed)));
+    section.append(badge(r),node('small',reportNote(r),'warn'));
     showChecks(section,Ladder.pressure(r),r.side);
     if(r.league==='NBA'&&r.market.includes('Rebounds')){
       const x=r.opportunity;
@@ -88,15 +93,18 @@
   }
   function show(t,archive=false){
     const article=node('article'),head=node('div',null,'overview');
-    head.append(node('div',archive?'EXPIRED · SNAPSHOT ONLY':'UNVERIFIED · RESEARCH ONLY','warn'),
+    head.append(node('div',archive?'LAST RECORDED · RESEARCH ONLY':'UNVERIFIED · RESEARCH ONLY','warn'),
       group('line',node('div','+'+t.odds,'big lime'),node('b',books[t.book]+' · '+t.legs.length+' props')),
       node('small','Calculated price · Combined offer unverified'),
       group('stats',stat('Model estimate',pct(t.p)),stat('Fair odds',signed(t.fair)),stat('Est. EV',pct(t.ev))),
       node('p',t.trials.toLocaleString()+' trials · '+pct(t.sim)+' simulated hits · '+pct(t.stress)+' stressed','meta'));
+    head.append(badge(t.legs.reduce((a,b)=>a.observed<b.observed?a:b)));
+    if(!club)head.append(node('p','Minimum combined price '+signed(t.minimum??priceFloor(t.legs,t.target,Ladder.clubLimits.minStressROI))));
+    if(t.near)head.append(node('p','Outside Club range · Excluded from Club results','warn'));
     if(club){
-      head.append(group('stats',stat('Min. price',signed(t.minimum)),stat('Break-even',pct(1/t.product)),stat('Stress EV',pct(t.lowerEV))));
+      head.append(group('stats',stat('Min. price',signed(t.minimum??priceFloor(t.legs,t.target,Ladder.clubLimits.minStressROI))),stat('Break-even',pct(1/t.product)),stat('Stress EV',pct(t.lowerEV))));
       const expiry=Math.min(...t.legs.map(r=>r.until));
-      head.append(node('p',books[t.book]+' only · Quotes expire by '+time(expiry)+'.','lime'),
+      head.append(node('p',books[t.book]+(archive?' · Original cutoff ':' only · Quotes expire by ')+time(expiry)+'.','lime'),
         node('small','Adding a leg or changing a line invalidates this estimate.'+(t.book!=='onyx'?' This is not an Onyx quote.':'')));
     }
     head.append(node('small','Model '+Ladder.version+' · '+( $('splitMode').value?'Matchup exclusions on':'Standard selection')));
@@ -115,7 +123,7 @@
         check.append(group('row',node('b',books[c.book]),node('strong',signed(c.odds),'price')),
           node('small',c.prices.map(signed).join('  /  ')+' · Expires '+time(c.until)));
       }
-      check.append(node('p','Minimum combined price '+signed(t.minimum)+' · Stressed EV '+pct(t.lowerEV)),
+      check.append(node('p','Minimum combined price '+signed(t.minimum??priceFloor(t.legs,t.target,Ladder.clubLimits.minStressROI))+' · Stressed EV '+pct(t.lowerEV)),
         node('small',club?'Minimum for a 5% estimated return after subtracting three percentage points from every leg. Verify all lines at the same book.':'This threshold meets the target and covers break-even after lowering each estimate by 3 percentage points. Only exact qualifying lines at a single book are included.'));
       head.append(check);showAlternates(head,t);
       if(t.lowerEV<0)head.append(node('p','Below stressed break-even at this price.','warn'));
@@ -213,6 +221,7 @@
           node('small','Calculated from single prices · Check by '+time(end)+' · Combined offer unverified'),
           node('p','Model '+pct(close.p)+' · Stressed simulation '+pct(close.stress)+' · Stress EV '+pct(close.lowerEV)),
           node('small','100,000 trials assume independent games. Excluded from Club results.'));
+        card.append(badge(close.legs.reduce((a,b)=>a.observed<b.observed?a:b)),node('p','Minimum Club price '+signed(priceFloor(close.legs,1000,Ladder.clubLimits.minStressROI))));
         close.legs.forEach((r,i)=>card.append(leg(r,i,false)));
         $('ticket').replaceChildren(pass,card);
       }else{
@@ -233,14 +242,17 @@
         }
         $('ticket').replaceChildren(pass);
       }
-      if(valid&&!club){
-        const prior=view.get(now,book,size,true).find(t=>t.target===goal);
-        if(prior.legs&&prior.legs.every(r=>r.start>now)&&prior.legs.some(r=>r.until<=now)){
-          $('archive').hidden=false;$('past').append(show(prior,true));
-        }
-      }
     }
     let next=valid?view.next():Infinity;
+    if(valid&&!ticket.legs&&!ticket.nearMiss){
+      const row=Ladder.rank(source,stamp,book,size,club).find(t=>t.target===goal);
+      const prior=row?.legs?row:row?.nearMiss;
+      if(prior&&prior.legs.every(r=>r.start>now)){
+        $('archive').hidden=false;$('archive').open=true;
+        $('past').append(show(prior,true));
+        for(const r of prior.legs)next=Math.min(next,quoteState(r,now).next);
+      }
+    }
     for(const r of enriched?.legs||[])if(r.splitFlag&&r.until>now)next=Math.min(next,r.until);
     const midnight=Date.parse(Ladder.day(now)+'T00:00:00Z')+86400000;
     const roll=[4,5].map(h=>midnight+h*3600000).find(t=>t>now&&Ladder.day(t)!==Ladder.day(now));
@@ -288,7 +300,8 @@
   function rebuild(){
     const legs=enriched?.legs||data.legs;
     const strict=$('splitMode').value==='strict';
-    view=Ladder.createView({...data,legs:strict?legs.filter(r=>!r.splitFlag):legs},club);
+    source={...data,legs:strict?legs.filter(r=>!r.splitFlag):legs};
+    view=Ladder.createView(source,club);
   }
   $('splitMode').onchange=()=>{if(data){rebuild();render()}};
   function splitPanel(now,book){
@@ -330,7 +343,7 @@
     }catch{
       // A connection error never changes the expiry of a prior quote.
       $('notice').hidden=false;
-      $('notice').textContent=data?'Refresh failed. Showing the last download with original expiry times.':'Could not load the latest lines. Retrying automatically.';
+      $('notice').textContent=data?'Refresh failed. Showing the last download with original expiry times.':'Could not load the latest lines. Tap Refresh published lines.';
       if(!data||Date.now()>=deadline)render();
     }finally{$('reload').disabled=false}
   }
@@ -340,7 +353,7 @@
     if(Date.now()>=deadline)render();
     if(shown)$('payout').textContent=payout(shown);
   };
-  $('reload').onclick=()=>load();
+  $('reload').onclick=async()=>{await Promise.all([load(),checkReport()]);if(data&&injuryReport){shown=null;render()}};
   function resume(){
     if(document.hidden)return;
     render();
@@ -357,5 +370,6 @@
     window.addEventListener('pageshow',e=>{if(e.persisted)resume()});
     window.addEventListener('focus',()=>{if(!document.hidden&&Date.now()>=deadline)render()});
   }
-  setInterval(()=>{if(!document.hidden)load()},90000);load(true);
+  load(true);
+  checkReport().then(()=>{if(data){shown=null;render()}});
 })();
