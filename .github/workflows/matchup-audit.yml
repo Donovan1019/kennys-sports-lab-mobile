@@ -1,0 +1,34 @@
+name: Check ET rollover and grade matchup filters
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '6 4,5 * * *'
+  workflow_run:
+    workflows: ['Publish Four-Sport Market Edges', 'NBA player splits']
+    branches: [main]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ['matchup-audit.cjs', '.github/workflows/matchup-audit.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: daily-matchup-audit
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: node test-matchup-audit.cjs && node matchup-audit.cjs
+      - run: |
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add feed/ladder_up.json feed/club1000_history.json feed/matchup-audit.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Update ET player coverage and NBA paper outcomes'
+          git pull --rebase origin main
+          git push origin HEAD:main
