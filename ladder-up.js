@@ -145,6 +145,23 @@
       board.append(item);
     }
   }
+  let historyKey,earlier;
+  function recover(book,size){
+    const key=[data.generated,goal,book,size,$('splitMode').value].join('|');
+    if(historyKey===key)return earlier;
+    historyKey=key;earlier=null;
+    const batch=data,target=goal;
+    earlierResearch(batch).then(list=>{
+      if(historyKey!==key||data!==batch)return;
+      for(const old of list){
+        const row=Ladder.rank(old,Date.parse(old.generated),book,size,club).find(t=>t.target===target);
+        const t=row?.legs?row:row?.nearMiss;
+        if(t&&t.legs.every(r=>r.start>Date.now())){
+          earlier=t;render();return;
+        }
+      }
+    }).catch(()=>{});
+  }
   function render(auto=false){
     clearTimeout(timer);
     const now=Date.now(),book=$('book').value,size=Number($('size').value);
@@ -246,9 +263,11 @@
     let next=valid?view.next():Infinity;
     if(valid&&!ticket.legs&&!ticket.nearMiss){
       const row=Ladder.rank(source,stamp,book,size,club).find(t=>t.target===goal);
-      const prior=row?.legs?row:row?.nearMiss;
+      let prior=row?.legs?row:row?.nearMiss;
+      if(!prior&&club&&!$('splitMode').value&&data.modelVersion===Ladder.version)prior=recover(book,size);
       if(prior&&prior.legs.every(r=>r.start>now)){
         $('archive').hidden=false;$('archive').open=true;
+        if(prior===earlier)$('past').append(node('p','Earlier batch · No current match. Recheck every line and injury report.','warn'));
         $('past').append(show(prior,true));
         for(const r of prior.legs)next=Math.min(next,quoteState(r,now).next);
       }
