@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_06_45PM.pdf",
-  "published_at": "2026-12-19T18:45:00-05:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-19_11_45PM.pdf",
+  "published_at": "2026-12-19T23:45:00-05:00",
   "games": [
     {
       "date_et": "2026-12-19",
@@ -225,14 +225,14 @@
             {
               "player": "Josh Giddey",
               "player_id": "4871145",
-              "status": "Probable",
-              "reason": "Injury/Illness - Left Shoulder Inflammation / Soreness"
+              "status": "Available",
+              "reason": ""
             },
             {
               "player": "Tre Jones",
               "player_id": "4395626",
-              "status": "Probable",
-              "reason": "Injury/Illness - Illness"
+              "status": "Available",
+              "reason": ""
             },
             {
               "player": "Drew Peterson",
@@ -243,8 +243,8 @@
             {
               "player": "Norman Powell",
               "player_id": "2595516",
-              "status": "Probable",
-              "reason": "Injury/Illness - Illness"
+              "status": "Available",
+              "reason": ""
             },
             {
               "player": "Jaylin Sellers",
@@ -261,8 +261,8 @@
             {
               "player": "Patrick Williams",
               "player_id": "4431687",
-              "status": "Probable",
-              "reason": "Injury/Illness - Right Hamstring Strain"
+              "status": "Available",
+              "reason": ""
             },
             {
               "player": "Caleb Wilson",
@@ -357,13 +357,13 @@
             {
               "player": "Adou Thiero",
               "player_id": "5060631",
-              "status": "Questionable",
+              "status": "Out",
               "reason": "Injury/Illness - Left Orbital Contusion"
             },
             {
               "player": "Matisse Thybulle",
               "player_id": "3907498",
-              "status": "Questionable",
+              "status": "Out",
               "reason": "Injury/Illness - Right Knee Contusion / Bone Bruise"
             }
           ]
@@ -885,8 +885,39 @@
       "home": "New Orleans Pelicans",
       "teams": {
         "San Antonio Spurs": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Maliq Brown",
+              "player_id": "5105337",
+              "status": "Out",
+              "reason": "G League - Two-Way"
+            },
+            {
+              "player": "De'Aaron Fox",
+              "player_id": "4066259",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Hamstring Strain"
+            },
+            {
+              "player": "Tobias Harris",
+              "player_id": "6440",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Calf Injury Management"
+            },
+            {
+              "player": "Keldon Johnson",
+              "player_id": "4395723",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Hamstring Strain"
+            },
+            {
+              "player": "Jayden Quaintance",
+              "player_id": "5101845",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Knee Surgery"
+            }
+          ]
         },
         "New Orleans Pelicans": {
           "submitted": true,
@@ -1136,12 +1167,80 @@
       "home": "LA Clippers",
       "teams": {
         "Indiana Pacers": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Johnny Furphy",
+              "player_id": "5157066",
+              "status": "Questionable",
+              "reason": "Return to Competition Reconditioning"
+            },
+            {
+              "player": "Tyrese Haliburton",
+              "player_id": "4396993",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Hamstring Strain"
+            },
+            {
+              "player": "Quenton Jackson",
+              "player_id": "4592829",
+              "status": "Out",
+              "reason": "Injury/Illness - Left 5th Metatarsal Fracture (Jones Fracture)"
+            },
+            {
+              "player": "Ben Sheppard",
+              "player_id": "4433076",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Meniscus Surgery"
+            },
+            {
+              "player": "Braden Smith",
+              "player_id": "5105854",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Right Shoulder Strain"
+            }
+          ]
         },
         "LA Clippers": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Bradley Beal",
+              "player_id": "6580",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Knee Injury Management"
+            },
+            {
+              "player": "Aaron Gordon",
+              "player_id": "3064290",
+              "status": "Out",
+              "reason": "Return to Competition Reconditioning"
+            },
+            {
+              "player": "Brandon Ingram",
+              "player_id": "3913176",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Head Contusion"
+            },
+            {
+              "player": "Isaiah Jackson",
+              "player_id": "4432170",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Head Contusion"
+            },
+            {
+              "player": "Jordan Miller",
+              "player_id": "4396818",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Rotator Cuff Surgery"
+            },
+            {
+              "player": "Yanic Konan Niederhauser",
+              "player_id": "5108024",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Right Toe Injury"
+            }
+          ]
         }
       }
     }
