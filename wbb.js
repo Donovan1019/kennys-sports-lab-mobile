@@ -21,6 +21,44 @@ function choose(i){
  tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
  updates.forEach(fn=>fn())
 }
+const scan=document.querySelector('#scan'),board=document.querySelector('#board')
+let jobs=[],picks=[],captured=0,progress=''
+function rank(){
+ board.replaceChildren()
+ if(!progress)return
+ node(board,'p',progress)
+ const rows=picks.filter(x=>x.tip>Date.now()).sort((a,b)=>b.r.low-a.r.low)
+ if(Date.now()-captured>600000)return node(board,'p','PASS · Reload for a newer scoreboard')
+ node(board,'strong',rows.length?'Research leans · Confirm odds and lineups':'No qualifying leans so far')
+ for(const x of rows){
+  const b=node(board,'button',x.label+' at '+signed(x.r.odds)+' · '+tabs[x.k].textContent+'\n'+x.game+' · '+clock(x.tip)+' ET · '+x.book+'\n'+(x.k===1?'Cover ':'Win ')+pct(x.r.win)+' · EV '+pct(x.r.ev)+' · Stress EV '+pct(x.r.low)+'\nMinimum '+signed(x.minimum)+' for 2% baseline EV')
+  b.onclick=()=>{choose(x.k);x.box.scrollIntoView();x.detail.open=true}
+ }
+}
+async function compare(){
+ const token=version,queue=jobs.slice()
+ scan.disabled=true
+ let done=0,failed=0
+ function report(){
+  progress=done+' / '+jobs.length+' priced games reviewed · '+failed+' unavailable · '+(updates.length-jobs.length)+' without paired prices'
+  rank()
+ }
+ report()
+ async function worker(){
+  while(queue.length&&token===version){
+   const success=await queue.shift()()
+   if(token!==version)return
+   done++;if(!success)failed++
+   report()
+  }
+ }
+ await Promise.all([worker(),worker(),worker()])
+ if(token===version){
+  scan.textContent='Refresh odds and compare again'
+  scan.disabled=false
+  scan.onclick=async()=>{await load();if(version===token+1&&jobs.length)compare()}
+ }
+}
 tabs.forEach((b,i)=>b.onclick=()=>choose(i))
 function card(e){
  const c=e.competitions[0],teams=['home','away'].map(side=>c.competitors.find(x=>x.homeAway===side).team)
@@ -29,16 +67,29 @@ function card(e){
  node(box,'small',clock(e.date)+' ET · '+(c.neutralSite?'Neutral court':c.neutralSite===false?'Home court':'Venue unverified'))
  node(box,'h2',teams[1].displayName+(c.neutralSite?' vs ':' at ')+teams[0].displayName)
  const panel=node(box,'div'),detail=node(box,'details')
- node(detail,'summary','Matchup analytics & 3D rosters')
- let model,started=false
- function draw(){
-  panel.replaceChildren()
-  const k=selected
-  if(Date.now()>=Date.parse(e.date))return node(panel,'p','PASS · Tip time reached')
+ node(detail,'summary','Score projection & recent form')
   const offers=(c.odds||[]).filter(o=>o.provider?.name&&teams.every((t,i)=>{
    const id=o[i?'awayTeamOdds':'homeTeamOdds']?.team?.id
    return !id||id===t.id
   }))
+ let model,started=false,pending
+ const labelFor=(k,i,line)=>k===2?(i?'Under ':'Over ')+line:teams[i].displayName+(k?' '+signed(i?-line:line):'')
+ function assess(){
+  let best
+  for(const o of offers)markets(o).forEach((row,k)=>{
+   evaluate(model,k,row)?.forEach((r,i)=>{
+    const {minimum}=screen(r)
+    if(minimum==null||best&&best.r.low>=r.low)return
+    best={k,r,minimum,label:labelFor(k,i,row[0]),game:names[1]+' vs '+names[0],book:o.provider.name,tip:Date.parse(e.date),box,detail}
+   })
+  })
+  if(best)picks.push(best)
+ }
+ function draw(){
+  panel.replaceChildren()
+  const k=selected
+  if(Date.now()-captured>600000)return node(panel,'p','PASS · Reload for new prices')
+  if(Date.now()>=Date.parse(e.date))return node(panel,'p','PASS · Tip time reached')
   if(!offers.length)node(panel,'p','UNAVAILABLE · No sportsbook quote')
   for(const o of offers){
    const row=markets(o)[k],line=row[0],result=evaluate(model,k,row)
@@ -49,7 +100,9 @@ function card(e){
     const s=node(panel,'section')
     node(s,'strong',label+'　'+signed(row[i+1]))
     if(!result)continue
-    const r=result[i]
+    const r=result[i],check=screen(r)
+    node(s,'div',check.reason?'PASS · '+check.reason:'Research lean · Minimum '+signed(check.minimum)+' for 2% baseline EV')
+    if(k)node(s,'div',k===2?'Projected total '+f(model.h+model.a):'Model spread '+f(i?model.h-model.a:model.a-model.h))
     node(s,'div',(k===1?'Cover ':'Win ')+pct(r.win)+' · Push '+pct(r.push)+' · Fair '+signed(r.fair))
     const meter=node(s,'meter');meter.value=r.win;meter.setAttribute('aria-label','Model probability')
     node(s,'div','No-vig '+pct(r.novig)+' · EV '+pct(r.ev)+'\nStress EV '+pct(r.low)+' to '+pct(r.high))
@@ -58,36 +111,14 @@ function card(e){
   }
  }
  updates.push(draw);draw()
- detail.ontoggle=async()=>{
-  if(!detail.open||started)return
+ const run=()=>pending??=analyze()
+ if(offers.some(o=>markets(o).some(row=>!row.includes(null))))jobs.push(run)
+ detail.ontoggle=()=>{if(detail.open)run()}
+ async function analyze(){
+  const token=version
   started=true
   const info=node(detail,'p','Checking recent finals…')
   const paths=teams.map(t=>'teams/'+encodeURIComponent(t.id))
-  const roster=node(detail,'button','Load 3D players')
-  roster.onclick=async()=>{
-   roster.disabled=true
-   const results=await Promise.allSettled(paths.map(p=>api(p+'/roster')))
-   const select=node(detail,'select');select.setAttribute('aria-label','Player')
-   const players=[]
-   results.forEach((r,i)=>{
-    const list=r.value?.athletes?.flatMap(x=>x.items||[x])||[]
-    if(!list.length)node(detail,'p',names[i]+' roster unavailable')
-    for(const p of list)if(p.displayName){
-     players.push([p,teams[i]])
-     node(select,'option',names[i]+' · '+p.displayName+' #'+(p.jersey??'—'))
-    }
-   })
-   if(!players.length){select.remove();roster.disabled=false;return}
-   roster.remove()
-   const bio=node(detail,'p'),stage=node(detail,'div')
-   select.onchange=()=>{
-    const [p,t]=players[select.selectedIndex]
-    bio.textContent=[p.position?.displayName,p.displayHeight,p.experience?.displayValue,'Team avatar · approximate appearance'].filter(Boolean).join(' · ')
-    window.KSLStage?.unmount(stage);stage.replaceChildren()
-    if(!window.wbbAvatar?.(stage,p,t))stage.textContent='3D unavailable · WebGL or engine missing'
-   }
-   select.onchange()
-  }
   try{
    const games=await Promise.all(paths.map(async(p,i)=>historyFor(await api(p+'/schedule'),teams[i].id,Date.now())))
    model=simulate(...games,c.neutralSite,Number(e.id))
@@ -102,11 +133,16 @@ function card(e){
    games.forEach((g,i)=>node(info,'div',names[i]+' · '+g.length+' finals · weighted PF '+f(i?model.af:model.hf)+' / PA '+f(i?model.aa:model.ha)+' · Last 5 '+g.slice(0,5).filter(x=>x.a>x.b).length+' wins'))
    node(info,'small','10,000 draws · Lineups unverified')
   }catch{info.textContent='UNAVAILABLE · Need both schedules, six recent finals each and venue status'}
+  if(token!==version)return false
+  if(model)assess()
   draw()
+  return !!model
  }
 }
 async function load(){
  const token=++version
+ scan.onclick=compare;scan.disabled=true;scan.textContent='Compare all three markets'
+ jobs=[];picks=[];progress='';rank()
  main.replaceChildren();updates=[];note.textContent='Checking ESPN…'
  try{
   const data=await api('scoreboard?groups=50&limit=500&dates='+day.value.replaceAll('-',''))
@@ -117,8 +153,11 @@ async function load(){
    return c?.status?.type?.state==='pre'&&c.status.type.name==='STATUS_SCHEDULED'&&Date.parse(e.date)>Date.now()&&et(e.date)===day.value&&['home','away'].every(s=>c.competitors.some(x=>x.homeAway===s&&x.team?.id))
   }).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date))
   note.textContent=games.length?games.length+' upcoming · ESPN retrieved '+clock(Date.now())+' ET · Quote age unknown':'PASS · No upcoming games returned for this date'
+  captured=Date.now()
   games.forEach(card)
+  scan.disabled=!jobs.length
+  if(!jobs.length)scan.textContent='No paired prices available' 
  }catch{if(token===version)note.textContent='UNAVAILABLE · Could not verify ESPN women’s schedule'}
 }
 day.value=et(Date.now());day.onchange=load;choose(0);load()
-setInterval(()=>updates.forEach(fn=>fn()),30000)
+setInterval(()=>{updates.forEach(fn=>fn());rank()},30000)
