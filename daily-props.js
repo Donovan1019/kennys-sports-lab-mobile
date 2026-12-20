@@ -1,22 +1,31 @@
 'use strict';
-async function publishedJSON(file,remote){
+const versions=new WeakMap();
+async function publishedJSON(file,remote,previous){
+  const headers=remote?{}:versions.get(previous)||{};
   const base=remote?'https://raw.githubusercontent.com/Donovan1019/kennys-sports-lab-mobile/main/feed/':'./feed/';
-  const response=await fetch(base+file+'.json',{cache:'no-store',signal:AbortSignal.timeout(remote?5000:12000)});
+  const response=await fetch(base+file+'.json',{headers,cache:'no-store',signal:AbortSignal.timeout(remote?5000:12000)});
+  if(response.status===304&&previous&&!remote)return previous;
   if(!response.ok)throw Error('Snapshot unavailable');
-  return response.json();
+  const d=await response.json();
+  const tag=response.headers?.get('ETag'),modified=response.headers?.get('Last-Modified');
+  if(!remote&&d&&typeof d==='object')versions.set(d,tag?{'If-None-Match':tag}:modified?{'If-Modified-Since':modified}:{});
+  return d;
 }
 async function dailyProps(previous){
   const today=Ladder.day(Date.now());
-  let best=previous;
+  let best;
   for(const remote of [false,true]){
     try{
-      const d=await publishedJSON('ladder_up',remote),stamp=Date.parse(d.generated);
+      const d=await publishedJSON('ladder_up',remote,previous),stamp=Date.parse(d.generated);
       if(d.schema!==1||!Array.isArray(d.legs)||!Array.isArray(d.coverage)||!(stamp<=Date.now())||
         Ladder.day(stamp)!==d.date||d.legs.some(r=>!r||!Number.isFinite(r.start)||!Number.isFinite(r.until)))continue;
       if(!best||stamp>Date.parse(best.generated))best=d;
       if(best.date===today&&best.legs.some(r=>r.start>Date.now()&&r.until>Date.now()))break;
-    }catch{}
+    }catch(error){
+      if(!remote&&previous?.date===today&&previous.legs.some(r=>r.until>Date.now()))throw error;
+    }
   }
+  if(previous&&best&&Date.parse(previous.generated)>Date.parse(best.generated))return previous;
   if(!best)throw Error('No verified publication');
   return best;
 }
