@@ -30,6 +30,7 @@ async function parse(league,game,d){
    const block=side.statistics.find(b=>b.name===category);
    if(!block)return;
    const seen=new Set();
+   let unknown=false;
    for(const row of block.athletes){
     if(row.didNotPlay||!row.stats?.length)continue;
     const id=row.athlete?.id;
@@ -40,13 +41,14 @@ async function parse(league,game,d){
     const keys=nfl?category==='receiving'?['YDS','REC','TGTS']:['YDS']:['G','A','SOG'];
     const vals=keys.map(k=>row.stats[block.labels.indexOf(k)]);
     if(!vals.every(x=>/^-?\d+$/.test(String(x))))return;
-    if(!group){if(vals.some(Number))return;continue}
+    if(!group){if(vals.some(Number))unknown=true;continue}
     const label=nfl?group+' '+category:group;
     const sums=groups[label]??=keys.map(()=>0);
     vals.forEach((v,i)=>sums[i]+=Number(v));
    }
+   if(unknown)for(const label of Object.keys(groups))if(label.endsWith(' '+category))delete groups[label];
   }
-  if(nfl?!groups['QB passing']||!groups['WR receiving']:!groups.F||!groups.D)return;
+  if(nfl?!Object.keys(groups).length:!groups.F||!groups.D)return;
   teams.push({name,groups});
  }
  if(teams[0].name===teams[1].name)return;
