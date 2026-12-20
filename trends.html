@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trend Intelligence · Kenny’s Sports Lab</title>
+<style>
+*{box-sizing:border-box}body{background:#070a09;color:#eef5ee;font:16px/1.5 system-ui;margin:auto;padding:20px;max-width:840px}
+a,b,summary{color:#bdff65}nav,section{display:flex;gap:12px;flex-wrap:wrap}nav{font-size:14px}
+h1{font-size:clamp(26px,6vw,42px);letter-spacing:-1px;margin:26px 0 0}
+p,small{color:#bac8bf}small{display:block}select,input,button,article,details{background:linear-gradient(145deg,#17201c,#0c110e);border:1px solid #334438;border-radius:14px;padding:12px;color:inherit;font:inherit;min-width:0;max-width:100%}
+option{background:#101712}select,input{flex:1 1 140px}button{color:#caff81}article,details{margin:12px 0;padding:16px;overflow-wrap:anywhere}h3{margin:6px 0}strong{color:#ffcd83}summary,button{cursor:pointer}
+</style>
+<nav><a href="./index.html">Home</a><a href="./ladder-up.html">Ladder Up</a><a href="./1000-club.html">1000 Club</a><a href="./line-movements.html">Market Radar</a></nav>
+<h1>Trend Intelligence</h1>
+<p>Compare today’s player lines with recent results or check how game prices moved at each book.</p>
+<section>
+<select id="mode" aria-label="View"><option>Player props</option><option>Upcoming markets</option><option>Market history</option></select>
+<select id="sport" aria-label="Sport"></select>
+<select id="market" aria-label="Market" hidden><option value="">All markets</option><option>Moneyline</option><option>Spread</option><option>Total</option></select>
+<input id="query" type="search" aria-label="Search" placeholder="Player, team or book">
+<button id="reload">Refresh</button>
+</section>
+<p id="info" role="status"></p>
+<div id="rows"></div>
+<details><summary>How to read these notes</summary>
+<p>The player pool uses Ladder Up’s pre-screened picks. This favors recent hits and excludes most cold streaks. A flag means the last five look stronger than earlier results or workload moved against the pick. It does not change the model. Multiple books can list one selection.</p>
+<p>Market history compares first and latest recorded pregame observations. Moneyline figures show the home side’s probability after removing the bookmaker margin. Spreads use the home side. Public ticket and money percentages are unavailable. Historical prices are not verified closing lines.</p></details>
+<script src="./ladder-engine.js?v=notes1"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const mode=$('mode'),sport=$('sport'),market=$('market'),rows=$('rows'),info=$('info');
+const feeds={NBA:'basketball_nba',NFL:'americanfootball_nfl',NHL:'icehockey_nhl',NCAAB:'basketball_ncaab',WNBA:'basketball_wnba',MMA:'mma_mixed_martial_arts'};
+const stamp=t=>new Date(t).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})+' ET';
+const add=(parent,tag,msg)=>{const e=document.createElement(tag);e.textContent=msg;parent.append(e);return e};
+let data,token=0,timer;
+function risk(r){
+  const flags=[],w=r.ice||r.role;
+  if(r.n>=10&&r.last/5-(r.hits-r.last)/(r.n-5)>=.199999)flags.push('Last five at least 20 percentage points above earlier games');
+  if(w&&Number.isFinite(w.last)&&w.prior>0&&(r.side==='Under'?w.last>=1.1*w.prior:w.last<=.9*w.prior))
+    flags.push('Workload moved against the pick by at least 10%');
+  return flags.join(' · ');
+}
+function movements(d,now,history){
+  const out=[];
+  for(const [list,ml] of [[d.series,true],[d.core_market_movements,false]]){
+    if(!Array.isArray(list))continue;
+    for(const r of list){
+      if(!r?.event_id||!r.home||!r.away||r.home===r.away||!r.bookmaker)continue;
+      const start=Date.parse(r.event_start),first=Date.parse(r.first_captured_at),last=Date.parse(r.latest_captured_at);
+      if(!(first<last&&last<start&&last<=now))continue;
+      if(history?start>now:start<=now||now-last>=900000)continue;
+      const type=ml?'Moneyline':r.market==='spreads'?'Spread':r.market==='totals'?'Total':'';
+      if(!type||market.value&&type!==market.value)continue;
+      const a=ml?r.first_home_no_vig:r.first_point,b=ml?r.latest_home_no_vig:r.latest_point;
+      if(![a,b].every(Number.isFinite)||a===b||ml&&!(a>0&&a<1&&b>0&&b<1))continue;
+      const fmt=v=>ml?(v*100).toFixed(2)+'%':String(v);
+      out.push({start,last,title:r.away+' @ '+r.home,label:r.bookmaker+' · '+type,
+        body:(type==='Total'?'Game total':r.home)+' · '+fmt(a)+' → '+fmt(b),
+        foot:'First '+stamp(first)+' · Last '+stamp(last),flag:history?'Historical only':''});
+    }
+  }
+  return out.sort((a,b)=>history?b.start-a.start:a.start-b.start);
+}
+function render(limit=30){
+  clearTimeout(timer);rows.replaceChildren();
+  if(!data)return;
+  const now=Date.now(),history=mode.selectedIndex===2,props=!mode.selectedIndex;
+  let items=[],next=Infinity,context='';
+  if(props){
+    const valid=data.schema===1&&data.date===Ladder.day(now)&&Date.parse(data.generated)<=now;
+    if(!valid){info.textContent='UNAVAILABLE · Player snapshot is outdated or invalid.';return}
+    context='Published '+stamp(data.generated)+' · ';
+    for(const {r,note} of Ladder.rank(data,now).trends||[]){
+      if(sport.value&&r.league!==sport.value)continue;
+      items.push({start:r.start,title:r.player+' · '+r.side+' '+r.line+' '+r.market,label:r.league+' · '+r.book+' '+(r.price>0?'+':'')+r.price,
+        body:note,flag:risk(r),foot:r.event+' · '+r.available+' · Observed '+stamp(r.observed)+' · Break-even '+(100/Ladder.decimal(r.price)).toFixed(1)+'%'});
+      next=Math.min(next,r.until,r.start,Date.parse(r.historyAt)+172800001);
+    }
+    const box=add(rows,'details','');add(box,'summary','Sport coverage');
+    for(const c of data.coverage||[])add(box,'p',c.league+' · '+(c.reason||String(c.qualified??0)+' qualified'));
+    add(box,'p','NCAA women’s basketball has no connected trend feed.');
+    if(!items.length)box.open=true;
+  }else items=movements(data,now,history);
+  const q=$('query').value.trim().toLowerCase();
+  items=items.filter(x=>(x.label+' '+x.title+' '+x.foot).toLowerCase().includes(q));
+  info.textContent=context+(items.length?items.length+(props?(items.length===1?' player line':' player lines'):history?' historical changes':' fresh changes'):'No matching '+(props?'eligible props. Check sport coverage.':history?'archived changes.':'changes observed in the last 15 minutes.'));
+  for(const x of items.slice(0,limit)){
+    const card=add(rows,'article','');add(card,'small',x.label+' · '+stamp(x.start));add(card,'h3',x.title);
+    add(card,'b',x.body);if(x.flag)add(add(card,'p',''),'strong',(props?'Trend Trap · ':'')+x.flag);
+    add(card,'small',x.foot);
+    if(!history&&!props)next=Math.min(next,x.last+900000,x.start);
+  }
+  if(items.length>limit)add(rows,'button','Show more').onclick=()=>render(limit+30);
+  if(Number.isFinite(next))timer=setTimeout(()=>render(limit),Math.max(10,next-now+1));
+}
+async function load(){
+  clearTimeout(timer);const id=++token;data=null;rows.replaceChildren();info.textContent='Checking published data…';
+  try{
+    const url=mode.selectedIndex?feeds[sport.value]+'_line_movement':'ladder_up';
+    const res=await fetch('./feed/'+url+'.json',{cache:'no-store',signal:AbortSignal.timeout(20000)});
+    if(!res.ok)throw Error();
+    const d=await res.json();if(id!==token)return;
+    if(mode.selectedIndex?!Array.isArray(d.series)&&!Array.isArray(d.core_market_movements):!Array.isArray(d.legs))throw Error();
+    data=d;render();
+  }catch{if(id===token){data=null;rows.replaceChildren();info.textContent='UNAVAILABLE · Unable to read this feed. Try Refresh.'}}
+}
+mode.onchange=()=>{
+  const old=sport.value;market.hidden=!mode.selectedIndex;
+  sport.replaceChildren();
+  const options=mode.selectedIndex?Object.keys(feeds):['',...Object.keys(feeds).filter(x=>x!=='MMA'),'MLB','NCAAF','UFC','PFL','EPL'];
+  for(const key of new Set(options))sport.add(new Option(key||'All sports',key));
+  if(options.includes(old))sport.value=old;
+  load();
+};
+sport.onchange=()=>mode.selectedIndex?load():data?render():load();
+market.onchange=$('query').oninput=()=>render();
+$('reload').onclick=load;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&data)render()});
+mode.onchange();
+</script></html>
