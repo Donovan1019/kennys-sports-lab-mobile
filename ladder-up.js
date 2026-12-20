@@ -203,7 +203,36 @@
       pass.append(node('h2',(valid?'Pass':'Unavailable')+' · +'+goal),node('p',valid?'No current combination of '+(size||(club?'3–5':'2–4'))+' eligible props at one book reached +'+goal+' to +'+(club?Ladder.clubLimits.ceiling:goal+24)+'.':'No current ticket can be verified.'));
       if(club&&valid&&book==='onyx'&&!data.legs.some(r=>r.book==='onyx'&&r.until>now&&r.start>now+Ladder.clubLimits.lockMs))
         pass.append(node('p','No current Onyx props in this feed. Other books cannot verify an Onyx ticket.','warn'));
-      $('ticket').replaceChildren(pass);
+      const close=ticket.nearMiss;
+      if(club&&valid&&close){
+        const end=Math.min(...close.legs.map(l=>Math.min(l.until,l.start-Ladder.clubLimits.lockMs)));
+        const card=node('article',null,'box');
+        card.append(node('small','OUTSIDE CLUB RANGE · RESEARCH ONLY','warn'),
+          node('h2','Closest ticket · +'+close.odds,'lime'),
+          node('p',books[close.book]+' · '+close.legs.length+' legs · '+close.gap+' points '+(close.odds<1000?'below +1000':'above +1100')),
+          node('small','Calculated from single prices · Check by '+time(end)+' · Combined offer unverified'),
+          node('p','Model '+pct(close.p)+' · Stressed simulation '+pct(close.stress)+' · Stress EV '+pct(close.lowerEV)),
+          node('small','100,000 trials assume independent games. Excluded from Club results.'));
+        close.legs.forEach((r,i)=>card.append(leg(r,i,false)));
+        $('ticket').replaceChildren(pass,card);
+      }else{
+        if(club&&valid){
+          const selected=data.legs.filter(r=>!book||r.book===book);
+          if(selected.length&&selected.every(r=>r.until<=now)){
+            pass.append(node('p','All selected prices expired. Check for a newer market batch.','warn'));
+          }else if(audit){
+            const counts={};
+            for(const {r} of results.trends||[]){
+              if(!counts[r.book])counts[r.book]=new Set();
+              counts[r.book].add(r.game);
+            }
+            const games=Object.entries(counts).map(([b,set])=>books[b]+' · '+set.size+' distinct games');
+            pass.append(node('p',games.join(' / ')||'No eligible quotes remain for this filter.'),
+              node('small','No qualifying near miss within 100 odds points. The same player, game, price and risk checks apply.'));
+          }
+        }
+        $('ticket').replaceChildren(pass);
+      }
       if(valid&&!club){
         const prior=view.get(now,book,size,true).find(t=>t.target===goal);
         if(prior.legs&&prior.legs.every(r=>r.start>now)&&prior.legs.some(r=>r.until<=now)){
