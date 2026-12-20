@@ -7,7 +7,7 @@ const today=make(now),old=make(now-86400000);
  global.fetch=async path=>({ok:true,json:async()=>path.startsWith('.')?old:today});
  assert.equal(await dailyProps(),today);
  global.fetch=async()=>({ok:true,json:async()=>make(now+86400000)});
- assert.equal(await dailyProps(today),today);
+ await assert.rejects(dailyProps(today));
  await assert.rejects(dailyProps());
  assert.match(auditSummary(['hit','miss','pending','DNP','push'].map(result=>({result})),false),/1\/2 hits.*1 pending.*2 DNP/);
 })().catch(e=>{console.error(e);process.exitCode=1});
