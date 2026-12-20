@@ -1,78 +1,78 @@
 {
-  "generated_at": "2026-12-19T22:37:50.295Z",
+  "generated_at": "2026-12-20T18:57:18.723Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "games_examined": 28,
+  "games_examined": 10,
   "combinations_examined": 200,
-  "simulated": 102,
-  "blocked": 98,
+  "simulated": 170,
+  "blocked": 30,
   "reasons": {
-    "Fewer than five complete same-game samples": 98
+    "Fewer than five complete same-game samples": 30
   },
   "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
     {
-      "event": "Chicago Bears @ Buffalo Bills",
-      "kickoff": "2026-12-20T01:20:00Z",
+      "event": "New York Jets @ Arizona Cardinals",
+      "kickoff": "2026-12-20T21:05:00Z",
       "legs": [
         {
-          "player": "Caleb Williams",
-          "market": "player_rush_yds",
+          "player": "Omar Cooper Jr.",
+          "market": "player_receptions",
           "selection": "Over",
-          "point": 17.5
+          "point": 2.5
         },
         {
-          "player": "Kyle Monangai",
+          "player": "Braelon Allen",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 7.5
+          "point": 8.5
         }
       ],
-      "joint_rate": 0.424,
+      "joint_rate": 0.8105,
       "trials": 2000,
-      "paired_events": 21
+      "paired_events": 5
     },
     {
-      "event": "Chicago Bears @ Buffalo Bills",
-      "kickoff": "2026-12-20T01:20:00Z",
+      "event": "New York Jets @ Arizona Cardinals",
+      "kickoff": "2026-12-20T21:05:00Z",
       "legs": [
         {
-          "player": "D'Andre Swift",
-          "market": "player_rush_yds",
+          "player": "Kenyon Sadiq",
+          "market": "player_reception_yds",
           "selection": "Over",
-          "point": 46.5
+          "point": 15.5
         },
         {
-          "player": "Kyle Monangai",
-          "market": "player_reception_yds",
+          "player": "Breece Hall",
+          "market": "player_receptions",
           "selection": "Over",
-          "point": 7.5
+          "point": 2.5
         }
       ],
-      "joint_rate": 0.412,
+      "joint_rate": 0.6435,
       "trials": 2000,
-      "paired_events": 22
+      "paired_events": 8
     },
     {
-      "event": "Chicago Bears @ Buffalo Bills",
-      "kickoff": "2026-12-20T01:20:00Z",
+      "event": "New York Jets @ Arizona Cardinals",
+      "kickoff": "2026-12-20T21:05:00Z",
       "legs": [
         {
-          "player": "Caleb Williams",
-          "market": "player_pass_tds",
+          "player": "Breece Hall",
+          "market": "player_receptions",
+          "selection": "Over",
+          "point": 2.5
+        },
+        {
+          "player": "Kenyon Sadiq",
+          "market": "player_receptions",
           "selection": "Over",
           "point": 1.5
-        },
-        {
-          "player": "Luther Burden III",
-          "market": "player_reception_yds",
-          "selection": "Over",
-          "point": 58.5
         }
       ],
-      "joint_rate": 0.4085,
+      "joint_rate": 0.629,
       "trials": 2000,
-      "paired_events": 20
+      "paired_events": 8
     }
   ]
 }
