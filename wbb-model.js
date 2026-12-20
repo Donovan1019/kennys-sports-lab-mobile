@@ -7,11 +7,11 @@ function historyFor(schedule,id,now){
   const team=c.competitors.find(x=>x.team.id===id), opponent=c.competitors.find(x=>x.team.id!==id)
   const score=x=>Number(x?.score?.value??x?.score?.displayValue??x?.score)
   const a=score(team),b=score(opponent)
-  if([a,b].every(x=>Number.isInteger(x)&&x>0&&x<200)&&a!==b)games.set(e.id,{t,a,b})
+  if([a,b].every(x=>Number.isInteger(x)&&x>0&&x<200)&&a!==b)games.set(e.id,{t,a,b,id:String(e.id),opp:String(opponent.team.id)})
  }
  return [...games.values()].sort((a,b)=>b.t-a.t).slice(0,15)
 }
-function simulate(home,away,neutral,seed=31){
+function simulate(home,away,neutral,seed=31,profiles){
  if(Math.min(home.length,away.length)<6||typeof neutral!=='boolean')return null
  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
  const sample=games=>games[Math.floor(random()*(random()<.35?5:games.length))]
@@ -20,7 +20,8 @@ function simulate(home,away,neutral,seed=31){
   return [avg('a'),avg('b')]
  }
  const [hf,ha]=profile(home),[af,aa]=profile(away)
- const h=(hf+aa)/2+(neutral?0:1.5),a=(af+ha)/2-(neutral?0:1.5)
+ const base=profiles?adjust((hf+aa)/2,(af+ha)/2,profiles):{h:(hf+aa)/2,a:(af+ha)/2}
+ const h=base.h+(neutral?0:1.5),a=base.a-(neutral?0:1.5)
  const margins=[],totals=[]
  for(let i=0;i<10000;i++){
   const x=sample(home),y=sample(away)
@@ -29,15 +30,15 @@ function simulate(home,away,neutral,seed=31){
   if(u===v){u+=5;v+=5;if(random()<.5)u+=2;else v+=2}
   margins.push(u-v);totals.push(u+v)
  }
- return {h,a,hf,ha,af,aa,margins,totals}
+ return {...base,h,a,hf,ha,af,aa,margins,totals}
 }
 function price(v){
  const n=Number(String(v).replace('−','-'))
  return Number.isInteger(n)&&Math.abs(n)>=100&&Math.abs(n)<=100000?n:null
 }
-function markets(o){
- const pair=(x,y)=>[price(x?.close?.odds),price(y?.close?.odds)]
- const line=x=>Number(String(x?.close?.line).replace(/^[ou]/i,'').replace('−','-'))
+function markets(o,phase="close"){
+ const pair=(x,y)=>[price(x?.[phase]?.odds),price(y?.[phase]?.odds)]
+ const line=x=>Number(String(x?.[phase]?.line).replace(/^[ou]/i,'').replace('−','-'))
  const s=o.pointSpread,t=o.total
  const h=line(s?.home),a=line(s?.away),over=line(t?.over),under=line(t?.under)
  return [

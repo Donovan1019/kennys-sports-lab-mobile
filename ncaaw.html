@@ -7,12 +7,15 @@
 <h1>NCAA Women</h1><small>BASKETBALL　 /　 FULL GAME · ET</small>
 <nav><button>Moneyline</button><button>Point Spread</button><button>Total Points</button></nav>
 <div id="status" role="status"></div><button id="scan">Compare all three markets</button>
+<article id="best"></article>
+<details><summary>Results by market</summary><button id="grade">Check ESPN finals</button><div id="archive"></div></details>
 <div id="board" aria-live="polite"></div>
 <details><summary>How to read the shortlist</summary>
 <p>One research lean per matchup, ranked by EV after an unfavorable four-point swing. Tap a row to inspect both sides. We require at least 2% estimated EV at the displayed price and positive EV after stress. These are screening rules, not validated cutoffs.</p>
-<p>Compare the exact same line at your book. The minimum price maintains 2% baseline EV only. For example, −110 is better than −115. A changed spread or total requires a new simulation. Pass if prices, lineups or settlement rules cannot be confirmed.</p></details><main></main>
+<p>Compare the exact same line at your book. The minimum price maintains 2% baseline EV only. For example, −110 is better than −115. A changed spread or total requires a new simulation. Pass if prices, lineups or settlement rules cannot be confirmed.</p><p>Best Bet needs both pace and opponent adjustments, 30 settled non-push adjusted leans in that market, positive ROI and a lower Brier score than the no-vig book. Lower Brier means smaller probability errors. This provisional screen is not proof of future returns.</p></details><main></main>
 <details><summary>How the estimates work</summary>
 <p>10,000 paired score simulations resample each team’s last 6–15 finals within 120 days. The last five get 35% extra mixture weight. Each scoring mean blends offense and opposing defense equally. Non-neutral games assume a three-point home advantage. Paired scoring deviations preserve some pace variation. Ties use a simplified 6–5 average overtime with equal win chances.</p>
-<p>Fair prices exclude pushes. EV includes refunds. Stress tests shift margin or total by ±4 to illustrate lineup risk. Opponent strength, injuries, starters and usage are unverified. No historical calibration yet. Reference only. Check current prices and overtime rules at your book.</p></details>
-<script src="wbb-model.js?v=1132"></script><script src="wbb.js?v=1132"></script>
+<p>The last five games supply box scores and opposing schedules. Pace averages both teams’ estimated possessions (shots + 0.475 × free throws − offensive rebounds + turnovers). With three regulation boxes per side, efficiency at expected pace gets 40% weight. Opponent margins exclude games against the team being rated and cap each result at ±25. With three rated opponents per side, 35% of the schedule difference shifts margin, capped at five points. A blowout means a 20+ final margin. Conditional totals need 100 draws.</p><p>Fair prices exclude pushes. EV includes refunds. Stress tests shift margin or total by ±4 to illustrate lineup risk. Injuries, starters and usage are unverified. Reference only. Check current prices and overtime rules at your book.</p></details>
+<script src="wbb-analysis.js?v=6a"></script><script src="wbb-model.js?v=6a"></script><script defer src="wbb-tracker.js?v=6a"></script><script defer src="wbb.js?v=6a"></script>
 </html>
+
