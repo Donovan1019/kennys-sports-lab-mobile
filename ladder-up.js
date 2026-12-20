@@ -353,7 +353,7 @@
     if(Date.now()>=deadline)render();
     if(shown)$('payout').textContent=payout(shown);
   };
-  $('reload').onclick=async()=>{await Promise.all([load(),checkReport()]);if(data&&injuryReport){shown=null;render()}};
+  $('reload').onclick=async()=>{const prev=injuryReport;await Promise.all([load(),checkReport()]);if(data&&prev!==injuryReport){shown=null;render()}};
   function resume(){
     if(document.hidden)return;
     render();
