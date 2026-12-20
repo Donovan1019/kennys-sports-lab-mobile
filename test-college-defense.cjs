@@ -1,0 +1,15 @@
+const {collegeDefense,womensFinal}=require('./college-defense');
+const assert=require('node:assert/strict');
+const now=Date.UTC(2026,11,19);
+const events=Array.from({length:10},(_,i)=>({id:String(i),date:new Date(now-i*86400000).toISOString(),competitions:[{neutralSite:i===0,status:{type:{completed:true,name:'STATUS_FINAL'}},competitors:['home','away'].map((homeAway,j)=>({homeAway,team:{id:String(j),displayName:'Team '+j},score:String(80-10*j)}))}]}));
+const d={provider:'espn-wbb-finals',games:events.map(womensFinal),fetched_at:new Date(now).toISOString()};
+const rows=collegeDefense(d,'NCAAW',now);
+assert.equal(rows.length,2);
+assert.equal(rows[0].sum,700);
+assert.ok(rows[0].lines.includes('neutral · 1W 0L · 70.0 allowed (small sample)'));
+assert.equal(collegeDefense(d,'NCAAB',now).length,0);
+assert.equal(collegeDefense(d,'NCAAW',now-1).length,0);
+assert.equal(collegeDefense({...d,games:d.games.slice(1)},'NCAAW',now).length,0);
+assert.equal(collegeDefense({...d,games:d.games.concat(d.games)},'NCAAW',now).length,0);
+events[0].competitions[0].status.type.completed=false;
+assert.equal(womensFinal(events[0]),null);
