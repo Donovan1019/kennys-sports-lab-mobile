@@ -51,8 +51,11 @@ else {
         const line=value=>{const p=document.createElement('p');p.textContent=value;list.append(p)};
         if(!rows.length)line('Waiting for the first eligible NBA ticket. No results yet.');
         else{
-          line(auditSummary(rows,true));line(auditSummary(rows,false));
-          for(const r of rows.slice(-12).reverse())line(Ladder.day(r.start)+' · '+r.player+' · '+r.side+' '+r.line+' '+r.market+' · '+(r.splitFlag?'Flagged':'No flag')+' · '+r.result+(Number.isFinite(r.actual)?' ('+r.actual+')':''));
+          for(const version of new Set([Ladder.version,...rows.map(Ladder.recordedVersion)])){
+            const sample=rows.filter(r=>Ladder.recordedVersion(r)===version);
+            line('Model '+version);line(auditSummary(sample,true));line(auditSummary(sample,false));
+          }
+          for(const r of rows.slice(-12).reverse())line('Model '+Ladder.recordedVersion(r)+' · '+Ladder.day(r.start)+' · '+r.player+' · '+r.side+' '+r.line+' '+r.market+' · '+(r.splitFlag?'Flagged':'No flag')+' · '+r.result+(Number.isFinite(r.actual)?' ('+r.actual+')':''));
         }
         if(!remote)line('Showing the site copy. Newer results may be pending.');
         return;

@@ -8,6 +8,53 @@
     return [fields.year,fields.month,fields.day].join('-');
   };
   const decimal = n => n>0 ? 1+n/100 : 1-100/n;
+  const version='3.0';
+  function recordedVersion(record){
+    if(record.modelVersion)return record.modelVersion;
+    if(record.generated==='2026-12-19T22:53:42.425Z')return '1.0';
+    return 'Unversioned';
+  }
+  function pressure(r){
+    const sign=r.side==='Over'?1:-1;
+    const values=Array.isArray(r.values)?r.values.filter(Number.isFinite):[];
+    const margins=values.map(v=>sign*(v-r.line));
+    const wins=margins.filter(v=>v>0);
+    const narrow=wins.filter(v=>v<=.5).length;
+    const mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
+    const out={n:values.length,wins:wins.length,narrow,margin:mean(margins),winMargin:mean(wins)};
+    if(r.league!=='NBA'||r.role?.unit!=='Minutes'||!Number.isFinite(r.projection)||r.projection<0||
+      !Number.isFinite(r.role.last)||r.role.last<=5)return out;
+    // Older snapshots have no paired minutes. Reconstruct the weighted mean only for display.
+    const exact=Number.isFinite(r.sampleMinutes)&&r.sampleMinutes>0;
+    const base=exact?r.sampleMinutes:(r.role.last*5+r.role.prior*(r.n-5))/r.n;
+    if(!Number.isFinite(base)||base<=0)return out;
+    const at=change=>r.projection*(r.role.last+change)/base;
+    const adverse=at(-3*sign);
+    return {...out,exact,minus3:at(-3),minus5:at(-5),plus3:at(3),plus5:at(5),
+      fragile:sign*(adverse-r.line)<=0};
+  }
+  function weakest(legs){
+    const min=Math.min(...legs.map(r=>r.p));
+    return legs.filter(r=>r.p===min);
+  }
+  function easierLines(ticket,pool,club){
+    return ticket.legs.map((leg,index)=>{
+      const alternatives=[];
+      for(const alt of pool){
+        if(!alt||alt.book!==leg.book||identity({...alt,line:leg.line})!==identity(leg)||
+          !(leg.side==='Over'?alt.line<leg.line:alt.line>leg.line))continue;
+        const product=ticket.product/decimal(leg.price)*decimal(alt.price);
+        const p=ticket.p/leg.p*alt.p;
+        const stress=ticket.legs.reduce((v,r,i)=>v*((index===i?alt:r).p-.03),1);
+        const odds=Math.round((product-1)*100);
+        const roi=stress*product-1;
+        const fits=product>=1+ticket.target/100&&odds<=(club?clubLimits.ceiling:ticket.target+24)&&
+          stress*Math.min(product,1+odds/100)>=1+(club?clubLimits.minStressROI:0);
+        alternatives.push({line:alt.line,price:alt.price,odds,p,roi,fits,until:alt.until});
+      }
+      return alternatives.sort((a,b)=>Number(b.fits)-Number(a.fits)||b.roi-a.roi);
+    });
+  }
   const targets=[100,200,300];
   const trials=20000;
   function simulate(legs,trials=20000){
@@ -47,6 +94,8 @@
        !Array.isArray(values)||values.length!==10||!values.every(v=>Number.isFinite(v)&&v>=0)||
        r.last!==values.slice(0,5).filter(hit).length||r.last<4||
        !Number.isFinite(r.projection)||!hit(r.projection))return 'Form';
+    const check=pressure(r);
+    if(check.exact&&check.fragile&&check.wins>=8&&check.narrow*2>=check.wins)return 'Thin margin and minutes risk';
     const ten=values.filter(hit).length;
     if(ten<8||hits<ten||hits>ten+n-10)return 'Form';
     if((hits-ten)/(n-10)<.60)return 'Earlier games';
@@ -220,6 +269,7 @@
     for(const row of result)if(row.legs){
       const lower=row.legs.reduce((p,r)=>p*(r.p-.03),1);
       Object.assign(row,simulate(row.legs,club?100000:trials),{
+        alternatives:easierLines(row,[...all.get(row.book).values()],club),
         comparison:comparison(row.legs,all),
         minimum:Math.max(row.target,Math.ceil(100*((club?1+clubLimits.minStressROI:1)/lower-1))),
         lowerEV:lower*row.product-1,
@@ -254,7 +304,7 @@
     }
     return {get,next:()=>next};
   }
-  const api={trendNote,rank,decimal,day,targets,createView,clubLimits,screenClub};
+  const api={version,recordedVersion,pressure,weakest,easierLines,trendNote,rank,decimal,day,targets,createView,clubLimits,screenClub};
   if(typeof module!=='undefined')module.exports=api;
   else root.Ladder=api;
 })(globalThis);

@@ -14,7 +14,7 @@ function update(records,feed,boxes,now){
          if(ids.has(key))continue;
          ids.add(key);
          const {game,id,team,opponent,player,market,side,line,price,book,start,splitNote,splitFlag}=r;
-         records.push({key,game,id,team,opponent,player,market,side,line,price,book,start,splitNote,splitFlag,
+         records.push({modelVersion:Ladder.version,key,game,id,team,opponent,player,market,side,line,price,book,start,splitNote,splitFlag,
            saved:now,source:feed.generated,history:boxes.generated,result:'pending'});
        }
      }

@@ -19,6 +19,27 @@
     if(!Number.isFinite(stake)||stake<0||!Number.isFinite(stake*t.product))return 'Check your stake.';
     return money(stake*t.product)+' return · '+money(stake*(t.product-1))+' profit if all hit';
   }
+  function showChecks(section,c,side){
+    if(!c?.n)return;
+    section.append(node('small',c.n+' games · '+c.wins+' hits · '+c.narrow+' won by 0.5 or less · Average margin '+(c.margin>0?'+':'')+c.margin.toFixed(2)+' including misses'));
+    if(c.winMargin!=null)section.append(node('small','Average winning cushion '+c.winMargin.toFixed(2)));
+    if(c.minus3!=null){
+      section.append(node('p',(c.exact?'Minutes test':'Estimated minutes test')+' · −3 min → '+c.minus3.toFixed(2)+' · −5 min → '+c.minus5.toFixed(2)));
+      if(side==='Under')section.append(node('small','Extra minutes · +3 → '+c.plus3.toFixed(2)+' · +5 → '+c.plus5.toFixed(2)));
+      if(c.fragile)section.append(node('small','Three adverse minutes erase the projected margin.','warn'));
+    }
+  }
+  function showAlternates(head,t){
+    const box=node('details');
+    box.append(node('summary','Easier lines · '+books[t.book]),node('small','One change at a time. Lower overs and higher unders from the same eligible pool, sorted by target fit then stressed return.'));
+    t.legs.forEach((r,i)=>{
+      const offers=t.alternatives[i];
+      box.append(node('p',r.player+' · '+r.market));
+      if(!offers.length)box.append(node('small','No easier qualifying quote at this book.'));
+      offers.forEach((a,j)=>box.append(node('small',(a.fits?(j===0?'Best fit':'Fits'):'Outside target or return floor')+' · '+r.side+' '+a.line+' at '+signed(a.price)+' · Ticket '+signed(a.odds)+' · Model '+pct(a.p)+' · Stress EV '+pct(a.roi)+' · Expires '+time(a.until))));
+    });
+    head.append(box);
+  }
   function leg(r,i,archive){
     const section=node('div',null,'leg');
     section.append(node('div',r.league+'  /  '+time(r.start)+'  /  '+books[r.book],'mini'),
@@ -26,6 +47,11 @@
       node('div',r.side+' '+r.line+' '+r.market,'bet'),node('small',r.event),
       node('p',r.hits+'/'+r.n+' hits · '+r.last+'/5 recent · '+r.projection.toFixed(1)+' average','lime'),
       node('small',r.available+' · Price observed '+time(r.observed)));
+    showChecks(section,Ladder.pressure(r),r.side);
+    if(r.league==='NBA'&&r.market.includes('Rebounds')){
+      const x=r.opportunity;
+      section.append(node('small',x?'NBA tracking · '+x.chances+' chances and '+x.reb+' rebounds per game · '+x.n+' games · '+Ladder.day(x.asOf):'Rebound chances unavailable · No verified tracking sample.'));
+    }
     if(!archive&&r.splitNote)section.append(node('p',r.splitNote),node('small',r.splitFlag||'No historical conflict flagged'));
     if(!archive&&Ladder.trendNote){
       const note=Ladder.trendNote(r,Date.now());
@@ -73,6 +99,11 @@
       head.append(node('p',books[t.book]+' only · Quotes expire by '+time(expiry)+'.','lime'),
         node('small','Adding a leg or changing a line invalidates this estimate.'+(t.book!=='onyx'?' This is not an Onyx quote.':'')));
     }
+    head.append(node('small','Model '+Ladder.version+' · '+( $('splitMode').value?'Matchup exclusions on':'Standard selection')));
+    for(const weak of Ladder.weakest(t.legs)){
+      head.append(node('p','Highest estimated miss risk · '+weak.player+' · '+pct(1-weak.p),'warn'),
+        node('small','Chance this is the only miss if legs are independent · '+pct((1-weak.p)*t.p/weak.p)));
+    }
     if(!archive){
       const amount=node('p',payout(t),'bet');
       amount.id='payout';head.append(amount);
@@ -86,7 +117,7 @@
       }
       check.append(node('p','Minimum combined price '+signed(t.minimum)+' · Stressed EV '+pct(t.lowerEV)),
         node('small',club?'Minimum for a 5% estimated return after subtracting three percentage points from every leg. Verify all lines at the same book.':'This threshold meets the target and covers break-even after lowering each estimate by 3 percentage points. Only exact qualifying lines at a single book are included.'));
-      head.append(check);
+      head.append(check);showAlternates(head,t);
       if(t.lowerEV<0)head.append(node('p','Below stressed break-even at this price.','warn'));
     }
     head.append(node('small','Assumes independent games. Active lineups and book acceptance remain unverified.'));
@@ -195,17 +226,27 @@
       catch{rows=await publishedJSON('club1000_history',false);local=true}
       if(!Array.isArray(rows)||rows.some(r=>!['W','L','PENDING'].includes(r.result)||
         !Number.isInteger(r.odds)||!Array.isArray(r.legs)||!books[r.book]))throw Error();
-      const graded=rows.filter(r=>r.result!=='PENDING');
-      const wins=graded.filter(r=>r.result==='W').length;
-      const units=graded.reduce((n,r)=>n+(r.result==='W'?r.odds/100:-1),0);
-      summary.textContent=(graded.length?wins+' W · '+(graded.length-wins)+' L · '+units.toFixed(2)+' units · '+pct(units/graded.length)+' paper ROI':'No settled tickets yet')+' · '+(rows.length-graded.length)+' pending';
       list.replaceChildren();
+      summary.textContent='Current model '+Ladder.version+' · One unit per graded ticket';
+      const versions=new Set([Ladder.version,...rows.map(Ladder.recordedVersion)]);
+      for(const version of versions){
+        const sample=rows.filter(r=>Ladder.recordedVersion(r)===version);
+        const graded=sample.filter(r=>r.result!=='PENDING');
+        const wins=graded.filter(r=>r.result==='W').length;
+        const units=graded.reduce((n,r)=>n+(r.result==='W'?r.odds/100:-1),0);
+        list.append(node('p','Model '+version+' · '+(graded.length?wins+' W · '+(graded.length-wins)+' L · '+units.toFixed(2)+' units · '+pct(units/graded.length)+' paper ROI':'No settled tickets')+' · '+(sample.length-graded.length)+' pending'));
+      }
       if(local)list.append(node('small','Site copy · Newer grades may be pending.'));
       for(const r of rows.slice(-14).reverse()){
         const entry=node('details');
-        entry.append(node('summary','History only · '+r.date+' · '+books[r.book]+' '+signed(r.odds)+' · '+r.result));
-        for(const l of r.legs)entry.append(node('p',(Number.isFinite(l.start)?time(l.start)+' · ':'')+l.player+' · '+l.side+' '+l.line+' '+l.market+' · '+l.result+
+        entry.append(node('summary','Model '+Ladder.recordedVersion(r)+' · '+r.date+' · '+books[r.book]+' '+signed(r.odds)+' · '+r.result));
+        const weakest=Ladder.weakest(r.legs);
+        for(const l of r.legs){
+          entry.append(node('p',(Number.isFinite(l.start)?time(l.start)+' · ':'')+l.player+' · '+l.side+' '+l.line+' '+l.market+' · '+l.result+
           (Number.isFinite(l.actual)?' ('+l.actual+')':'')));
+          if(weakest.includes(l)&&Number.isFinite(l.p))entry.append(node('small','Highest pregame miss risk · '+pct(1-l.p)));
+          showChecks(entry,l.checks,l.side);
+        }
         list.append(entry);
       }
     }catch{
