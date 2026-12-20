@@ -9,7 +9,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: ['matchup-audit.cjs', '.github/workflows/matchup-audit.yml']
+    paths: ['settle-nba.cjs', 'matchup-audit.cjs', '.github/workflows/matchup-audit.yml']
 permissions:
   contents: write
 jobs:
@@ -24,6 +24,7 @@ jobs:
         with:
           ref: main
       - run: node test-matchup-audit.cjs && node matchup-audit.cjs
+      - run: node test-settle-nba.cjs && node settle-nba.cjs
       - run: |
           git config user.name github-actions[bot]
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
