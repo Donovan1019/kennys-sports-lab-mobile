@@ -12,7 +12,7 @@ option{background:#101712}select,input{flex:1 1 140px}button{color:#caff81}artic
 <h1>Trend Intelligence</h1>
 <p>Compare today’s player lines with recent results or check how game prices moved at each book.</p>
 <section>
-<select id="mode" aria-label="View"><option>Player props</option><option>Upcoming markets</option><option>Market history</option><option>Team defense</option><option>NBA player splits</option></select>
+<select id="mode" aria-label="View"><option>Player props</option><option>Upcoming markets</option><option>Market history</option><option>Team defense</option><option>NBA player splits</option><option>NFL position defense</option><option>NHL position defense</option></select>
 <select id="sport" aria-label="Sport"></select>
 <select id="market" aria-label="Market" hidden><option value="">All markets</option><option>Moneyline</option><option>Spread</option><option>Total</option></select>
 <input id="query" type="search" aria-label="Search" placeholder="Player, team or book">
@@ -20,10 +20,11 @@ option{background:#101712}select,input{flex:1 1 140px}button{color:#caff81}artic
 </section>
 <section id="nbaPanel"></section>
 <p id="info" role="status"></p>
-<div id="rows"></div>
+<details><summary>Public betting · DraftKings</summary><p><a href="https://data.vsin.com/betting-splits/?source=DK&amp;view=all" target="_blank" rel="noopener">View ticket and handle percentages on VSiN ↗</a></p><small>Bet % counts tickets. Handle % measures dollars. These external figures do not affect selections.</small></details><div id="rows"></div>
 <details><summary>How to read these notes</summary>
 <p>The player pool uses Ladder Up’s pre-screened picks. This favors recent hits and excludes most cold streaks. A flag means the last five look stronger than earlier results or workload moved against the pick. It does not change the model. Multiple books can list one selection.</p>
 <p>Market history compares first and latest recorded pregame observations. Moneyline figures show the home side’s probability after removing the bookmaker margin. Spreads use the home side. Public ticket and money percentages are unavailable. Historical prices are not verified closing lines.</p></details>
+<script src="./position-view.js"></script>
 <script src="./nba-research.js"></script>
 <script src="./college-defense.js"></script>
 <script src="./trend-teams.js"></script>
@@ -120,6 +121,19 @@ async function load(){
   clearTimeout(timer);const id=++token;data=null;rows.replaceChildren();info.textContent='Checking published data…';
   try{
     $('nbaPanel').replaceChildren();
+    if(mode.selectedIndex>=5){
+      for(const path of ['https://raw.githubusercontent.com/Donovan1019/kennys-sports-lab-mobile/main/data/position-history.json','./data/position-history.json']){
+        let snapshot;
+        try{
+          const res=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(12000)});
+          if(res.ok)snapshot=await res.json();
+        }catch{}
+        if(id!==token)return;
+        if(!snapshot)continue;
+        positionView(snapshot,mode.selectedIndex===5?'nfl':'nhl',$('nbaPanel'),rows,info);return;
+      }
+      throw Error();
+    }
     if(mode.selectedIndex===4){
       for(const path of ['https://raw.githubusercontent.com/Donovan1019/kennys-sports-lab-mobile/main/data/nba-splits.json','./data/nba-splits.json']){
         let snapshot;
@@ -167,7 +181,7 @@ async function load(){
 }
 mode.onchange=()=>{
   const old=sport.value;market.hidden=!mode.selectedIndex||mode.selectedIndex>=3;
-  sport.hidden=$('query').hidden=mode.selectedIndex===4;
+  sport.hidden=$('query').hidden=mode.selectedIndex>=4;
   $('query').value='';
   $('query').placeholder=mode.selectedIndex===3?'Search team':'Player, team or book';
   sport.replaceChildren();
