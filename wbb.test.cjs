@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict')
+const {historyFor,simulate,markets,evaluate}=require('./wbb-model.js')
+const g=Array.from({length:10},(_,i)=>({a:65+i,b:72-i}))
+assert.equal(simulate([],g,false),null)
+const m=simulate(g,g,true)
+assert.equal(m.margins.length,10000)
+assert(!m.margins.includes(0))
+assert.equal(m.h,m.a)
+const side=line=>({close:{line,odds:'-110'}})
+const lines=markets({pointSpread:{home:side('-3'),away:side('+3')},total:{over:side('o140'),under:side('u140')}})
+assert.equal(evaluate(m,0,lines[0]),null)
+for(const k of [1,2]){
+ const [a,b]=evaluate(m,k,lines[k])
+ assert(Math.abs(a.win+b.win+a.push-1)<1e-8)
+ assert(a.low<=a.ev&&a.high>=a.ev)
+}
+assert.equal(markets({pointSpread:{home:side(-2),away:side(3)}})[1][0],null)
+assert.equal(historyFor({events:[{date:'2099-01-01',id:'1'}]},'2',Date.now()).length,0)
