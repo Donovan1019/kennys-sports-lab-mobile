@@ -137,6 +137,37 @@
       walk(0,n,1,0,1,row,1+row.target/100,1+((club?clubLimits.ceiling:row.target+24)+.5)/100);
     }
   }
+  // Compare disjoint windows at this exact line, never add the split to the sample.
+  function trendNote(r,now){
+    const {values,n,hits,line,side,vs}=r;
+    const age=now-Date.parse(r.historyAt);
+    if(!(age>=0&&age<=48*3600000)||!Array.isArray(values)||values.length<5||
+       values.length!==Math.min(n,10)||!Number.isInteger(n)||!Number.isInteger(hits)||
+       !values.every(v=>Number.isInteger(v)&&v>=0)||!['Over','Under'].includes(side)||
+       !(line>0&&line%1===.5))return '';
+    const flags=values.map(v=>side==='Over'?v>line:v<line);
+    const recent=flags.slice(0,5).filter(Boolean).length;
+    const total=flags.filter(Boolean).length;
+    if(recent!==r.last||hits<total||hits>total+n-values.length)return '';
+    const run=flags.findIndex(v=>v!==flags[0]);
+    const prior=n-5, earlier=hits-recent;
+    const notes=[(run<0?flags.length+'+':run)+(flags[0]?' in a row hit':' in a row missed')+
+      ' · '+recent+'/5 recent · '+total+'/'+flags.length+' in latest games'];
+    if(prior>=5){
+      const gap=recent/5-earlier/prior;
+      notes.push(earlier+'/'+prior+' before the last five'+(Math.abs(gap)>=.2-1e-9?
+        ' · Recent hit rate '+(gap>0?'up ':'down ')+Math.round(Math.abs(gap)*100)+' pts':''));
+    }
+    if(vs&&Number.isInteger(vs.n)&&vs.n>0&&vs.n<=n&&Number.isInteger(vs.hits)&&
+       vs.hits>=0&&vs.hits<=Math.min(hits,vs.n)&&vs.n-vs.hits<=n-hits)
+      notes.push(vs.hits+'/'+vs.n+' vs '+r.opponent+(vs.n<5?' (small sample)':''));
+    const w=r.ice||r.role;
+    if(w&&Number.isFinite(w.last)&&Number.isFinite(w.prior)&&w.prior>0&&w.last>=0){
+      const change=Math.round(100*(w.last/w.prior-1));
+      if(Math.abs(change)>=10)notes.push((r.ice?'Ice time':w.unit)+' '+(change>0?'+':'')+change+'% vs prior workload');
+    }
+    return notes.join(' • ');
+  }
   function rank(data,now=Date.now(),book='',count=0,club=false){
     const result=(club?[1000]:targets).map(target=>({target}));
     if(club&&count!==0&&(!Number.isInteger(count)||count<clubLimits.min||count>clubLimits.max))return result;
@@ -175,9 +206,17 @@
         }else audit.rejected[checked]=(audit.rejected[checked]||0)+1;
       }
     }
+    const trends=[];
     for(const [name,rows] of all){
-      if(!book||name===book)search([...rows.values()].filter(Boolean),result,count,club);
+      if(book&&name!==book)continue;
+      const pool=[...rows.values()].filter(Boolean);
+      for(const r of pool){
+        const note=trendNote(r,now);
+        if(note&&(r.last>=4||r.last<=1))trends.push({r,note});
+      }
+      search(pool,result,count,club);
     }
+    Object.defineProperty(result,'trends',{value:trends.sort((a,b)=>a.r.start-b.r.start)});
     for(const row of result)if(row.legs){
       const lower=row.legs.reduce((p,r)=>p*(r.p-.03),1);
       Object.assign(row,simulate(row.legs,club?100000:trials),{
@@ -215,7 +254,7 @@
     }
     return {get,next:()=>next};
   }
-  const api={rank,decimal,day,targets,createView,clubLimits,screenClub};
+  const api={trendNote,rank,decimal,day,targets,createView,clubLimits,screenClub};
   if(typeof module!=='undefined')module.exports=api;
   else root.Ladder=api;
 })(globalThis);
