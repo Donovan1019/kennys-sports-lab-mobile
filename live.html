@@ -6,7 +6,7 @@ nav,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}nav{justify-con
 </style></head><body>
 <nav><a href="./index.html">← Sports Lab</a><a href="./1000-club.html">1000 Club</a><a href="./ladder-up.html">Ladder Up</a></nav>
 <h1>LIVE!!!</h1><small>IN-GAME RESEARCH &nbsp; / &nbsp; MANUAL ONLY</small>
-<p>Check scores and the last published odds without using sportsbook API credits.</p>
+<p>Check scores and previously published prices for free. Only the manual workflow requests new odds.</p>
 <div class="bar"><select id="league" aria-label="Sport"></select><button id="check">Check snapshot</button></div>
 <details><summary>Request new odds · uses credits</summary><p>Open the workflow, choose Run workflow and select the same league. One request covers up to 10 events. After it finishes, return and tap Check snapshot. Coverage varies by provider.</p>
 <a href="https://github.com/Donovan1019/kennys-sports-lab-mobile/actions/workflows/live-board.yml" target="_blank" rel="noopener">Open manual Live workflow ↗</a></details>
@@ -17,4 +17,4 @@ nav,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}nav{justify-con
 <input type="search" id="search" placeholder="Player, team, stat or book" aria-label="Search lines">
 <small>SportsGameOdds · Quotes expire locally after two minutes. Check game status and price at the book. No automatic updates.</small>
 <section id="markets" aria-live="polite"></section>
-<script src="./live.js"></script></body></html>
+<script src="./live.js?v=2"></script></body></html>
