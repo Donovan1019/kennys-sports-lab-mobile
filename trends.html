@@ -12,7 +12,7 @@ option{background:#101712}select,input{flex:1 1 140px}button{color:#caff81}artic
 <h1>Trend Intelligence</h1>
 <p>Compare today’s player lines with recent results or check how game prices moved at each book.</p>
 <section>
-<select id="mode" aria-label="View"><option>Player props</option><option>Upcoming markets</option><option>Market history</option></select>
+<select id="mode" aria-label="View"><option>Player props</option><option>Upcoming markets</option><option>Market history</option><option>Team defense</option></select>
 <select id="sport" aria-label="Sport"></select>
 <select id="market" aria-label="Market" hidden><option value="">All markets</option><option>Moneyline</option><option>Spread</option><option>Total</option></select>
 <input id="query" type="search" aria-label="Search" placeholder="Player, team or book">
@@ -23,6 +23,7 @@ option{background:#101712}select,input{flex:1 1 140px}button{color:#caff81}artic
 <details><summary>How to read these notes</summary>
 <p>The player pool uses Ladder Up’s pre-screened picks. This favors recent hits and excludes most cold streaks. A flag means the last five look stronger than earlier results or workload moved against the pick. It does not change the model. Multiple books can list one selection.</p>
 <p>Market history compares first and latest recorded pregame observations. Moneyline figures show the home side’s probability after removing the bookmaker margin. Spreads use the home side. Public ticket and money percentages are unavailable. Historical prices are not verified closing lines.</p></details>
+<script src="./trend-teams.js"></script>
 <script src="./ladder-engine.js?v=notes1"></script>
 <script>
 'use strict';
@@ -65,13 +66,31 @@ function render(limit=30){
   if(!data)return;
   const now=Date.now(),history=mode.selectedIndex===2,props=!mode.selectedIndex;
   let items=[],next=Infinity,context='';
+  if(mode.selectedIndex===3){
+    const league=sport.value;
+    const all=teamTrends(data,league,now);
+    if(!all.length){info.textContent='UNAVAILABLE · No verified ten-game samples.';return}
+    info.textContent=league+' · Historical scoring defense · ESPN snapshot '+stamp(data.fetched_at)+'. Ranked by fewest '+(league==='NHL'?'goals':'points')+' allowed per game over the last 10 recorded games. Splits use those same games. Final scores include overtime.';
+    const matches=all.filter(r=>r.team.toLowerCase().includes($('query').value.trim().toLowerCase()));
+    if(!matches.length)add(rows,'p','No team matches this search.');
+    for(const r of matches){
+      const card=add(rows,'article','');
+      add(card,'small','Rank '+r.rank+' of '+r.total+' · Last game '+stamp(r.start));
+      add(card,'h3',r.team);
+      add(card,'b',(r.sum/10).toFixed(1)+' allowed per game');
+      for(const line of r.lines)add(card,'small',line);
+    }
+    return;
+  }
   if(props){
     const valid=data.schema===1&&data.date===Ladder.day(now)&&Date.parse(data.generated)<=now;
     if(!valid){info.textContent='UNAVAILABLE · Player snapshot is outdated or invalid.';return}
     context='Published '+stamp(data.generated)+' · ';
     for(const {r,note} of Ladder.rank(data,now).trends||[]){
       if(sport.value&&r.league!==sport.value)continue;
-      items.push({start:r.start,title:r.player+' · '+r.side+' '+r.line+' '+r.market,label:r.league+' · '+r.book+' '+(r.price>0?'+':'')+r.price,
+      const rotation=rotationNote(r,now);
+      if(rotation)next=Math.min(next,Date.parse(r.officialAt)+3600000);
+      items.push({rotation:rotation?rotation+' · Report '+stamp(r.officialAt):'',start:r.start,title:r.player+' · '+r.side+' '+r.line+' '+r.market,label:r.league+' · '+r.book+' '+(r.price>0?'+':'')+r.price,
         body:note,flag:risk(r),foot:r.event+' · '+r.available+' · Observed '+stamp(r.observed)+' · Break-even '+(100/Ladder.decimal(r.price)).toFixed(1)+'%'});
       next=Math.min(next,r.until,r.start,Date.parse(r.historyAt)+172800001);
     }
@@ -86,6 +105,7 @@ function render(limit=30){
   for(const x of items.slice(0,limit)){
     const card=add(rows,'article','');add(card,'small',x.label+' · '+stamp(x.start));add(card,'h3',x.title);
     add(card,'b',x.body);if(x.flag)add(add(card,'p',''),'strong',(props?'Trend Trap · ':'')+x.flag);
+    if(x.rotation)add(card,'p',x.rotation);
     add(card,'small',x.foot);
     if(!history&&!props)next=Math.min(next,x.last+900000,x.start);
   }
@@ -95,18 +115,20 @@ function render(limit=30){
 async function load(){
   clearTimeout(timer);const id=++token;data=null;rows.replaceChildren();info.textContent='Checking published data…';
   try{
-    const url=mode.selectedIndex?feeds[sport.value]+'_line_movement':'ladder_up';
+    const url=mode.selectedIndex===3?sport.value.toLowerCase()+'_completed_games':mode.selectedIndex?feeds[sport.value]+'_line_movement':'ladder_up';
     const res=await fetch('./feed/'+url+'.json',{cache:'no-store',signal:AbortSignal.timeout(20000)});
     if(!res.ok)throw Error();
     const d=await res.json();if(id!==token)return;
-    if(mode.selectedIndex?!Array.isArray(d.series)&&!Array.isArray(d.core_market_movements):!Array.isArray(d.legs))throw Error();
+    if(mode.selectedIndex===3?!Array.isArray(d.games):mode.selectedIndex?!Array.isArray(d.series)&&!Array.isArray(d.core_market_movements):!Array.isArray(d.legs))throw Error();
     data=d;render();
   }catch{if(id===token){data=null;rows.replaceChildren();info.textContent='UNAVAILABLE · Unable to read this feed. Try Refresh.'}}
 }
 mode.onchange=()=>{
-  const old=sport.value;market.hidden=!mode.selectedIndex;
+  const old=sport.value;market.hidden=!mode.selectedIndex||mode.selectedIndex===3;
+  $('query').value='';
+  $('query').placeholder=mode.selectedIndex===3?'Search team':'Player, team or book';
   sport.replaceChildren();
-  const options=mode.selectedIndex?Object.keys(feeds):['',...Object.keys(feeds).filter(x=>x!=='MMA'),'MLB','NCAAF','UFC','PFL','EPL'];
+  const options=mode.selectedIndex===3?['NBA','NFL','NHL']:mode.selectedIndex?Object.keys(feeds):['',...Object.keys(feeds).filter(x=>x!=='MMA'),'MLB','NCAAF','UFC','PFL','EPL'];
   for(const key of new Set(options))sport.add(new Option(key||'All sports',key));
   if(options.includes(old))sport.value=old;
   load();
