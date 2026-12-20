@@ -213,3 +213,45 @@ test('Club locks the whole card five minutes before tip even with unexpired pric
   assert.equal(replacement.legs.length,4);
   assert.ok(replacement.legs.every(r=>r.game!=='g1'));
 });
+
+test('V3 measures directional clearance and applies only a paired minutes veto',()=>{
+  const {pressure,weakest,recordedVersion,version}=require('../ladder-engine.js');
+  const near={...clubLeg(1),values:[20,20,20,20,18,20,21,23,24,17],sampleMinutes:30};
+  const report=pressure(near);
+  assert.equal(report.narrow,5);
+  assert.equal(report.wins,8);
+  assert.equal(report.minus3,18.2);
+  assert.equal(report.minus5,16.8);
+  assert.equal(screenClub(near,now),'Thin margin and minutes risk');
+  assert.ok(screenClub({...near,sampleMinutes:undefined},now).p);
+  assert.equal(pressure({...near,side:'Under',line:20.5}).narrow,5);
+  assert.equal(weakest([{p:.8},{p:.65}])[0].p,.65);
+  assert.equal(recordedVersion({generated:'2026-12-19T22:53:42.425Z'}),'1.0');
+  assert.equal(recordedVersion({}),'Unversioned');
+  const records=updateClubRecord([],data(four()),clubRank(four()),()=>null);
+  assert.equal(records[0].modelVersion,version);
+  assert.equal(records[0].legs[0].checks.wins,8);
+});
+
+test('easier prices are restricted to the same side, market, event, book and live pool',()=>{
+  const {easierLines,decimal}=require('../ladder-engine.js');
+  const r=leg(1,-200),other=leg(2,-150);
+  const t={target:100,legs:[r,other],product:decimal(-200)*decimal(-150),p:.64};
+  const alt={...r,line:18.5,price:-300,p:.85};
+  const list=easierLines(t,[alt,{...alt,price:-1000,line:17.5},{...alt,market:'Threes'},
+    {...alt,book:'draftkings'},{...alt,game:'wrong'},{...alt,side:'Under'}],false)[0];
+  assert.equal(list.length,2);assert.equal(list[0].odds,122);assert.ok(list[0].fits);assert.ok(!list[1].fits);
+  const under={...r,side:'Under'};
+  assert.equal(easierLines({...t,legs:[under,other]},[{...under,line:20.5}],false)[0].length,1);
+  const ranked=rank(data([r,leg(2,-220),{...alt,until:now}]),now)[0];
+  assert.equal(ranked.alternatives[0].length,0);
+});
+
+test('NBA opportunities require current verified tracking, unique team and player',()=>{
+  const normalize=require('../rebound-tracking.cjs'),{chanceSample}=require('../scripts/build_ladder.cjs');
+  const d=normalize({resultSets:[{name:'LeagueDashPtStats',headers:['PLAYER_ID','TEAM_ABBREVIATION','PLAYER_NAME','GP','REB_CHANCES','REB'],rowSet:[[1,'POR','Test',10,8,4]]}]},iso(now),'2026-27');
+  assert.equal(chanceSample(d,'Test','POR',now).chances,8);
+  assert.equal(chanceSample(d,'Test','LAL',now),undefined);
+  assert.equal(chanceSample(d,'Test','POR',now+37*3600000),undefined);
+  d.rows.push(d.rows[0]);assert.equal(chanceSample(d,'Test','POR',now),undefined);
+});
