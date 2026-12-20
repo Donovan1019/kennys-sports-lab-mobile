@@ -1,0 +1,29 @@
+name: NBA player splits
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 10 * * *'
+  push:
+    branches: [main]
+    paths: ['nba-splits.cjs', '.github/workflows/nba-splits.yml']
+permissions:
+  contents: write
+concurrency: nba-splits
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node test-nba-splits.cjs && node nba-splits.cjs
+      - run: |
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/nba-splits.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Refresh NBA player splits'
+          git pull --rebase origin main
+          git push origin HEAD:main
