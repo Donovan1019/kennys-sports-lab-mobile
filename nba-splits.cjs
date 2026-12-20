@@ -15,7 +15,7 @@ function parseBox(data,id){
       if(!a?.id||!a.displayName||seen.has(a.id))return;
       seen.add(a.id);
       const p={id:a.id,name:a.displayName,pos:a.position?.abbreviation||''};
-      if(row.didNotPlay===true||row.active===false){
+      if(row.didNotPlay===true){
         if(row.stats?.length&&Number(row.stats[0])>0)return;
         players.push({...p,out:true});continue;
       }
@@ -45,14 +45,21 @@ async function collect(){
   const prior=fs.existsSync(path)?JSON.parse(fs.readFileSync(path)).games.filter(g=>Date.parse(g.date)>cut):[];
   const boxes=new Map(prior.map(g=>[g.id,g]));
   const slate=await get('scoreboard?limit=500&dates='+day(cut)+'-'+day(now));
-  const ids=[...new Set((slate?.events||[]).filter(e=>e.status?.type?.completed&&Date.parse(e.date)>cut&&Date.parse(e.date)<now).map(e=>e.id))];
+  const saved=require('./feed/nba_completed_games.json').games.filter(g=>Date.parse(g.date)>cut&&Date.parse(g.date)<now).map(g=>String(g.event_id));
+  const ids=[...new Set(saved.concat((slate?.events||[]).filter(e=>e.status?.type?.completed&&Date.parse(e.date)>cut&&Date.parse(e.date)<now).map(e=>e.id)))];
   const queue=ids.filter(id=>!boxes.has(id));
   console.log('Finals',ids.length,'cached',prior.length);
+  let reported=false;
   async function worker(){
     while(queue.length){
       const id=queue.shift();
       const data=await get('summary?event='+id);
       const game=data&&parseBox(data,id);
+      if(!reported&&data){
+        reported=true;
+        const sample=data.boxscore?.players?.[0]?.statistics?.[0];
+        console.log('box format',id,data.header?.competitions?.[0]?.status?.type, sample?.labels,JSON.stringify(sample?.athletes?.[0])?.slice(0,800));
+      }
       if(game&&Date.parse(game.date)>cut&&Date.parse(game.date)<now)boxes.set(id,game);
       await new Promise(r=>setTimeout(r,300));
     }

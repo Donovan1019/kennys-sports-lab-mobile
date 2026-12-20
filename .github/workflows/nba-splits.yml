@@ -1,6 +1,8 @@
 name: NBA player splits
 on:
   workflow_dispatch:
+  pull_request:
+    paths: ["nba-splits.cjs", ".github/workflows/nba-splits.yml"]
   schedule:
     - cron: '15 10 * * *'
   push:
@@ -19,7 +21,8 @@ jobs:
         with:
           node-version: 22
       - run: node test-nba-splits.cjs && node nba-splits.cjs
-      - run: |
+      - if: github.event_name != 'pull_request'
+        run: |
           git config user.name github-actions[bot]
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/nba-splits.json
