@@ -1,0 +1,72 @@
+import fs from 'node:fs/promises';
+import vm from 'node:vm';
+
+const html = await fs.readFile('mlb.html', 'utf8');
+const formula = html.match(/function strikeoutBaseline[\s\S]*?(?=function addStrikeoutResearch)/)?.[0];
+if (!formula) throw Error('Cannot locate deployed strikeout formula');
+const project = vm.runInNewContext('(' + formula.trim() + ')', {Math});
+const root = 'https://statsapi.mlb.com/api/v1/';
+async function get(path) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const response = await fetch(root + path, {signal:AbortSignal.timeout(45000)});
+      if (!response.ok) throw Error('HTTP ' + response.status);
+      return await response.json();
+    } catch (error) {
+      if (attempt === 4) throw error;
+      await new Promise(resolve => setTimeout(resolve, attempt * 1500));
+    }
+  }
+}
+const ids = new Set();
+for (let offset = 0; ; offset += 100) {
+  const data = await get('stats?stats=season&group=pitching&season=2026&sportIds=1&gameType=R&playerPool=ALL&limit=100&offset=' + offset);
+  const group = data.stats[0];
+  if (!group || !Number.isInteger(group.totalSplits)) throw Error('Invalid pitcher index');
+  for (const row of group.splits) if (row.stat.gamesStarted > 0) ids.add(row.player.id);
+  if (offset + 100 >= group.totalSplits) break;
+}
+const schedule = await get('schedule?sportId=1&season=2026&gameTypes=R&fields=dates,games,gamePk,status,abstractGameState');
+const finals = new Set(schedule.dates.flatMap(d => d.games).filter(g => g.status.abstractGameState === 'Final').map(g => g.gamePk));
+if (!ids.size || !finals.size) throw Error('Empty season');
+const pending = [...ids];
+const rows = [];
+const levels = [4,6,8];
+async function worker() {
+  while (pending.length) {
+    const id = pending.pop();
+    const history = [];
+    for (const year of [2024,2025,2026]) {
+      const data = await get('people/' + id + '/stats?stats=gameLog&group=pitching&sportIds=1&gameType=R&season=' + year);
+      if (!Array.isArray(data.stats)) throw Error('Invalid game logs');
+      history.push(...data.stats.flatMap(g => g.splits).filter(s => s.stat.gamesStarted === 1));
+    }
+    const unique = [...new Map(history.map(s => [s.game.gamePk,s])).values()].sort((a,b) => b.date.localeCompare(a.date));
+    for (const target of unique.filter(s => finals.has(s.game.gamePk))) {
+      const starts = unique.filter(s => s.date < target.date && Number.isInteger(s.stat.battersFaced) && s.stat.battersFaced > 0 && Number.isInteger(s.stat.strikeOuts) && s.stat.strikeOuts >= 0 && s.stat.strikeOuts <= s.stat.battersFaced).slice(0,30);
+      const forecast = project(starts,id ^ target.game.gamePk);
+      const actual = target.stat.strikeOuts;
+      if (!Number.isInteger(actual)) throw Error('Missing strikeout result');
+      rows.push({date:target.date,game:target.game.gamePk,pitcher:id,actual,starts:starts.length,mean:forecast?.mean ?? null,p:forecast?.counts.map(n => n/10000) ?? null,benchmark:forecast ? levels.map(k => starts.filter(s => s.stat.strikeOuts >= k).length/starts.length) : null});
+    }
+  }
+}
+await Promise.all(Array.from({length:4},worker));
+rows.sort((a,b) => a.date.localeCompare(b.date) || a.game-b.game || a.pitcher-b.pitcher);
+function grade(sample) {
+  const scored = sample.filter(r => r.p);
+  const avg = fn => scored.length ? scored.reduce((s,r) => s+fn(r),0)/scored.length : null;
+  return {starts:sample.length,scored:scored.length,mae:avg(r => Math.abs(r.mean-r.actual)),thresholds:levels.map((k,i) => ({
+    k, model:avg(r => (r.p[i]-Number(r.actual>=k))**2), benchmark:avg(r => (r.benchmark[i]-Number(r.actual>=k))**2),
+    bins:Array.from({length:10},(_,b) => {
+      const pool=scored.filter(r => Math.min(9,Math.floor(r.p[i]*10))===b);
+      return {n:pool.length,p:pool.length?pool.reduce((s,r)=>s+r.p[i],0)/pool.length:null,observed:pool.length?pool.filter(r=>r.actual>=k).length/pool.length:null};
+    })
+  }))};
+}
+const report = {generated:new Date().toISOString(),expected:2*finals.size,found:rows.length,all:grade(rows),early:grade(rows.filter(r=>r.date<'2026-08-01')),late:grade(rows.filter(r=>r.date>='2026-08-01'))};
+if (!report.late.scored) throw Error('Missing late-season forecasts');
+await fs.mkdir('data/mlb',{recursive:true});
+await fs.writeFile('data/mlb/replay-2026.json',JSON.stringify(report,null,2)+'\n');
+await fs.writeFile('replay-starts.json',JSON.stringify(rows));
+console.log(JSON.stringify(report));
