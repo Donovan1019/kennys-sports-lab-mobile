@@ -212,6 +212,27 @@ function showReplay() {
   document.querySelector('#replay-status').textContent = sample.scored + ' graded of ' + sample.starts + ' located starts in this period. Full season: ' + replayReport.found + ' located of ' + replayReport.expected + ' expected. Mean absolute error: ' + (sample.mae?.toFixed(2) ?? '—') + ' K.';
   const results = document.querySelector('#replay-results');
   results.replaceChildren();
+  const diagnostic = replayReport.diagnostics?.[replayPeriod.value];
+  if (diagnostic) {
+    const h = document.createElement('h3');
+    h.textContent = 'Workload and opponent tests';
+    const notes = document.createElement('p');
+    notes.textContent = diagnostic.n + ' starts · Average workload error: ' + diagnostic.workloadMAE.toFixed(2) +
+      ' batters. Strikeout error: ' + diagnostic.baseMAE.toFixed(2) + ' K, or ' + diagnostic.knownWorkloadMAE.toFixed(2) +
+      ' K using actual workload (retrospective diagnosis).';
+    results.append(h,notes);
+    const test = document.createElement('p');
+    test.textContent = diagnostic.paired + ' matched starts · Opponent strikeout rate against prior starters of the same hand. Minimum 50 batters, with 200 league-average batters added for stability. Negative changes favor the adjustment.';
+    results.append(test);
+    const measures = [['K absolute error',diagnostic.maeChange],...[4,6,8].map((k,i)=>[k+'+ K Brier',diagnostic.brierChange[i]])];
+    for (const [label,value] of measures) {
+      if (!value) continue;
+      const line = document.createElement('p');
+      line.textContent = label + ' change: ' + value.delta.toFixed(5) +
+        (value.interval ? ' (approx. 95% pitcher-cluster interval ' + value.interval.map(n=>n.toFixed(5)).join(' to ') + ')' : '');
+      results.append(line);
+    }
+  }
   const comparison = replayReport.recency?.[replayPeriod.value];
   if (comparison) {
     const heading = document.createElement('h3');
