@@ -18,15 +18,17 @@ async function get(path) {
     }
   }
 }
+async function replay(season) {
+const cutoff = season + '-08-01';
 const ids = new Set();
 for (let offset = 0; ; offset += 100) {
-  const data = await get('stats?stats=season&group=pitching&season=2026&sportIds=1&gameType=R&playerPool=ALL&limit=100&offset=' + offset);
+  const data = await get('stats?stats=season&group=pitching&season=' + season + '&sportIds=1&gameType=R&playerPool=ALL&limit=100&offset=' + offset);
   const group = data.stats[0];
   if (!group || !Number.isInteger(group.totalSplits)) throw Error('Invalid pitcher index');
   for (const row of group.splits) if (row.stat.gamesStarted > 0) ids.add(row.player.id);
   if (offset + 100 >= group.totalSplits) break;
 }
-const schedule = await get('schedule?sportId=1&season=2026&gameTypes=R&fields=dates,games,gamePk,status,abstractGameState');
+const schedule = await get('schedule?sportId=1&season=' + season + '&gameTypes=R&fields=dates,games,gamePk,status,abstractGameState');
 const finals = new Set(schedule.dates.flatMap(d => d.games).filter(g => g.status.abstractGameState === 'Final').map(g => g.gamePk));
 if (!ids.size || !finals.size) throw Error('Empty season');
 const hands = new Map();
@@ -39,7 +41,7 @@ const pending = [...ids];
 const rows = [];
 const levels = [4,6,8];
 // Compare the same binomial mixture with and without recency weights.
-function recencyForecast(starts, recentWorkload, recentRate, adjustment = 0) {
+function recencyForecast(starts, recentWorkload, recentRate, adjustment = 0, workloadScale = 1) {
   const weights = starts.map((_, index) => 2 ** (-index / 5));
   let strikeouts = 0, batters = 0, workloadMass = 0;
   starts.forEach(({stat}, i) => {
@@ -53,7 +55,7 @@ function recencyForecast(starts, recentWorkload, recentRate, adjustment = 0) {
   let mean = 0;
   starts.forEach(({stat}, i) => {
     const mass = (recentWorkload ? weights[i] : 1) / workloadMass;
-    const n = stat.battersFaced;
+    const n = Math.round(stat.battersFaced * workloadScale);
     mean += mass * n * rate;
     // State 8 collects all outcomes of eight or more strikeouts.
     const dist = [1,0,0,0,0,0,0,0,0];
@@ -71,19 +73,24 @@ async function worker() {
   while (pending.length) {
     const id = pending.pop();
     const history = [];
-    for (const year of [2024,2025,2026]) {
+    for (const year of [season-2,season-1,season]) {
       const data = await get('people/' + id + '/stats?stats=gameLog&group=pitching&sportIds=1&gameType=R&season=' + year);
       if (!Array.isArray(data.stats)) throw Error('Invalid game logs');
-      history.push(...data.stats.flatMap(g => g.splits).filter(s => s.stat.gamesStarted === 1));
+      history.push(...data.stats.flatMap(g => g.splits));
     }
     const unique = [...new Map(history.map(s => [s.game.gamePk,s])).values()].sort((a,b) => b.date.localeCompare(a.date));
-    for (const target of unique.filter(s => finals.has(s.game.gamePk))) {
-      const starts = unique.filter(s => s.date < target.date && Number.isInteger(s.stat.battersFaced) && s.stat.battersFaced > 0 && Number.isInteger(s.stat.strikeOuts) && s.stat.strikeOuts >= 0 && s.stat.strikeOuts <= s.stat.battersFaced).slice(0,30);
+    for (const target of unique.filter(s => s.stat.gamesStarted === 1 && finals.has(s.game.gamePk))) {
+      const starts = unique.filter(s => s.stat.gamesStarted === 1 && s.date < target.date && Number.isInteger(s.stat.battersFaced) && s.stat.battersFaced > 0 && Number.isInteger(s.stat.strikeOuts) && s.stat.strikeOuts >= 0 && s.stat.strikeOuts <= s.stat.battersFaced).slice(0,30);
       const forecast = project(starts,id ^ target.game.gamePk);
       const actual = target.stat.strikeOuts;
       if (!Number.isInteger(actual)) throw Error('Missing strikeout result');
       const experiments = forecast ? Object.fromEntries(Object.entries(variants).map(([name, flags]) => [name,recencyForecast(starts,...flags)])) : null;
-      rows.push({history:forecast ? starts : null,opponent:target.opponent?.id,hand:hands.get(id),bf:target.stat.battersFaced,experiments,date:target.date,game:target.game.gamePk,pitcher:id,actual,starts:starts.length,mean:forecast?.mean ?? null,p:forecast?.counts.map(n => n/10000) ?? null,benchmark:forecast ? levels.map(k => starts.filter(s => s.stat.strikeOuts >= k).length/starts.length) : null});
+      const last = unique.find(s => s.date < target.date);
+      const daysAgo = last ? (Date.parse(target.date)-Date.parse(last.date))/86400000 : Infinity;
+      const role = daysAgo <= 14 && last.stat.gamesStarted === 0 ? 'relief' :
+        daysAgo <= 14 && last.stat.gamesStarted === 1 && Number.isInteger(last.stat.battersFaced) && last.stat.battersFaced <= 15 ? 'short' : null;
+      const limited = role && forecast ? recencyForecast(starts,false,false,0,0.85) : null;
+      rows.push({role,limited,history:forecast ? starts : null,opponent:target.opponent?.id,hand:hands.get(id),bf:target.stat.battersFaced,experiments,date:target.date,game:target.game.gamePk,pitcher:id,actual,starts:starts.length,mean:forecast?.mean ?? null,p:forecast?.counts.map(n => n/10000) ?? null,benchmark:forecast ? levels.map(k => starts.filter(s => s.stat.strikeOuts >= k).length/starts.length) : null});
     }
   }
 }
@@ -151,7 +158,7 @@ function grade(sample) {
     })
   }))};
 }
-const report = {generated:new Date().toISOString(),expected:2*finals.size,found:rows.length,all:grade(rows),early:grade(rows.filter(r=>r.date<'2026-08-01')),late:grade(rows.filter(r=>r.date>='2026-08-01'))};
+const report = {generated:new Date().toISOString(),expected:2*finals.size,found:rows.length,all:grade(rows),early:grade(rows.filter(r=>r.date<cutoff)),late:grade(rows.filter(r=>r.date>=cutoff))};
 function compare(sample) {
   const eligible = sample.filter(r => r.experiments);
   return Object.fromEntries(Object.keys(variants).map(name => {
@@ -161,13 +168,26 @@ function compare(sample) {
 }
 report.recency = {
   halfLifeStarts:5,
-  early:compare(rows.filter(r => r.date < '2026-08-01')),
-  late:compare(rows.filter(r => r.date >= '2026-08-01')),
+  early:compare(rows.filter(r => r.date < cutoff)),
+  late:compare(rows.filter(r => r.date >= cutoff)),
   all:compare(rows)
 };
-report.diagnostics={all:diagnose(rows),early:diagnose(rows.filter(r=>r.date<'2026-08-01')),late:diagnose(rows.filter(r=>r.date>='2026-08-01'))};
+report.diagnostics={all:diagnose(rows),early:diagnose(rows.filter(r=>r.date<cutoff)),late:diagnose(rows.filter(r=>r.date>=cutoff))};
 if (!report.diagnostics.late.paired) throw Error('No eligible opponent splits');
 if (!report.late.scored) throw Error('Missing late-season forecasts');
+report.roleTests={};
+for (const role of ['short','relief']) {
+  const group=rows.filter(r=>r.role===role && r.limited && Number.isInteger(r.bf));
+  const avg=fn=>group.length ? group.reduce((s,r)=>s+fn(r),0)/group.length : null;
+  report.roleTests[role]={n:group.length,expectedBF:avg(r=>r.expectedBF),actualBF:avg(r=>r.bf),
+    base6:avg(r=>(r.experiments.equal.p[1]-Number(r.actual>=6))**2),
+    limited6:avg(r=>(r.limited.p[1]-Number(r.actual>=6))**2)};
+}
+return {report,rows};
+}
+const validation=await replay(2025);
+const {report,rows}=await replay(2026);
+report.validation2025={found:validation.report.found,expected:validation.report.expected,diagnostics:validation.report.diagnostics,roleTests:validation.report.roleTests};
 await fs.mkdir('data/mlb',{recursive:true});
 await fs.writeFile('data/mlb/replay-2026.json',JSON.stringify(report,null,2)+'\n');
 await fs.writeFile('replay-starts.json',JSON.stringify(rows));
