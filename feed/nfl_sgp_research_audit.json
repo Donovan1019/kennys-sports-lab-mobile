@@ -1,79 +1,78 @@
 {
-  "generated_at": "2026-12-20T22:55:34.422Z",
+  "generated_at": "2026-12-21T22:17:17.604Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "games_examined": 4,
+  "games_examined": 13,
   "combinations_examined": 200,
-  "simulated": 56,
-  "blocked": 144,
+  "simulated": 141,
+  "blocked": 59,
   "reasons": {
-    "Fewer than five complete same-game samples": 136,
-    "Player not uniquely matched: Justin Jefferson": 8
+    "Fewer than five complete same-game samples": 59
   },
   "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
     {
-      "event": "Detroit Lions @ Minnesota Vikings",
-      "kickoff": "2026-12-21T01:20:00Z",
+      "event": "New England Patriots @ Kansas City Chiefs",
+      "kickoff": "2026-12-22T01:15:00Z",
       "legs": [
         {
-          "player": "Jared Goff",
+          "player": "Patrick Mahomes",
           "market": "player_pass_yds",
           "selection": "Over",
-          "point": 238.5
+          "point": 229.5
         },
         {
-          "player": "Jameson Williams",
-          "market": "player_reception_yds",
-          "selection": "Over",
-          "point": 48.5
-        }
-      ],
-      "joint_rate": 0.5285,
-      "trials": 2000,
-      "paired_events": 21
-    },
-    {
-      "event": "Detroit Lions @ Minnesota Vikings",
-      "kickoff": "2026-12-21T01:20:00Z",
-      "legs": [
-        {
-          "player": "Jared Goff",
-          "market": "player_pass_yds",
-          "selection": "Over",
-          "point": 245.5
-        },
-        {
-          "player": "Jameson Williams",
-          "market": "player_reception_yds",
-          "selection": "Over",
-          "point": 48.5
-        }
-      ],
-      "joint_rate": 0.515,
-      "trials": 2000,
-      "paired_events": 21
-    },
-    {
-      "event": "Detroit Lions @ Minnesota Vikings",
-      "kickoff": "2026-12-21T01:20:00Z",
-      "legs": [
-        {
-          "player": "Kirk Cousins",
-          "market": "player_pass_tds",
-          "selection": "Over",
-          "point": 1.5
-        },
-        {
-          "player": "Cody White",
-          "market": "player_reception_yds",
+          "player": "Rashee Rice",
+          "market": "player_receptions",
           "selection": "Over",
           "point": 3.5
         }
       ],
-      "joint_rate": 0.503,
+      "joint_rate": 0.769,
       "trials": 2000,
-      "paired_events": 8
+      "paired_events": 17
+    },
+    {
+      "event": "New England Patriots @ Kansas City Chiefs",
+      "kickoff": "2026-12-22T01:15:00Z",
+      "legs": [
+        {
+          "player": "Xavier Worthy",
+          "market": "player_reception_yds",
+          "selection": "Over",
+          "point": 14.5
+        },
+        {
+          "player": "Rashee Rice",
+          "market": "player_receptions",
+          "selection": "Over",
+          "point": 3.5
+        }
+      ],
+      "joint_rate": 0.725,
+      "trials": 2000,
+      "paired_events": 18
+    },
+    {
+      "event": "New England Patriots @ Kansas City Chiefs",
+      "kickoff": "2026-12-22T01:15:00Z",
+      "legs": [
+        {
+          "player": "Patrick Mahomes",
+          "market": "player_rush_yds",
+          "selection": "Over",
+          "point": 5.5
+        },
+        {
+          "player": "Kenneth Walker III",
+          "market": "player_receptions",
+          "selection": "Over",
+          "point": 2.5
+        }
+      ],
+      "joint_rate": 0.7065,
+      "trials": 2000,
+      "paired_events": 10
     }
   ]
 }
