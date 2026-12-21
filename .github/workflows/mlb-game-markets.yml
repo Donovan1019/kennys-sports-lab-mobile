@@ -1,0 +1,30 @@
+name: MLB historical game markets
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/mlb-game-markets.mjs
+      - .github/workflows/mlb-game-markets.yml
+permissions:
+  contents: write
+concurrency:
+  group: mlb-game-market-replay
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/mlb-game-markets.mjs
+      - name: Publish replay scores
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/mlb/game-market-replay.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish historical MLB market scores"
+          git pull --rebase origin main
+          git push origin HEAD:main
