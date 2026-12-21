@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MLB season lab · Kenny’s Sports Lab</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#101311;color:#eff4ef}main{max-width:70rem;margin:auto;padding:1rem}a,th{color:#baff55}select,button{font:inherit;padding:.5rem;background:#202820;color:inherit;border:1px solid #688158;border-radius:.4rem}label{display:inline-block;margin:.3rem}section{overflow:auto;border-radius:.6rem;background:#192019}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:.65rem;white-space:nowrap;border-bottom:1px solid #344434}th:first-child,td:first-child{text-align:left}p{line-height:1.5}
+</style></head><body><main><a href="./index.html">← Sports Lab</a><h1>MLB season lab</h1>
+<label>Regular season <select id="season"><option>2026</option><option>2025</option><option>2024</option></select></label>
+<label>Rank by <select id="metric"><option value="diff">Run differential</option><option value="scored">Runs scored per game</option><option value="allowed">Runs allowed per game</option><option value="wins">Wins</option></select></label>
+<button id="refresh">Refresh</button><p id="status" role="status"></p><section aria-label="Team comparisons" tabindex="0"><table><thead><tr><th>Team</th><th>W–L</th><th>Runs/game</th><th>Allowed/game</th><th>Run diff.</th><th>Home</th><th>Away</th></tr></thead><tbody></tbody></table></section>
+<p>Run differential is runs scored minus runs allowed across the regular season. Compare scoring and prevention per game to separate strong offenses from strong pitching and defense.</p><a id="source">MLB standings data</a></main>
+<script>
+const season = document.querySelector('#season');
+const metric = document.querySelector('#metric');
+const statusLine = document.querySelector('#status');
+const body = document.querySelector('tbody');
+let teams = [];
+let generation = 0;
+function split(record, type) {
+  const item = record.records?.splitRecords?.find(row => row.type === type);
+  return item ? item.wins + '–' + item.losses : '—';
+}
+function render() {
+  body.replaceChildren();
+  const key = metric.value;
+  const direction = key === 'allowed' ? 1 : -1;
+  const sorted = teams.slice().sort((a,b) => direction * (a[key]-b[key]) || a.name.localeCompare(b.name));
+  for (const team of sorted) {
+    const row = body.insertRow();
+    for (const value of [team.name, team.record, team.scored.toFixed(2), team.allowed.toFixed(2), team.diff, team.home, team.away]) row.insertCell().textContent = value;
+  }
+}
+async function refresh() {
+  const request = ++generation;
+  const year = season.value;
+  const url = 'https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=' + year;
+  document.querySelector('#source').href = url;
+  teams = [];
+  render();
+  statusLine.textContent = 'Loading ' + year + ' standings…';
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw Error();
+    const data = await response.json();
+    if (request !== generation) return;
+    for (const division of data.records || []) {
+      for (const r of division.teamRecords || []) {
+        if (!r.team?.name || ![r.wins,r.losses,r.runsScored,r.runsAllowed].every(Number.isFinite)) continue;
+        const games = r.gamesPlayed ?? (r.wins + r.losses);
+        if (!(games > 0)) continue;
+        teams.push({name:r.team.name,wins:r.wins,record:r.wins+'–'+r.losses,scored:r.runsScored/games,allowed:r.runsAllowed/games,diff:r.runsScored-r.runsAllowed,home:split(r,'home'),away:split(r,'away')});
+      }
+    }
+    render();
+    statusLine.textContent = teams.length ? year + ' regular season · ' + teams.length + ' teams · MLB Stats API' : 'Season records unavailable for ' + year + '.';
+  } catch {
+    if (request === generation) statusLine.textContent = 'MLB standings unavailable. Tap Refresh to retry.';
+  }
+}
+season.onchange = refresh;
+metric.onchange = render;
+document.querySelector('#refresh').onclick = refresh;
+refresh();
+</script></body></html>
