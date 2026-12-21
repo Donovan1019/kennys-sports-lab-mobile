@@ -212,6 +212,31 @@ function showReplay() {
   document.querySelector('#replay-status').textContent = sample.scored + ' graded of ' + sample.starts + ' located starts in this period. Full season: ' + replayReport.found + ' located of ' + replayReport.expected + ' expected. Mean absolute error: ' + (sample.mae?.toFixed(2) ?? '—') + ' K.';
   const results = document.querySelector('#replay-results');
   results.replaceChildren();
+  const comparison = replayReport.recency?.[replayPeriod.value];
+  if (comparison) {
+    const heading = document.createElement('h3');
+    heading.textContent = 'Recent starts experiment';
+    const caption = document.createElement('p');
+    caption.textContent = 'Weights halve every five starts. Each row uses the same starts and exact probabilities. Lower scores are better.';
+    const wrapper = document.createElement('section');
+    wrapper.tabIndex = 0;
+    const table = document.createElement('table');
+    const header = table.createTHead().insertRow();
+    for (const label of ['Weighting','MAE (K)','4+ Brier','6+ Brier','8+ Brier']) {
+      const cell = document.createElement('th');
+      cell.textContent = label;
+      header.append(cell);
+    }
+    const tbody = table.createTBody();
+    const labels = {equal:'Equal weights',workload:'Recent workload',rate:'Recent K rate',both:'Both weighted'};
+    for (const [key, label] of Object.entries(labels)) {
+      const score = comparison[key];
+      const row = tbody.insertRow();
+      for (const value of [label,score.mae?.toFixed(3),...score.brier.map(n => n?.toFixed(4))]) row.insertCell().textContent = value ?? '—';
+    }
+    wrapper.append(table);
+    results.append(heading,caption,wrapper);
+  }
   for (const t of sample.thresholds) {
     const block = document.createElement('details');
     const title = document.createElement('summary');
