@@ -162,6 +162,17 @@ const Finder=(()=>{
     return rows.filter(x=>x.clean&&x.ev>0&&x.sim.p>.5)
         .sort((a,b)=>Number(b.r.book==='onyx')-Number(a.r.book==='onyx')||b.sim.p-a.sim.p||b.ev-a.ev);
   }
+  function pickNote(card,x){
+    const {p,r,model,sim}=x;
+    const label=x.market.toLowerCase();
+    const key={Points:'FG attempts',Rebounds:'Rebounds',Assists:'Assists',Threes:'3PT attempts'}[x.market];
+    const volume=p.shares.find(s=>s.key===key);
+    const evidence=volume ? ' Accounts for '+pc(volume.share)+' of reported team '+key.toLowerCase()+'.' : '';
+    node(card,'b','Why this pick?');
+    node(card,'p',p.player+' has '+x.current+' '+label+'.'+evidence+' With '+fmt(model.left)+' minutes projected to play, the model expects '+fmt(model.finish)+' against a line of '+r.line+'.');
+    const risk=p.flags.length ? p.flags.join(' · ')+'. ' : '';
+    node(card,'p',risk+'At '+signed(r.price)+', the '+r.side+' needs to hit '+pc(x.cost)+' of the time to break even. The regulation simulation gives it '+pc(sim.p)+'. Under the model’s adverse minutes and production assumptions, the estimate is '+pc(sim.stress)+'. '+(sim.p<=x.cost?'The price is too steep at this estimate.':sim.stress<=x.cost?'The price advantage disappears in that scenario.':'The estimate still clears the price in that scenario.'));
+  }
   function watchSummary(card,x){
         const {r}=x;
         node(card,'h2',r.player+' · '+r.side.toUpperCase()+' '+r.line+' '+x.market);
@@ -169,6 +180,7 @@ const Finder=(()=>{
         const room=Math.floor(r.line)-x.current;
         node(card,'p',x.current+' now · '+(r.side==='over'?'Needs '+(room+1)+' more':'Can add at most '+room+' more')+' to hit.');
         node(card,'small',pc(x.sim.p)+' estimated chance in regulation · '+fmt(x.model.finish)+' projected · Price checked '+et(r.at));
+    pickNote(card,x);
   }
   function playerCard(box,game,p,rows){
     const card=node(box,'article','');
@@ -214,6 +226,7 @@ const Finder=(()=>{
     if(p?.flags.length)node(card,'p',p.flags.join(' · '),'risk');
     if(Number.isFinite(x.periodFinish))node(card,'small','Period pace estimate '+fmt(x.periodFinish)+' · Assumes even remaining rotation. No simulation.');
     if(sim){
+      pickNote(card,x);
       node(card,'p',fmt(model.finish)+' projected · '+fmt(model.left)+' min left · '+model.n+' prior games');
       node(card,'small','20,000 trials · '+pc(sim.p)+' model · '+pc(x.cost)+' break-even'+(x.fair!=null?' · '+pc(x.fair)+' no-vig':' · Opposite price unverified'));
       node(card,'small','If playing time changes · −5 min '+fmt(model.current+Math.max(0,model.left-5)*model.rate)+' projected · +4 min OT scenario '+pc(sim.extra));
