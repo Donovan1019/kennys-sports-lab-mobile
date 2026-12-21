@@ -3,9 +3,14 @@
 <style>
 :root{color-scheme:dark;font:16px system-ui;background:#101311;color:#eff4ef}main{max-width:70rem;margin:auto;padding:1rem}a,th{color:#baff55}select,button{font:inherit;padding:.5rem;background:#202820;color:inherit;border:1px solid #688158;border-radius:.4rem}label{display:inline-block;margin:.3rem}section{overflow:auto;border-radius:.6rem;background:#192019}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:.65rem;white-space:nowrap;border-bottom:1px solid #344434}th:first-child,td:first-child{text-align:left}p{line-height:1.5}
 </style></head><body><main><a href="./index.html">← Sports Lab</a><h1>MLB season lab</h1>
-<label>Regular season <select id="season"><option>2026</option><option>2025</option><option>2024</option></select></label>
+<label>Season <select id="season"><option>2027</option><option>2026</option><option>2025</option><option>2024</option></select></label>
+<label id="basis-label">Team comparison <select id="basis"><option value="auto">Latest available for season</option><option value="current">Selected regular season</option><option value="prior">Previous regular season</option></select></label>
 <label>Rank by <select id="metric"><option value="diff">Run differential</option><option value="scored">Runs scored per game</option><option value="allowed">Runs allowed per game</option><option value="wins">Wins</option></select></label>
-<button id="refresh">Refresh</button><p id="status" role="status"></p><section aria-label="Team comparisons" tabindex="0"><table><thead><tr><th>Team</th><th>W–L</th><th>Runs/game</th><th>Allowed/game</th><th>Run diff.</th><th>Home</th><th>Away</th></tr></thead><tbody></tbody></table></section>
+<button id="refresh">Refresh</button><div id="schedule-panel"><h2>2027 game calendar</h2>
+<label>Competition <select id="competition"><option value="R">Regular season</option><option value="S">Spring training</option></select></label>
+<label>Game day <select id="game-day" disabled></select></label>
+<p id="schedule-status" role="status"></p><ul id="games"></ul></div>
+<h2>Team comparisons</h2><p id="status" role="status"></p><section aria-label="Team comparisons" tabindex="0"><table><thead><tr><th>Team</th><th>W–L</th><th>Runs/game</th><th>Allowed/game</th><th>Run diff.</th><th>Home</th><th>Away</th></tr></thead><tbody></tbody></table></section>
 <p>Run differential is runs scored minus runs allowed across the regular season. Compare scoring and prevention per game to separate strong offenses from strong pitching and defense.</p><a id="source">MLB standings data</a></main>
 <script>
 const season = document.querySelector('#season');
@@ -28,9 +33,9 @@ function render() {
     for (const value of [team.name, team.record, team.scored.toFixed(2), team.allowed.toFixed(2), team.diff, team.home, team.away]) row.insertCell().textContent = value;
   }
 }
-async function refresh() {
+async function refresh(usePrior = false) {
   const request = ++generation;
-  const year = season.value;
+  const year = Number(season.value) - (usePrior === true || document.querySelector('#basis').value === 'prior' ? 1 : 0);
   const url = 'https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=' + year;
   document.querySelector('#source').href = url;
   teams = [];
@@ -49,14 +54,81 @@ async function refresh() {
         teams.push({name:r.team.name,wins:r.wins,record:r.wins+'–'+r.losses,scored:r.runsScored/games,allowed:r.runsAllowed/games,diff:r.runsScored-r.runsAllowed,home:split(r,'home'),away:split(r,'away')});
       }
     }
+    if (!teams.length && !usePrior && basis.value === "auto") return refresh(true);
     render();
-    statusLine.textContent = teams.length ? year + ' regular season · ' + teams.length + ' teams · MLB Stats API' : 'Season records unavailable for ' + year + '.';
+    statusLine.textContent = teams.length ? year + (year < Number(season.value) ? ' prior-season baseline · ' : ' regular season · ') + teams.length + ' teams · MLB Stats API' : 'No completed regular-season records available for ' + year + '. Select Previous regular season for a baseline.';
   } catch {
     if (request === generation) statusLine.textContent = 'MLB standings unavailable. Tap Refresh to retry.';
   }
 }
-season.onchange = refresh;
+const panel = document.querySelector('#schedule-panel');
+const competition = document.querySelector('#competition');
+const day = document.querySelector('#game-day');
+const calendarStatus = document.querySelector('#schedule-status');
+const gamesList = document.querySelector('#games');
+const timeET = new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
+const dateET = new Intl.DateTimeFormat('en-CA', {timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
+let scheduleRequest = 0;
+let slates = [];
+function renderGames() {
+  gamesList.replaceChildren();
+  const slate = slates.find(s => s.date === day.value);
+  if (!slate) return;
+  calendarStatus.textContent = slate.games.length + ' games · Times Eastern · MLB Stats API';
+  for (const game of [...slate.games].sort((a,b) => a.gameDate.localeCompare(b.gameDate))) {
+    const {away, home} = game.teams;
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = 'https://www.mlb.com/gameday/' + game.gamePk;
+    link.textContent = away.team.name + ' at ' + home.team.name;
+    const start = new Date(game.gameDate);
+    const time = game.status?.startTimeTBD || !Number.isFinite(start.getTime()) ? 'Time TBD' : timeET.format(start) + ' ET';
+    const pitchers = document.createElement('div');
+    pitchers.textContent = 'Probable starters (away / home): ' + (away.probablePitcher?.fullName || 'TBD') + ' / ' + (home.probablePitcher?.fullName || 'TBD');
+    item.append(link, ' · ' + time + ' · ' + (game.status?.detailedState || 'Status unavailable'), pitchers);
+    gamesList.append(item);
+  }
+}
+async function loadCalendar() {
+  const request = ++scheduleRequest;
+  panel.hidden = season.value !== '2027';
+  if (panel.hidden) return;
+  const previous = day.value;
+  slates = [];
+  day.replaceChildren();
+  day.disabled = true;
+  gamesList.replaceChildren();
+  calendarStatus.textContent = 'Loading MLB schedule…';
+  try {
+    const response = await fetch('https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2027&gameTypes=' + competition.value + '&hydrate=probablePitcher&fields=dates,date,games,gamePk,gameDate,gameType,status,detailedState,startTimeTBD,teams,away,home,team,name,probablePitcher,fullName');
+    if (!response.ok) throw Error();
+    const data = await response.json();
+    if (request !== scheduleRequest) return;
+    slates = (data.dates || []).map(s => ({date:s.date, games:(s.games || []).filter(g => g.gameType === competition.value)})).filter(s => s.games.length).sort((a,b) => a.date.localeCompare(b.date));
+    if (!slates.length) {
+      calendarStatus.textContent = 'MLB has returned no dates for this competition. Refresh to check again.';
+      return;
+    }
+    for (const s of slates) day.add(new Option(s.date, s.date));
+    const today = dateET.format(new Date());
+    day.value = (slates.find(s => s.date === previous) || slates.find(s => s.date >= today) || slates[slates.length-1]).date;
+    day.disabled = false;
+    renderGames();
+  } catch {
+    if (request === scheduleRequest) calendarStatus.textContent = 'Schedule unavailable. Tap Refresh to retry.';
+  }
+}
+const basis = document.querySelector('#basis');
+function loadSeason() {
+  basis.value = season.value === '2027' ? 'auto' : 'current';
+  refresh();
+  loadCalendar();
+}
+season.onchange = loadSeason;
+basis.onchange = () => refresh();
+day.onchange = renderGames;
+competition.onchange = loadCalendar;
 metric.onchange = render;
-document.querySelector('#refresh').onclick = refresh;
-refresh();
+document.querySelector('#refresh').onclick = () => { refresh(); loadCalendar(); };
+loadSeason();
 </script></body></html>
