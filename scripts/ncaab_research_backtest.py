@@ -6,6 +6,7 @@ import json
 import math
 import pathlib
 import statistics
+from zoneinfo import ZoneInfo
 
 SOURCE = pathlib.Path("data/ncaab_espn_history.json")
 OUTPUT = pathlib.Path("data/ncaab_research.json")
@@ -63,6 +64,8 @@ def evaluate(games):
             b_est = pace * (boff + adef) / 200
             evaluated.append({"date": day, "event_id": g["event_id"],
                               "a_id": team_key(a), "b_id": team_key(b), "season": season,
+                              "a_location": a.get("homeAway") if {a.get("homeAway"), b.get("homeAway")} == {"home", "away"} else None,
+                              "neutral_site": g.get("neutral_site"),
                               "a_actual": a["points"], "b_actual": b["points"],
                               "a_pred": round(a_est, 3), "b_pred": round(b_est, 3),
                               "total_actual": a["points"] + b["points"],
@@ -93,6 +96,64 @@ def summarize(rows):
             "minimum_evaluations_for_research": 200,
             "minimum_prior_games_per_team": MIN_HISTORY}
 
+def road_dog_replay(rows, games, quotes):
+    """One paired DraftKings snapshot per game, with earlier-date model inputs."""
+    by_fixture = collections.defaultdict(list)
+    for row in rows:
+        game = games[row["event_id"]]
+        sides = {t.get("homeAway"): t for t in game["teams"]}
+        if set(sides) != {"home", "away"}:
+            continue
+        key = (row["date"], sides["home"]["name"], sides["away"]["name"])
+        home_sign = 1 if row["a_id"] == sides["home"]["id"] else -1
+        by_fixture[key].append((row, home_sign))
+    paired = collections.defaultdict(lambda: collections.defaultdict(list))
+    eastern = ZoneInfo("America/New_York")
+    for q in quotes:
+        if q.get("bookmaker") != "draftkings" or q.get("market") not in {"h2h", "spreads"}:
+            continue
+        try:
+            start = dt.datetime.fromisoformat(q["event_start"].replace("Z", "+00:00"))
+            seen = dt.datetime.fromisoformat(q["captured_at"].replace("Z", "+00:00"))
+            if not (start.utcoffset() is not None and seen.utcoffset() is not None and seen < start):
+                continue
+            day = start.astimezone(eastern).date()
+            if seen.astimezone(eastern).date() != day:
+                continue
+            price = q["second_price"]
+            if type(price) not in (int, float) or not math.isfinite(price) or abs(price) < 100:
+                continue
+            fixture = (day.isoformat(), q["home"], q["away"])
+            if len(by_fixture.get(fixture, [])) == 1:
+                paired[(fixture, seen, q["event_id"], start)][q["market"]].append(q)
+        except (KeyError, ValueError, TypeError):
+            continue
+    latest = {}
+    for (fixture, seen, eid, start), markets in paired.items():
+        if len(markets["spreads"]) != 1 or len(markets["h2h"]) != 1:
+            continue
+        if fixture not in latest or seen > latest[fixture][0]:
+            latest[fixture] = (seen, markets)
+    groups = {}
+    for fixture, (_, markets) in latest.items():
+        spread, ml = markets["spreads"][0], markets["h2h"][0]
+        point = spread.get("point")
+        if type(point) not in (int, float) or not math.isfinite(point) or point >= 0:
+            continue
+        row, sign = by_fixture[fixture][0]
+        away_projection = sign * (row["b_pred"] - row["a_pred"])
+        if away_projection - point <= 0:
+            continue
+        venue = {True: "neutral", False: "road"}.get(row.get("neutral_site"), "unknown")
+        g = groups.setdefault(venue, {"games": 0, "spread_units": 0, "ml_units": 0})
+        away_margin = sign * (row["b_actual"] - row["a_actual"])
+        g["games"] += 1
+        for field, result, quote in (("spread_units", away_margin-point, spread), ("ml_units", away_margin, ml)):
+            price = quote["second_price"]
+            profit = price / 100 if price > 0 else 100 / -price
+            g[field] += profit if result > 0 else -1 if result < 0 else 0
+    return {"matched_games": len(latest), "groups": groups}
+
 def main():
     source = json.loads(SOURCE.read_text())
     unique = {}
@@ -112,6 +173,9 @@ def main():
                               "No market-implied priors, injuries or roster adjustments",
                               "No probability, fair odds, EV, SGP or Diamond Plays"],
               "evaluations": rows[-2000:]}
+    archive = pathlib.Path("feed/basketball_ncaab_core_movement_archive.json")
+    if archive.exists():
+        output["road_dog_replay"] = road_dog_replay(rows, unique, json.loads(archive.read_text())["quotes"])
     OUTPUT.write_text(json.dumps(output, separators=(",", ":")) + "\n")
     print(json.dumps({k: output[k] for k in ("historical_games", "usable_games", "teams_observed", "walk_forward")}, indent=2))
 
