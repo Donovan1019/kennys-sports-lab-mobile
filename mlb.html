@@ -11,7 +11,11 @@
 <label>Game day <select id="game-day" disabled></select></label>
 <p id="schedule-status" role="status"></p><ul id="games"></ul></div>
 <h2>Team comparisons</h2><p id="status" role="status"></p><section aria-label="Team comparisons" tabindex="0"><table><thead><tr><th>Team</th><th>W–L</th><th>Runs/game</th><th>Allowed/game</th><th>Run diff.</th><th>Home</th><th>Away</th></tr></thead><tbody></tbody></table></section>
-<p>Run differential is runs scored minus runs allowed across the regular season. Compare scoring and prevention per game to separate strong offenses from strong pitching and defense.</p><a id="source">MLB standings data</a></main>
+<p>Run differential is runs scored minus runs allowed across the regular season. Compare scoring and prevention per game to separate strong offenses from strong pitching and defense.</p><a id="source">MLB standings data</a><details id="replay"><summary>2026 strikeout replay results</summary>
+<p>Actual starter assumed known. Each prediction uses up to 30 earlier starts. Lower Brier scores indicate better probability forecasts. Benchmark probabilities come from the pitcher's historical hit rates.</p>
+<label>Period <select id="replay-period"><option value="late">August through season end</option><option value="early">Season start through July</option><option value="all">Full regular season</option></select></label>
+<p id="replay-status" role="status"></p><div id="replay-results"></div>
+<a href="https://github.com/Donovan1019/kennys-sports-lab-mobile/actions/workflows/mlb-replay-2026.yml">Replay runs and per-start downloads</a></details></main>
 <script>
 const season = document.querySelector('#season');
 const metric = document.querySelector('#metric');
@@ -200,6 +204,41 @@ async function loadCalendar() {
     if (request === scheduleRequest) calendarStatus.textContent = 'Schedule unavailable. Tap Refresh to retry.';
   }
 }
+let replayReport;
+const replayPeriod = document.querySelector('#replay-period');
+function showReplay() {
+  if (!replayReport) return;
+  const sample = replayReport[replayPeriod.value];
+  document.querySelector('#replay-status').textContent = sample.scored + ' graded of ' + sample.starts + ' located starts in this period. Full season: ' + replayReport.found + ' located of ' + replayReport.expected + ' expected. Mean absolute error: ' + (sample.mae?.toFixed(2) ?? '—') + ' K.';
+  const results = document.querySelector('#replay-results');
+  results.replaceChildren();
+  for (const t of sample.thresholds) {
+    const block = document.createElement('details');
+    const title = document.createElement('summary');
+    title.textContent = t.k + '+ K · Brier ' + (t.model?.toFixed(4) ?? '—') + ' · benchmark ' + (t.benchmark?.toFixed(4) ?? '—');
+    block.append(title);
+    for (const b of t.bins.filter(bin => bin.n)) {
+      const line = document.createElement('p');
+      line.textContent = (100*b.p).toFixed(1) + '% predicted · ' + (100*b.observed).toFixed(1) + '% observed · ' + b.n + ' starts';
+      block.append(line);
+    }
+    results.append(block);
+  }
+}
+replayPeriod.onchange = showReplay;
+document.querySelector('#replay').addEventListener('toggle', async event => {
+  if (!event.target.open || replayReport) return;
+  const status = document.querySelector('#replay-status');
+  status.textContent = 'Loading replay…';
+  try {
+    const response = await fetch('https://raw.githubusercontent.com/Donovan1019/kennys-sports-lab-mobile/main/data/mlb/replay-2026.json',{cache:'no-cache'});
+    if (!response.ok) throw Error();
+    replayReport = await response.json();
+    showReplay();
+  } catch {
+    status.textContent = 'Scorecard unavailable. Check the replay workflow for its latest result.';
+  }
+});
 const basis = document.querySelector('#basis');
 function loadSeason() {
   basis.value = season.value === '2027' ? 'auto' : 'current';
