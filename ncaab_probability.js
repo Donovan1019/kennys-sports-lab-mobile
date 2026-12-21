@@ -4,6 +4,23 @@
 const norm=s=>String(s||'').toLowerCase().replace(/\bst\.?\b/gi,'state').replace(/[^a-z0-9]/g,'');
 const erf=x=>{const sign=x<0?-1:1;const z=Math.abs(x),t=1/(1+.3275911*z);return sign*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-z*z))};
 const cdf=z=>(1+erf(z/Math.sqrt(2)))/2;
+// Positive residual means the designated home team outperformed the projection.
+function homeResidual(row){
+ if(row.a_location!=='home' && row.a_location!=='away')return null;
+ const error=(row.a_actual-row.b_actual)-(row.a_pred-row.b_pred);
+ return row.a_location==='home'?error:-error;
+}
+function venueAudit(train,test){
+ const residuals=(rows,neutral)=>rows.filter(r=>r.neutral_site===neutral).map(homeResidual).filter(Number.isFinite);
+ const training=residuals(train,false),later=residuals(test,false);
+ const neutral=residuals(test,true);
+ const mean=xs=>xs.length?xs.reduce((sum,x)=>sum+x,0)/xs.length:null;
+ const offset=mean(training);
+ return {training:training.length,courts:later.length,neutral:neutral.length,unknown:test.length-later.length-neutral.length,
+   offset,unadjusted:mean(later.map(Math.abs)),
+   adjusted:offset===null?null:mean(later.map(x=>Math.abs(x-offset))),
+   neutralError:mean(neutral.map(Math.abs))};
+}
 function independentHoldout(rows){
  const clean=(rows||[]).filter(r=>typeof r.date==='string'&&[r.a_pred,r.b_pred,r.a_actual,r.b_actual].every(Number.isFinite)).slice().sort((a,b)=>a.date.localeCompare(b.date));
  const days=[...new Set(clean.map(r=>r.date))];
@@ -24,9 +41,9 @@ function independentHoldout(rows){
   const bin=bins[Math.min(9,Math.floor(p*10))];bin.n++;bin.p+=p;bin.w+=win;
  }
  const calibration=bins.filter(b=>b.n>=10).map(b=>({n:b.n,predicted:b.p/b.n,observed:b.w/b.n}));
- const baseline=test.reduce((n,r)=>n+(r.a_actual>r.b_actual?1:0),0)/test.length;
+ const baseline=train.reduce((n,r)=>n+(r.a_actual>r.b_actual?1:0),0)/train.length;
  const baselineBrier=test.reduce((v,r)=>v+(baseline-(r.a_actual>r.b_actual?1:0))**2,0)/test.length;
- return {ready:false,reason:'HOLDOUT_AUDIT_ONLY_NOT_CALIBRATED',trainGames:train.length,testGames:test.length,cutoffDate:boundary,sigma,brier:brier/test.length,logLoss:logLoss/test.length,baselineBrier,calibration};
+ return {ready:false,reason:'HOLDOUT_AUDIT_ONLY_NOT_CALIBRATED',trainGames:train.length,testGames:test.length,cutoffDate:boundary,venue:venueAudit(train,test),baseline,sigma,brier:brier/test.length,logLoss:logLoss/test.length,baselineBrier,calibration};
 }
 function audit(research){
  const rows=(research?.evaluations||[]).filter(r=>[r.a_pred,r.b_pred,r.a_actual,r.b_actual].every(Number.isFinite));
