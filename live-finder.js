@@ -1,7 +1,7 @@
 'use strict';
 const Finder=(()=>{
   const $=id=>document.getElementById(id);
-  const tabs=['Player Pulse','Top 10','Diamond','Overs','Unders','Halftime','Periods','Mistakes','Reversals','Alternates','Traps','Watchlist','Results'];
+  const tabs=['Players to Watch','Player Pulse','Top 10','Diamond','Overs','Unders','Halftime','Periods','Mistakes','Reversals','Alternates','Traps','Watchlist','Results'];
   const fmt=x=>x.toFixed(1),pc=x=>fmt(100*x)+'%',signed=x=>(x>0?'+':'')+x;
   const et=t=>new Date(t).toLocaleTimeString('en-US',{timeZone:'America/New_York'})+' ET';
   const node=(root,tag,text,cls)=>{const x=document.createElement(tag);x.textContent=text;if(cls)x.className=cls;root.append(x);return x};
@@ -17,7 +17,8 @@ const Finder=(()=>{
   }
   $('lookup').oninput=()=>draw();
   function reset(sport,id,idle=false){
-    if(sport!==league)$('lookup').value='';
+    mode=tabs[0];
+    $('lookup').value='';
     seq=id;league=sport;events=[];feed=db=null;failed=0;busy=!idle;start=Date.now();simulations.clear();
     status=idle?'Tap Check snapshot.':'Checking active games…';draw();
   }
@@ -234,6 +235,27 @@ const Finder=(()=>{
     const expiry=Math.min(...active.map(e=>e.at+120000),...rows.map(x=>x.r.at+120000));
     if(Number.isFinite(expiry))timer=setTimeout(draw,Math.max(1,expiry-now+2));
     $('health').textContent=(events.length&&!active.length?'Stats expired · Check snapshot again.':status)+' · '+rows.length+' fresh player totals · '+rows.filter(x=>x.sim).length+' simulated'+(local?'':' · Storage unavailable');
+    if(mode==='Players to Watch'){
+      const ranked=rows.filter(x=>x.clean&&x.ev>0&&x.sim.p>.5&&
+        Pulse.norm([x.r.player,x.p.team,x.market].join(' ')).includes(q))
+        .sort((a,b)=>Number(b.r.book==='onyx')-Number(a.r.book==='onyx')||b.sim.p-a.sim.p||b.ev-a.ev);
+      const shown=new Set();
+      for(const x of ranked){
+        if(shown.has(x.p.key))continue;
+        shown.add(x.p.key);
+        const {r}=x,card=node(box,'article','');
+        node(card,'h2',r.player+' · '+r.side.toUpperCase()+' '+r.line+' '+x.market);
+        node(card,'small',r.book+' '+signed(r.price)+' · Full game · '+x.game.detail);
+        const room=Math.floor(r.line)-x.current;
+        node(card,'p',x.current+' now · '+(r.side==='over'?'Needs '+(room+1)+' more':'Can add at most '+room+' more')+' to hit.');
+        node(card,'small',pc(x.sim.p)+' estimated chance in regulation · '+fmt(x.model.finish)+' projected · Price checked '+et(r.at));
+        if(shown.size===5)break;
+      }
+      if(!shown.size)node(box,'p',busy?'Checking live players and lines…':!feed&&!events.length?status:
+        q?'No qualifying players match your search.':!rows.length?'No fresh player lines to watch. Check the snapshot status below or request new odds.':
+        'Pass for now. No matched player line meets the model checks.');
+      return;
+    }
     if(mode==='Results'){results(box);return}
     if(['Player Pulse','Reversals','Traps','Watchlist'].includes(mode)){
       const list=active.flatMap(game=>game.players.map(p=>({game,p}))).filter(({p})=>
