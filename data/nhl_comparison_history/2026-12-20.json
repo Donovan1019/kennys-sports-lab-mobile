@@ -1,21 +1,20 @@
 {
   "date": "2026-12-20",
-  "updated_at": "2026-12-21T00:18:31.137472+00:00",
+  "updated_at": "2026-12-21T01:16:44.656718+00:00",
   "providers": {
     "puckcast": {
       "status": "UNVERIFIED",
-      "matched": 1,
+      "matched": 0,
       "scheduled": 9
     },
     "puckpreview": {
       "status": "UNVERIFIED",
-      "matched": 1,
+      "matched": 0,
       "scheduled": 9
     },
     "valuepuck": {
-      "status": "UNVERIFIED",
-      "matched": 1,
-      "scheduled": 9
+      "status": "UNAVAILABLE",
+      "reason": "No validated public prediction rows"
     },
     "moneypuck": {
       "status": "UNAVAILABLE",
@@ -23,12 +22,12 @@
     },
     "dimers": {
       "status": "UNVERIFIED",
-      "matched": 1,
+      "matched": 0,
       "scheduled": 9
     },
     "kennys": {
       "status": "UNVERIFIED",
-      "matched": 1,
+      "matched": 0,
       "scheduled": 9
     }
   },
@@ -60,9 +59,9 @@
       "away": "TBL",
       "home": "DET",
       "start": "2026-12-20T22:00:00Z",
-      "state": "LIVE",
+      "state": "OFF",
       "away_score": 1,
-      "home_score": 2,
+      "home_score": 4,
       "models": {
         "puckcast": {
           "home_probability": 0.4936,
@@ -106,9 +105,9 @@
       "away": "DAL",
       "home": "WPG",
       "start": "2026-12-20T22:00:00Z",
-      "state": "LIVE",
-      "away_score": 4,
-      "home_score": 2,
+      "state": "OFF",
+      "away_score": 5,
+      "home_score": 3,
       "models": {
         "puckcast": {
           "home_probability": 0.433,
@@ -153,8 +152,8 @@
       "home": "BUF",
       "start": "2026-12-20T23:00:00Z",
       "state": "LIVE",
-      "away_score": 1,
-      "home_score": 1,
+      "away_score": 2,
+      "home_score": 3,
       "models": {
         "puckcast": {
           "home_probability": 0.6084,
@@ -199,7 +198,7 @@
       "home": "NJD",
       "start": "2026-12-21T00:00:00Z",
       "state": "LIVE",
-      "away_score": 0,
+      "away_score": 1,
       "home_score": 1,
       "models": {
         "puckcast": {
@@ -245,8 +244,8 @@
       "home": "NYI",
       "start": "2026-12-21T00:00:00Z",
       "state": "LIVE",
-      "away_score": 1,
-      "home_score": 0,
+      "away_score": 2,
+      "home_score": 1,
       "models": {
         "puckcast": {
           "home_probability": 0.5548,
@@ -336,9 +335,9 @@
       "away": "SEA",
       "home": "COL",
       "start": "2026-12-21T01:00:00Z",
-      "state": "FUT",
-      "away_score": null,
-      "home_score": null,
+      "state": "LIVE",
+      "away_score": 0,
+      "home_score": 0,
       "models": {
         "puckcast": {
           "home_probability": 0.7423,
