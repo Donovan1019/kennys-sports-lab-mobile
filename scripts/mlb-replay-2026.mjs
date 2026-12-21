@@ -32,6 +32,35 @@ if (!ids.size || !finals.size) throw Error('Empty season');
 const pending = [...ids];
 const rows = [];
 const levels = [4,6,8];
+// Compare the same binomial mixture with and without recency weights.
+function recencyForecast(starts, recentWorkload, recentRate) {
+  const weights = starts.map((_, index) => 2 ** (-index / 5));
+  let strikeouts = 0, batters = 0, workloadMass = 0;
+  starts.forEach(({stat}, i) => {
+    const weight = recentRate ? weights[i] : 1;
+    strikeouts += weight * stat.strikeOuts;
+    batters += weight * stat.battersFaced;
+    workloadMass += recentWorkload ? weights[i] : 1;
+  });
+  const rate = strikeouts / batters;
+  const probabilities = levels.map(() => 0);
+  let mean = 0;
+  starts.forEach(({stat}, i) => {
+    const mass = (recentWorkload ? weights[i] : 1) / workloadMass;
+    const n = stat.battersFaced;
+    mean += mass * n * rate;
+    // State 8 collects all outcomes of eight or more strikeouts.
+    const dist = [1,0,0,0,0,0,0,0,0];
+    for (let b = 0; b < n; b++) {
+      dist[8] += dist[7] * rate;
+      for (let k = 7; k > 0; k--) dist[k] = dist[k]*(1-rate) + dist[k-1]*rate;
+      dist[0] *= 1-rate;
+    }
+    levels.forEach((k,j) => { probabilities[j] += mass * dist.slice(k).reduce((a,b) => a+b,0); });
+  });
+  return {mean,p:probabilities};
+}
+const variants = {equal:[false,false],workload:[true,false],rate:[false,true],both:[true,true]};
 async function worker() {
   while (pending.length) {
     const id = pending.pop();
@@ -47,7 +76,8 @@ async function worker() {
       const forecast = project(starts,id ^ target.game.gamePk);
       const actual = target.stat.strikeOuts;
       if (!Number.isInteger(actual)) throw Error('Missing strikeout result');
-      rows.push({date:target.date,game:target.game.gamePk,pitcher:id,actual,starts:starts.length,mean:forecast?.mean ?? null,p:forecast?.counts.map(n => n/10000) ?? null,benchmark:forecast ? levels.map(k => starts.filter(s => s.stat.strikeOuts >= k).length/starts.length) : null});
+      const experiments = forecast ? Object.fromEntries(Object.entries(variants).map(([name, flags]) => [name,recencyForecast(starts,...flags)])) : null;
+      rows.push({experiments,date:target.date,game:target.game.gamePk,pitcher:id,actual,starts:starts.length,mean:forecast?.mean ?? null,p:forecast?.counts.map(n => n/10000) ?? null,benchmark:forecast ? levels.map(k => starts.filter(s => s.stat.strikeOuts >= k).length/starts.length) : null});
     }
   }
 }
@@ -65,6 +95,19 @@ function grade(sample) {
   }))};
 }
 const report = {generated:new Date().toISOString(),expected:2*finals.size,found:rows.length,all:grade(rows),early:grade(rows.filter(r=>r.date<'2026-08-01')),late:grade(rows.filter(r=>r.date>='2026-08-01'))};
+function compare(sample) {
+  const eligible = sample.filter(r => r.experiments);
+  return Object.fromEntries(Object.keys(variants).map(name => {
+    const score = grade(eligible.map(r => ({...r,...r.experiments[name]})));
+    return [name,{n:score.scored,mae:score.mae,brier:score.thresholds.map(t => t.model)}];
+  }));
+}
+report.recency = {
+  halfLifeStarts:5,
+  early:compare(rows.filter(r => r.date < '2026-08-01')),
+  late:compare(rows.filter(r => r.date >= '2026-08-01')),
+  all:compare(rows)
+};
 if (!report.late.scored) throw Error('Missing late-season forecasts');
 await fs.mkdir('data/mlb',{recursive:true});
 await fs.writeFile('data/mlb/replay-2026.json',JSON.stringify(report,null,2)+'\n');
