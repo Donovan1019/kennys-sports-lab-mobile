@@ -77,6 +77,7 @@ def main():
     end = dt.date.fromisoformat(end_text) if end_text else today - dt.timedelta(days=1)
     if start > end or (end - start).days > 730 or end >= today:
         raise ValueError("Historical range must be ordered, <=731 days, and before today")
+    venue_flags = {}
     candidates = []
     errors = []
     seen_candidates = set()
@@ -86,6 +87,10 @@ def main():
             board = get("scoreboard", {"dates": day.strftime("%Y%m%d"), "groups": "50", "limit": "500"})
             for event in board.get("events") or []:
                 eid = str(event.get("id") or "")
+                competition = next((c for c in event.get("competitions", []) if str(c.get("id")) == eid), {})
+                neutral = competition.get("neutralSite")
+                if eid and isinstance(neutral, bool):
+                    venue_flags[eid] = neutral
                 if eid and eid not in records and eid not in seen_candidates and (event.get("status") or {}).get("type", {}).get("completed") is True:
                     seen_candidates.add(eid)
                     candidates.append((eid, day.isoformat()))
@@ -109,6 +114,9 @@ def main():
         raise RuntimeError("ESPN fetch failed; preserving previous history")
     if candidates and not added and not errors:
         raise RuntimeError("No candidate boxscores could be parsed; preserving previous history")
+    for eid, neutral in venue_flags.items():
+        if eid in records:
+            records[eid]["neutral_site"] = neutral
     output = {"provider": "espn-public", "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat(),
               "schema_version": 1, "games": sorted(records.values(), key=lambda r: (r["date"], r["event_id"]))[-12000:],
               "errors": errors[:30]}
