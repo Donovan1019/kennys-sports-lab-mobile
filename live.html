@@ -21,12 +21,12 @@ nav,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}nav{justify-con
 <details><summary>Request new odds · uses credits</summary><p>Open the workflow, choose Run workflow and select the same league. One request covers up to 10 events. After it finishes, return and tap Check snapshot. Coverage varies by provider.</p>
 <a href="https://github.com/Donovan1019/kennys-sports-lab-mobile/actions/workflows/live-board.yml" target="_blank" rel="noopener">Open manual Live workflow ↗</a></details>
 <div id="message" role="status">Choose a sport and tap Check snapshot.</div>
-<div id="scores"></div>
-<h2>Live Prop Finder</h2>
+<h2>Live player picks</h2>
 <div id="tabs" role="group" aria-label="Player research"></div>
 <input id="lookup" type="search" placeholder="Find a player, team or stat" aria-label="Search player research">
 <small id="health">Check snapshot to load in-game player stats.</small>
 <section id="finder" aria-live="polite"></section>
+<div id="scores"></div>
 <details><summary>How the estimates work</summary>
 <p>Research model v1 · Uncalibrated. Player Pulse uses public ESPN box scores. Basketball projections require at least eight earlier games with minutes. Remaining minutes blend the usual rotation with today’s playing time, reduced for foul or blowout risk. Rates blend current production with 32 minutes at the historical rate.</p>
 <p>Full-game basketball totals use 20,000 simulated regulation finishes per matched half-point line. The model varies minutes and scoring rate, then stresses playing time by three minutes and rate by 15%. It approximates counts and excludes overtime. Injury changes, actual substitutions and shot quality can be missing. No guaranteed outcomes.</p>
@@ -36,4 +36,4 @@ nav,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}nav{justify-con
 <input type="search" id="search" placeholder="Player, team, stat or book" aria-label="Search lines">
 <small>SportsGameOdds · Quotes expire locally after two minutes. Check game status and price at the book. No automatic updates.</small>
 <section id="markets" aria-live="polite"></section>
-<script src="./live-model.js?v=1"></script><script src="./live-finder.js?v=2"></script><script src="./live.js?v=3"></script></body></html>
+<script src="./live-model.js?v=1"></script><script src="./live-finder.js?v=3"></script><script src="./live.js?v=3"></script></body></html>
