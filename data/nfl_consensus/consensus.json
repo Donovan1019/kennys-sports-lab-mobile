@@ -1,11 +1,11 @@
 {
-  "generated_utc": "2026-12-21T06:29:13.550Z",
+  "generated_utc": "2026-12-21T10:53:30.483Z",
   "method": "Equal weight external models; uncalibrated; not independent",
   "coverage": {
-    "expected": 16,
+    "expected": 17,
     "verified": 1,
     "three_model": 1,
-    "scoring_simulation": 16,
+    "scoring_simulation": 17,
     "probability_simulation": 1
   },
   "games": [
@@ -913,6 +913,63 @@
           "status": "COMPLETE",
           "home_probability": 0.3243,
           "home_margin": -6,
+          "as_of": "2026-12-20T17:19:49Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "UNAVAILABLE"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "home_probability": null,
+      "home_margin": null,
+      "winner": null,
+      "agreement": null,
+      "probability_gap": null,
+      "model_total": null,
+      "simulation_status": "UNAVAILABLE",
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 8897,
+        "away_wins": 808,
+        "ties": 295,
+        "home_probability": 0.8897,
+        "away_probability": 0.0808,
+        "tie_probability": 0.0295,
+        "mean_home_score": 26.8159,
+        "mean_away_score": 19.8441,
+        "mean_total": 46.66,
+        "margin_p10": 0,
+        "margin_p90": 17,
+        "total_p10": 37,
+        "total_p90": 59,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-20T18:19:31.949401+00:00"
+      },
+      "simulation": null,
+      "kenny": {
+        "name": "Kenny",
+        "status": "COMPLETE",
+        "home_probability": 0.609291,
+        "as_of": "2026-12-20T18:20:11.619248+00:00",
+        "research_only": true,
+        "home_margin": null
+      },
+      "comparison_probability": null,
+      "three_model_agreement": null,
+      "id": "401873155",
+      "home": "DET",
+      "away": "NYG",
+      "kickoff": "2026-12-29T01:15Z",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.7643,
+          "home_margin": 9.49,
           "as_of": "2026-12-20T17:19:49Z"
         },
         {
