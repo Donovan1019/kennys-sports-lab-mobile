@@ -158,32 +158,49 @@ const Finder=(()=>{
     btn.setAttribute('aria-pressed',active);
     btn.onclick=()=>{saved.watch=active?saved.watch.filter(k=>k!==p.key):[p.key,...saved.watch].slice(0,100);persist();draw()};
   }
+  function rankWatch(rows){
+    return rows.filter(x=>x.clean&&x.ev>0&&x.sim.p>.5)
+        .sort((a,b)=>Number(b.r.book==='onyx')-Number(a.r.book==='onyx')||b.sim.p-a.sim.p||b.ev-a.ev);
+  }
+  function watchSummary(card,x){
+        const {r}=x;
+        node(card,'h2',r.player+' · '+r.side.toUpperCase()+' '+r.line+' '+x.market);
+        node(card,'small',r.book+' '+signed(r.price)+' · Full game · '+x.game.detail);
+        const room=Math.floor(r.line)-x.current;
+        node(card,'p',x.current+' now · '+(r.side==='over'?'Needs '+(room+1)+' more':'Can add at most '+room+' more')+' to hit.');
+        node(card,'small',pc(x.sim.p)+' estimated chance in regulation · '+fmt(x.model.finish)+' projected · Price checked '+et(r.at));
+  }
   function playerCard(box,game,p,rows){
     const card=node(box,'article','');
     node(card,'small',p.team+' · '+game.detail);
     node(card,'h2',p.player);
-    node(card,'p',p.raw.join(' · '));
-    for(const share of p.shares)node(card,'small',share.key+' · '+pc(share.share)+' of reported team volume'+
+    const candidates=rankWatch(rows.filter(x=>x.p===p));
+    if(candidates.length)watchSummary(card,candidates[0]);
+    else node(card,'p',rows.some(x=>x.p===p)?'Pass · No qualifying line for this player.':'No pick · No fresh matched player line.');
+    const details=node(card,'details','');
+    node(details,'summary','Show player stats and projections');
+    node(details,'p',p.raw.join(' · '));
+    for(const share of p.shares)node(details,'small',share.key+' · '+pc(share.share)+' of reported team volume'+
       (share.delta!=null?' · '+signed(Number(fmt(100*share.delta)))+' pp since last check':''));
     if(p.previous){
       const diff=Object.keys(p.stats).filter(k=>p.stats[k]!==p.previous.stats[k]&&Number.isFinite(p.previous.stats[k]))
         .map(k=>k+' '+signed(Number(fmt(p.stats[k]-p.previous.stats[k]))));
-      if(diff.length)node(card,'small','Since '+et(p.previous.at)+' · '+diff.join(' / '));
+      if(diff.length)node(details,'small','Since '+et(p.previous.at)+' · '+diff.join(' / '));
     }
-    if(p.flags.length)node(card,'p',p.flags.join(' · '),'risk');
+    if(p.flags.length)node(details,'p',p.flags.join(' · '),'risk');
     const s=p.stats;
     if(s['FG attempts']!=null&&s['FT attempts']!=null&&s.Turnovers!=null&&s.Minutes>0)
-      node(card,'small',fmt((s['FG attempts']+.44*s['FT attempts']+s.Turnovers)*36/s.Minutes)+' shooting and turnover possessions per 36 min · Estimate');
+      node(details,'small',fmt((s['FG attempts']+.44*s['FT attempts']+s.Turnovers)*36/s.Minutes)+' shooting and turnover possessions per 36 min · Estimate');
     let shown=0;
     for(const market of ['Points','Rebounds','Assists','Threes']){
       const x=projection(game,p,market);
       if(!x)continue;
-      if(!shown)node(card,'small',fmt(x.left)+' estimated minutes left · '+x.n+' prior games · Minutes pace '+pc(x.role)+' of usual');
-      node(card,'p',market+' · '+x.current+' now → '+fmt(x.finish)+' projected · '+fmt(x.base)+' usual');
+      if(!shown)node(details,'small',fmt(x.left)+' estimated minutes left · '+x.n+' prior games · Minutes pace '+pc(x.role)+' of usual');
+      node(details,'p',market+' · '+x.current+' now → '+fmt(x.finish)+' projected · '+fmt(x.base)+' usual');
       shown++;
     }
-    if(!shown)node(card,'small',Pulse.basketball.includes(league)?'Projection unavailable · Check recent game logs, minutes and regulation clock.':'Live stats only · No validated finish model for this sport.');
-    for(const x of rows.filter(x=>x.p===p).slice(0,4))node(card,'small',x.r.period.toUpperCase()+' · '+x.market+' '+x.r.side+' '+x.r.line+' · '+x.r.book+' '+signed(x.r.price));
+    if(!shown)node(details,'small',Pulse.basketball.includes(league)?'Projection unavailable · Check recent game logs, minutes and regulation clock.':'Live stats only · No validated finish model for this sport.');
+    for(const x of rows.filter(x=>x.p===p).slice(0,4))node(details,'small',x.r.period.toUpperCase()+' · '+x.market+' '+x.r.side+' '+x.r.line+' · '+x.r.book+' '+signed(x.r.price));
     pin(card,p);
   }
   function priceCard(box,x){
@@ -236,19 +253,12 @@ const Finder=(()=>{
     if(Number.isFinite(expiry))timer=setTimeout(draw,Math.max(1,expiry-now+2));
     $('health').textContent=(events.length&&!active.length?'Stats expired · Check snapshot again.':status)+' · '+rows.length+' fresh player totals · '+rows.filter(x=>x.sim).length+' simulated'+(local?'':' · Storage unavailable');
     if(mode==='Players to Watch'){
-      const ranked=rows.filter(x=>x.clean&&x.ev>0&&x.sim.p>.5&&
-        Pulse.norm([x.r.player,x.p.team,x.market].join(' ')).includes(q))
-        .sort((a,b)=>Number(b.r.book==='onyx')-Number(a.r.book==='onyx')||b.sim.p-a.sim.p||b.ev-a.ev);
+      const ranked=rankWatch(rows.filter(x=>Pulse.norm([x.r.player,x.p?.team,x.market].join(' ')).includes(q)));
       const shown=new Set();
       for(const x of ranked){
         if(shown.has(x.p.key))continue;
         shown.add(x.p.key);
-        const {r}=x,card=node(box,'article','');
-        node(card,'h2',r.player+' · '+r.side.toUpperCase()+' '+r.line+' '+x.market);
-        node(card,'small',r.book+' '+signed(r.price)+' · Full game · '+x.game.detail);
-        const room=Math.floor(r.line)-x.current;
-        node(card,'p',x.current+' now · '+(r.side==='over'?'Needs '+(room+1)+' more':'Can add at most '+room+' more')+' to hit.');
-        node(card,'small',pc(x.sim.p)+' estimated chance in regulation · '+fmt(x.model.finish)+' projected · Price checked '+et(r.at));
+        watchSummary(node(box,'article',''),x);
         if(shown.size===5)break;
       }
       if(!shown.size)node(box,'p',busy?'Checking live players and lines…':!feed&&!events.length?status:
