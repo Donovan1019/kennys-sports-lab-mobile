@@ -233,6 +233,28 @@ function showReplay() {
       results.append(line);
     }
   }
+  if (replayReport.validation2025) {
+    const heading = document.createElement('h3');
+    heading.textContent = '2025 validation · same opponent adjustment';
+    const check = replayReport.validation2025.diagnostics[replayPeriod.value];
+    const line = document.createElement('p');
+    const result = check.brierChange[0];
+    line.textContent = check.paired + ' matched starts · 4+ K Brier change: ' + (result?.delta.toFixed(5) ?? '—') +
+      (result?.interval ? ' (95% interval ' + result.interval.map(n=>n.toFixed(5)).join(' to ') + ')' : '');
+    results.append(heading,line);
+    const roles = document.createElement('h3');
+    roles.textContent = 'Workload stress test · full seasons';
+    results.append(roles);
+    for (const [year, groups] of [[2025,replayReport.validation2025.roleTests],[2026,replayReport.roleTests]]) {
+      for (const [key,group] of Object.entries(groups)) {
+        const row = document.createElement('p');
+        row.textContent = year + ' · ' + (key==='short'?'Previous start ≤15 batters':'Previous appearance in relief') +
+          ' within 14 days · ' + group.n + ' starts · 6+ K Brier, normal vs 15% workload cut: ' +
+          (group.base6?.toFixed(4) ?? '—') + ' / ' + (group.limited6?.toFixed(4) ?? '—');
+        results.append(row);
+      }
+    }
+  }
   const comparison = replayReport.recency?.[replayPeriod.value];
   if (comparison) {
     const heading = document.createElement('h3');
