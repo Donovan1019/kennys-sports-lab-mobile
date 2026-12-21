@@ -1,0 +1,36 @@
+name: MLB 2026 strikeout replay
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mlb-replay-2026.yml'
+      - 'scripts/mlb-replay-2026.mjs'
+permissions:
+  contents: write
+concurrency:
+  group: mlb-2026-replay
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/mlb-replay-2026.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mlb-2026-strikeout-replay
+          path: |
+            replay-starts.json
+            data/mlb/replay-2026.json
+      - name: Publish scorecard
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/mlb/replay-2026.json
+          git commit -m "Publish 2026 MLB strikeout replay scorecard"
+          git pull --rebase origin main
+          git push origin HEAD:main
