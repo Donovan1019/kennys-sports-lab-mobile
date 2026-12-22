@@ -1,28 +1,8 @@
 {
-  "generated_at": "2026-12-22T20:53:59.037319+00:00",
+  "generated_at": "2026-12-22T21:53:10.997932+00:00",
   "model": "independent-poisson-research-baseline",
   "status": "RESEARCH_ONLY",
   "predictions": [
-    {
-      "event_id": "mcq1kVYWg8syXXq7M8xr",
-      "event": "Carolina Hurricanes @ Vegas Golden Knights",
-      "commence_time": "2026-12-22T03:00:00.000Z",
-      "status": "RESEARCH_ONLY",
-      "home_win_probability": 0.47483517598805547,
-      "away_win_probability": 0.5251648240119445,
-      "goalie_status": "UNVERIFIED",
-      "simulation_status": "RESEARCH_ONLY",
-      "simulation_home_probability": 0.47385,
-      "simulation_standard_error": 0.003530695239609332,
-      "simulation_iterations": 20000,
-      "simulation_model_gap": 0.0009851759880554756,
-      "calibration_status": "UNVERIFIED",
-      "goalie_impact_status": "UNAVAILABLE",
-      "source": "ESPN completed game scores; 23-day lookback; shrinkage to 3.0 goals/game; NOT shot-quality xG",
-      "data_quality": "RESEARCH_ONLY_GOALS_PER_GAME",
-      "away_sample_games": 10,
-      "home_sample_games": 9
-    },
     {
       "event_id": "2wfUyp1K0Is5QvkIvq6q",
       "event": "New Jersey Devils @ New York Rangers",
@@ -202,6 +182,46 @@
       "data_quality": "RESEARCH_ONLY_GOALS_PER_GAME",
       "away_sample_games": 9,
       "home_sample_games": 9
+    },
+    {
+      "event_id": "bcyB21r8nkHWo7QN4IpX",
+      "event": "Vegas Golden Knights @ Anaheim Ducks",
+      "commence_time": "2026-12-23T02:30:00.000Z",
+      "status": "RESEARCH_ONLY",
+      "home_win_probability": 0.49782186568914355,
+      "away_win_probability": 0.5021781343108564,
+      "goalie_status": "UNVERIFIED",
+      "simulation_status": "RESEARCH_ONLY",
+      "simulation_home_probability": 0.4944,
+      "simulation_standard_error": 0.003535312150291683,
+      "simulation_iterations": 20000,
+      "simulation_model_gap": 0.003421865689143544,
+      "calibration_status": "UNVERIFIED",
+      "goalie_impact_status": "UNAVAILABLE",
+      "source": "ESPN completed game scores; 23-day lookback; shrinkage to 3.0 goals/game; NOT shot-quality xG",
+      "data_quality": "RESEARCH_ONLY_GOALS_PER_GAME",
+      "away_sample_games": 9,
+      "home_sample_games": 10
+    },
+    {
+      "event_id": "vjyU0f7GzNzvji5PTr09",
+      "event": "San Jose Sharks @ Seattle Kraken",
+      "commence_time": "2026-12-23T02:40:00.000Z",
+      "status": "RESEARCH_ONLY",
+      "home_win_probability": 0.5492276270562556,
+      "away_win_probability": 0.4507723729437444,
+      "goalie_status": "UNVERIFIED",
+      "simulation_status": "RESEARCH_ONLY",
+      "simulation_home_probability": 0.55245,
+      "simulation_standard_error": 0.003516027570284397,
+      "simulation_iterations": 20000,
+      "simulation_model_gap": 0.0032223729437443893,
+      "calibration_status": "UNVERIFIED",
+      "goalie_impact_status": "UNAVAILABLE",
+      "source": "ESPN completed game scores; 23-day lookback; shrinkage to 3.0 goals/game; NOT shot-quality xG",
+      "data_quality": "RESEARCH_ONLY_GOALS_PER_GAME",
+      "away_sample_games": 10,
+      "home_sample_games": 11
     }
   ]
 }
