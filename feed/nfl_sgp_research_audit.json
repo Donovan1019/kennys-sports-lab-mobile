@@ -1,78 +1,78 @@
 {
-  "generated_at": "2026-12-21T22:17:17.604Z",
+  "generated_at": "2026-12-22T20:36:59.854Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "games_examined": 13,
+  "games_examined": 23,
   "combinations_examined": 200,
-  "simulated": 141,
-  "blocked": 59,
+  "simulated": 111,
+  "blocked": 89,
   "reasons": {
-    "Fewer than five complete same-game samples": 59
+    "Fewer than five complete same-game samples": 89
   },
   "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
     {
-      "event": "New England Patriots @ Kansas City Chiefs",
-      "kickoff": "2026-12-22T01:15:00Z",
+      "event": "Houston Texans @ Philadelphia Eagles",
+      "kickoff": "2026-12-25T01:15:00Z",
       "legs": [
         {
-          "player": "Patrick Mahomes",
+          "player": "C.J. Stroud",
           "market": "player_pass_yds",
           "selection": "Over",
-          "point": 229.5
+          "point": 218.5
         },
         {
-          "player": "Rashee Rice",
-          "market": "player_receptions",
-          "selection": "Over",
-          "point": 3.5
-        }
-      ],
-      "joint_rate": 0.769,
-      "trials": 2000,
-      "paired_events": 17
-    },
-    {
-      "event": "New England Patriots @ Kansas City Chiefs",
-      "kickoff": "2026-12-22T01:15:00Z",
-      "legs": [
-        {
-          "player": "Xavier Worthy",
-          "market": "player_reception_yds",
-          "selection": "Over",
-          "point": 14.5
-        },
-        {
-          "player": "Rashee Rice",
-          "market": "player_receptions",
-          "selection": "Over",
-          "point": 3.5
-        }
-      ],
-      "joint_rate": 0.725,
-      "trials": 2000,
-      "paired_events": 18
-    },
-    {
-      "event": "New England Patriots @ Kansas City Chiefs",
-      "kickoff": "2026-12-22T01:15:00Z",
-      "legs": [
-        {
-          "player": "Patrick Mahomes",
-          "market": "player_rush_yds",
-          "selection": "Over",
-          "point": 5.5
-        },
-        {
-          "player": "Kenneth Walker III",
+          "player": "Marvin Harrison Jr.",
           "market": "player_receptions",
           "selection": "Over",
           "point": 2.5
         }
       ],
-      "joint_rate": 0.7065,
+      "joint_rate": 0.7225,
       "trials": 2000,
-      "paired_events": 10
+      "paired_events": 7
+    },
+    {
+      "event": "Houston Texans @ Philadelphia Eagles",
+      "kickoff": "2026-12-25T01:15:00Z",
+      "legs": [
+        {
+          "player": "C.J. Stroud",
+          "market": "player_pass_yds",
+          "selection": "Over",
+          "point": 218.5
+        },
+        {
+          "player": "Marvin Harrison Jr.",
+          "market": "player_reception_yds",
+          "selection": "Over",
+          "point": 28.5
+        }
+      ],
+      "joint_rate": 0.7165,
+      "trials": 2000,
+      "paired_events": 7
+    },
+    {
+      "event": "Houston Texans @ Philadelphia Eagles",
+      "kickoff": "2026-12-25T01:15:00Z",
+      "legs": [
+        {
+          "player": "C.J. Stroud",
+          "market": "player_pass_yds",
+          "selection": "Over",
+          "point": 225.5
+        },
+        {
+          "player": "Marvin Harrison Jr.",
+          "market": "player_receptions",
+          "selection": "Over",
+          "point": 2.5
+        }
+      ],
+      "joint_rate": 0.714,
+      "trials": 2000,
+      "paired_events": 7
     }
   ]
 }
