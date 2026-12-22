@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T23:32:10.363345+00:00",
+  "generated_at": "2026-12-22T00:19:07.508582+00:00",
   "status": "UNAVAILABLE",
   "candidate_count": 0,
   "sports": {
@@ -7,12 +7,12 @@
       "model": {
         "status": "experimental_research_only",
         "path": "feed/basketball_nba_pregame_research.json",
-        "events": 10
+        "events": 7
       },
       "market": {
         "status": "research_only",
         "path": "feed/basketball_nba_market_consensus.json",
-        "events": 10
+        "events": 7
       },
       "betting_ready": false,
       "reason": "No standardized verified model-and-odds candidate feed; research-only files must not be promoted into betting recommendations"
@@ -21,12 +21,12 @@
       "model": {
         "status": "experimental_research_only",
         "path": "feed/icehockey_nhl_pregame_research.json",
-        "events": 15
+        "events": 8
       },
       "market": {
         "status": "research_only",
         "path": "feed/icehockey_nhl_market_consensus.json",
-        "events": 15
+        "events": 8
       },
       "betting_ready": false,
       "reason": "No standardized verified model-and-odds candidate feed; research-only files must not be promoted into betting recommendations"
@@ -49,12 +49,12 @@
       "model": {
         "status": "RESEARCH_ONLY",
         "path": "feed/ncaab_ml_predictions.json",
-        "events": 22
+        "events": 11
       },
       "market": {
         "status": "SNAPSHOT_ONLY",
         "path": "data/ncaab_odds.json",
-        "events": 62
+        "events": 24
       },
       "betting_ready": false,
       "reason": "No standardized verified model-and-odds candidate feed; research-only files must not be promoted into betting recommendations"
