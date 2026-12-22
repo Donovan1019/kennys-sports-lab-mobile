@@ -1,64 +1,82 @@
 {
   "status": "validated",
   "sport": "basketball_nba",
-  "generated_at": "2026-12-22T02:13:52.166772+00:00",
+  "generated_at": "2026-12-22T06:44:40.749511+00:00",
   "calibration_passed": true,
   "model_version": "elo-walkforward-v1-holdout-audit",
   "validation_report": {
-    "walk_forward_games": 1493,
-    "brier": 0.21594,
-    "ece": 0.03678,
+    "walk_forward_games": 1503,
+    "brier": 0.21586,
+    "ece": 0.03597,
     "method": "chronological Elo, 200-game burn-in, no odds inputs",
     "holdout": {
-      "games": 339,
-      "start": "2026-10-31T00:00Z",
-      "end": "2026-12-21T03:00Z",
-      "brier": 0.234111,
-      "ece": 0.081539,
-      "constant_baseline_brier": 0.249824,
+      "games": 341,
+      "start": "2026-11-01T00:00Z",
+      "end": "2026-12-22T03:30Z",
+      "brier": 0.232549,
+      "ece": 0.088476,
+      "constant_baseline_brier": 0.24974,
       "beats_constant_baseline": true,
       "method": "untouched chronological final 20%; pregame Elo; descriptive only"
     },
     "holdout_promotion_approved": false,
     "holdout_review_reason": "Holdout metrics are descriptive; independent sportsbook price validation and injury availability remain unverified"
   },
-  "training_cutoff": "2026-12-21T03:00Z",
+  "training_cutoff": "2026-12-22T03:30Z",
   "predictions": [
     {
-      "event_id": "ZT0wVvOwSKR9KtbLb4Ap",
-      "team": "Los Angeles Lakers",
-      "date_et": "2026-12-21",
-      "win_probability": 0.86663,
-      "event": "Indiana Pacers @ Los Angeles Lakers",
-      "commence_time": "2026-12-22T03:00:00+00:00",
-      "prediction_created_at": "2026-12-22T02:13:52.166772+00:00"
+      "event_id": "CtfUWNjsRE0SVk6UQtWs",
+      "team": "Washington Wizards",
+      "date_et": "2026-12-22",
+      "win_probability": 0.359976,
+      "event": "Toronto Raptors @ Washington Wizards",
+      "commence_time": "2026-12-23T00:00:00+00:00",
+      "prediction_created_at": "2026-12-22T06:44:40.749511+00:00"
     },
     {
-      "event_id": "ZT0wVvOwSKR9KtbLb4Ap",
-      "team": "Indiana Pacers",
-      "date_et": "2026-12-21",
-      "win_probability": 0.13337,
-      "event": "Indiana Pacers @ Los Angeles Lakers",
-      "commence_time": "2026-12-22T03:00:00+00:00",
-      "prediction_created_at": "2026-12-22T02:13:52.166772+00:00"
+      "event_id": "CtfUWNjsRE0SVk6UQtWs",
+      "team": "Toronto Raptors",
+      "date_et": "2026-12-22",
+      "win_probability": 0.640024,
+      "event": "Toronto Raptors @ Washington Wizards",
+      "commence_time": "2026-12-23T00:00:00+00:00",
+      "prediction_created_at": "2026-12-22T06:44:40.749511+00:00"
     },
     {
-      "event_id": "espn:401910168",
-      "team": "LA Clippers",
-      "date_et": "2026-12-21",
-      "win_probability": 0.401847,
-      "event": "Denver Nuggets @ LA Clippers",
-      "commence_time": "2026-12-22T03:30:00+00:00",
-      "prediction_created_at": "2026-12-22T02:13:52.166772+00:00"
+      "event_id": "vtdHTXPBtYUbxfVB33Po",
+      "team": "Oklahoma City Thunder",
+      "date_et": "2026-12-22",
+      "win_probability": 0.621182,
+      "event": "Detroit Pistons @ Oklahoma City Thunder",
+      "commence_time": "2026-12-23T01:00:00+00:00",
+      "prediction_created_at": "2026-12-22T06:44:40.749511+00:00"
     },
     {
-      "event_id": "espn:401910168",
-      "team": "Denver Nuggets",
-      "date_et": "2026-12-21",
-      "win_probability": 0.598153,
-      "event": "Denver Nuggets @ LA Clippers",
-      "commence_time": "2026-12-22T03:30:00+00:00",
-      "prediction_created_at": "2026-12-22T02:13:52.166772+00:00"
+      "event_id": "vtdHTXPBtYUbxfVB33Po",
+      "team": "Detroit Pistons",
+      "date_et": "2026-12-22",
+      "win_probability": 0.378818,
+      "event": "Detroit Pistons @ Oklahoma City Thunder",
+      "commence_time": "2026-12-23T01:00:00+00:00",
+      "prediction_created_at": "2026-12-22T06:44:40.749511+00:00"
+    },
+    {
+      "event_id": "06lY0j7DpfiCuhaR6zCD",
+      "team": "Golden State Warriors",
+      "date_et": "2026-12-22",
+      "win_probability": 0.56907,
+      "event": "Dallas Mavericks @ Golden State Warriors",
+      "commence_time": "2026-12-23T03:30:00+00:00",
+      "prediction_created_at": "2026-12-22T06:44:40.749511+00:00"
+    },
+    {
+      "event_id": "06lY0j7DpfiCuhaR6zCD",
+      "team": "Dallas Mavericks",
+      "date_et": "2026-12-22",
+      "win_probability": 0.43093,
+      "event": "Dallas Mavericks @ Golden State Warriors",
+      "commence_time": "2026-12-23T03:30:00+00:00",
+      "prediction_created_at": "2026-12-22T06:44:40.749511+00:00"
     }
   ],
   "schedule_source": "espn-public-scoreboard"
