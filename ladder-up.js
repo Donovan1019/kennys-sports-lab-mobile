@@ -2,6 +2,21 @@
   'use strict';
   const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll('[data-goal]')];
   const club=document.body.dataset.club==='1000', targets=club?[1000]:Ladder.targets, baseGoal=targets[0];
+  const collegeOnly=new URLSearchParams(location.search).get('league')==='NCAAB';
+  function scopedBatch(batch){
+    if(!collegeOnly)return batch;
+    return {...batch,legs:batch.legs.filter(r=>r.league==='NCAAB'),
+      coverage:(batch.coverage||[]).filter(r=>r.league==='NCAAB')};
+  }
+  if(collegeOnly){
+    document.querySelector('h1').textContent='NCAA Men’s '+(club?'1000 Club':'Ladder Up');
+    document.title=document.querySelector('h1').textContent;
+    document.querySelector('nav').hidden=true;
+    document.querySelector('nav').style.display='none';
+    for(const panel of [$('splitMode').closest('details'),$('auditPanel'),$('club-record')]){
+      if(panel)panel.style.display='none';
+    }
+  }
   const books={draftkings:'DraftKings',fanduel:'FanDuel',betmgm:'BetMGM',onyx:'Onyx'};
   const pct=v=>(100*v).toFixed(1)+'%', signed=n=>(n>0?'+':'')+n;
   const time=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET';
@@ -154,7 +169,7 @@
     earlierResearch(batch).then(list=>{
       if(historyKey!==key||data!==batch)return;
       for(const old of list){
-        const row=Ladder.rank(old,Date.parse(old.generated),book,size,club).find(t=>t.target===target);
+        const row=Ladder.rank(scopedBatch(old),Date.parse(old.generated),book,size,club).find(t=>t.target===target);
         const t=row?.legs?row:row?.nearMiss;
         if(t&&t.legs.every(r=>r.start>Date.now())){
           earlier=t;render();return;
@@ -333,7 +348,7 @@
     if($('reload').disabled)return;
     $('reload').disabled=true;
     try{
-      const result=await dailyProps(data),stamp=Date.parse(result.generated);
+      const result=scopedBatch(await dailyProps(data,collegeOnly?"NCAAB":null)),stamp=Date.parse(result.generated);
       if(result.schema!==1||!Number.isFinite(stamp)||stamp>Date.now()||stamp<Date.parse(data?.generated)||
         !Array.isArray(result.coverage)||!result.coverage.every(r=>r&&typeof r.league==='string')||
         !Array.isArray(result.legs)||result.date!==Ladder.day(stamp)||
@@ -372,7 +387,7 @@
     if(Date.now()>=deadline)render();
     if(shown)$('payout').textContent=payout(shown);
   };
-  $('reload').onclick=async()=>{const prev=injuryReport;await Promise.all([load(),checkReport()]);if(data&&prev!==injuryReport){shown=null;render()}};
+  $('reload').onclick=async()=>{const prev=injuryReport;await Promise.all([load(),collegeOnly?null:checkReport()]);if(data&&prev!==injuryReport){shown=null;render()}};
   function resume(){
     if(document.hidden)return;
     render();
@@ -390,5 +405,5 @@
     window.addEventListener('focus',()=>{if(!document.hidden&&Date.now()>=deadline)render()});
   }
   load(true);
-  checkReport().then(()=>{if(data){shown=null;render()}});
+  if(!collegeOnly)checkReport().then(()=>{if(data){shown=null;render()}});
 })();

@@ -11,7 +11,8 @@ async function publishedJSON(file,remote,previous){
   if(!remote&&d&&typeof d==='object')versions.set(d,tag?{'If-None-Match':tag}:modified?{'If-Modified-Since':modified}:{});
   return d;
 }
-async function dailyProps(previous){
+async function dailyProps(previous,league=null){
+  const eligible=r=>!league||r.league===league;
   const today=Ladder.day(Date.now());
   let best;
   for(const remote of [false,true]){
@@ -20,9 +21,9 @@ async function dailyProps(previous){
       if(d.schema!==1||!Array.isArray(d.legs)||!Array.isArray(d.coverage)||!(stamp<=Date.now())||
         Ladder.day(stamp)!==d.date||d.legs.some(r=>!r||!Number.isFinite(r.start)||!Number.isFinite(r.until)))continue;
       if(!best||stamp>Date.parse(best.generated))best=d;
-      if(best.date===today&&best.legs.some(r=>r.start>Date.now()&&r.until>Date.now()))break;
+      if(best.date===today&&best.legs.some(r=>eligible(r)&&r.start>Date.now()&&r.until>Date.now()))break;
     }catch(error){
-      if(!remote&&previous?.date===today&&previous.legs.some(r=>r.until>Date.now()))throw error;
+      if(!remote&&previous?.date===today&&previous.legs.some(r=>eligible(r)&&r.until>Date.now()))throw error;
     }
   }
   if(previous&&best&&Date.parse(previous.generated)>Date.parse(best.generated))return previous;
