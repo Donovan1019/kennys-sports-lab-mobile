@@ -5,11 +5,12 @@
   const collegeOnly=new URLSearchParams(location.search).get('league')==='NCAAB';
   function scopedBatch(batch){
     if(!collegeOnly)return batch;
-    return {...batch,legs:batch.legs.filter(r=>r.league==='NCAAB'),
+    return {...batch,legs:[...batch.legs.filter(r=>r.league==='NCAAB'&&r.kind!=='game'),...(batch.collegeGameLegs||[]).filter(r=>r.kind==='game'&&r.league==='NCAAB')],
       coverage:(batch.coverage||[]).filter(r=>r.league==='NCAAB')};
   }
   if(collegeOnly){
     document.querySelector('h1').textContent='NCAA Men’s '+(club?'1000 Club':'Ladder Up');
+    document.querySelector('header + .help, main > .help').textContent=(club?'3–5':'2–4')+' legs · Player props, moneylines, spreads, team and game totals · Separate games';
     document.title=document.querySelector('h1').textContent;
     document.querySelector('nav').hidden=true;
     document.querySelector('nav').style.display='none';
@@ -61,6 +62,12 @@
   }
   function leg(r,i,archive){
     const section=node('div',null,'leg');
+    if(r.kind==='game'){
+      section.append(node('small',r.event+' · '+time(r.start)+' · '+books[r.book]),node('h3',r.player+' ('+signed(r.price)+')'),
+        node('p',r.market+' · Model estimate '+pct(r.p)+' · Break-even '+pct(r.cost)),
+        node('small',r.n+' historical score errors · Lineups unverified · Observed '+time(r.observed)));
+      return section;
+    }
     section.append(node('div',r.league+'  /  '+time(r.start)+'  /  '+books[r.book],'mini'),
       group('line',node('h3',r.player),node('span',signed(r.price),'price')),
       node('div',r.side+' '+r.line+' '+r.market,'bet'),node('small',r.event),
@@ -109,7 +116,7 @@
   function show(t,archive=false){
     const article=node('article'),head=node('div',null,'overview');
     head.append(node('div',archive?'LAST RECORDED · RESEARCH ONLY':'UNVERIFIED · RESEARCH ONLY','warn'),
-      group('line',node('div','+'+t.odds,'big lime'),node('b',books[t.book]+' · '+t.legs.length+' props')),
+      group('line',node('div','+'+t.odds,'big lime'),node('b',books[t.book]+' · '+t.legs.length+' legs')),
       node('small','Calculated price · Combined offer unverified'),
       group('stats',stat('Model estimate',pct(t.p)),stat('Fair odds',signed(t.fair)),stat('Est. EV',pct(t.ev))),
       node('p',t.trials.toLocaleString()+' trials · '+pct(t.sim)+' simulated hits · '+pct(t.stress)+' stressed','meta'));
@@ -215,7 +222,7 @@
       }
       for(const row of data.coverage){
         const info=node('div');
-        info.append(node('small',row.count+' quotes · '+(club?(audit?.byLeague[row.league]||0):row.qualified)+' qualified · '+row.reason));
+        info.append(node('small',row.count+' quotes · '+(club?(audit?.byLeague[row.league]||0):row.qualified)+' qualified player props · '+row.reason+(collegeOnly?' · '+(data.collegeGameLegs||[]).length+' qualifying game-market quotes':'')));
         if(row.officialAt)info.append(node('small','Official NBA report · '+time(row.officialAt)));
         if(row.count)info.append(node('small',(row.screenAt?'ESPN checked '+time(row.screenAt):'ESPN screen unavailable')+
           ' · '+(row.excluded||0)+' players excluded on status'));
@@ -240,7 +247,7 @@
     else{
       shown=null;
       const pass=node('article',null,'box');
-      pass.append(node('h2',(valid?'Pass':'Unavailable')+' · +'+goal),node('p',valid?'No current combination of '+(size||(club?'3–5':'2–4'))+' eligible props at one book reached +'+goal+' to +'+(club?Ladder.clubLimits.ceiling:goal+24)+'.':'No current ticket can be verified.'));
+      pass.append(node('h2',(valid?'Pass':'Unavailable')+' · +'+goal),node('p',valid?'No current combination of '+(size||(club?'3–5':'2–4'))+' eligible legs at one book reached +'+goal+' to +'+(club?Ladder.clubLimits.ceiling:goal+24)+'.':'No current ticket can be verified.'));
       if(club&&valid&&book==='onyx'&&!data.legs.some(r=>r.book==='onyx'&&r.until>now&&r.start>now+Ladder.clubLimits.lockMs))
         pass.append(node('p','No current Onyx props in this feed. Other books cannot verify an Onyx ticket.','warn'));
       const close=ticket.nearMiss;
