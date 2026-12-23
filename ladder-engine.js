@@ -41,7 +41,7 @@
     return ticket.legs.map((leg,index)=>{
       const alternatives=[];
       for(const alt of pool){
-        if(!alt||alt.book!==leg.book||identity({...alt,line:leg.line})!==identity(leg)||
+        if(!alt||leg.kind==='game'||alt.book!==leg.book||identity({...alt,line:leg.line})!==identity(leg)||
           !(leg.side==='Over'?alt.line<leg.line:alt.line>leg.line))continue;
         const product=ticket.product/decimal(leg.price)*decimal(alt.price);
         const p=ticket.p/leg.p*alt.p;
@@ -88,6 +88,11 @@
   // Club-only screen. Keep the shared feed and lower Ladder rungs unchanged.
   const clubLimits={min:3,max:5,ceiling:1100,minStressROI:.05,lockMs:5*60000};
   function screenClub(r,now){
+    if(r.kind==='game' && r.league==='NCAAB'){
+      if(r.n<200 || !Number.isFinite(r.raw) || !Number.isFinite(r.marketP) || Math.abs(r.p-(r.raw+r.marketP)/2)>1e-8 ||
+         r.p-.03<=1/decimal(r.price))return 'Game market evidence';
+      return r;
+    }
     const {n,hits,values,role,marketP}=r;
     const hit=v=>r.side==='Over'?v>r.line:v<r.line;
     if(!Number.isInteger(n)||n<16||n>20||!Number.isInteger(hits)||hits>n||hits/n<.70||
@@ -240,7 +245,7 @@
     for(const r of data.legs){
       if(!r||!['draftkings','fanduel','betmgm','onyx'].includes(r.book)||
         !r.game||!r.league||typeof r.player!=='string'||!r.player||!r.id||!r.team||!r.opponent||!r.market||r.team===r.opponent||
-        !['Over','Under'].includes(r.side)||!(r.line>0&&r.line%1===.5)||
+        (!(r.kind==='game'&&r.league==='NCAAB') && (!['Over','Under'].includes(r.side)||!(r.line>0&&r.line%1===.5)))||
         !Number.isInteger(r.price)||Math.abs(r.price)<100||Math.abs(r.price)>=100000||
         !Number.isFinite(r.observed)||!Number.isFinite(r.until)||!Number.isFinite(r.score)||r.score<=0||
         r.until>r.observed+900000||!(r.observed<=stamp && now-r.observed<900000 && r.until>now && r.start>now+(club?clubLimits.lockMs:0))||
