@@ -77,6 +77,8 @@ def normalize(payload, sport, now=None, diagnostics=None):
                 market, selection, point_field = "spreads", home if side == "home" else away, "spread"
             elif bet_type == "ou" and side in ("over", "under") and odd.get("statEntityID") == "all":
                 market, selection, point_field = "totals", side.title(), "overUnder"
+            elif sport == "basketball_ncaab" and bet_type == "ou" and side in ("over", "under") and odd.get("statEntityID") in ("home", "away"):
+                market, selection, point_field = "team_totals", side.title(), "overUnder"
             else:
                 continue
             # A consensus-only line has no sportsbook market to count.
@@ -104,7 +106,7 @@ def normalize(payload, sport, now=None, diagnostics=None):
                 rows.append({
                     "event": away + " @ " + home, "event_id": str(event_id),
                     "commence_time": kickoff, "sport": sport, "market": market,
-                    "description": None, "player": None, "selection": selection,
+                    "description": (home if odd["statEntityID"] == "home" else away) if market == "team_totals" else None, "player": None, "selection": selection,
                     "point": point, "price": price, "bookmaker": book,
                     "updated_at": quote.get("lastUpdatedAt"),
                 })
@@ -237,6 +239,8 @@ def main():
             print("::warning::Player feed rejected, retaining prior snapshot:", type(exc).__name__)
     try:
         diagnostics = {}
+        if sport == "basketball_ncaab" and "totals" in requested:
+            requested.add("team_totals")
         rows = [row for row in normalize(payload, sport, now, diagnostics) if row["market"] in requested]
         print("SportsGameOdds diagnostic counts:", json.dumps(diagnostics, sort_keys=True), "requested_market_rows:", len(rows))
     except (ValueError, TypeError, KeyError) as error:
