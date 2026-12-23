@@ -306,6 +306,9 @@ function main(){
       out.coverage.push({league:league.toUpperCase(),reason:'Invalid input',qualified:0,count:0});
     }
   }
+  const dataFile=name=>{try{return JSON.parse(fs.readFileSync(path.join('data',name+'.json'),'utf8'))}catch{return null}};
+  out.collegeGameLegs=require('./ncaab_ladder_games.cjs').gameLegs(read('basketball_ncaab'),read('basketball_ncaab_line_movement'),
+    dataFile('ncaab_team_projections'),dataFile('ncaab_research'),now);
   const tickets=rank(out,now);
   console.log('Ladder Up',tickets.map(t=>[t.target,t.odds??'PASS',t.legs?.length||0]));
   const club=rank(out,now,'',0,true)[0];
@@ -315,7 +318,7 @@ function main(){
   updateClubRecord(records,out,club,read);
   fs.writeFileSync(recordPath,JSON.stringify(records)+'\n');
   const prior=read('ladder_up');
-  if(!out.legs.length&&prior?.schema===1&&prior.date===out.date&&prior.legs?.length&&
+  if(!out.collegeGameLegs.length&&!out.legs.length&&prior?.schema===1&&prior.date===out.date&&prior.legs?.length&&
       prior.legs.every(r=>r.until<=now)&&out.coverage.some(r=>r.reason==='Prices expired')){
     console.log('Preserving expired research with its original publication time');
     return;
