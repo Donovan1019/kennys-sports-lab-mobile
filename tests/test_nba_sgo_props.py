@@ -19,3 +19,17 @@ rows=normalize({"success":True,"data":[event]},now)
 assert len(rows)==3,rows
 assert any(r["market"]=="player_points_rebounds_assists" and r["point"]==35.5 and r["selection"]=="Over" for r in rows)
 print("SportsGameOdds NBA props normalizer PASS")
+
+from fetch_nba_sgo_props import prop_line_coverage
+
+base = dict(event_id="game", player_id="player", market="player_points", point=12.5,
+            bookmaker="draftkings", selection="Over")
+coverage = prop_line_coverage([
+    base, base, dict(base, bookmaker="fanduel", selection="Under"),
+    dict(base, point=14.5), dict(base, point=14.5, selection="Under"),
+    dict(base, player_id="other", selection="Under")
+])
+assert coverage == {
+    "draftkings": {"paired": 1, "over_only": 1, "under_only": 1},
+    "fanduel": {"paired": 0, "over_only": 0, "under_only": 1}
+}
