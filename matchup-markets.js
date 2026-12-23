@@ -66,6 +66,7 @@
         ((Number.isFinite(r.point) && r.point>0 && ['Over','Under'].includes(r.selection)) ||
          (r.market==='player_anytime_td' && r.point == null && ['Yes','No'].includes(r.selection)));
       if (r.player) return false;
+      if (sport==='basketball_ncaab' && r.market==='team_totals') return teams.includes(r.description) && Number.isFinite(r.point) && r.point>0 && ['Over','Under'].includes(r.selection);
       if (r.market==='totals') return r.point>0 && Number.isFinite(r.point) && ['Over','Under'].includes(r.selection);
       return teams.includes(r.selection) && ((r.market==='h2h' && r.point==null) ||
         (r.market==='spreads' && Number.isFinite(r.point)));
