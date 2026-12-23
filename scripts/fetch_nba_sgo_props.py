@@ -109,6 +109,22 @@ def normalize(payload, now, league="NBA"):
     return rows
 
 
+def prop_line_coverage(rows):
+    """Count distinct lines within one capture, keeping each book independent."""
+    lines = {book: {} for book in BOOKS}
+    for row in rows:
+        key = (row["event_id"], row["player_id"], row["market"], row["point"])
+        lines[row["bookmaker"]].setdefault(key, set()).add(row["selection"])
+    return {
+        book: {
+            "paired": sum(sides == {"Over", "Under"} for sides in markets.values()),
+            "over_only": sum(sides == {"Over"} for sides in markets.values()),
+            "under_only": sum(sides == {"Under"} for sides in markets.values()),
+        }
+        for book, markets in lines.items()
+    }
+
+
 def publish_batch(payload, now, sport, league, root=Path("feed")):
     """Consume the existing events response without another provider request."""
     if league not in STATS:
@@ -122,6 +138,8 @@ def publish_batch(payload, now, sport, league, root=Path("feed")):
     data = {"source": "sportsgameodds-v2-player-props", "sport": sport, "status": "ok",
             "fetched_at": now.isoformat(), "books": list(BOOKS),
             "markets_requested": sorted(set(STATS[league].values())), "odds": rows}
+    if league == "NCAAB":
+        data["line_coverage_by_book"] = prop_line_coverage(rows)
     tmp = path.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(data, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     tmp.replace(path)
