@@ -14,21 +14,41 @@ document.addEventListener('click',event=>{
 });
 function renderTabs(){$('tabs').innerHTML=tabs.map(t=>'<button data-tab="'+esc(t)+'" class="'+(t===active?'active':'')+'">'+esc(t)+'</button>').join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{active=b.dataset.tab;renderTabs();render()})}
 function time(s){return s?new Date(s).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):'Time unavailable'}
-function slateMarkets(game,home,away,scores,now){
- const homeScore=Math.round(scores.home*10),awayScore=Math.round(scores.away*10);
- const margin=(homeScore-awayScore)/10,total=(homeScore+awayScore)/10;
- const ml=margin>0?home.team:margin<0?away.team:'Even projection';
- const signed=n=>n>0?'+'+n:String(n);
+function freshSlateTime(t,now){const age=now-Date.parse(t);return age>=0 && age<=6*3600000}
+function slateEvent(game,home,away,now){
+ if(!home||!away)return null;
  const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
  const matches=(label,t)=>{
   if(norm(label)===norm(t.team))return true;
   const ids=(watchDirectory?.teams||[]).filter(x=>[x.displayName,x.shortDisplayName,x.location].some(n=>n && norm(n)===norm(label)));
   return ids.length===1 && String(ids[0].id)===String(t.team_id);
  };
- const fresh=t=>{const age=now-Date.parse(t);return age>=0 && age<=6*3600000};
  const tip=Date.parse(game.date);
- const events=fresh(oddsMeta?.fetched_at) && tip>now?odds.filter(e=>Date.parse(e.commence_time)===tip && matches(e.home_team,home) && matches(e.away_team,away)):[];
- const event=events.length===1?events[0]:null;
+ const events=freshSlateTime(oddsMeta?.fetched_at,now) && tip>now?odds.filter(e=>Date.parse(e.commence_time)===tip && matches(e.home_team,home) && matches(e.away_team,away)):[];
+ return events.length===1?events[0]:null;
+ }
+function teamRowValue(game,team,now=Date.now()){
+ if(!/^(scheduled|pre|not started|upcoming)$/i.test(game.status||'') && !(Date.parse(game.date)>now && !/live|progress|final|half/i.test(game.status||'')))return team.score??'—';
+ const identity=side=>{const t=game.teams.find(x=>x.side===side);return t && {team:t.name,team_id:t.id}};
+ const event=slateEvent(game,identity('home'),identity('away'),now);
+ for(const key of ['onyx','draftkings','fanduel','betmgm']){
+  const book=event?.bookmakers?.find(b=>b.key===key && freshSlateTime(b.last_update,now));
+  const market=book?.markets?.find(m=>m.key==='h2h');
+  if(!market || (market.last_update && !freshSlateTime(market.last_update,now)))continue;
+  const rows=market.outcomes||[];
+  if(rows.length!==2 || ![event.home_team,event.away_team].every(name=>rows.some(o=>o.name===name && Number.isInteger(o.price) && Math.abs(o.price)>=100)))continue;
+  const price=rows.find(o=>o.name===event[team.side+'_team'])?.price;
+  if(price!=null)return 'ML '+(price>0?'+':'')+price;
+ }
+ return 'ML —';
+}
+function slateMarkets(game,home,away,scores,now){
+ const homeScore=Math.round(scores.home*10),awayScore=Math.round(scores.away*10);
+ const margin=(homeScore-awayScore)/10,total=(homeScore+awayScore)/10;
+ const ml=margin>0?home.team:margin<0?away.team:'Even projection';
+ const signed=n=>n>0?'+'+n:String(n);
+ const fresh=t=>freshSlateTime(t,now);
+ const event=slateEvent(game,home,away,now);
  let spread=null,ou=null;
  for(const key of ['onyx','draftkings','fanduel','betmgm']){
   const book=event?.bookmakers?.find(b=>b.key===key && fresh(b.last_update));
@@ -72,7 +92,7 @@ if(active==='SGP'||active==='Best Lines'){const day=$('date').value;const select
 if(active==='Parlays'){$('content').innerHTML=window.NCAABParlays?window.NCAABParlays.render(odds,$('date').value,oddsMeta,teamProjections,backtest):'<div class="panel">UNAVAILABLE — parlay pricing script not loaded.</div>';return}
 if(active==='Player Props'){$('content').innerHTML='<section id="ncaa-watch" class="panel"></section>'+'<button type="button" data-open-player-lines>View sportsbook player lines</button>'+renderNCAABPlayers();wireNCAABPlayerFilters();drawWatch();return}if(active==='Props Hub'){$('content').innerHTML='<h2>Props & Parlay Alternatives</h2><button type="button" data-open-player-lines>View sportsbook player lines</button><div class="panel"><strong>Use another sport while NCAA props are unverified</strong><p>These links open Kenny’s existing sport modules. Availability, actual sportsbook prices, SGP acceptance and simulations must be checked within each module or sportsbook. No picks are fabricated.</p><div class="grid"><a class="stat" href="./nba.html">NBA · player props / parlays</a><a class="stat" href="./nhl.html">NHL · shots / player props / parlays</a><a class="stat" href="./nfl.html">NFL · QB / RB / WR props / SGP</a><a class="stat" href="./prizepicks.html">PrizePicks · prop research</a><a class="stat" href="./ufc.html">UFC · fight props</a></div><p class="sgp-note">Use the player market filter to see available sportsbook lines. Player history is for research.</p></div>';return}if(active==='Diamond Plays'){$('content').innerHTML='<div class="panel"><h2>'+esc(active)+'</h2><p>UNAVAILABLE — awaiting verified team/player statistics, calibrated possession model, and current sportsbook prices. No fabricated picks will be displayed.</p></div>';return}
 if(active!=='Games'){const market=({'Moneyline':'h2h','Spreads':'spreads','Totals':'totals'})[active];const day=$('date').value;const normalize=n=>String(n||'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/(university|college|seminoles|gators|wildcats|bulldogs|tigers|eagles|bears|hawks|panthers|knights|hoyas|hornets|spartans|cardinals|cougars|rebels|aggies|rams|owls|pirates|warriors|terrapins|bruins|ducks|huskies|volunteers|tarheels|crimson tide|fighting irish|blue devils)/g,'');const selected=odds.filter(e=>{const d=new Date(e.commence_time);return !Number.isNaN(d.getTime())&&etDate(d)===day&&(!conf||games.some(g=>g.conference===conf&&g.teams.some(t=>normalize(t.name)===normalize(e.home_team))&&g.teams.some(t=>normalize(t.name)===normalize(e.away_team))))});const cards=market?selected.map(e=>{const books=(e.bookmakers||[]).map(b=>({b,m:(b.markets||[]).find(m=>m.key===market)})).filter(x=>x.m);if(!books.length)return '';const outcomeNames=[...new Set(books.flatMap(x=>x.m.outcomes.map(o=>o.name)))];const rows=outcomeNames.map(name=>'<div class="price-row"><strong>'+esc(name)+'</strong><div class="price-list">'+books.map(({b,m})=>{const o=m.outcomes.find(o=>o.name===name);return o?'<div class="book-quote"><span>'+esc(b.title)+'</span><b>'+esc(o.point===undefined?'':(o.point>0?'+':'')+o.point+' · ')+esc(o.price>0?'+'+o.price:o.price)+'</b></div>':''}).join('')+'</div></div>').join('');return '<article class="game market-card"><div class="market-head"><strong>'+esc(e.away_team)+' @ '+esc(e.home_team)+'</strong><span class="meta">'+esc(time(e.commence_time))+'</span></div><div class="meta">'+books.length+' sportsbooks · '+esc(active)+' · '+esc(new Date(oddsMeta.fetched_at).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'}))+' ET snapshot</div>'+rows+'</article>'}).filter(Boolean):[];$('content').innerHTML='<h2>'+esc(active)+' ('+cards.length+' games)</h2>'+(cards.length?cards.join(''):'<div class="panel">UNAVAILABLE — no verified '+esc(active)+' market data for this date and conference. Player props, model estimates and EV are not inferred.</div>');return}
-$('content').innerHTML='<h2>Daily slate ('+filtered.length+' games)</h2>'+(filtered.length?filtered.map(g=>'<article class="game"><div class="meta">'+esc(time(g.date))+' · '+esc(g.status)+' · '+esc(g.conference||'Conference unverified')+'</div>'+g.teams.map(t=>'<div class="teams">'+(t.logo?'<img src="'+esc(t.logo)+'" alt="">':'')+'<span>'+esc(t.name)+'</span><span class="score">'+esc(t.score??'—')+'</span></div>').join('')+'<div class="meta">'+esc(slateProjection(g,$('date').value)).replaceAll('\n','<br>')+'<br>EV unverified · See Betting Board for priced markets</div></article>').join(''):'<div class="panel">No games returned for this date and conference.</div>')}
+$('content').innerHTML='<h2>Daily slate ('+filtered.length+' games)</h2>'+(filtered.length?filtered.map(g=>'<article class="game"><div class="meta">'+esc(time(g.date))+' · '+esc(g.status)+' · '+esc(g.conference||'Conference unverified')+'</div>'+g.teams.map(t=>'<div class="teams">'+(t.logo?'<img src="'+esc(t.logo)+'" alt="">':'')+'<span>'+esc(t.name)+'</span><span class="score">'+esc(teamRowValue(g,t))+'</span></div>').join('')+'<div class="meta">'+esc(slateProjection(g,$('date').value)).replaceAll('\n','<br>')+'<br>EV unverified · See Betting Board for priced markets</div></article>').join(''):'<div class="panel">No games returned for this date and conference.</div>')}
 async function loadTeamProjections(){try{const r=await fetch('./data/ncaab_team_projections.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('missing');const d=await r.json();if(d.provider!=='espn-public'||d.research_only!==true)throw Error('invalid');teamProjections=d}catch(e){teamProjections=null}if(['Games','Score Projections','Parlays'].includes(active))render()}
 async function loadBacktest(){try{const r=await fetch('./data/ncaab_research.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('missing');const d=await r.json();if(d.provider!=='ncaab-research-baseline'||d.research_only!==true)throw Error('invalid');backtest=d}catch(e){backtest=null}if(active==='Backtesting'||active==='Parlays'||active==='Model Quality')render()}
 async function loadHistory(){try{const r=await fetch('./data/ncaab_espn_history.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('missing');const d=await r.json();if(d.provider!=='espn-public'||!Array.isArray(d.games))throw Error('invalid');history=d;}catch(e){history=null}if(active==='ESPN History'||active==='Model Quality')render()}
