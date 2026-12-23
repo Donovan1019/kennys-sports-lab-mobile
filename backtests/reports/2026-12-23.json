@@ -1,10 +1,10 @@
 {
   "date": "2026-12-23",
-  "generated_at": "2026-12-23T02:15:39.753012+00:00",
+  "generated_at": "2026-12-23T18:57:49.967024+00:00",
   "sports": {
     "NFL": {
       "status": "OUTCOMES_UNVERIFIED",
-      "saved_quotes": 3928,
+      "saved_quotes": 5892,
       "eligible_predictions": 114,
       "research_only_predictions": 114,
       "bet_eligible_predictions": 0,
@@ -15,7 +15,7 @@
     },
     "NBA": {
       "status": "OUTCOMES_UNVERIFIED",
-      "saved_quotes": 13232,
+      "saved_quotes": 19848,
       "eligible_predictions": 10,
       "research_only_predictions": 10,
       "bet_eligible_predictions": 0,
@@ -25,23 +25,180 @@
       "pending": 10
     },
     "NHL": {
-      "status": "OUTCOMES_UNVERIFIED",
-      "saved_quotes": 4706,
-      "eligible_predictions": 170,
-      "research_only_predictions": 170,
+      "status": "PARTIALLY_SETTLED_MONEYLINES",
+      "saved_quotes": 7059,
+      "eligible_predictions": 246,
+      "research_only_predictions": 246,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 0,
-      "settled": [],
-      "pending": 170
+      "graded": 26,
+      "settled": [
+        {
+          "event": "St. Louis Blues @ Tampa Bay Lightning",
+          "market": "h2h",
+          "selection": "Tampa Bay Lightning",
+          "outcome": "loss"
+        },
+        {
+          "event": "St. Louis Blues @ Tampa Bay Lightning",
+          "market": "h2h",
+          "selection": "St. Louis Blues",
+          "outcome": "win"
+        },
+        {
+          "event": "Boston Bruins @ New York Islanders",
+          "market": "h2h",
+          "selection": "New York Islanders",
+          "outcome": "win"
+        },
+        {
+          "event": "Boston Bruins @ New York Islanders",
+          "market": "h2h",
+          "selection": "Boston Bruins",
+          "outcome": "loss"
+        },
+        {
+          "event": "New Jersey Devils @ New York Rangers",
+          "market": "h2h",
+          "selection": "New York Rangers",
+          "outcome": "win"
+        },
+        {
+          "event": "New Jersey Devils @ New York Rangers",
+          "market": "h2h",
+          "selection": "New Jersey Devils",
+          "outcome": "loss"
+        },
+        {
+          "event": "Buffalo Sabres @ Pittsburgh Penguins",
+          "market": "h2h",
+          "selection": "Pittsburgh Penguins",
+          "outcome": "loss"
+        },
+        {
+          "event": "Buffalo Sabres @ Pittsburgh Penguins",
+          "market": "h2h",
+          "selection": "Buffalo Sabres",
+          "outcome": "win"
+        },
+        {
+          "event": "Montreal Canadiens @ Columbus Blue Jackets",
+          "market": "h2h",
+          "selection": "Columbus Blue Jackets",
+          "outcome": "win"
+        },
+        {
+          "event": "Montreal Canadiens @ Columbus Blue Jackets",
+          "market": "h2h",
+          "selection": "Montreal Canadiens",
+          "outcome": "loss"
+        },
+        {
+          "event": "Toronto Maple Leafs @ Detroit Red Wings",
+          "market": "h2h",
+          "selection": "Detroit Red Wings",
+          "outcome": "win"
+        },
+        {
+          "event": "Toronto Maple Leafs @ Detroit Red Wings",
+          "market": "h2h",
+          "selection": "Toronto Maple Leafs",
+          "outcome": "loss"
+        },
+        {
+          "event": "Winnipeg Jets @ Nashville Predators",
+          "market": "h2h",
+          "selection": "Nashville Predators",
+          "outcome": "loss"
+        },
+        {
+          "event": "Winnipeg Jets @ Nashville Predators",
+          "market": "h2h",
+          "selection": "Winnipeg Jets",
+          "outcome": "win"
+        },
+        {
+          "event": "Calgary Flames @ Dallas Stars",
+          "market": "h2h",
+          "selection": "Dallas Stars",
+          "outcome": "win"
+        },
+        {
+          "event": "Calgary Flames @ Dallas Stars",
+          "market": "h2h",
+          "selection": "Calgary Flames",
+          "outcome": "loss"
+        },
+        {
+          "event": "Los Angeles Kings @ Minnesota Wild",
+          "market": "h2h",
+          "selection": "Minnesota Wild",
+          "outcome": "loss"
+        },
+        {
+          "event": "Los Angeles Kings @ Minnesota Wild",
+          "market": "h2h",
+          "selection": "Los Angeles Kings",
+          "outcome": "win"
+        },
+        {
+          "event": "Vegas Golden Knights @ Anaheim Ducks",
+          "market": "h2h",
+          "selection": "Anaheim Ducks",
+          "outcome": "win"
+        },
+        {
+          "event": "Vegas Golden Knights @ Anaheim Ducks",
+          "market": "h2h",
+          "selection": "Vegas Golden Knights",
+          "outcome": "loss"
+        },
+        {
+          "event": "San Jose Sharks @ Seattle Kraken",
+          "market": "h2h",
+          "selection": "Seattle Kraken",
+          "outcome": "loss"
+        },
+        {
+          "event": "San Jose Sharks @ Seattle Kraken",
+          "market": "h2h",
+          "selection": "San Jose Sharks",
+          "outcome": "win"
+        },
+        {
+          "event": "Vegas Golden Knights @ Anaheim Ducks",
+          "market": "h2h",
+          "selection": "Anaheim Ducks",
+          "outcome": "win"
+        },
+        {
+          "event": "Vegas Golden Knights @ Anaheim Ducks",
+          "market": "h2h",
+          "selection": "Vegas Golden Knights",
+          "outcome": "loss"
+        },
+        {
+          "event": "San Jose Sharks @ Seattle Kraken",
+          "market": "h2h",
+          "selection": "Seattle Kraken",
+          "outcome": "loss"
+        },
+        {
+          "event": "San Jose Sharks @ Seattle Kraken",
+          "market": "h2h",
+          "selection": "San Jose Sharks",
+          "outcome": "win"
+        }
+      ],
+      "pending": 220
     }
   },
   "summary": {
-    "verified_picks": 0,
-    "wins": 0,
-    "losses": 0,
+    "verified_picks": 26,
+    "wins": 13,
+    "losses": 13,
     "pushes": 0,
     "roi": null,
-    "hit_rate": null
+    "hit_rate": 0.5
   }
 }
