@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-22T20:36:59.854Z",
+  "generated_at": "2026-12-23T20:17:18.677Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "games_examined": 23,
+  "games_examined": 32,
   "combinations_examined": 200,
   "simulated": 111,
   "blocked": 89,
@@ -23,12 +23,33 @@
         },
         {
           "player": "Marvin Harrison Jr.",
+          "market": "player_reception_yds",
+          "selection": "Over",
+          "point": 26.5
+        }
+      ],
+      "joint_rate": 0.738,
+      "trials": 2000,
+      "paired_events": 7
+    },
+    {
+      "event": "Houston Texans @ Philadelphia Eagles",
+      "kickoff": "2026-12-25T01:15:00Z",
+      "legs": [
+        {
+          "player": "C.J. Stroud",
+          "market": "player_pass_yds",
+          "selection": "Over",
+          "point": 221.5
+        },
+        {
+          "player": "Marvin Harrison Jr.",
           "market": "player_receptions",
           "selection": "Over",
           "point": 2.5
         }
       ],
-      "joint_rate": 0.7225,
+      "joint_rate": 0.727,
       "trials": 2000,
       "paired_events": 7
     },
@@ -44,33 +65,12 @@
         },
         {
           "player": "Marvin Harrison Jr.",
-          "market": "player_reception_yds",
-          "selection": "Over",
-          "point": 28.5
-        }
-      ],
-      "joint_rate": 0.7165,
-      "trials": 2000,
-      "paired_events": 7
-    },
-    {
-      "event": "Houston Texans @ Philadelphia Eagles",
-      "kickoff": "2026-12-25T01:15:00Z",
-      "legs": [
-        {
-          "player": "C.J. Stroud",
-          "market": "player_pass_yds",
-          "selection": "Over",
-          "point": 225.5
-        },
-        {
-          "player": "Marvin Harrison Jr.",
           "market": "player_receptions",
           "selection": "Over",
           "point": 2.5
         }
       ],
-      "joint_rate": 0.714,
+      "joint_rate": 0.7225,
       "trials": 2000,
       "paired_events": 7
     }
