@@ -1,15 +1,15 @@
 {
   "status": "descriptive_only",
-  "evaluated_games": 1471,
+  "evaluated_games": 1474,
   "minimum_holdout_games": 100,
   "betting_eligible": false,
   "blockers": [
     "overtime_approximation_unvalidated",
     "historical_validation_unverified"
   ],
-  "brier": 0.224494,
-  "log_loss": 0.640567,
-  "accuracy": 0.6431,
+  "brier": 0.224577,
+  "log_loss": 0.640736,
+  "accuracy": 0.643148,
   "calibration_bins": [
     {
       "range": [
@@ -42,12 +42,12 @@
         0.4,
         0.5
       ],
-      "count": 462,
-      "mean_predicted": 0.448623,
-      "observed_win_rate": 0.474026,
+      "count": 465,
+      "mean_predicted": 0.448662,
+      "observed_win_rate": 0.473118,
       "observed_wilson_95": [
-        0.428896,
-        0.519585
+        0.428144,
+        0.518533
       ]
     },
     {
@@ -91,13 +91,13 @@
     }
   ],
   "baseline": {
-    "constant_home_win_rate": 0.544528,
-    "constant_brier": 0.248017,
+    "constant_home_win_rate": 0.544098,
+    "constant_brier": 0.248055,
     "warning": "In-sample constant-rate comparator, not a point-in-time bookmaker or independent out-of-sample baseline."
   },
   "calibration_coverage": {
-    "total_evaluated": 1471,
-    "binned_games": 1471,
+    "total_evaluated": 1474,
+    "binned_games": 1474,
     "excluded_games": 0,
     "small_sample_bins": [
       [
@@ -110,11 +110,11 @@
   "forward_baseline": {
     "status": "descriptive_only",
     "warmup_games": 100,
-    "evaluated_games": 1371,
-    "model_brier": 0.224859,
-    "baseline_brier": 0.248543,
-    "model_log_loss": 0.641253,
-    "baseline_log_loss": 0.690235,
+    "evaluated_games": 1374,
+    "model_brier": 0.224947,
+    "baseline_brier": 0.248583,
+    "model_log_loss": 0.641433,
+    "baseline_log_loss": 0.690316,
     "warning": "Sequential past-only constant-rate baseline; neither independently frozen model validation nor bookmaker comparison."
   },
   "calibration_warning": "Chronological diagnostic only; Wilson intervals reflect binomial sampling uncertainty, not time dependence or model uncertainty. No independent market baseline, executed odds, or validated forward performance."
