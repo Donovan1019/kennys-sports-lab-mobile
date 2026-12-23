@@ -270,16 +270,19 @@
         }else audit.rejected[checked]=(audit.rejected[checked]||0)+1;
       }
     }
-    const trends=[];
+    const trends=[],poolCounts=[];
     for(const [name,rows] of all){
       if(book&&name!==book)continue;
       const pool=[...rows.values()].filter(Boolean);
+      poolCounts.push({book:name,games:new Set(pool.map(r=>r.game)).size,props:pool.filter(r=>r.kind!=='game').length,
+        gameMarkets:pool.filter(r=>r.kind==='game').length});
       for(const r of pool){
         const note=trendNote(r,now);
         if(note&&(r.last>=4||r.last<=1))trends.push({r,note});
       }
       search(pool,result,count,club);
     }
+    Object.defineProperty(result,'poolCounts',{value:poolCounts});
     Object.defineProperty(result,'trends',{value:trends.sort((a,b)=>a.r.start-b.r.start)});
     // Keep out-of-range research off the official ticket and out of paper grading.
     if(club&&!result[0].legs){

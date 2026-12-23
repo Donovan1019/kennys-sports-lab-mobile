@@ -3,6 +3,11 @@
   const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll('[data-goal]')];
   const club=document.body.dataset.club==='1000', targets=club?[1000]:Ladder.targets, baseGoal=targets[0];
   const collegeOnly=new URLSearchParams(location.search).get('league')==='NCAAB';
+  function marketFilter(batch){
+    const choice=$('collegeMarket')?.value;
+    if(!collegeOnly||!choice)return batch;
+    return {...batch,legs:batch.legs.filter(r=>choice==='props'?r.kind!=='game':r.kind==='game'&&(choice==='games'||r.market===choice))};
+  }
   function scopedBatch(batch){
     if(!collegeOnly)return batch;
     return {...batch,legs:[...batch.legs.filter(r=>r.league==='NCAAB'&&r.kind!=='game'),...(batch.collegeGameLegs||[]).filter(r=>r.kind==='game'&&r.league==='NCAAB')],
@@ -11,6 +16,13 @@
   if(collegeOnly){
     document.querySelector('h1').textContent='NCAA Men’s '+(club?'1000 Club':'Ladder Up');
     document.querySelector('header + .help, main > .help').textContent=(club?'3–5':'2–4')+' legs · Player props, moneylines, spreads, team and game totals · Separate games';
+    const label=document.createElement('label'),select=document.createElement('select');
+    label.textContent='Markets';select.id='collegeMarket';
+    for(const [value,title] of [['','All markets'],['props','Player props'],['games','All game markets'],['Moneyline','Moneylines'],['Spread','Spreads'],['Team total','Team totals'],['Game total','Game totals']]){
+      select.add(new Option(title,value));
+    }
+    label.append(select);document.querySelector('.options').append(label);
+    select.onchange=()=>{if(data){rebuild();render()}};
     document.title=document.querySelector('h1').textContent;
     document.querySelector('nav').hidden=true;
     document.querySelector('nav').style.display='none';
@@ -169,14 +181,14 @@
   }
   let historyKey,earlier;
   function recover(book,size){
-    const key=[data.generated,goal,book,size,$('splitMode').value].join('|');
+    const key=[data.generated,goal,book,size,$('collegeMarket')?.value,$('splitMode').value].join('|');
     if(historyKey===key)return earlier;
     historyKey=key;earlier=null;
     const batch=data,target=goal;
     earlierResearch(batch).then(list=>{
       if(historyKey!==key||data!==batch)return;
       for(const old of list){
-        const row=Ladder.rank(scopedBatch(old),Date.parse(old.generated),book,size,club).find(t=>t.target===target);
+        const row=Ladder.rank(marketFilter(scopedBatch(old)),Date.parse(old.generated),book,size,club).find(t=>t.target===target);
         const t=row?.legs?row:row?.nearMiss;
         if(t&&t.legs.every(r=>r.start>Date.now())){
           earlier=t;render();return;
@@ -222,7 +234,7 @@
       }
       for(const row of data.coverage){
         const info=node('div');
-        info.append(node('small',row.count+' quotes · '+(club?(audit?.byLeague[row.league]||0):row.qualified)+' qualified player props · '+row.reason+(collegeOnly?' · '+(data.collegeGameLegs||[]).length+' qualifying game-market quotes':'')));
+        info.append(node('small',row.count+' quotes · '+row.qualified+' qualified player props at publication · '+row.reason+(collegeOnly?' · '+(data.collegeGameLegs||[]).length+' qualifying game-market quotes':'')));
         if(row.officialAt)info.append(node('small','Official NBA report · '+time(row.officialAt)));
         if(row.count)info.append(node('small',(row.screenAt?'ESPN checked '+time(row.screenAt):'ESPN screen unavailable')+
           ' · '+(row.excluded||0)+' players excluded on status'));
@@ -248,7 +260,13 @@
       shown=null;
       const pass=node('article',null,'box');
       pass.append(node('h2',(valid?'Pass':'Unavailable')+' · +'+goal),node('p',valid?'No current combination of '+(size||(club?'3–5':'2–4'))+' eligible legs at one book reached +'+goal+' to +'+(club?Ladder.clubLimits.ceiling:goal+24)+'.':'No current ticket can be verified.'));
-      if(club&&valid&&book==='onyx'&&!data.legs.some(r=>r.book==='onyx'&&r.until>now&&r.start>now+Ladder.clubLimits.lockMs))
+      if(collegeOnly&&valid){
+        const counts=results.poolCounts||[],min=size||(club?3:2);
+        for(const c of counts.filter(c=>c.games))pass.append(node('p',books[c.book]+' · '+c.games+' distinct games · '+c.props+' player props · '+c.gameMarkets+' game-market quotes'));
+        const max=Math.max(0,...counts.map(c=>c.games));
+        pass.append(node('small',max===0?'No eligible legs remain for these market and book filters.':max<min?'At least '+min+' different games at one book are needed. The most available at one book is '+max+'.':'Enough games are available. No combination passed all price, target and risk checks.'));
+      }
+      if(!collegeOnly&&club&&valid&&book==='onyx'&&!data.legs.some(r=>r.book==='onyx'&&r.until>now&&r.start>now+Ladder.clubLimits.lockMs))
         pass.append(node('p','No current Onyx props in this feed. Other books cannot verify an Onyx ticket.','warn'));
       const close=ticket.nearMiss;
       if(club&&valid&&close){
@@ -268,7 +286,7 @@
           const selected=data.legs.filter(r=>!book||r.book===book);
           if(selected.length&&selected.every(r=>r.until<=now)){
             pass.append(node('p','All selected prices expired. Check for a newer market batch.','warn'));
-          }else if(audit){
+          }else if(audit&&!collegeOnly){
             const counts={};
             for(const {r} of results.trends||[]){
               if(!counts[r.book])counts[r.book]=new Set();
@@ -341,7 +359,7 @@
   function rebuild(){
     const legs=enriched?.legs||data.legs;
     const strict=$('splitMode').value==='strict';
-    source={...data,legs:strict?legs.filter(r=>!r.splitFlag):legs};
+    source=marketFilter({...data,legs:strict?legs.filter(r=>!r.splitFlag):legs});
     view=Ladder.createView(source,club);
   }
   $('splitMode').onchange=()=>{if(data){rebuild();render()}};

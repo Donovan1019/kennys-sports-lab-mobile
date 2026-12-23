@@ -274,3 +274,13 @@ test('Club near misses remain separate, respect filters and expire on the origin
   assert.ok(!clubRank(below.map(l=>({...l,rotation:['Key player out']}))).nearMiss);
   assert.ok(!clubRank(below.map(l=>({...l,game:'same'}))).nearMiss);
 });
+
+test('pass diagnostics count distinct games per book after expiry and duplicate checks',()=>{
+  const one=leg(1),two=leg(2),expired={...leg(3),until:now};
+  const anotherMarket={...one,id:'game/1',league:'NBA',kind:'game',market:'Game total'};
+  const input=data([one,anotherMarket,two,two,expired,{...two,book:'draftkings'}]);
+  const counts=rank(input,now).poolCounts;
+  assert.deepEqual(counts,[{book:'fanduel',games:1,props:1,gameMarkets:1},
+    {book:'draftkings',games:1,props:1,gameMarkets:0}]);
+  assert.deepEqual(rank(input,now,'draftkings').poolCounts,[counts[1]]);
+});
