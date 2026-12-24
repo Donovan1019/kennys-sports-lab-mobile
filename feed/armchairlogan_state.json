@@ -1,5 +1,5 @@
 {
-  "last_update": "2026-12-23T19:00:05.681Z",
+  "last_update": "2026-12-24T00:15:05.259Z",
   "games": [
     {
       "id": "2026_08_CAR_GB",
@@ -5444,6 +5444,1364 @@
       },
       "away_final": 23,
       "home_final": 20
+    },
+    {
+      "id": "2026_16_HOU_PHI",
+      "season": 2026,
+      "week": 16,
+      "away": "HOU",
+      "home": "PHI",
+      "kickoff": "2026-12-25T01:15:00.000Z",
+      "consensus": {
+        "provisional": false,
+        "forecast_label": null,
+        "policy_version": 5,
+        "count": 1,
+        "away_score": 22.299999999999997,
+        "home_score": 16.700000000000003,
+        "margin": -5.599999999999998,
+        "total": 39,
+        "winner": "HOU",
+        "status": "pick",
+        "call": "HOU by 5.6",
+        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "split": false,
+        "stale": false,
+        "base": {
+          "away_score": 22.4,
+          "home_score": 16.8,
+          "margin": -5.599999999999998,
+          "total": 39.2
+        },
+        "adjustments": [
+          {
+            "type": "market",
+            "label": "Market comparison only",
+            "margin": 0,
+            "total": 0,
+            "note": "The betting line has zero score weight. Market movement is shown for comparison and never changes the projected scores.",
+            "checked_at": null
+          },
+          {
+            "type": "score_adjustment",
+            "label": "Fixed score adjustment",
+            "margin": 0,
+            "total": -0.2,
+            "away_delta": -0.1,
+            "home_delta": -0.1,
+            "note": "Small fixed owner-requested offsets; cosmetic adjustments, not a fitted accuracy improvement."
+          },
+          {
+            "type": "quarterback",
+            "label": "Quarterback availability",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "injury",
+            "label": "Injury / roster news",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "weather",
+            "label": "Kickoff weather",
+            "margin": 0,
+            "total": 0,
+            "note": "Weather has not been verified; no weather adjustment assigned.",
+            "checked_at": null,
+            "error": null
+          }
+        ],
+        "lineup": {
+          "away_qb": "C.J. Stroud (projected)",
+          "home_qb": "Joe Milton III (projected)",
+          "note": "Projected starters in the forecast snapshot. Final availability is not independently confirmed; baseline quarterback effects are already included in the scores."
+        },
+        "news": [],
+        "context_checked_at": "2026-12-23T19:44:38.667Z",
+        "components": []
+      },
+      "away_final": null,
+      "home_final": null
+    },
+    {
+      "id": "2026_16_GB_CHI",
+      "season": 2026,
+      "week": 16,
+      "away": "GB",
+      "home": "CHI",
+      "kickoff": "2026-12-25T18:00:00.000Z",
+      "consensus": {
+        "provisional": false,
+        "forecast_label": null,
+        "policy_version": 5,
+        "count": 1,
+        "away_score": 23.299999999999997,
+        "home_score": 26.200000000000003,
+        "margin": 2.900000000000002,
+        "total": 49.5,
+        "winner": "CHI",
+        "status": "pick",
+        "call": "CHI by 2.9",
+        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "split": false,
+        "stale": false,
+        "base": {
+          "away_score": 23.4,
+          "home_score": 26.3,
+          "margin": 2.900000000000002,
+          "total": 49.7
+        },
+        "adjustments": [
+          {
+            "type": "market",
+            "label": "Market comparison only",
+            "margin": 0,
+            "total": 0,
+            "note": "The betting line has zero score weight. Market movement is shown for comparison and never changes the projected scores.",
+            "checked_at": null
+          },
+          {
+            "type": "score_adjustment",
+            "label": "Fixed score adjustment",
+            "margin": 0,
+            "total": -0.2,
+            "away_delta": -0.1,
+            "home_delta": -0.1,
+            "note": "Small fixed owner-requested offsets; cosmetic adjustments, not a fitted accuracy improvement."
+          },
+          {
+            "type": "quarterback",
+            "label": "Quarterback availability",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "injury",
+            "label": "Injury / roster news",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "weather",
+            "label": "Kickoff weather",
+            "margin": 0,
+            "total": 0,
+            "note": "Weather has not been verified; no weather adjustment assigned.",
+            "checked_at": null,
+            "error": null
+          }
+        ],
+        "lineup": {
+          "away_qb": "Jordan Love (projected)",
+          "home_qb": "Caleb Williams (projected)",
+          "note": "Projected starters in the forecast snapshot. Final availability is not independently confirmed; baseline quarterback effects are already included in the scores."
+        },
+        "news": [],
+        "context_checked_at": "2026-12-23T19:44:38.667Z",
+        "components": []
+      },
+      "away_final": null,
+      "home_final": null
+    },
+    {
+      "id": "2026_16_BUF_DEN",
+      "season": 2026,
+      "week": 16,
+      "away": "BUF",
+      "home": "DEN",
+      "kickoff": "2026-12-25T21:30:00.000Z",
+      "consensus": {
+        "provisional": false,
+        "forecast_label": null,
+        "policy_version": 5,
+        "count": 1,
+        "away_score": 27,
+        "home_score": 23.900000000000006,
+        "margin": -3.099999999999998,
+        "total": 50.900000000000006,
+        "winner": "BUF",
+        "status": "pick",
+        "call": "BUF by 3.1",
+        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "split": false,
+        "stale": false,
+        "base": {
+          "away_score": 26.9,
+          "home_score": 23.8,
+          "margin": -3.099999999999998,
+          "total": 50.7
+        },
+        "adjustments": [
+          {
+            "type": "market",
+            "label": "Market comparison only",
+            "margin": 0,
+            "total": 0,
+            "note": "The betting line has zero score weight. Market movement is shown for comparison and never changes the projected scores.",
+            "checked_at": null
+          },
+          {
+            "type": "score_adjustment",
+            "label": "Fixed score adjustment",
+            "margin": 0,
+            "total": 0.2,
+            "away_delta": 0.1,
+            "home_delta": 0.1,
+            "note": "Small fixed owner-requested offsets; cosmetic adjustments, not a fitted accuracy improvement."
+          },
+          {
+            "type": "quarterback",
+            "label": "Quarterback availability",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "injury",
+            "label": "Injury / roster news",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "weather",
+            "label": "Kickoff weather",
+            "margin": 0,
+            "total": 0,
+            "note": "Weather has not been verified; no weather adjustment assigned.",
+            "checked_at": null,
+            "error": null
+          }
+        ],
+        "lineup": {
+          "away_qb": "Josh Allen (projected)",
+          "home_qb": "Bo Nix (projected)",
+          "note": "Projected starters in the forecast snapshot. Final availability is not independently confirmed; baseline quarterback effects are already included in the scores."
+        },
+        "news": [],
+        "context_checked_at": "2026-12-23T19:44:38.667Z",
+        "components": []
+      },
+      "away_final": null,
+      "home_final": null
+    },
+    {
+      "id": "2026_16_LA_SEA",
+      "season": 2026,
+      "week": 16,
+      "away": "LA",
+      "home": "SEA",
+      "kickoff": "2026-12-26T01:15:00.000Z",
+      "consensus": {
+        "provisional": false,
+        "forecast_label": null,
+        "policy_version": 5,
+        "count": 1,
+        "away_score": 21.5,
+        "home_score": 23.099999999999994,
+        "margin": 1.5999999999999979,
+        "total": 44.599999999999994,
+        "winner": "SEA",
+        "status": "pick",
+        "call": "SEA by 1.6",
+        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "split": false,
+        "stale": false,
+        "base": {
+          "away_score": 21.6,
+          "home_score": 23.2,
+          "margin": 1.5999999999999979,
+          "total": 44.8
+        },
+        "adjustments": [
+          {
+            "type": "market",
+            "label": "Market comparison only",
+            "margin": 0,
+            "total": 0,
+            "note": "The betting line has zero score weight. Market movement is shown for comparison and never changes the projected scores.",
+            "checked_at": null
+          },
+          {
+            "type": "score_adjustment",
+            "label": "Fixed score adjustment",
+            "margin": 0,
+            "total": -0.2,
+            "away_delta": -0.1,
+            "home_delta": -0.1,
+            "note": "Small fixed owner-requested offsets; cosmetic adjustments, not a fitted accuracy improvement."
+          },
+          {
+            "type": "quarterback",
+            "label": "Quarterback availability",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "injury",
+            "label": "Injury / roster news",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "weather",
+            "label": "Kickoff weather",
+            "margin": 0,
+            "total": 0,
+            "note": "Weather has not been verified; no weather adjustment assigned.",
+            "checked_at": null,
+            "error": null
+          }
+        ],
+        "lineup": {
+          "away_qb": "Matthew Stafford (projected)",
+          "home_qb": "Sam Darnold (projected)",
+          "note": "Projected starters in the forecast snapshot. Final availability is not independently confirmed; baseline quarterback effects are already included in the scores."
+        },
+        "news": [],
+        "context_checked_at": "2026-12-23T19:44:38.667Z",
+        "components": []
+      },
+      "away_final": null,
+      "home_final": null
+    },
+    {
+      "id": "2026_16_TB_ATL",
+      "season": 2026,
+      "week": 16,
+      "away": "TB",
+      "home": "ATL",
+      "kickoff": "2026-12-27T18:00:00.000Z",
+      "consensus": {
+        "provisional": false,
+        "forecast_label": null,
+        "policy_version": 5,
+        "count": 1,
+        "away_score": 23.700000000000003,
+        "home_score": 18.5,
+        "margin": -5.200000000000003,
+        "total": 42.2,
+        "winner": "TB",
+        "status": "pick",
+        "call": "TB by 5.2",
+        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "split": false,
+        "stale": false,
+        "base": {
+          "away_score": 23.6,
+          "home_score": 18.4,
+          "margin": -5.200000000000003,
+          "total": 42
+        },
+        "adjustments": [
+          {
+            "type": "market",
+            "label": "Market comparison only",
+            "margin": 0,
+            "total": 0,
+            "note": "The betting line has zero score weight. Market movement is shown for comparison and never changes the projected scores.",
+            "checked_at": null
+          },
+          {
+            "type": "score_adjustment",
+            "label": "Fixed score adjustment",
+            "margin": 0,
+            "total": 0.2,
+            "away_delta": 0.1,
+            "home_delta": 0.1,
+            "note": "Small fixed owner-requested offsets; cosmetic adjustments, not a fitted accuracy improvement."
+          },
+          {
+            "type": "quarterback",
+            "label": "Quarterback availability",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "injury",
+            "label": "Injury / roster news",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "weather",
+            "label": "Kickoff weather",
+            "margin": 0,
+            "total": 0,
+            "note": "Weather has not been verified; no weather adjustment assigned.",
+            "checked_at": null,
+            "error": null
+          }
+        ],
+        "lineup": {
+          "away_qb": "Baker Mayfield (projected)",
+          "home_qb": "Daniel Jones (projected)",
+          "note": "Projected starters in the forecast snapshot. Final availability is not independently confirmed; baseline quarterback effects are already included in the scores."
+        },
+        "news": [],
+        "context_checked_at": "2026-12-23T19:44:38.667Z",
+        "components": []
+      },
+      "away_final": null,
+      "home_final": null
+    },
+    {
+      "id": "2026_16_CLE_BAL",
+      "season": 2026,
+      "week": 16,
+      "away": "CLE",
+      "home": "BAL",
+      "kickoff": "2026-12-27T18:00:00.000Z",
+      "consensus": {
+        "provisional": false,
+        "forecast_label": null,
+        "policy_version": 5,
+        "count": 1,
+        "away_score": 19.3,
+        "home_score": 21.3,
+        "margin": 2,
+        "total": 40.6,
+        "winner": "BAL",
+        "status": "pick",
+        "call": "BAL by 2.0",
+        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "split": false,
+        "stale": false,
+        "base": {
+          "away_score": 19.2,
+          "home_score": 21.2,
+          "margin": 2,
+          "total": 40.4
+        },
+        "adjustments": [
+          {
+            "type": "market",
+            "label": "Market comparison only",
+            "margin": 0,
+            "total": 0,
+            "note": "The betting line has zero score weight. Market movement is shown for comparison and never changes the projected scores.",
+            "checked_at": null
+          },
+          {
+            "type": "score_adjustment",
+            "label": "Fixed score adjustment",
+            "margin": 0,
+            "total": 0.2,
+            "away_delta": 0.1,
+            "home_delta": 0.1,
+            "note": "Small fixed owner-requested offsets; cosmetic adjustments, not a fitted accuracy improvement."
+          },
+          {
+            "type": "quarterback",
+            "label": "Quarterback availability",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "injury",
+            "label": "Injury / roster news",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "weather",
+            "label": "Kickoff weather",
+            "margin": 0,
+            "total": 0,
+            "note": "Weather has not been verified; no weather adjustment assigned.",
+            "checked_at": null,
+            "error": null
+          }
+        ],
+        "lineup": {
+          "away_qb": "Shedeur Sanders (projected)",
+          "home_qb": "Jacoby Brissett (projected)",
+          "note": "Projected starters in the forecast snapshot. Final availability is not independently confirmed; baseline quarterback effects are already included in the scores."
+        },
+        "news": [],
+        "context_checked_at": "2026-12-23T19:44:38.667Z",
+        "components": []
+      },
+      "away_final": null,
+      "home_final": null
+    },
+    {
+      "id": "2026_16_CIN_IND",
+      "season": 2026,
+      "week": 16,
+      "away": "CIN",
+      "home": "IND",
+      "kickoff": "2026-12-26T21:30:00.000Z",
+      "consensus": {
+        "provisional": false,
+        "forecast_label": null,
+        "policy_version": 5,
+        "count": 1,
+        "away_score": 25,
+        "home_score": 23.799999999999997,
+        "margin": -1.2000000000000028,
+        "total": 48.8,
+        "winner": "CIN",
+        "status": "pick",
+        "call": "CIN by 1.2",
+        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "split": false,
+        "stale": false,
+        "base": {
+          "away_score": 25.1,
+          "home_score": 23.9,
+          "margin": -1.2000000000000028,
+          "total": 49
+        },
+        "adjustments": [
+          {
+            "type": "market",
+            "label": "Market comparison only",
+            "margin": 0,
+            "total": 0,
+            "note": "The betting line has zero score weight. Market movement is shown for comparison and never changes the projected scores.",
+            "checked_at": null
+          },
+          {
+            "type": "score_adjustment",
+            "label": "Fixed score adjustment",
+            "margin": 0,
+            "total": -0.2,
+            "away_delta": -0.1,
+            "home_delta": -0.1,
+            "note": "Small fixed owner-requested offsets; cosmetic adjustments, not a fitted accuracy improvement."
+          },
+          {
+            "type": "quarterback",
+            "label": "Quarterback availability",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "injury",
+            "label": "Injury / roster news",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "weather",
+            "label": "Kickoff weather",
+            "margin": 0,
+            "total": 0,
+            "note": "Weather has not been verified; no weather adjustment assigned.",
+            "checked_at": null,
+            "error": null
+          }
+        ],
+        "lineup": {
+          "away_qb": "Joe Burrow (projected)",
+          "home_qb": "Anthony Richardson (projected)",
+          "note": "Projected starters in the forecast snapshot. Final availability is not independently confirmed; baseline quarterback effects are already included in the scores."
+        },
+        "news": [],
+        "context_checked_at": "2026-12-23T19:44:38.667Z",
+        "components": []
+      },
+      "away_final": null,
+      "home_final": null
+    },
+    {
+      "id": "2026_16_LAC_MIA",
+      "season": 2026,
+      "week": 16,
+      "away": "LAC",
+      "home": "MIA",
+      "kickoff": "2026-12-27T18:00:00.000Z",
+      "consensus": {
+        "provisional": false,
+        "forecast_label": null,
+        "policy_version": 5,
+        "count": 1,
+        "away_score": 22.200000000000003,
+        "home_score": 16.900000000000006,
+        "margin": -5.300000000000001,
+        "total": 39.10000000000001,
+        "winner": "LAC",
+        "status": "pick",
+        "call": "LAC by 5.3",
+        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "split": false,
+        "stale": false,
+        "base": {
+          "away_score": 22.1,
+          "home_score": 16.8,
+          "margin": -5.300000000000001,
+          "total": 38.900000000000006
+        },
+        "adjustments": [
+          {
+            "type": "market",
+            "label": "Market comparison only",
+            "margin": 0,
+            "total": 0,
+            "note": "The betting line has zero score weight. Market movement is shown for comparison and never changes the projected scores.",
+            "checked_at": null
+          },
+          {
+            "type": "score_adjustment",
+            "label": "Fixed score adjustment",
+            "margin": 0,
+            "total": 0.2,
+            "away_delta": 0.1,
+            "home_delta": 0.1,
+            "note": "Small fixed owner-requested offsets; cosmetic adjustments, not a fitted accuracy improvement."
+          },
+          {
+            "type": "quarterback",
+            "label": "Quarterback availability",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "injury",
+            "label": "Injury / roster news",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "weather",
+            "label": "Kickoff weather",
+            "margin": 0,
+            "total": 0,
+            "note": "Weather has not been verified; no weather adjustment assigned.",
+            "checked_at": null,
+            "error": null
+          }
+        ],
+        "lineup": {
+          "away_qb": "Justin Herbert (projected)",
+          "home_qb": "Kyle McCord (projected)",
+          "note": "Projected starters in the forecast snapshot. Final availability is not independently confirmed; baseline quarterback effects are already included in the scores."
+        },
+        "news": [],
+        "context_checked_at": "2026-12-23T19:44:38.667Z",
+        "components": []
+      },
+      "away_final": null,
+      "home_final": null
+    },
+    {
+      "id": "2026_16_WAS_MIN",
+      "season": 2026,
+      "week": 16,
+      "away": "WAS",
+      "home": "MIN",
+      "kickoff": "2026-12-27T01:00:00.000Z",
+      "consensus": {
+        "provisional": false,
+        "forecast_label": null,
+        "policy_version": 5,
+        "count": 1,
+        "away_score": 18.5,
+        "home_score": 22.6,
+        "margin": 4.100000000000001,
+        "total": 41.1,
+        "winner": "MIN",
+        "status": "pick",
+        "call": "MIN by 4.1",
+        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "split": false,
+        "stale": false,
+        "base": {
+          "away_score": 18.4,
+          "home_score": 22.5,
+          "margin": 4.100000000000001,
+          "total": 40.9
+        },
+        "adjustments": [
+          {
+            "type": "market",
+            "label": "Market comparison only",
+            "margin": 0,
+            "total": 0,
+            "note": "The betting line has zero score weight. Market movement is shown for comparison and never changes the projected scores.",
+            "checked_at": null
+          },
+          {
+            "type": "score_adjustment",
+            "label": "Fixed score adjustment",
+            "margin": 0,
+            "total": 0.2,
+            "away_delta": 0.1,
+            "home_delta": 0.1,
+            "note": "Small fixed owner-requested offsets; cosmetic adjustments, not a fitted accuracy improvement."
+          },
+          {
+            "type": "quarterback",
+            "label": "Quarterback availability",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "injury",
+            "label": "Injury / roster news",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "weather",
+            "label": "Kickoff weather",
+            "margin": 0,
+            "total": 0,
+            "note": "Weather has not been verified; no weather adjustment assigned.",
+            "checked_at": null,
+            "error": null
+          }
+        ],
+        "lineup": {
+          "away_qb": "Jayden Daniels (projected)",
+          "home_qb": "Kirk Cousins (projected)",
+          "note": "Projected starters in the forecast snapshot. Final availability is not independently confirmed; baseline quarterback effects are already included in the scores."
+        },
+        "news": [],
+        "context_checked_at": "2026-12-23T19:44:38.667Z",
+        "components": []
+      },
+      "away_final": null,
+      "home_final": null
+    },
+    {
+      "id": "2026_16_ARI_NO",
+      "season": 2026,
+      "week": 16,
+      "away": "ARI",
+      "home": "NO",
+      "kickoff": "2026-12-27T18:00:00.000Z",
+      "consensus": {
+        "provisional": false,
+        "forecast_label": null,
+        "policy_version": 5,
+        "count": 1,
+        "away_score": 22.7,
+        "home_score": 26.099999999999998,
+        "margin": 3.3999999999999986,
+        "total": 48.8,
+        "winner": "NO",
+        "status": "pick",
+        "call": "NO by 3.4",
+        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "split": false,
+        "stale": false,
+        "base": {
+          "away_score": 22.8,
+          "home_score": 26.2,
+          "margin": 3.3999999999999986,
+          "total": 49
+        },
+        "adjustments": [
+          {
+            "type": "market",
+            "label": "Market comparison only",
+            "margin": 0,
+            "total": 0,
+            "note": "The betting line has zero score weight. Market movement is shown for comparison and never changes the projected scores.",
+            "checked_at": null
+          },
+          {
+            "type": "score_adjustment",
+            "label": "Fixed score adjustment",
+            "margin": 0,
+            "total": -0.2,
+            "away_delta": -0.1,
+            "home_delta": -0.1,
+            "note": "Small fixed owner-requested offsets; cosmetic adjustments, not a fitted accuracy improvement."
+          },
+          {
+            "type": "quarterback",
+            "label": "Quarterback availability",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "injury",
+            "label": "Injury / roster news",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "weather",
+            "label": "Kickoff weather",
+            "margin": 0,
+            "total": 0,
+            "note": "Weather has not been verified; no weather adjustment assigned.",
+            "checked_at": null,
+            "error": null
+          }
+        ],
+        "lineup": {
+          "away_qb": "Kedon Slovis (projected)",
+          "home_qb": "Spencer Rattler (projected)",
+          "note": "Projected starters in the forecast snapshot. Final availability is not independently confirmed; baseline quarterback effects are already included in the scores."
+        },
+        "news": [],
+        "context_checked_at": "2026-12-23T19:44:38.667Z",
+        "components": []
+      },
+      "away_final": null,
+      "home_final": null
+    },
+    {
+      "id": "2026_16_NE_NYJ",
+      "season": 2026,
+      "week": 16,
+      "away": "NE",
+      "home": "NYJ",
+      "kickoff": "2026-12-27T18:00:00.000Z",
+      "consensus": {
+        "provisional": false,
+        "forecast_label": null,
+        "policy_version": 5,
+        "count": 1,
+        "away_score": 22.5,
+        "home_score": 22.5,
+        "margin": 0,
+        "total": 45,
+        "winner": "NYJ",
+        "status": "limited",
+        "call": "NYJ \u00b7 tiebreak choice",
+        "reason": "Projected scores are tied. A fresh market quote, then the selected baseline forecast, then listed home team breaks the tie.",
+        "split": false,
+        "stale": false,
+        "base": {
+          "away_score": 22.6,
+          "home_score": 22.6,
+          "margin": 0,
+          "total": 45.2
+        },
+        "adjustments": [
+          {
+            "type": "market",
+            "label": "Market comparison only",
+            "margin": 0,
+            "total": 0,
+            "note": "The betting line has zero score weight. Market movement is shown for comparison and never changes the projected scores.",
+            "checked_at": null
+          },
+          {
+            "type": "score_adjustment",
+            "label": "Fixed score adjustment",
+            "margin": 0,
+            "total": -0.2,
+            "away_delta": -0.1,
+            "home_delta": -0.1,
+            "note": "Small fixed owner-requested offsets; cosmetic adjustments, not a fitted accuracy improvement."
+          },
+          {
+            "type": "quarterback",
+            "label": "Quarterback availability",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "injury",
+            "label": "Injury / roster news",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "weather",
+            "label": "Kickoff weather",
+            "margin": 0,
+            "total": 0,
+            "note": "Weather has not been verified; no weather adjustment assigned.",
+            "checked_at": null,
+            "error": null
+          }
+        ],
+        "lineup": {
+          "away_qb": "Tommy DeVito (projected)",
+          "home_qb": "Geno Smith (projected)",
+          "note": "Projected starters in the forecast snapshot. Final availability is not independently confirmed; baseline quarterback effects are already included in the scores."
+        },
+        "news": [],
+        "context_checked_at": "2026-12-23T19:44:38.667Z",
+        "components": []
+      },
+      "away_final": null,
+      "home_final": null
+    },
+    {
+      "id": "2026_16_CAR_PIT",
+      "season": 2026,
+      "week": 16,
+      "away": "CAR",
+      "home": "PIT",
+      "kickoff": "2026-12-27T18:00:00.000Z",
+      "consensus": {
+        "provisional": false,
+        "forecast_label": null,
+        "policy_version": 5,
+        "count": 1,
+        "away_score": 22.799999999999997,
+        "home_score": 21.599999999999994,
+        "margin": -1.1999999999999993,
+        "total": 44.39999999999999,
+        "winner": "CAR",
+        "status": "pick",
+        "call": "CAR by 1.2",
+        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "split": false,
+        "stale": false,
+        "base": {
+          "away_score": 22.9,
+          "home_score": 21.7,
+          "margin": -1.1999999999999993,
+          "total": 44.599999999999994
+        },
+        "adjustments": [
+          {
+            "type": "market",
+            "label": "Market comparison only",
+            "margin": 0,
+            "total": 0,
+            "note": "The betting line has zero score weight. Market movement is shown for comparison and never changes the projected scores.",
+            "checked_at": null
+          },
+          {
+            "type": "score_adjustment",
+            "label": "Fixed score adjustment",
+            "margin": 0,
+            "total": -0.2,
+            "away_delta": -0.1,
+            "home_delta": -0.1,
+            "note": "Small fixed owner-requested offsets; cosmetic adjustments, not a fitted accuracy improvement."
+          },
+          {
+            "type": "quarterback",
+            "label": "Quarterback availability",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "injury",
+            "label": "Injury / roster news",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "weather",
+            "label": "Kickoff weather",
+            "margin": 0,
+            "total": 0,
+            "note": "Weather has not been verified; no weather adjustment assigned.",
+            "checked_at": null,
+            "error": null
+          }
+        ],
+        "lineup": {
+          "away_qb": "Bryce Young (projected)",
+          "home_qb": "Will Howard (projected)",
+          "note": "Projected starters in the forecast snapshot. Final availability is not independently confirmed; baseline quarterback effects are already included in the scores."
+        },
+        "news": [],
+        "context_checked_at": "2026-12-23T19:44:38.667Z",
+        "components": []
+      },
+      "away_final": null,
+      "home_final": null
+    },
+    {
+      "id": "2026_16_TEN_LV",
+      "season": 2026,
+      "week": 16,
+      "away": "TEN",
+      "home": "LV",
+      "kickoff": "2026-12-27T21:05:00.000Z",
+      "consensus": {
+        "provisional": false,
+        "forecast_label": null,
+        "policy_version": 5,
+        "count": 1,
+        "away_score": 23.8,
+        "home_score": 27.7,
+        "margin": 3.9000000000000017,
+        "total": 51.5,
+        "winner": "LV",
+        "status": "pick",
+        "call": "LV by 3.9",
+        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "split": false,
+        "stale": false,
+        "base": {
+          "away_score": 23.7,
+          "home_score": 27.6,
+          "margin": 3.900000000000002,
+          "total": 51.3
+        },
+        "adjustments": [
+          {
+            "type": "market",
+            "label": "Market comparison only",
+            "margin": 0,
+            "total": 0,
+            "note": "The betting line has zero score weight. Market movement is shown for comparison and never changes the projected scores.",
+            "checked_at": null
+          },
+          {
+            "type": "score_adjustment",
+            "label": "Fixed score adjustment",
+            "margin": 0,
+            "total": 0.2,
+            "away_delta": 0.1,
+            "home_delta": 0.1,
+            "note": "Small fixed owner-requested offsets; cosmetic adjustments, not a fitted accuracy improvement."
+          },
+          {
+            "type": "quarterback",
+            "label": "Quarterback availability",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "injury",
+            "label": "Injury / roster news",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "weather",
+            "label": "Kickoff weather",
+            "margin": 0,
+            "total": 0,
+            "note": "Weather has not been verified; no weather adjustment assigned.",
+            "checked_at": null,
+            "error": null
+          }
+        ],
+        "lineup": {
+          "away_qb": "Cam Ward (projected)",
+          "home_qb": "Fernando Mendoza (projected)",
+          "note": "Projected starters in the forecast snapshot. Final availability is not independently confirmed; baseline quarterback effects are already included in the scores."
+        },
+        "news": [],
+        "context_checked_at": "2026-12-23T19:44:38.667Z",
+        "components": []
+      },
+      "away_final": null,
+      "home_final": null
+    },
+    {
+      "id": "2026_16_SF_KC",
+      "season": 2026,
+      "week": 16,
+      "away": "SF",
+      "home": "KC",
+      "kickoff": "2026-12-27T21:25:00.000Z",
+      "consensus": {
+        "provisional": false,
+        "forecast_label": null,
+        "policy_version": 5,
+        "count": 1,
+        "away_score": 27.799999999999997,
+        "home_score": 26.799999999999997,
+        "margin": -1,
+        "total": 54.599999999999994,
+        "winner": "SF",
+        "status": "pick",
+        "call": "SF by 1.0",
+        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "split": false,
+        "stale": false,
+        "base": {
+          "away_score": 27.8,
+          "home_score": 27,
+          "margin": -0.8000000000000007,
+          "total": 54.8
+        },
+        "adjustments": [
+          {
+            "type": "market",
+            "label": "Market comparison only",
+            "margin": 0,
+            "total": 0,
+            "note": "The betting line has zero score weight. Market movement is shown for comparison and never changes the projected scores.",
+            "checked_at": null
+          },
+          {
+            "type": "score_adjustment",
+            "label": "Fixed score adjustment",
+            "margin": 0,
+            "total": -0.2,
+            "away_delta": -0.1,
+            "home_delta": -0.1,
+            "note": "Small fixed owner-requested offsets; cosmetic adjustments, not a fitted accuracy improvement."
+          },
+          {
+            "type": "quarterback",
+            "label": "Quarterback availability",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "injury",
+            "label": "Injury / roster news",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "weather",
+            "label": "Kickoff weather",
+            "margin": 0,
+            "total": 0,
+            "note": "Weather has not been verified; no weather adjustment assigned.",
+            "checked_at": null,
+            "error": null
+          },
+          {
+            "type": "margin_floor",
+            "label": "Manual margin adjustment",
+            "margin": -0.1999999999999993,
+            "total": 0,
+            "note": "Owner-requested minimum Week 12 margin. Winner and projected total retained; this is not an accuracy-calibrated change."
+          }
+        ],
+        "lineup": {
+          "away_qb": "Brock Purdy (projected)",
+          "home_qb": "Patrick Mahomes (projected)",
+          "note": "Projected starters in the forecast snapshot. Final availability is not independently confirmed; baseline quarterback effects are already included in the scores."
+        },
+        "news": [],
+        "context_checked_at": "2026-12-23T19:44:38.667Z",
+        "components": []
+      },
+      "away_final": null,
+      "home_final": null
+    },
+    {
+      "id": "2026_16_JAX_DAL",
+      "season": 2026,
+      "week": 16,
+      "away": "JAX",
+      "home": "DAL",
+      "kickoff": "2026-12-28T01:20:00.000Z",
+      "consensus": {
+        "provisional": false,
+        "forecast_label": null,
+        "policy_version": 5,
+        "count": 1,
+        "away_score": 29.5,
+        "home_score": 30.6,
+        "margin": 1.1,
+        "total": 60.1,
+        "winner": "DAL",
+        "status": "pick",
+        "call": "DAL by 1.1",
+        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "split": false,
+        "stale": false,
+        "base": {
+          "away_score": 29.7,
+          "home_score": 30.2,
+          "margin": 0.5,
+          "total": 59.9
+        },
+        "adjustments": [
+          {
+            "type": "market",
+            "label": "Market comparison only",
+            "margin": 0,
+            "total": 0,
+            "note": "The betting line has zero score weight. Market movement is shown for comparison and never changes the projected scores.",
+            "checked_at": null
+          },
+          {
+            "type": "score_adjustment",
+            "label": "Fixed score adjustment",
+            "margin": 0,
+            "total": 0.2,
+            "away_delta": 0.1,
+            "home_delta": 0.1,
+            "note": "Small fixed owner-requested offsets; cosmetic adjustments, not a fitted accuracy improvement."
+          },
+          {
+            "type": "quarterback",
+            "label": "Quarterback availability",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "injury",
+            "label": "Injury / roster news",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "weather",
+            "label": "Kickoff weather",
+            "margin": 0,
+            "total": 0,
+            "note": "Weather has not been verified; no weather adjustment assigned.",
+            "checked_at": null,
+            "error": null
+          },
+          {
+            "type": "margin_floor",
+            "label": "Manual margin adjustment",
+            "margin": 0.6000000000000001,
+            "total": 0,
+            "note": "Owner-requested minimum Week 12 margin. Winner and projected total retained; this is not an accuracy-calibrated change."
+          }
+        ],
+        "lineup": {
+          "away_qb": "Trevor Lawrence (projected)",
+          "home_qb": "Dak Prescott (projected)",
+          "note": "Projected starters in the forecast snapshot. Final availability is not independently confirmed; baseline quarterback effects are already included in the scores."
+        },
+        "news": [],
+        "context_checked_at": "2026-12-23T19:44:38.667Z",
+        "components": []
+      },
+      "away_final": null,
+      "home_final": null
+    },
+    {
+      "id": "2026_16_NYG_DET",
+      "season": 2026,
+      "week": 16,
+      "away": "NYG",
+      "home": "DET",
+      "kickoff": "2026-12-29T01:15:00.000Z",
+      "consensus": {
+        "provisional": false,
+        "forecast_label": null,
+        "policy_version": 5,
+        "count": 1,
+        "away_score": 22,
+        "home_score": 28.200000000000003,
+        "margin": 6.199999999999999,
+        "total": 50.2,
+        "winner": "DET",
+        "status": "pick",
+        "call": "DET by 6.2",
+        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "split": false,
+        "stale": false,
+        "base": {
+          "away_score": 22.1,
+          "home_score": 28.3,
+          "margin": 6.199999999999999,
+          "total": 50.400000000000006
+        },
+        "adjustments": [
+          {
+            "type": "market",
+            "label": "Market comparison only",
+            "margin": 0,
+            "total": 0,
+            "note": "The betting line has zero score weight. Market movement is shown for comparison and never changes the projected scores.",
+            "checked_at": null
+          },
+          {
+            "type": "score_adjustment",
+            "label": "Fixed score adjustment",
+            "margin": 0,
+            "total": -0.2,
+            "away_delta": -0.1,
+            "home_delta": -0.1,
+            "note": "Small fixed owner-requested offsets; cosmetic adjustments, not a fitted accuracy improvement."
+          },
+          {
+            "type": "quarterback",
+            "label": "Quarterback availability",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "injury",
+            "label": "Injury / roster news",
+            "margin": 0,
+            "total": 0,
+            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
+            "checked_at": "2026-12-23T19:44:38.667Z"
+          },
+          {
+            "type": "weather",
+            "label": "Kickoff weather",
+            "margin": 0,
+            "total": 0,
+            "note": "Weather has not been verified; no weather adjustment assigned.",
+            "checked_at": null,
+            "error": null
+          }
+        ],
+        "lineup": {
+          "away_qb": "J.J. McCarthy (projected)",
+          "home_qb": "Jared Goff (projected)",
+          "note": "Projected starters in the forecast snapshot. Final availability is not independently confirmed; baseline quarterback effects are already included in the scores."
+        },
+        "news": [],
+        "context_checked_at": "2026-12-23T19:44:38.667Z",
+        "components": []
+      },
+      "away_final": null,
+      "home_final": null
     }
   ]
 }
