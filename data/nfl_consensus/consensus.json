@@ -1,11 +1,11 @@
 {
-  "generated_utc": "2026-12-24T01:59:23.610Z",
+  "generated_utc": "2026-12-24T10:41:13.538Z",
   "method": "Equal weight external models; uncalibrated; not independent",
   "coverage": {
-    "expected": 16,
+    "expected": 17,
     "verified": 16,
     "three_model": 16,
-    "scoring_simulation": 16,
+    "scoring_simulation": 17,
     "probability_simulation": 16
   },
   "games": [
@@ -1063,6 +1063,63 @@
       "probability_gap": 0.040899999999999936,
       "model_total": null,
       "simulation_status": "COMPLETE",
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "scoring_simulation": {
+        "trials": 10000,
+        "home_wins": 8024,
+        "away_wins": 1502,
+        "ties": 474,
+        "home_probability": 0.8024,
+        "away_probability": 0.1502,
+        "tie_probability": 0.0474,
+        "mean_home_score": 28.8161,
+        "mean_away_score": 21.0588,
+        "mean_total": 49.8749,
+        "margin_p10": -7,
+        "margin_p90": 20,
+        "total_p10": 38,
+        "total_p90": 62,
+        "method": "Paired historical scoring bootstrap, uncalibrated; no possession or injury adjustments",
+        "as_of": "2026-12-23T19:55:35.981467+00:00"
+      },
+      "simulation": null,
+      "kenny": {
+        "name": "Kenny",
+        "status": "COMPLETE",
+        "home_probability": 0.617328,
+        "as_of": "2026-12-23T18:57:48.755030+00:00",
+        "research_only": true,
+        "home_margin": null
+      },
+      "comparison_probability": null,
+      "three_model_agreement": null,
+      "id": "401873156",
+      "home": "CIN",
+      "away": "BAL",
+      "kickoff": "2027-01-01T01:15Z",
+      "models": [
+        {
+          "name": "the_margin",
+          "status": "COMPLETE",
+          "home_probability": 0.6482,
+          "home_margin": 5.01,
+          "as_of": "2026-12-23T16:02:25Z"
+        },
+        {
+          "name": "nfelo",
+          "status": "UNAVAILABLE"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "home_probability": null,
+      "home_margin": null,
+      "winner": null,
+      "agreement": null,
+      "probability_gap": null,
+      "model_total": null,
+      "simulation_status": "UNAVAILABLE",
       "calibration_status": "UNVERIFIED"
     }
   ]
