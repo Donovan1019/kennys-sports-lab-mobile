@@ -21,6 +21,14 @@ def collect(e):
         venue=detail.get('gameInfo',{}).get('venue',v)
         loc=venue.get('address',{}); coord=venue.get('coordinates') or v.get('coordinates')
         fixed={"U.S. Bank Stadium":(44.97355,-93.25745,"fixed"),"Levi's Stadium":(37.40299,-121.97006,"open")}
+        # ESPN venue indoor flag is not sufficient to confirm a retractable roof.
+        outdoor = {"Highmark Stadium", "Gillette Stadium", "MetLife Stadium", "Hard Rock Stadium", "M&T Bank Stadium", "Paycor Stadium", "Cleveland Browns Stadium", "Huntington Bank Field", "Acrisure Stadium", "EverBank Stadium", "Nissan Stadium", "Empower Field at Mile High", "GEHA Field at Arrowhead Stadium", "Lincoln Financial Field", "Northwest Stadium", "Soldier Field", "Lambeau Field", "Bank of America Stadium", "Raymond James Stadium", "Lumen Field", "Levi's Stadium"}
+        enclosed = {"U.S. Bank Stadium", "Ford Field", "Caesars Superdome", "Allegiant Stadium"}
+        if name in outdoor:
+            row.update(roof_status="open", roof_source="stadium design registry")
+        elif name in enclosed:
+            row.update(roof_status="fixed", roof_source="stadium design registry")
+        # Retractable and unfamiliar venues remain unconfirmed.
         if name in fixed:
             a,b,roof=fixed[name]
             coord={'latitude':a,'longitude':b}
@@ -48,5 +56,5 @@ rows=[]
 for e in events:
     if now<=dt(e['date'])<=now+datetime.timedelta(days=7):
         rows.append(collect(e)); time.sleep(1.1)
-json.dump({'fetched_at':now.isoformat(),'games':rows,'coverage':sum(r['status']=='reported' for r in rows),'expected':len(upcoming)},open('feed/armchairlogan_weather.json','w'),indent=2)
+json.dump({'fetched_at':now.isoformat(),'games':rows,'coverage':sum(r['status']=='reported' for r in rows),'expected':len(rows)},open('feed/armchairlogan_weather.json','w'),indent=2)
 print('Weather coverage:',sum(r['status']=='reported' for r in rows),'/',len(rows),'scheduled events')
