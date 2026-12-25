@@ -1,78 +1,78 @@
 {
-  "generated_at": "2026-12-24T20:21:36.951Z",
+  "generated_at": "2026-12-25T20:18:26.968Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "games_examined": 32,
+  "games_examined": 28,
   "combinations_examined": 200,
-  "simulated": 111,
-  "blocked": 89,
+  "simulated": 90,
+  "blocked": 110,
   "reasons": {
-    "Fewer than five complete same-game samples": 89
+    "Fewer than five complete same-game samples": 110
   },
   "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
     {
-      "event": "Houston Texans @ Philadelphia Eagles",
-      "kickoff": "2026-12-25T01:15:00Z",
+      "event": "Buffalo Bills @ Denver Broncos",
+      "kickoff": "2026-12-25T21:31:00Z",
       "legs": [
         {
-          "player": "C.J. Stroud",
-          "market": "player_pass_yds",
-          "selection": "Over",
-          "point": 213.5
-        },
-        {
-          "player": "Marvin Harrison Jr.",
-          "market": "player_receptions",
-          "selection": "Over",
-          "point": 2.5
-        }
-      ],
-      "joint_rate": 0.7325,
-      "trials": 2000,
-      "paired_events": 7
-    },
-    {
-      "event": "Houston Texans @ Philadelphia Eagles",
-      "kickoff": "2026-12-25T01:15:00Z",
-      "legs": [
-        {
-          "player": "C.J. Stroud",
-          "market": "player_pass_yds",
-          "selection": "Over",
-          "point": 215.5
-        },
-        {
-          "player": "Marvin Harrison Jr.",
+          "player": "Courtland Sutton",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 27.5
-        }
-      ],
-      "joint_rate": 0.7195,
-      "trials": 2000,
-      "paired_events": 7
-    },
-    {
-      "event": "Houston Texans @ Philadelphia Eagles",
-      "kickoff": "2026-12-25T01:15:00Z",
-      "legs": [
-        {
-          "player": "C.J. Stroud",
-          "market": "player_pass_yds",
-          "selection": "Over",
-          "point": 213.5
+          "point": 21.5
         },
         {
-          "player": "Marvin Harrison Jr.",
+          "player": "Jonah Coleman",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 28.5
+          "point": 11.5
         }
       ],
-      "joint_rate": 0.706,
+      "joint_rate": 0.5575,
       "trials": 2000,
-      "paired_events": 7
+      "paired_events": 9
+    },
+    {
+      "event": "Buffalo Bills @ Denver Broncos",
+      "kickoff": "2026-12-25T21:31:00Z",
+      "legs": [
+        {
+          "player": "Josh Allen",
+          "market": "player_pass_yds",
+          "selection": "Over",
+          "point": 238.5
+        },
+        {
+          "player": "D.J. Moore",
+          "market": "player_reception_yds",
+          "selection": "Over",
+          "point": 55.5
+        }
+      ],
+      "joint_rate": 0.4305,
+      "trials": 2000,
+      "paired_events": 12
+    },
+    {
+      "event": "Buffalo Bills @ Denver Broncos",
+      "kickoff": "2026-12-25T21:31:00Z",
+      "legs": [
+        {
+          "player": "Josh Allen",
+          "market": "player_pass_yds",
+          "selection": "Over",
+          "point": 236.5
+        },
+        {
+          "player": "D.J. Moore",
+          "market": "player_reception_yds",
+          "selection": "Over",
+          "point": 55.5
+        }
+      ],
+      "joint_rate": 0.42,
+      "trials": 2000,
+      "paired_events": 12
     }
   ]
 }
