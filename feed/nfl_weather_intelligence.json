@@ -1,35 +1,7 @@
 {
-  "generated_at": "2026-12-25T15:51:00.937662+00:00",
-  "source_fetched_at": "2026-12-25T15:49:43.458705+00:00",
+  "generated_at": "2026-12-25T21:23:38.716459+00:00",
+  "source_fetched_at": "2026-12-25T21:22:23.883051+00:00",
   "games": [
-    {
-      "event_id": "401873141",
-      "kickoff": "2026-12-25T18:00Z",
-      "teams": {
-        "home": "CHI",
-        "away": "GB"
-      },
-      "stadium": "Soldier Field",
-      "projection_adjustment": null,
-      "calibration": "UNVERIFIED",
-      "alerts": [
-        {
-          "condition": "wind",
-          "markets": [
-            "passing yards",
-            "receiving yards",
-            "field goals",
-            "game total"
-          ],
-          "note": "Review deep-route exposure and short-area target distribution; direction and magnitude not calibrated."
-        }
-      ],
-      "status": "COMPLETE",
-      "exposure": "outdoor",
-      "max_wind_mph": 15.9,
-      "max_gust_mph": 33.8,
-      "min_temperature_f": 30.8
-    },
     {
       "event_id": "401873142",
       "kickoff": "2026-12-25T21:30Z",
@@ -43,9 +15,9 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 7.8,
-      "max_gust_mph": 10.1,
-      "min_temperature_f": 42.7
+      "max_wind_mph": 7.6,
+      "max_gust_mph": 23.7,
+      "min_temperature_f": 44.7
     },
     {
       "event_id": "401873143",
@@ -60,9 +32,9 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 5.9,
-      "max_gust_mph": 11.6,
-      "min_temperature_f": 40.4
+      "max_wind_mph": 6.0,
+      "max_gust_mph": 12.3,
+      "min_temperature_f": 39.4
     },
     {
       "event_id": "401873145",
@@ -117,8 +89,11 @@
       "projection_adjustment": null,
       "calibration": "UNVERIFIED",
       "alerts": [],
-      "status": "UNAVAILABLE",
-      "reason": "Forecast unavailable"
+      "status": "COMPLETE",
+      "exposure": "outdoor",
+      "max_wind_mph": 7.8,
+      "max_gust_mph": 8.3,
+      "min_temperature_f": 75.2
     },
     {
       "event_id": "401873148",
@@ -145,11 +120,8 @@
       "projection_adjustment": null,
       "calibration": "UNVERIFIED",
       "alerts": [],
-      "status": "COMPLETE",
-      "exposure": "outdoor",
-      "max_wind_mph": 6.9,
-      "max_gust_mph": 13.4,
-      "min_temperature_f": 44.1
+      "status": "UNAVAILABLE",
+      "reason": "Forecast unavailable"
     },
     {
       "event_id": "401873144",
@@ -164,9 +136,9 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 3.4,
-      "max_gust_mph": 5.4,
-      "min_temperature_f": 43.8
+      "max_wind_mph": 5.4,
+      "max_gust_mph": 8.6,
+      "min_temperature_f": 43.2
     },
     {
       "event_id": "401873149",
@@ -181,9 +153,9 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 6.6,
-      "max_gust_mph": 13.6,
-      "min_temperature_f": 41.9
+      "max_wind_mph": 6.9,
+      "max_gust_mph": 17.1,
+      "min_temperature_f": 44.0
     },
     {
       "event_id": "401873152",
@@ -196,8 +168,8 @@
       "projection_adjustment": null,
       "calibration": "UNVERIFIED",
       "alerts": [],
-      "status": "UNAVAILABLE",
-      "reason": "Forecast unavailable"
+      "status": "COMPLETE",
+      "exposure": "indoor"
     },
     {
       "event_id": "401873153",
@@ -238,8 +210,8 @@
       "projection_adjustment": null,
       "calibration": "UNVERIFIED",
       "alerts": [],
-      "status": "COMPLETE",
-      "exposure": "indoor"
+      "status": "UNAVAILABLE",
+      "reason": "Forecast unavailable"
     },
     {
       "event_id": "401873156",
@@ -254,9 +226,9 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 5.8,
-      "max_gust_mph": 20.8,
-      "min_temperature_f": 41.0
+      "max_wind_mph": 1.6,
+      "max_gust_mph": 1.6,
+      "min_temperature_f": 39.7
     }
   ]
 }

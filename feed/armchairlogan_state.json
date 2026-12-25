@@ -1,5 +1,5 @@
 {
-  "last_update": "2026-12-25T15:45:05.154Z",
+  "last_update": "2026-12-25T21:15:05.245Z",
   "games": [
     {
       "id": "2026_08_CAR_GB",
@@ -5506,59 +5506,16 @@
         "winner": "CHI",
         "status": "pick",
         "call": "CHI by 2.9",
-        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "reason": "Pregame projection retained at its original kickoff lock.",
         "split": false,
-        "stale": false,
+        "stale": true,
         "base": {
-          "away_score": 23.4,
-          "home_score": 26.3,
+          "away_score": 23.299999999999997,
+          "home_score": 26.200000000000003,
           "margin": 2.900000000000002,
-          "total": 49.7
+          "total": 49.5
         },
-        "adjustments": [
-          {
-            "type": "market",
-            "label": "Market comparison only",
-            "margin": 0,
-            "total": 0,
-            "note": "The betting line has zero score weight. Market movement is shown for comparison and never changes the projected scores.",
-            "checked_at": null
-          },
-          {
-            "type": "score_adjustment",
-            "label": "Fixed score adjustment",
-            "margin": 0,
-            "total": -0.2,
-            "away_delta": -0.1,
-            "home_delta": -0.1,
-            "note": "Small fixed owner-requested offsets; cosmetic adjustments, not a fitted accuracy improvement."
-          },
-          {
-            "type": "quarterback",
-            "label": "Quarterback availability",
-            "margin": 0,
-            "total": 0,
-            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
-            "checked_at": "2026-12-23T19:44:38.667Z"
-          },
-          {
-            "type": "injury",
-            "label": "Injury / roster news",
-            "margin": 0,
-            "total": 0,
-            "note": "No separate quantified update available. Zero added points does not confirm a healthy lineup.",
-            "checked_at": "2026-12-23T19:44:38.667Z"
-          },
-          {
-            "type": "weather",
-            "label": "Kickoff weather",
-            "margin": 0,
-            "total": 0,
-            "note": "Weather has not been verified; no weather adjustment assigned.",
-            "checked_at": null,
-            "error": null
-          }
-        ],
+        "adjustments": [],
         "lineup": {
           "away_qb": "Jordan Love (projected)",
           "home_qb": "Caleb Williams (projected)",
@@ -5566,6 +5523,7 @@
         },
         "news": [],
         "context_checked_at": "2026-12-23T19:44:38.667Z",
+        "locked_at": "2026-12-23T20:31:59.274Z",
         "components": []
       },
       "away_final": null,
@@ -5672,11 +5630,11 @@
         "margin": 1.5999999999999979,
         "total": 44.599999999999994,
         "winner": "SEA",
-        "status": "pick",
+        "status": "limited",
         "call": "SEA by 1.6",
-        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. Older or unavailable inputs reduce conviction, but a winner is still selected. A selected winner is not a guaranteed result.",
         "split": false,
-        "stale": false,
+        "stale": true,
         "base": {
           "away_score": 21.6,
           "home_score": 23.2,
@@ -5840,11 +5798,11 @@
         "margin": 2,
         "total": 40.6,
         "winner": "BAL",
-        "status": "pick",
+        "status": "limited",
         "call": "BAL by 2.0",
-        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. Older or unavailable inputs reduce conviction, but a winner is still selected. A selected winner is not a guaranteed result.",
         "split": false,
-        "stale": false,
+        "stale": true,
         "base": {
           "away_score": 19.2,
           "home_score": 21.2,
@@ -5924,11 +5882,11 @@
         "margin": -1.2000000000000028,
         "total": 48.8,
         "winner": "CIN",
-        "status": "pick",
+        "status": "limited",
         "call": "CIN by 1.2",
-        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. Older or unavailable inputs reduce conviction, but a winner is still selected. A selected winner is not a guaranteed result.",
         "split": false,
-        "stale": false,
+        "stale": true,
         "base": {
           "away_score": 25.1,
           "home_score": 23.9,
@@ -6092,11 +6050,11 @@
         "margin": 4.100000000000001,
         "total": 41.1,
         "winner": "MIN",
-        "status": "pick",
+        "status": "limited",
         "call": "MIN by 4.1",
-        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. Older or unavailable inputs reduce conviction, but a winner is still selected. A selected winner is not a guaranteed result.",
         "split": false,
-        "stale": false,
+        "stale": true,
         "base": {
           "away_score": 18.4,
           "home_score": 22.5,
@@ -6264,7 +6222,7 @@
         "call": "NYJ \u00b7 tiebreak choice",
         "reason": "Projected scores are tied. A fresh market quote, then the selected baseline forecast, then listed home team breaks the tie.",
         "split": false,
-        "stale": false,
+        "stale": true,
         "base": {
           "away_score": 22.6,
           "home_score": 22.6,
@@ -6512,11 +6470,11 @@
         "margin": -1,
         "total": 54.599999999999994,
         "winner": "SF",
-        "status": "pick",
+        "status": "limited",
         "call": "SF by 1.0",
-        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. Older or unavailable inputs reduce conviction, but a winner is still selected. A selected winner is not a guaranteed result.",
         "split": false,
-        "stale": false,
+        "stale": true,
         "base": {
           "away_score": 27.8,
           "home_score": 27,
@@ -6694,11 +6652,11 @@
         "margin": 6.199999999999999,
         "total": 50.2,
         "winner": "DET",
-        "status": "pick",
+        "status": "limited",
         "call": "DET by 6.2",
-        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. A selected winner is not a guaranteed result.",
+        "reason": "One selected baseline forecast receives fixed small score offsets; these are not calibrated improvements. The market is comparison only. Older or unavailable inputs reduce conviction, but a winner is still selected. A selected winner is not a guaranteed result.",
         "split": false,
-        "stale": false,
+        "stale": true,
         "base": {
           "away_score": 22.1,
           "home_score": 28.3,
