@@ -11,7 +11,8 @@
         "away": "GB"
       },
       "status": "reported",
-      "roof_status": "unconfirmed",
+      "roof_status": "open",
+      "roof_source": "stadium design registry",
       "latitude": 41.8624515,
       "longitude": -87.6167151,
       "indoor_designation": false,
@@ -106,7 +107,8 @@
         "away": "BUF"
       },
       "status": "reported",
-      "roof_status": "unconfirmed",
+      "roof_status": "open",
+      "roof_source": "stadium design registry",
       "latitude": 39.743952,
       "longitude": -105.0192228,
       "indoor_designation": false,
@@ -190,7 +192,8 @@
         "away": "LAR"
       },
       "status": "reported",
-      "roof_status": "unconfirmed",
+      "roof_status": "open",
+      "roof_source": "stadium design registry",
       "latitude": 47.5953459,
       "longitude": -122.3316443,
       "indoor_designation": false,
@@ -359,6 +362,7 @@
       },
       "status": "reported",
       "roof_status": "fixed",
+      "roof_source": "stadium design registry",
       "coordinate_source": "OpenStreetMap stadium footprint",
       "latitude": 44.97355,
       "longitude": -93.25745,
@@ -549,7 +553,8 @@
         "away": "LAC"
       },
       "status": "reported",
-      "roof_status": "unconfirmed",
+      "roof_status": "open",
+      "roof_source": "stadium design registry",
       "latitude": 25.9579032,
       "longitude": -80.2388497,
       "indoor_designation": false,
@@ -739,7 +744,8 @@
         "away": "NE"
       },
       "status": "reported",
-      "roof_status": "unconfirmed",
+      "roof_status": "open",
+      "roof_source": "stadium design registry",
       "latitude": 40.8135071,
       "longitude": -74.0743442,
       "indoor_designation": false,
@@ -850,7 +856,8 @@
         "away": "CLE"
       },
       "status": "reported",
-      "roof_status": "unconfirmed",
+      "roof_status": "open",
+      "roof_source": "stadium design registry",
       "latitude": 39.2779734,
       "longitude": -76.6226651,
       "indoor_designation": false,
@@ -945,7 +952,8 @@
         "away": "TEN"
       },
       "status": "reported",
-      "roof_status": "unconfirmed",
+      "roof_status": "fixed",
+      "roof_source": "stadium design registry",
       "latitude": 36.0907359,
       "longitude": -115.1833303,
       "indoor_designation": true,
@@ -1119,59 +1127,59 @@
       "indoor_designation": true,
       "hourly": [
         {
-          "time_utc": "2026-12-28T01:00Z",
-          "temperature_2m": 53.6,
-          "relative_humidity_2m": 30,
+          "time_utc": "2026-12-27T21:00Z",
+          "temperature_2m": 45.9,
+          "relative_humidity_2m": 43,
+          "precipitation_probability": 0,
+          "precipitation": 0.0,
+          "wind_speed_10m": 3.2,
+          "wind_gusts_10m": 4.7,
+          "wind_direction_10m": 205,
+          "weather_code": 3
+        },
+        {
+          "time_utc": "2026-12-27T22:00Z",
+          "temperature_2m": 44.6,
+          "relative_humidity_2m": 50,
+          "precipitation_probability": 0,
+          "precipitation": 0.0,
+          "wind_speed_10m": 3.4,
+          "wind_gusts_10m": 5.1,
+          "wind_direction_10m": 176,
+          "weather_code": 3
+        },
+        {
+          "time_utc": "2026-12-27T23:00Z",
+          "temperature_2m": 40.6,
+          "relative_humidity_2m": 55,
           "precipitation_probability": 0,
           "precipitation": 0.0,
           "wind_speed_10m": 4.1,
+          "wind_gusts_10m": 4.3,
+          "wind_direction_10m": 158,
+          "weather_code": 3
+        },
+        {
+          "time_utc": "2026-12-28T00:00Z",
+          "temperature_2m": 40.0,
+          "relative_humidity_2m": 57,
+          "precipitation_probability": 0,
+          "precipitation": 0.0,
+          "wind_speed_10m": 4.7,
           "wind_gusts_10m": 6.0,
-          "wind_direction_10m": 139,
-          "weather_code": 0
+          "wind_direction_10m": 161,
+          "weather_code": 3
         },
         {
-          "time_utc": "2026-12-28T02:00Z",
-          "temperature_2m": 52.5,
-          "relative_humidity_2m": 32,
+          "time_utc": "2026-12-28T01:00Z",
+          "temperature_2m": 39.1,
+          "relative_humidity_2m": 58,
           "precipitation_probability": 0,
           "precipitation": 0.0,
-          "wind_speed_10m": 5.1,
-          "wind_gusts_10m": 8.9,
-          "wind_direction_10m": 146,
-          "weather_code": 0
-        },
-        {
-          "time_utc": "2026-12-28T03:00Z",
-          "temperature_2m": 51.4,
-          "relative_humidity_2m": 36,
-          "precipitation_probability": 0,
-          "precipitation": 0.0,
-          "wind_speed_10m": 5.3,
-          "wind_gusts_10m": 11.6,
-          "wind_direction_10m": 147,
-          "weather_code": 0
-        },
-        {
-          "time_utc": "2026-12-28T04:00Z",
-          "temperature_2m": 50.4,
-          "relative_humidity_2m": 38,
-          "precipitation_probability": 0,
-          "precipitation": 0.0,
-          "wind_speed_10m": 4.0,
-          "wind_gusts_10m": 8.9,
-          "wind_direction_10m": 153,
-          "weather_code": 0
-        },
-        {
-          "time_utc": "2026-12-28T05:00Z",
-          "temperature_2m": 49.4,
-          "relative_humidity_2m": 40,
-          "precipitation_probability": 0,
-          "precipitation": 0.0,
-          "wind_speed_10m": 4.3,
-          "wind_gusts_10m": 8.1,
-          "wind_direction_10m": 174,
-          "weather_code": 0
+          "wind_speed_10m": 5.5,
+          "wind_gusts_10m": 9.2,
+          "wind_direction_10m": 159,
+          "weather_code": 3
         }
       ],
       "source": "Open-Meteo",
@@ -1188,6 +1196,22 @@
       }
     },
     {
+      "event_id": "401873154",
+      "kickoff": "2026-12-28T01:20Z",
+      "stadium": "AT&T Stadium",
+      "venue_id": "3687",
+      "teams": {
+        "home": "DAL",
+        "away": "JAX"
+      },
+      "status": "unavailable",
+      "roof_status": "unconfirmed",
+      "latitude": 32.7478503,
+      "longitude": -97.0928337,
+      "indoor_designation": true,
+      "reason": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+    },
+    {
       "event_id": "401873155",
       "kickoff": "2026-12-29T01:15Z",
       "stadium": "Ford Field",
@@ -1197,7 +1221,8 @@
         "away": "NYG"
       },
       "status": "reported",
-      "roof_status": "unconfirmed",
+      "roof_status": "fixed",
+      "roof_source": "stadium design registry",
       "latitude": 42.3399568,
       "longitude": -83.0456166,
       "indoor_designation": true,
@@ -1289,5 +1314,5 @@
     }
   ],
   "coverage": 14,
-  "expected": 15
+  "expected": 16
 }
