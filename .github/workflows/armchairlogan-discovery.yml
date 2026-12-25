@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - scripts/armchairlogan_weather.py
+      - scripts/nfl_weather_intelligence.py
       - scripts/armchairlogan_efficiency.py
       - scripts/armchairlogan_history.py
       - scripts/gematria_backtest.py
@@ -45,6 +46,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 12
         run: python scripts/armchairlogan_weather.py
+      - name: Generate NFL weather intelligence
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          python -m py_compile scripts/nfl_weather_intelligence.py
+          python scripts/nfl_weather_intelligence.py
       - name: Collect advanced efficiency
         continue-on-error: true
         timeout-minutes: 8
@@ -59,6 +66,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add feed/armchairlogan_state.json feed/armchairlogan_kenny_archive.json feed/armchairlogan_availability.json
           if test -f feed/armchairlogan_weather.json; then git add feed/armchairlogan_weather.json; fi
+          if test -f feed/nfl_weather_intelligence.json; then git add feed/nfl_weather_intelligence.json; fi
           if test -f feed/armchairlogan_efficiency.json; then git add feed/armchairlogan_efficiency.json; fi
           if test -f feed/armchairlogan_history.json; then git add feed/armchairlogan_history.json; fi
           git add feed/gematria_backtest.json
