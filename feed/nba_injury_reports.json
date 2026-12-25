@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_12_30PM.pdf",
-  "published_at": "2026-12-25T12:30:00-05:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_05_45PM.pdf",
+  "published_at": "2026-12-25T17:45:00-05:00",
   "games": [
     {
       "date_et": "2026-12-25",
@@ -45,7 +45,7 @@
             {
               "player": "Adem Bona",
               "player_id": "5105637",
-              "status": "Probable",
+              "status": "Available",
               "reason": "Injury/Illness - Right Hamstring Tightness / Soreness"
             },
             {
@@ -63,7 +63,7 @@
             {
               "player": "LeBron James",
               "player_id": "1966",
-              "status": "Probable",
+              "status": "Available",
               "reason": "Injury/Illness - Low Back/Sciatica Management"
             }
           ]
@@ -170,7 +170,7 @@
             {
               "player": "Jonathan Kuminga",
               "player_id": "4433247",
-              "status": "Questionable",
+              "status": "Out",
               "reason": "Injury/Illness - Right Foot / Heel Injury Management"
             },
             {
@@ -205,6 +205,12 @@
               "reason": "Personal Reasons"
             },
             {
+              "player": "Rui Hachimura",
+              "player_id": "4066648",
+              "status": "Out",
+              "reason": "Injury/Illness - Illness"
+            },
+            {
               "player": "Spencer Jones",
               "player_id": "4592427",
               "status": "Out",
@@ -237,19 +243,19 @@
               "player": "De'Anthony Melton",
               "player_id": "4066436",
               "status": "Out",
-              "reason": "Injury/Illness - Left Knee Injury"
+              "reason": "Injury/Illness - Left Knee Injury Management"
             },
             {
               "player": "Moses Moody",
               "player_id": "4432171",
               "status": "Out",
-              "reason": ""
+              "reason": "Injury/Illness - Left Patellar Tendon Repair / Surgery"
             },
             {
               "player": "Kristaps Porzingis",
               "player_id": "3102531",
               "status": "Out",
-              "reason": ""
+              "reason": "Not With Team"
             }
           ]
         }
@@ -268,19 +274,19 @@
               "player": "De'Aaron Fox",
               "player_id": "4066259",
               "status": "Out",
-              "reason": ""
+              "reason": "Injury/Illness - Right Hamstring Strain"
             },
             {
               "player": "Keldon Johnson",
               "player_id": "4395723",
               "status": "Out",
-              "reason": ""
+              "reason": "Injury/Illness - Right Hamstring Strain"
             },
             {
               "player": "Jayden Quaintance",
               "player_id": "5101845",
               "status": "Out",
-              "reason": ""
+              "reason": "Injury/Illness - Right Knee Surgery"
             }
           ]
         },
@@ -291,25 +297,25 @@
               "player": "Jordan Clarkson",
               "player_id": "2528426",
               "status": "Available",
-              "reason": ""
+              "reason": "Injury/Illness - Right Plantar Fasciitis"
             },
             {
               "player": "Mohamed Diawara",
               "player_id": "5289900",
               "status": "Out",
-              "reason": ""
+              "reason": "Injury/Illness - Left Calf Strain"
             },
             {
               "player": "Miles McBride",
               "player_id": "4431823",
               "status": "Out",
-              "reason": ""
+              "reason": "Injury/Illness - Left Athletic Pubalgia"
             },
             {
               "player": "Landry Shamet",
               "player_id": "3914044",
               "status": "Out",
-              "reason": ""
+              "reason": "Injury/Illness - Right Calf Strain"
             }
           ]
         }
@@ -322,12 +328,74 @@
       "home": "Washington Wizards",
       "teams": {
         "Portland Trail Blazers": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Vit Krejci",
+              "player_id": "4578893",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Ankle Fracture"
+            },
+            {
+              "player": "Damian Lillard",
+              "player_id": "6606",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Calf Injury Management"
+            },
+            {
+              "player": "Ja Morant",
+              "player_id": "4279888",
+              "status": "Available",
+              "reason": "Injury/Illness - Face Mask"
+            },
+            {
+              "player": "Shaedon Sharpe",
+              "player_id": "4914336",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Meniscus Surgery"
+            },
+            {
+              "player": "Chris Youngblood",
+              "player_id": "4706557",
+              "status": "Out",
+              "reason": "G League - Two-Way"
+            }
+          ]
         },
         "Washington Wizards": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Justin Champagnie",
+              "player_id": "4432907",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Foot Surgery"
+            },
+            {
+              "player": "Anthony Davis",
+              "player_id": "6583",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Mid back soreness"
+            },
+            {
+              "player": "Kyshawn George",
+              "player_id": "5174563",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Right Groin Soreness"
+            },
+            {
+              "player": "Tristan Vukcevic",
+              "player_id": "4997537",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Hip Impingement"
+            },
+            {
+              "player": "Jamir Watkins",
+              "player_id": "4606840",
+              "status": "Out",
+              "reason": "Injury/Illness - Left ACL Repair / Surgery"
+            }
+          ]
         }
       }
     },
@@ -338,12 +406,80 @@
       "home": "Atlanta Hawks",
       "teams": {
         "Charlotte Hornets": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Grayson Allen",
+              "player_id": "3135045",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Right Knee Inflammation"
+            },
+            {
+              "player": "Moussa Diabate",
+              "player_id": "4433249",
+              "status": "Out",
+              "reason": "Injury/Illness - Concussion-Like Symptoms"
+            },
+            {
+              "player": "Kon Knueppel",
+              "player_id": "5061575",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Hamstring Strain"
+            },
+            {
+              "player": "Coby White",
+              "player_id": "4395651",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Groin Strain"
+            }
+          ]
         },
         "Atlanta Hawks": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Rafael Castro",
+              "player_id": "4684443",
+              "status": "Questionable",
+              "reason": "G League - Two-Way"
+            },
+            {
+              "player": "Mouhamed Gueye",
+              "player_id": "4712863",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Foot Fracture"
+            },
+            {
+              "player": "Jalen Johnson",
+              "player_id": "4701230",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Ankle Sprain"
+            },
+            {
+              "player": "CJ McCollum",
+              "player_id": "2490149",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Calf Strain"
+            },
+            {
+              "player": "Asa Newell",
+              "player_id": "4873201",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Great Toe Surgery"
+            },
+            {
+              "player": "Henri Veesaar",
+              "player_id": "5105571",
+              "status": "Out",
+              "reason": "Injury/Illness - Right ACL Repair / Surgery"
+            },
+            {
+              "player": "Aaron Wiggins",
+              "player_id": "4397183",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Achilles Tendinitis / Tendinopathy"
+            }
+          ]
         }
       }
     },
@@ -370,12 +506,74 @@
       "home": "Brooklyn Nets",
       "teams": {
         "New Orleans Pelicans": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Malik Dia",
+              "player_id": "4712862",
+              "status": "Out",
+              "reason": "G League - Two-Way"
+            },
+            {
+              "player": "AJ Johnson",
+              "player_id": "5170947",
+              "status": "Out",
+              "reason": "G League - On Assignment"
+            },
+            {
+              "player": "Bennedict Mathurin",
+              "player_id": "4683634",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Left Plantar Fasciitis"
+            },
+            {
+              "player": "Karlo Matkovic",
+              "player_id": "4997538",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Left Achilles Tendinitis"
+            },
+            {
+              "player": "Jaron Pierre Jr.",
+              "player_id": "4703115",
+              "status": "Out",
+              "reason": "G League - Two-Way"
+            },
+            {
+              "player": "Julian Reese",
+              "player_id": "4683742",
+              "status": "Out",
+              "reason": "G League - Two-Way"
+            }
+          ]
         },
         "Brooklyn Nets": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Chaney Johnson",
+              "player_id": "5174655",
+              "status": "Out",
+              "reason": "G League - Two-Way"
+            },
+            {
+              "player": "Drake Powell",
+              "player_id": "5037873",
+              "status": "Out",
+              "reason": "G League - On Assignment"
+            },
+            {
+              "player": "Ben Saraf",
+              "player_id": "5242502",
+              "status": "Out",
+              "reason": "G League - On Assignment"
+            },
+            {
+              "player": "Nolan Traore",
+              "player_id": "5279130",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Hamstring Strain"
+            }
+          ]
         }
       }
     },
@@ -386,12 +584,92 @@
       "home": "Orlando Magic",
       "teams": {
         "Toronto Raptors": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Scottie Barnes",
+              "player_id": "4433134",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Knee Strain"
+            },
+            {
+              "player": "Jamison Battle",
+              "player_id": "4431893",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Left Ankle Sprain"
+            },
+            {
+              "player": "Jaden Bradley",
+              "player_id": "4432737",
+              "status": "Out",
+              "reason": "G League - On Assignment"
+            },
+            {
+              "player": "Trayce Jackson-Davis",
+              "player_id": "4431684",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Ankle Sprain"
+            },
+            {
+              "player": "Kawhi Leonard",
+              "player_id": "6450",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Knee Surgery"
+            },
+            {
+              "player": "Jakob Poeltl",
+              "player_id": "3134908",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Right Oblique Strain"
+            }
+          ]
         },
         "Orlando Magic": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Paolo Banchero",
+              "player_id": "4432573",
+              "status": "Out",
+              "reason": "Injury/Illness - Right High Ankle Sprain"
+            },
+            {
+              "player": "Goga Bitadze",
+              "player_id": "4348700",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Ruptured pectoral tendon"
+            },
+            {
+              "player": "Jonathan Isaac",
+              "player_id": "4065654",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Knee Injury Management"
+            },
+            {
+              "player": "Izaiyah Nelson",
+              "player_id": "5107251",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Ankle injury recovery"
+            },
+            {
+              "player": "Noah Penda",
+              "player_id": "5214637",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Partially torn hamstring"
+            },
+            {
+              "player": "Jase Richardson",
+              "player_id": "5239561",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Concussion Protocol"
+            },
+            {
+              "player": "Franz Wagner",
+              "player_id": "4566434",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Ankle Sprain"
+            }
+          ]
         }
       }
     },
@@ -402,12 +680,68 @@
       "home": "Chicago Bulls",
       "teams": {
         "Detroit Pistons": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Cade Cunningham",
+              "player_id": "4432166",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Knee Tendinopathy"
+            },
+            {
+              "player": "Jalen Duren",
+              "player_id": "4433621",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Hamstring Injury Management"
+            },
+            {
+              "player": "Isaac Jones",
+              "player_id": "5107818",
+              "status": "Out",
+              "reason": "G League - Two-Way"
+            },
+            {
+              "player": "Ugonna Onyenso",
+              "player_id": "5037878",
+              "status": "Out",
+              "reason": "G League - Two-Way"
+            },
+            {
+              "player": "Taurean Prince",
+              "player_id": "2990962",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Knee Arthroscopy"
+            }
+          ]
         },
         "Chicago Bulls": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Noa Essengue",
+              "player_id": "5242496",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Left Hip Contusion"
+            },
+            {
+              "player": "Jalen Smith",
+              "player_id": "4397189",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Calf Strain"
+            },
+            {
+              "player": "Patrick Williams",
+              "player_id": "4431687",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Right Hamstring Tightness / Soreness"
+            },
+            {
+              "player": "Caleb Wilson",
+              "player_id": "5095151",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Right Metacarpal Fracture"
+            }
+          ]
         }
       }
     },
@@ -422,8 +756,57 @@
           "players": []
         },
         "Dallas Mavericks": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Tarik Biberovic",
+              "player_id": "5148538",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Right Heel Bursitis"
+            },
+            {
+              "player": "Jett Howard",
+              "player_id": "5105806",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Knee Sprain"
+            },
+            {
+              "player": "Kyrie Irving",
+              "player_id": "6442",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Knee Injury Management"
+            },
+            {
+              "player": "Tobi Lawal",
+              "player_id": "5106040",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Right Ankle Impingement"
+            },
+            {
+              "player": "Dereck Lively II",
+              "player_id": "4683688",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Foot Surgery"
+            },
+            {
+              "player": "Naji Marshall",
+              "player_id": "4278594",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Right Shoulder Stinger"
+            },
+            {
+              "player": "Caleb Martin",
+              "player_id": "3138160",
+              "status": "Available",
+              "reason": "Injury/Illness - Right Thumb Splint"
+            },
+            {
+              "player": "P.J. Washington",
+              "player_id": "4278078",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Fourth Finger Sprain"
+            }
+          ]
         }
       }
     },
