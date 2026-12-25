@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25T09:09:04.161836+00:00",
-  "source_fetched_at": "2026-12-25T09:07:49.199587+00:00",
+  "generated_at": "2026-12-25T15:51:00.937662+00:00",
+  "source_fetched_at": "2026-12-25T15:49:43.458705+00:00",
   "games": [
     {
       "event_id": "401873141",
@@ -12,9 +12,23 @@
       "stadium": "Soldier Field",
       "projection_adjustment": null,
       "calibration": "UNVERIFIED",
-      "alerts": [],
-      "status": "UNAVAILABLE",
-      "reason": "Outdoor exposure not confirmed"
+      "alerts": [
+        {
+          "condition": "wind",
+          "markets": [
+            "passing yards",
+            "receiving yards",
+            "field goals",
+            "game total"
+          ],
+          "note": "Review deep-route exposure and short-area target distribution; direction and magnitude not calibrated."
+        }
+      ],
+      "status": "COMPLETE",
+      "exposure": "outdoor",
+      "max_wind_mph": 15.9,
+      "max_gust_mph": 33.8,
+      "min_temperature_f": 30.8
     },
     {
       "event_id": "401873142",
@@ -27,8 +41,11 @@
       "projection_adjustment": null,
       "calibration": "UNVERIFIED",
       "alerts": [],
-      "status": "UNAVAILABLE",
-      "reason": "Outdoor exposure not confirmed"
+      "status": "COMPLETE",
+      "exposure": "outdoor",
+      "max_wind_mph": 7.8,
+      "max_gust_mph": 10.1,
+      "min_temperature_f": 42.7
     },
     {
       "event_id": "401873143",
@@ -41,8 +58,11 @@
       "projection_adjustment": null,
       "calibration": "UNVERIFIED",
       "alerts": [],
-      "status": "UNAVAILABLE",
-      "reason": "Outdoor exposure not confirmed"
+      "status": "COMPLETE",
+      "exposure": "outdoor",
+      "max_wind_mph": 5.9,
+      "max_gust_mph": 11.6,
+      "min_temperature_f": 40.4
     },
     {
       "event_id": "401873145",
@@ -98,7 +118,7 @@
       "calibration": "UNVERIFIED",
       "alerts": [],
       "status": "UNAVAILABLE",
-      "reason": "Outdoor exposure not confirmed"
+      "reason": "Forecast unavailable"
     },
     {
       "event_id": "401873148",
@@ -111,8 +131,8 @@
       "projection_adjustment": null,
       "calibration": "UNVERIFIED",
       "alerts": [],
-      "status": "UNAVAILABLE",
-      "reason": "Outdoor exposure not confirmed"
+      "status": "COMPLETE",
+      "exposure": "indoor"
     },
     {
       "event_id": "401873151",
@@ -125,8 +145,11 @@
       "projection_adjustment": null,
       "calibration": "UNVERIFIED",
       "alerts": [],
-      "status": "UNAVAILABLE",
-      "reason": "Outdoor exposure not confirmed"
+      "status": "COMPLETE",
+      "exposure": "outdoor",
+      "max_wind_mph": 6.9,
+      "max_gust_mph": 13.4,
+      "min_temperature_f": 44.1
     },
     {
       "event_id": "401873144",
@@ -139,8 +162,11 @@
       "projection_adjustment": null,
       "calibration": "UNVERIFIED",
       "alerts": [],
-      "status": "UNAVAILABLE",
-      "reason": "Forecast unavailable"
+      "status": "COMPLETE",
+      "exposure": "outdoor",
+      "max_wind_mph": 3.4,
+      "max_gust_mph": 5.4,
+      "min_temperature_f": 43.8
     },
     {
       "event_id": "401873149",
@@ -153,8 +179,11 @@
       "projection_adjustment": null,
       "calibration": "UNVERIFIED",
       "alerts": [],
-      "status": "UNAVAILABLE",
-      "reason": "Outdoor exposure not confirmed"
+      "status": "COMPLETE",
+      "exposure": "outdoor",
+      "max_wind_mph": 6.6,
+      "max_gust_mph": 13.6,
+      "min_temperature_f": 41.9
     },
     {
       "event_id": "401873152",
@@ -168,7 +197,7 @@
       "calibration": "UNVERIFIED",
       "alerts": [],
       "status": "UNAVAILABLE",
-      "reason": "Outdoor exposure not confirmed"
+      "reason": "Forecast unavailable"
     },
     {
       "event_id": "401873153",
@@ -209,8 +238,8 @@
       "projection_adjustment": null,
       "calibration": "UNVERIFIED",
       "alerts": [],
-      "status": "UNAVAILABLE",
-      "reason": "Outdoor exposure not confirmed"
+      "status": "COMPLETE",
+      "exposure": "indoor"
     },
     {
       "event_id": "401873156",
@@ -223,8 +252,11 @@
       "projection_adjustment": null,
       "calibration": "UNVERIFIED",
       "alerts": [],
-      "status": "UNAVAILABLE",
-      "reason": "Forecast unavailable"
+      "status": "COMPLETE",
+      "exposure": "outdoor",
+      "max_wind_mph": 5.8,
+      "max_gust_mph": 20.8,
+      "min_temperature_f": 41.0
     }
   ]
 }
