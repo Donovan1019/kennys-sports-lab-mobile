@@ -1,8 +1,119 @@
 {
-  "status": "unavailable",
+  "status": "validated",
   "sport": "basketball_nba",
-  "generated_at": "2026-12-25T00:06:57.942503+00:00",
-  "calibration_passed": false,
-  "predictions": [],
-  "reason": "No eligible events"
+  "generated_at": "2026-12-25T06:00:24.316643+00:00",
+  "calibration_passed": true,
+  "model_version": "elo-walkforward-v1-holdout-audit",
+  "validation_report": {
+    "walk_forward_games": 1521,
+    "brier": 0.21681,
+    "ece": 0.03832,
+    "method": "chronological Elo, 200-game burn-in, no odds inputs",
+    "holdout": {
+      "games": 345,
+      "start": "2026-11-03T01:00Z",
+      "end": "2026-12-24T03:30Z",
+      "brier": 0.237201,
+      "ece": 0.095562,
+      "constant_baseline_brier": 0.249981,
+      "beats_constant_baseline": true,
+      "method": "untouched chronological final 20%; pregame Elo; descriptive only"
+    },
+    "holdout_promotion_approved": false,
+    "holdout_review_reason": "Holdout metrics are descriptive; independent sportsbook price validation and injury availability remain unverified"
+  },
+  "training_cutoff": "2026-12-24T03:30Z",
+  "predictions": [
+    {
+      "event_id": "espn:401909097",
+      "team": "New York Knicks",
+      "date_et": "2026-12-25",
+      "win_probability": 0.355547,
+      "event": "San Antonio Spurs @ New York Knicks",
+      "commence_time": "2026-12-25T17:00:00+00:00",
+      "prediction_created_at": "2026-12-25T06:00:24.316643+00:00"
+    },
+    {
+      "event_id": "espn:401909097",
+      "team": "San Antonio Spurs",
+      "date_et": "2026-12-25",
+      "win_probability": 0.644453,
+      "event": "San Antonio Spurs @ New York Knicks",
+      "commence_time": "2026-12-25T17:00:00+00:00",
+      "prediction_created_at": "2026-12-25T06:00:24.316643+00:00"
+    },
+    {
+      "event_id": "espn:401909098",
+      "team": "Boston Celtics",
+      "date_et": "2026-12-25",
+      "win_probability": 0.719098,
+      "event": "Miami Heat @ Boston Celtics",
+      "commence_time": "2026-12-25T19:30:00+00:00",
+      "prediction_created_at": "2026-12-25T06:00:24.316643+00:00"
+    },
+    {
+      "event_id": "espn:401909098",
+      "team": "Miami Heat",
+      "date_et": "2026-12-25",
+      "win_probability": 0.280902,
+      "event": "Miami Heat @ Boston Celtics",
+      "commence_time": "2026-12-25T19:30:00+00:00",
+      "prediction_created_at": "2026-12-25T06:00:24.316643+00:00"
+    },
+    {
+      "event_id": "espn:401909099",
+      "team": "Los Angeles Lakers",
+      "date_et": "2026-12-25",
+      "win_probability": 0.693426,
+      "event": "Philadelphia 76ers @ Los Angeles Lakers",
+      "commence_time": "2026-12-25T22:00:00+00:00",
+      "prediction_created_at": "2026-12-25T06:00:24.316643+00:00"
+    },
+    {
+      "event_id": "espn:401909099",
+      "team": "Philadelphia 76ers",
+      "date_et": "2026-12-25",
+      "win_probability": 0.306574,
+      "event": "Philadelphia 76ers @ Los Angeles Lakers",
+      "commence_time": "2026-12-25T22:00:00+00:00",
+      "prediction_created_at": "2026-12-25T06:00:24.316643+00:00"
+    },
+    {
+      "event_id": "espn:401909100",
+      "team": "Minnesota Timberwolves",
+      "date_et": "2026-12-25",
+      "win_probability": 0.576235,
+      "event": "Oklahoma City Thunder @ Minnesota Timberwolves",
+      "commence_time": "2026-12-26T01:00:00+00:00",
+      "prediction_created_at": "2026-12-25T06:00:24.316643+00:00"
+    },
+    {
+      "event_id": "espn:401909100",
+      "team": "Oklahoma City Thunder",
+      "date_et": "2026-12-25",
+      "win_probability": 0.423765,
+      "event": "Oklahoma City Thunder @ Minnesota Timberwolves",
+      "commence_time": "2026-12-26T01:00:00+00:00",
+      "prediction_created_at": "2026-12-25T06:00:24.316643+00:00"
+    },
+    {
+      "event_id": "espn:401909101",
+      "team": "Golden State Warriors",
+      "date_et": "2026-12-25",
+      "win_probability": 0.397256,
+      "event": "Denver Nuggets @ Golden State Warriors",
+      "commence_time": "2026-12-26T03:30:00+00:00",
+      "prediction_created_at": "2026-12-25T06:00:24.316643+00:00"
+    },
+    {
+      "event_id": "espn:401909101",
+      "team": "Denver Nuggets",
+      "date_et": "2026-12-25",
+      "win_probability": 0.602744,
+      "event": "Denver Nuggets @ Golden State Warriors",
+      "commence_time": "2026-12-26T03:30:00+00:00",
+      "prediction_created_at": "2026-12-25T06:00:24.316643+00:00"
+    }
+  ],
+  "schedule_source": "espn-public-scoreboard"
 }
