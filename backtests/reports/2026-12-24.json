@@ -1,17 +1,30 @@
 {
   "date": "2026-12-24",
-  "generated_at": "2026-12-24T18:41:57.439202+00:00",
+  "generated_at": "2026-12-25T18:40:54.835069+00:00",
   "sports": {
     "NFL": {
-      "status": "OUTCOMES_UNVERIFIED",
+      "status": "PARTIALLY_SETTLED_MONEYLINES",
       "saved_quotes": 0,
       "eligible_predictions": 96,
       "research_only_predictions": 96,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 0,
-      "settled": [],
-      "pending": 96
+      "graded": 2,
+      "settled": [
+        {
+          "event": "Houston Texans @ Philadelphia Eagles",
+          "market": "h2h",
+          "selection": "Philadelphia Eagles",
+          "outcome": "loss"
+        },
+        {
+          "event": "Houston Texans @ Philadelphia Eagles",
+          "market": "h2h",
+          "selection": "Houston Texans",
+          "outcome": "win"
+        }
+      ],
+      "pending": 94
     },
     "NBA": {
       "status": "OUTCOMES_UNVERIFIED",
@@ -37,11 +50,11 @@
     }
   },
   "summary": {
-    "verified_picks": 0,
-    "wins": 0,
-    "losses": 0,
+    "verified_picks": 2,
+    "wins": 1,
+    "losses": 1,
     "pushes": 0,
     "roi": null,
-    "hit_rate": null
+    "hit_rate": 0.5
   }
 }
