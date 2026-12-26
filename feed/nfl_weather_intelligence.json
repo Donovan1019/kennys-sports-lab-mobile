@@ -1,21 +1,7 @@
 {
-  "generated_at": "2026-12-26T20:13:55.764348+00:00",
-  "source_fetched_at": "2026-12-26T20:12:39.164563+00:00",
+  "generated_at": "2026-12-26T23:46:55.081590+00:00",
+  "source_fetched_at": "2026-12-26T23:45:40.336373+00:00",
   "games": [
-    {
-      "event_id": "401873145",
-      "kickoff": "2026-12-26T21:30Z",
-      "teams": {
-        "home": "IND",
-        "away": "CIN"
-      },
-      "stadium": "Lucas Oil Stadium",
-      "projection_adjustment": null,
-      "calibration": "UNVERIFIED",
-      "alerts": [],
-      "status": "UNAVAILABLE",
-      "reason": "Outdoor exposure not confirmed"
-    },
     {
       "event_id": "401873147",
       "kickoff": "2026-12-27T01:00Z",
@@ -72,8 +58,8 @@
       "projection_adjustment": null,
       "calibration": "UNVERIFIED",
       "alerts": [],
-      "status": "UNAVAILABLE",
-      "reason": "Forecast unavailable"
+      "status": "COMPLETE",
+      "exposure": "indoor"
     },
     {
       "event_id": "401873151",
@@ -86,11 +72,8 @@
       "projection_adjustment": null,
       "calibration": "UNVERIFIED",
       "alerts": [],
-      "status": "COMPLETE",
-      "exposure": "outdoor",
-      "max_wind_mph": 4.8,
-      "max_gust_mph": 11.4,
-      "min_temperature_f": 43.0
+      "status": "UNAVAILABLE",
+      "reason": "Forecast unavailable"
     },
     {
       "event_id": "401873144",
@@ -152,7 +135,7 @@
       "calibration": "UNVERIFIED",
       "alerts": [],
       "status": "UNAVAILABLE",
-      "reason": "Forecast unavailable"
+      "reason": "Outdoor exposure not confirmed"
     },
     {
       "event_id": "401873154",
@@ -166,7 +149,7 @@
       "calibration": "UNVERIFIED",
       "alerts": [],
       "status": "UNAVAILABLE",
-      "reason": "Outdoor exposure not confirmed"
+      "reason": "Forecast unavailable"
     },
     {
       "event_id": "401873155",
@@ -195,9 +178,23 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 4.7,
+      "max_wind_mph": 4.9,
       "max_gust_mph": 18.6,
-      "min_temperature_f": 37.0
+      "min_temperature_f": 42.0
+    },
+    {
+      "event_id": "401873160",
+      "kickoff": "2027-01-02T21:30Z",
+      "teams": {
+        "home": "JAX",
+        "away": "WSH"
+      },
+      "stadium": "EverBank Stadium",
+      "projection_adjustment": null,
+      "calibration": "UNVERIFIED",
+      "alerts": [],
+      "status": "UNAVAILABLE",
+      "reason": "Incomplete game-window forecast"
     }
   ]
 }
