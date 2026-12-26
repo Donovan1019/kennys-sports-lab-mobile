@@ -1,78 +1,80 @@
 {
-  "generated_at": "2026-12-26T19:11:19.609Z",
+  "generated_at": "2026-12-26T23:11:56.837Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "games_examined": 24,
+  "games_examined": 22,
   "combinations_examined": 200,
-  "simulated": 113,
-  "blocked": 87,
+  "simulated": 59,
+  "blocked": 141,
   "reasons": {
-    "Fewer than five complete same-game samples": 87
+    "Fewer than five complete same-game samples": 90,
+    "Player not uniquely matched: Justin Jefferson": 36,
+    "Player not uniquely matched: Chigoziem Okonkwo": 15
   },
   "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
     {
-      "event": "Cincinnati Bengals @ Indianapolis Colts",
-      "kickoff": "2026-12-26T21:30:00Z",
+      "event": "Washington Commanders @ Minnesota Vikings",
+      "kickoff": "2026-12-27T01:00:00Z",
       "legs": [
         {
-          "player": "Andrei Iosivas",
-          "market": "player_reception_yds",
+          "player": "Jayden Daniels",
+          "market": "player_pass_tds",
           "selection": "Over",
-          "point": 10.5
+          "point": 0.5
         },
         {
-          "player": "Ja'Marr Chase",
+          "player": "Stefon Diggs",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 95.5
+          "point": 41.5
         }
       ],
-      "joint_rate": 0.431,
-      "trials": 2000,
-      "paired_events": 18
-    },
-    {
-      "event": "Cincinnati Bengals @ Indianapolis Colts",
-      "kickoff": "2026-12-26T21:30:00Z",
-      "legs": [
-        {
-          "player": "Jonathan Taylor",
-          "market": "player_rush_yds",
-          "selection": "Over",
-          "point": 56.5
-        },
-        {
-          "player": "Seth McGowan",
-          "market": "player_rush_yds",
-          "selection": "Over",
-          "point": 21.5
-        }
-      ],
-      "joint_rate": 0.3675,
+      "joint_rate": 0.6295,
       "trials": 2000,
       "paired_events": 11
     },
     {
-      "event": "Cincinnati Bengals @ Indianapolis Colts",
-      "kickoff": "2026-12-26T21:30:00Z",
+      "event": "Washington Commanders @ Minnesota Vikings",
+      "kickoff": "2026-12-27T01:00:00Z",
       "legs": [
         {
-          "player": "Andrei Iosivas",
-          "market": "player_reception_yds",
+          "player": "Jayden Daniels",
+          "market": "player_pass_yds",
           "selection": "Over",
-          "point": 10.5
+          "point": 187.5
         },
         {
-          "player": "Mike Gesicki",
+          "player": "Stefon Diggs",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 22.5
+          "point": 41.5
         }
       ],
-      "joint_rate": 0.362,
+      "joint_rate": 0.459,
       "trials": 2000,
-      "paired_events": 14
+      "paired_events": 11
+    },
+    {
+      "event": "Washington Commanders @ Minnesota Vikings",
+      "kickoff": "2026-12-27T01:00:00Z",
+      "legs": [
+        {
+          "player": "Jayden Daniels",
+          "market": "player_pass_tds",
+          "selection": "Over",
+          "point": 0.5
+        },
+        {
+          "player": "Antonio Williams",
+          "market": "player_reception_yds",
+          "selection": "Over",
+          "point": 42.5
+        }
+      ],
+      "joint_rate": 0.3985,
+      "trials": 2000,
+      "paired_events": 10
     }
   ]
 }
