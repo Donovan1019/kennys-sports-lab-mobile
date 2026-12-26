@@ -1,15 +1,15 @@
 {
   "status": "descriptive_only",
-  "evaluated_games": 1489,
+  "evaluated_games": 1493,
   "minimum_holdout_games": 100,
   "betting_eligible": false,
   "blockers": [
     "overtime_approximation_unvalidated",
     "historical_validation_unverified"
   ],
-  "brier": 0.224675,
-  "log_loss": 0.640931,
-  "accuracy": 0.64137,
+  "brier": 0.224729,
+  "log_loss": 0.641042,
+  "accuracy": 0.640991,
   "calibration_bins": [
     {
       "range": [
@@ -42,12 +42,12 @@
         0.4,
         0.5
       ],
-      "count": 467,
-      "mean_predicted": 0.448642,
-      "observed_win_rate": 0.475375,
+      "count": 468,
+      "mean_predicted": 0.448615,
+      "observed_win_rate": 0.474359,
       "observed_wilson_95": [
-        0.430466,
-        0.520685
+        0.429511,
+        0.519625
       ]
     },
     {
@@ -55,12 +55,12 @@
         0.5,
         0.6
       ],
-      "count": 457,
-      "mean_predicted": 0.546293,
-      "observed_win_rate": 0.643326,
+      "count": 460,
+      "mean_predicted": 0.546374,
+      "observed_win_rate": 0.641304,
       "observed_wilson_95": [
-        0.59838,
-        0.685883
+        0.59647,
+        0.683798
       ]
     },
     {
@@ -91,13 +91,13 @@
     }
   ],
   "baseline": {
-    "constant_home_win_rate": 0.541303,
-    "constant_brier": 0.248294,
+    "constant_home_win_rate": 0.540522,
+    "constant_brier": 0.248358,
     "warning": "In-sample constant-rate comparator, not a point-in-time bookmaker or independent out-of-sample baseline."
   },
   "calibration_coverage": {
-    "total_evaluated": 1489,
-    "binned_games": 1489,
+    "total_evaluated": 1493,
+    "binned_games": 1493,
     "excluded_games": 0,
     "small_sample_bins": [
       [
@@ -110,11 +110,11 @@
   "forward_baseline": {
     "status": "descriptive_only",
     "warmup_games": 100,
-    "evaluated_games": 1389,
-    "model_brier": 0.225049,
-    "baseline_brier": 0.248835,
-    "model_log_loss": 0.641634,
-    "baseline_log_loss": 0.690821,
+    "evaluated_games": 1393,
+    "model_brier": 0.225105,
+    "baseline_brier": 0.248902,
+    "model_log_loss": 0.641751,
+    "baseline_log_loss": 0.690956,
     "warning": "Sequential past-only constant-rate baseline; neither independently frozen model validation nor bookmaker comparison."
   },
   "calibration_warning": "Chronological diagnostic only; Wilson intervals reflect binomial sampling uncertainty, not time dependence or model uncertainty. No independent market baseline, executed odds, or validated forward performance."
