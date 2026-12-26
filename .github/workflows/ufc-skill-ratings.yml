@@ -1,0 +1,42 @@
+name: Refresh UFC skill ratings
+on:
+  schedule:
+    - cron: '45 12 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths: ['scripts/ufc_skill_ratings.py', 'tests/test_ufc_skill_ratings.py', '.github/workflows/ufc-skill-ratings.yml']
+permissions:
+  contents: write
+concurrency:
+  group: ufc-skill-ratings-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  ratings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m unittest discover -s tests -p test_ufc_skill_ratings.py
+      - name: Build from one historical source revision
+        run: |
+          git clone --depth=1 https://github.com/Greco1899/scrape_ufc_stats.git "$RUNNER_TEMP/ufc-source"
+          mkdir "$RUNNER_TEMP/rounds"
+          for file in event_details fighter_details fight_stats fight_results; do
+            cp "$RUNNER_TEMP/ufc-source/ufc_$file.csv" "$RUNNER_TEMP/rounds/$file.csv"
+          done
+          python scripts/ufc_skill_ratings.py "$RUNNER_TEMP/rounds" "$RUNNER_TEMP/ratings.json"
+          python - "$RUNNER_TEMP/ratings.json" <<'PY'
+          import json,sys
+          old=json.load(open('feed/ufc_skill_ratings.json'))
+          new=json.load(open(sys.argv[1]))
+          assert new['through']>=old['through'] and len(new['fighters'])>=0.95*len(old['fighters'])
+          PY
+          cp "$RUNNER_TEMP/ratings.json" feed/ufc_skill_ratings.json
+      - if: github.event_name != 'pull_request'
+        run: |
+          git add feed/ufc_skill_ratings.json
+          git diff --cached --quiet && exit 0
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git commit -m "Refresh UFC skill ratings"
+          git pull --rebase origin main
+          git push origin HEAD:main
