@@ -3,7 +3,7 @@
   "sport": "UFC",
   "research_only": true,
   "bet_eligible": false,
-  "card_generated_at": "2026-12-25T20:04:23.056908+00:00",
+  "card_generated_at": "2026-12-26T00:32:44.774226+00:00",
   "trials_per_fight": 10000,
   "scenario_count": 13,
   "validated_full_fight_simulations": 0,
@@ -20,6 +20,28 @@
       "red_input_uncertainty_interval": [
         0.1486,
         0.9182
+      ],
+      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
+      "bet_eligible": false,
+      "model_ev": null,
+      "limitations": [
+        "Not calibrated or backtested; results are NOT predictive win probabilities",
+        "Fighter identity, injury, lineup and scheduled rounds not verified",
+        "This is an uncertainty scenario, not a round-by-round fight simulator"
+      ]
+    },
+    {
+      "fight_id": "401936034",
+      "red": "Ryan Spann",
+      "blue": "Louie Sutherland",
+      "status": "HYPOTHETICAL_RESEARCH_ONLY",
+      "trials": 10000,
+      "red_scenario_win_fraction": 0.5236,
+      "blue_scenario_win_fraction": 0.4764,
+      "red_input_probability": 0.5266,
+      "red_input_uncertainty_interval": [
+        0.1886,
+        0.8646
       ],
       "scenario_distribution": "triangular around uncalibrated sparse-data probability",
       "bet_eligible": false,
@@ -64,50 +86,6 @@
       "red_input_uncertainty_interval": [
         0.0701,
         0.9657
-      ],
-      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
-      "bet_eligible": false,
-      "model_ev": null,
-      "limitations": [
-        "Not calibrated or backtested; results are NOT predictive win probabilities",
-        "Fighter identity, injury, lineup and scheduled rounds not verified",
-        "This is an uncertainty scenario, not a round-by-round fight simulator"
-      ]
-    },
-    {
-      "fight_id": "401936037",
-      "red": "Diego Ferreira",
-      "blue": "MarQuel Mederos",
-      "status": "HYPOTHETICAL_RESEARCH_ONLY",
-      "trials": 10000,
-      "red_scenario_win_fraction": 0.4971,
-      "blue_scenario_win_fraction": 0.5029,
-      "red_input_probability": 0.4943,
-      "red_input_uncertainty_interval": [
-        0.2203,
-        0.7683
-      ],
-      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
-      "bet_eligible": false,
-      "model_ev": null,
-      "limitations": [
-        "Not calibrated or backtested; results are NOT predictive win probabilities",
-        "Fighter identity, injury, lineup and scheduled rounds not verified",
-        "This is an uncertainty scenario, not a round-by-round fight simulator"
-      ]
-    },
-    {
-      "fight_id": "401936038",
-      "red": "Magomed Zaynukov",
-      "blue": "Piero Guaylupo",
-      "status": "HYPOTHETICAL_RESEARCH_ONLY",
-      "trials": 10000,
-      "red_scenario_win_fraction": 0.4971,
-      "blue_scenario_win_fraction": 0.5029,
-      "red_input_probability": 0.5,
-      "red_input_uncertainty_interval": [
-        0.01,
-        0.99
       ],
       "scenario_distribution": "triangular around uncalibrated sparse-data probability",
       "bet_eligible": false,
@@ -273,17 +251,39 @@
       ]
     },
     {
-      "fight_id": "401936034",
-      "red": "Ryan Spann",
-      "blue": "Louie Sutherland",
+      "fight_id": "401936037",
+      "red": "Diego Ferreira",
+      "blue": "MarQuel Mederos",
       "status": "HYPOTHETICAL_RESEARCH_ONLY",
       "trials": 10000,
-      "red_scenario_win_fraction": 0.5236,
-      "blue_scenario_win_fraction": 0.4764,
-      "red_input_probability": 0.5266,
+      "red_scenario_win_fraction": 0.4971,
+      "blue_scenario_win_fraction": 0.5029,
+      "red_input_probability": 0.4943,
       "red_input_uncertainty_interval": [
-        0.1886,
-        0.8646
+        0.2203,
+        0.7683
+      ],
+      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
+      "bet_eligible": false,
+      "model_ev": null,
+      "limitations": [
+        "Not calibrated or backtested; results are NOT predictive win probabilities",
+        "Fighter identity, injury, lineup and scheduled rounds not verified",
+        "This is an uncertainty scenario, not a round-by-round fight simulator"
+      ]
+    },
+    {
+      "fight_id": "401936038",
+      "red": "Magomed Zaynukov",
+      "blue": "Piero Guaylupo",
+      "status": "HYPOTHETICAL_RESEARCH_ONLY",
+      "trials": 10000,
+      "red_scenario_win_fraction": 0.4971,
+      "blue_scenario_win_fraction": 0.5029,
+      "red_input_probability": 0.5,
+      "red_input_uncertainty_interval": [
+        0.01,
+        0.99
       ],
       "scenario_distribution": "triangular around uncalibrated sparse-data probability",
       "bet_eligible": false,
