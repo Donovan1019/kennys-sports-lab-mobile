@@ -1,78 +1,78 @@
 {
-  "generated_at": "2026-12-25T20:18:26.968Z",
+  "generated_at": "2026-12-26T19:11:19.609Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "games_examined": 28,
+  "games_examined": 24,
   "combinations_examined": 200,
-  "simulated": 90,
-  "blocked": 110,
+  "simulated": 113,
+  "blocked": 87,
   "reasons": {
-    "Fewer than five complete same-game samples": 110
+    "Fewer than five complete same-game samples": 87
   },
   "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
     {
-      "event": "Buffalo Bills @ Denver Broncos",
-      "kickoff": "2026-12-25T21:31:00Z",
+      "event": "Cincinnati Bengals @ Indianapolis Colts",
+      "kickoff": "2026-12-26T21:30:00Z",
       "legs": [
         {
-          "player": "Courtland Sutton",
+          "player": "Andrei Iosivas",
           "market": "player_reception_yds",
+          "selection": "Over",
+          "point": 10.5
+        },
+        {
+          "player": "Ja'Marr Chase",
+          "market": "player_reception_yds",
+          "selection": "Over",
+          "point": 95.5
+        }
+      ],
+      "joint_rate": 0.431,
+      "trials": 2000,
+      "paired_events": 18
+    },
+    {
+      "event": "Cincinnati Bengals @ Indianapolis Colts",
+      "kickoff": "2026-12-26T21:30:00Z",
+      "legs": [
+        {
+          "player": "Jonathan Taylor",
+          "market": "player_rush_yds",
+          "selection": "Over",
+          "point": 56.5
+        },
+        {
+          "player": "Seth McGowan",
+          "market": "player_rush_yds",
           "selection": "Over",
           "point": 21.5
-        },
-        {
-          "player": "Jonah Coleman",
-          "market": "player_reception_yds",
-          "selection": "Over",
-          "point": 11.5
         }
       ],
-      "joint_rate": 0.5575,
+      "joint_rate": 0.3675,
       "trials": 2000,
-      "paired_events": 9
+      "paired_events": 11
     },
     {
-      "event": "Buffalo Bills @ Denver Broncos",
-      "kickoff": "2026-12-25T21:31:00Z",
+      "event": "Cincinnati Bengals @ Indianapolis Colts",
+      "kickoff": "2026-12-26T21:30:00Z",
       "legs": [
         {
-          "player": "Josh Allen",
-          "market": "player_pass_yds",
-          "selection": "Over",
-          "point": 238.5
-        },
-        {
-          "player": "D.J. Moore",
+          "player": "Andrei Iosivas",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 55.5
-        }
-      ],
-      "joint_rate": 0.4305,
-      "trials": 2000,
-      "paired_events": 12
-    },
-    {
-      "event": "Buffalo Bills @ Denver Broncos",
-      "kickoff": "2026-12-25T21:31:00Z",
-      "legs": [
-        {
-          "player": "Josh Allen",
-          "market": "player_pass_yds",
-          "selection": "Over",
-          "point": 236.5
+          "point": 10.5
         },
         {
-          "player": "D.J. Moore",
+          "player": "Mike Gesicki",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 55.5
+          "point": 22.5
         }
       ],
-      "joint_rate": 0.42,
+      "joint_rate": 0.362,
       "trials": 2000,
-      "paired_events": 12
+      "paired_events": 14
     }
   ]
 }
