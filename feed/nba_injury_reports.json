@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_05_45PM.pdf",
-  "published_at": "2026-12-25T17:45:00-05:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_09_45PM.pdf",
+  "published_at": "2026-12-25T21:45:00-05:00",
   "games": [
     {
       "date_et": "2026-12-25",
@@ -152,7 +152,7 @@
             {
               "player": "Donte DiVincenzo",
               "player_id": "3934673",
-              "status": "Questionable",
+              "status": "Available",
               "reason": "Injury/Illness - Right Achilles Tendon Repair / Surgery"
             },
             {
@@ -230,13 +230,13 @@
             {
               "player": "Stephen Curry",
               "player_id": "3975",
-              "status": "Questionable",
+              "status": "Available",
               "reason": "Injury/Illness - Right Elbow Injury Management"
             },
             {
               "player": "Draymond Green",
               "player_id": "6589",
-              "status": "Probable",
+              "status": "Available",
               "reason": "Injury/Illness - Left Abdominal Injury Management"
             },
             {
@@ -490,12 +490,74 @@
       "home": "Utah Jazz",
       "teams": {
         "Indiana Pacers": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Tyrese Haliburton",
+              "player_id": "4396993",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Hamstring Strain"
+            },
+            {
+              "player": "Quenton Jackson",
+              "player_id": "4592829",
+              "status": "Out",
+              "reason": "Injury/Illness - Left 5th Metatarsal Fracture (Jones Fracture)"
+            },
+            {
+              "player": "Ben Sheppard",
+              "player_id": "4433076",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Meniscus Tear"
+            }
+          ]
         },
         "Utah Jazz": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Jonas Aidoo",
+              "player_id": "4684682",
+              "status": "Out",
+              "reason": "G League - Two-Way"
+            },
+            {
+              "player": "Kobe Bufkin",
+              "player_id": "4683736",
+              "status": "Out",
+              "reason": "G League - Two-Way"
+            },
+            {
+              "player": "Josh Green",
+              "player_id": "4432811",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Ankle Sprain"
+            },
+            {
+              "player": "Harrison Ingram",
+              "player_id": "4433618",
+              "status": "Out",
+              "reason": "G League - Two-Way"
+            },
+            {
+              "player": "Lauri Markkanen",
+              "player_id": "4066336",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Left Calf Contusion"
+            },
+            {
+              "player": "Jusuf Nurkic",
+              "player_id": "3102530",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Right Foot injury management"
+            },
+            {
+              "player": "Darryn Peterson",
+              "player_id": "5041955",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Adductor Strain"
+            }
+          ]
         }
       }
     },
@@ -752,8 +814,33 @@
       "home": "Dallas Mavericks",
       "teams": {
         "Phoenix Suns": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Dillon Brooks",
+              "player_id": "3155526",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Knee Tendon Strain"
+            },
+            {
+              "player": "Collin Gillespie",
+              "player_id": "4278585",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Right Ankle Sprain"
+            },
+            {
+              "player": "Koa Peat",
+              "player_id": "5041953",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Ankle Boney Edema"
+            },
+            {
+              "player": "Mark Williams",
+              "player_id": "4701232",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Shoulder Surgery"
+            }
+          ]
         },
         "Dallas Mavericks": {
           "submitted": true,
@@ -817,12 +904,68 @@
       "home": "LA Clippers",
       "teams": {
         "Memphis Grizzlies": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "GG Jackson",
+              "player_id": "5105550",
+              "status": "Out",
+              "reason": "Injury/Illness - Left 5th Metatarsal Fracture"
+            },
+            {
+              "player": "Ty Jerome",
+              "player_id": "4065733",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Hamstring Strain"
+            },
+            {
+              "player": "Karim Lopez",
+              "player_id": "5231919",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Hamstring Strain"
+            },
+            {
+              "player": "Quinten Post",
+              "player_id": "4593016",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Ankle Sprain"
+            },
+            {
+              "player": "Richie Saunders",
+              "player_id": "5105462",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Knee Surgery"
+            }
+          ]
         },
         "LA Clippers": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Bradley Beal",
+              "player_id": "6580",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Knee Injury Management"
+            },
+            {
+              "player": "Darius Garland",
+              "player_id": "4396907",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Ankle Sprain"
+            },
+            {
+              "player": "Isaiah Jackson",
+              "player_id": "4432170",
+              "status": "Out",
+              "reason": "Injury/Illness - Illness"
+            },
+            {
+              "player": "Jordan Miller",
+              "player_id": "4396818",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Rotator Cuff Surgery"
+            }
+          ]
         }
       }
     }
