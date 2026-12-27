@@ -173,6 +173,29 @@ totalsStatus.textContent = 'Loading scheduled games…';
 const totalsList = document.createElement('div');
 totalsPanel.append(totalsTitle, totalsStatus, totalsList);
 root.before(totalsPanel);
+function rankConsensus(entries) {
+  const ranked = [];
+  for (const entry of entries) {
+    const {Kenny, Armchair, line} = entry;
+    if (!Number.isFinite(line) || ![Kenny?.total, Armchair?.total].every(Number.isFinite)) continue;
+    if (!['Over','Under'].includes(Kenny.side) || Kenny.side !== Armchair.side) continue;
+    const direction = Kenny.side === 'Over' ? 1 : -1;
+    const margin = Math.round(10 * Math.min(direction * (Kenny.total-line), direction * (Armchair.total-line))) / 10;
+    if (margin > 0) ranked.push({entry, margin});
+  }
+  return ranked.sort((a,b) => b.margin-a.margin || a.entry.kickoff.localeCompare(b.entry.kickoff) || a.entry.matchup.localeCompare(b.entry.matchup));
+}
+const consensus = document.createElement('section');
+consensus.id = 'nfl-totals-consensus';
+const consensusTitle = document.createElement('h3');
+consensusTitle.textContent = 'Kenny + Armchair consensus';
+const limit = document.createElement('select');
+limit.setAttribute('aria-label','Consensus list size');
+for (const size of [3,5]) limit.add(new Option('Top ' + size, size));
+const board = document.createElement('div');
+board.textContent = 'Loading locked totals…';
+consensus.append(consensusTitle,limit,board);
+totalsPanel.insertBefore(consensus, totalsList);
 const results = document.createElement('details');
 const resultsTitle = document.createElement('summary');
 resultsTitle.textContent = 'Tracked totals results';
@@ -183,6 +206,23 @@ fetch('./feed/nfl_totals_results.json', {cache:'no-store'}).then(response => {
   return response.json();
 }).then(ledger => {
   const entries = Object.values(ledger).sort((a,b) => b.kickoff.localeCompare(a.kickoff));
+  const day = new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'});
+  function showConsensus() {
+    const today = day.format(new Date());
+    const slate = entries.filter(e => day.format(new Date(e.kickoff)) === today);
+    const ranked = rankConsensus(slate).slice(0,Number(limit.value));
+    board.replaceChildren();
+    board.append(row('Daily slate · ET', ranked.length + ' of ' + limit.value + ' spots filled'));
+    for (const [i, {entry,margin}] of ranked.entries()) {
+      const pick = entry.Kenny;
+      const status = pick.grade === 'Pending' && Date.parse(entry.kickoff) <= Date.now() ? 'Started · awaiting final' : pick.grade;
+      board.append(row((i+1) + '. ' + entry.matchup, pick.side + ' ' + entry.line + ' · ' + entry.book),
+        row('Kenny / Armchair', entry.Kenny.total + ' / ' + entry.Armchair.total),
+        row('Smaller projected margin', margin.toFixed(1) + ' pts · ' + status));
+    }
+  }
+  limit.addEventListener('change',showConsensus);
+  showConsensus();
   for (const model of ['Kenny','Armchair']) {
     const grades = entries.map(entry => entry[model].grade);
     results.append(row(model + ' W–L–P', ['Win','Loss','Push'].map(g => grades.filter(value => value === g).length).join('–')));
@@ -198,7 +238,7 @@ fetch('./feed/nfl_totals_results.json', {cache:'no-store'}).then(response => {
     }
   }
   resultsTitle.textContent = 'Tracked totals results (' + entries.length + ' games)';
-}).catch(() => { results.append(row('Results', 'Archive unavailable')); });
+}).catch(() => { board.textContent = 'Locked consensus totals unavailable'; results.append(row('Results', 'Archive unavailable')); });
 
 let armchairGames = [];
 let armchairStatus = 'Loading forecast…';
