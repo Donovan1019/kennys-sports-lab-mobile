@@ -183,7 +183,7 @@ function armchairRow(game) {
   const details = [fmt(forecast.total) + ' points'];
   if (quote && quote.line > 0) {
     const side = forecast.total > quote.line ? 'Over' : forecast.total < quote.line ? 'Under' : 'At line';
-    details.push(side + ' ' + quote.line);
+    details.push(side + ' ' + quote.line, distanceFromLine(forecast.total, quote.line));
   }
   if (forecast.status) details.push(forecast.status);
   if (forecast.stale) details.push('stale inputs');
@@ -200,6 +200,10 @@ fetch('./feed/armchairlogan_state.json', {cache:'no-store'})
   }).catch(() => { armchairStatus = 'Forecast feed unavailable'; })
   .finally(() => { if (games.length) renderTotals(); });
 
+function distanceFromLine(points, line) {
+  const gap = Math.round((points - line) * 10) / 10;
+  return gap === 0 ? 'at the line' : fmt(Math.abs(gap)) + ' points ' + (gap > 0 ? 'above' : 'below');
+}
 function renderTotals() {
   totalsList.replaceChildren();
   const upcoming = games.filter(game => Date.parse(game.commence_time) > Date.now());
@@ -210,7 +214,21 @@ function renderTotals() {
     const card = document.createElement('article');
     const heading = document.createElement('h3');
     heading.textContent = game.away + ' @ ' + game.home + ' · ' + timeET(game.commence_time);
-    card.append(heading, armchairRow(game));
+    card.append(heading);
+    const quote = sportsbookLine(game, 'totals');
+    if (quote && quote.line > 0) {
+      const prices = matchQuotes(game, 'totals').filter(q => q.bookmaker === quote.book && q.point === quote.line);
+      const priceFor = side => {
+        const offer = prices.filter(q => clean(q.selection) === side)
+          .sort((a,b) => Date.parse(b.updated_at) - Date.parse(a.updated_at))[0];
+        return offer ? american(offer.price) : 'unavailable';
+      };
+      card.append(row('Sportsbook game total', quote.line + ' · ' + quote.book.toUpperCase()),
+        row('Over / Under prices', priceFor('over') + ' / ' + priceFor('under')));
+    } else {
+      card.append(row('Sportsbook game total', 'Unavailable · no fresh DK/FD quote for this matchup'));
+    }
+    card.append(armchairRow(game));
     totalsList.append(card);
     const sim = simulation(game);
     if (!sim) {
@@ -218,7 +236,7 @@ function renderTotals() {
       continue;
     }
     const projected = mean(sim.draws.map(draw => draw.total));
-    card.append(row('Kenny’s projected total', fmt(projected) + ' points'),
+    card.append(row('Kenny’s projected total', fmt(projected) + ' points' + (quote && quote.line > 0 ? ' · ' + distanceFromLine(projected, quote.line) : '')),
       
       row('Historical input snapshot', inputFetchedAt ? timeET(inputFetchedAt) : 'Unverified'));
     const rangeDetails = document.createElement('details');
@@ -226,11 +244,7 @@ function renderTotals() {
     rangeLabel.textContent = 'Simulation range';
     rangeDetails.append(rangeLabel, row('Middle 80% of simulated scores', fmt(sim.total.low) + '–' + fmt(sim.total.high)));
     card.append(rangeDetails);
-    const quote = sportsbookLine(game, 'totals');
-    if (!quote || quote.line <= 0) {
-      card.append(row('O/U lean unavailable', 'No current DK/FD total'));
-      continue;
-    }
+    if (!quote || quote.line <= 0) continue;
     const over = sim.draws.filter(draw => draw.total > quote.line).length;
     const under = sim.draws.filter(draw => draw.total < quote.line).length;
     const lean = over === under ? 'Even' : over > under ? 'Over' : 'Under';
