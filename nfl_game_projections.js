@@ -135,6 +135,71 @@ const totalsList = document.createElement('div');
 totalsPanel.append(totalsTitle, totalsStatus, totalsList);
 root.before(totalsPanel);
 
+const armchairTeams = {
+  "Cardinals": "ARI",
+  "Falcons": "ATL",
+  "Ravens": "BAL",
+  "Bills": "BUF",
+  "Panthers": "CAR",
+  "Bears": "CHI",
+  "Bengals": "CIN",
+  "Browns": "CLE",
+  "Cowboys": "DAL",
+  "Broncos": "DEN",
+  "Lions": "DET",
+  "Packers": "GB",
+  "Texans": "HOU",
+  "Colts": "IND",
+  "Jaguars": "JAX",
+  "Chiefs": "KC",
+  "Raiders": "LV",
+  "Chargers": "LAC",
+  "Rams": "LA",
+  "Dolphins": "MIA",
+  "Vikings": "MIN",
+  "Patriots": "NE",
+  "Saints": "NO",
+  "Giants": "NYG",
+  "Jets": "NYJ",
+  "Eagles": "PHI",
+  "Steelers": "PIT",
+  "49ers": "SF",
+  "Seahawks": "SEA",
+  "Buccaneers": "TB",
+  "Titans": "TEN",
+  "Commanders": "WAS"
+};
+let armchairGames = [];
+let armchairStatus = 'Loading forecast…';
+const armchairCode = name => armchairTeams[String(name).trim().split(/\s+/).pop()];
+function armchairRow(game) {
+  const forecast = armchairGames.find(entry =>
+    entry.home === armchairCode(game.home) && entry.away === armchairCode(game.away) &&
+    Date.parse(entry.kickoff) === Date.parse(game.commence_time)
+  )?.consensus;
+  const label = 'ArmchairLogan projected total';
+  if (!Number.isFinite(forecast?.total)) return row(label, armchairStatus);
+  const quote = sportsbookLine(game, 'totals');
+  const details = [fmt(forecast.total) + ' points'];
+  if (quote && quote.line > 0) {
+    const side = forecast.total > quote.line ? 'Over' : forecast.total < quote.line ? 'Under' : 'At line';
+    details.push(side + ' ' + quote.line);
+  }
+  if (forecast.status) details.push(forecast.status);
+  if (forecast.stale) details.push('stale inputs');
+  return row(label, details.join(' · '));
+}
+fetch('./feed/armchairlogan_state.json', {cache:'no-store'})
+  .then(response => {
+    if (!response.ok) throw Error('Forecast feed unavailable');
+    return response.json();
+  }).then(feed => {
+    if (!Array.isArray(feed.games)) throw Error('Invalid forecast feed');
+    armchairGames = feed.games;
+    armchairStatus = 'No published total for this matchup';
+  }).catch(() => { armchairStatus = 'Forecast feed unavailable'; })
+  .finally(() => { if (games.length) renderTotals(); });
+
 function renderTotals() {
   totalsList.replaceChildren();
   const upcoming = games.filter(game => Date.parse(game.commence_time) > Date.now());
@@ -145,7 +210,7 @@ function renderTotals() {
     const card = document.createElement('article');
     const heading = document.createElement('h3');
     heading.textContent = game.away + ' @ ' + game.home + ' · ' + timeET(game.commence_time);
-    card.append(heading);
+    card.append(heading, armchairRow(game));
     totalsList.append(card);
     const sim = simulation(game);
     if (!sim) {
@@ -153,7 +218,7 @@ function renderTotals() {
       continue;
     }
     const projected = mean(sim.draws.map(draw => draw.total));
-    card.append(row('Projected combined score', fmt(projected) + ' points'),
+    card.append(row('Kenny’s projected total', fmt(projected) + ' points'),
       row('80% simulated range', fmt(sim.total.low) + '–' + fmt(sim.total.high)),
       row('Historical input snapshot', inputFetchedAt ? timeET(inputFetchedAt) : 'Unverified'));
     const quote = sportsbookLine(game, 'totals');
