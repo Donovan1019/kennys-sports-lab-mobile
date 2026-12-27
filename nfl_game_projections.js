@@ -195,7 +195,7 @@ for (const size of [3,5]) limit.add(new Option('Top ' + size, size));
 const board = document.createElement('div');
 board.textContent = 'Loading locked totals…';
 consensus.append(consensusTitle,limit,board);
-totalsPanel.insertBefore(consensus, totalsList);
+totalsTitle.after(consensus);
 const results = document.createElement('details');
 const resultsTitle = document.createElement('summary');
 resultsTitle.textContent = 'Tracked totals results';
