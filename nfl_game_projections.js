@@ -123,7 +123,56 @@ if(market.value==='Spread'){const bookLine=sportsbookLine(g,'spreads');const lin
 if(market.value==='Game Total'){const bookLine=sportsbookLine(g,'totals');const line=bookLine?bookLine.line:NaN;if(!Number.isFinite(line)||line<=0)card.append(row('Total probabilities','No verified current DK/FD total'));else{card.append(row('Automatic game total',String(line)+' · '+bookLine.book.toUpperCase()+' · '+timeET(bookLine.updated_at)));const over=sim.draws.filter(d=>d.total>line).length,push=sim.draws.filter(d=>d.total===line).length;card.append(row('Projected total',fmt(sim.aMean+sim.hMean)),row('80% simulated total',fmt(sim.total.low)+' to '+fmt(sim.total.high)),row('Over '+line,fmt(100*over/sim.n)+'%'),row('Under '+line,fmt(100*(sim.n-over-push)/sim.n)+'%'),row('Total push',fmt(100*push/sim.n)+'%'))}}
 if(market.value==='Team Total'){card.append(row(g.away+' projected points',fmt(sim.aMean)),row(g.away+' 80% range',fmt(sim.away.low)+' to '+fmt(sim.away.high)),row(g.home+' projected points',fmt(sim.hMean)),row(g.home+' 80% range',fmt(sim.home.low)+' to '+fmt(sim.home.high)))}
 oddsRows(card,g,sim);verdict(card,g,sim,sourceStale);card.append(row('Validation','EXPERIMENTAL · not calibrated · no injury/starting-lineup verification'));output.append(card)}
+
+const totalsPanel = document.createElement('section');
+totalsPanel.id = 'nfl-game-totals';
+totalsPanel.style.cssText = section.style.cssText;
+const totalsTitle = document.createElement('h2');
+totalsTitle.textContent = 'Game Totals O/U';
+const totalsStatus = document.createElement('p');
+totalsStatus.textContent = 'Loading scheduled games…';
+const totalsList = document.createElement('div');
+totalsPanel.append(totalsTitle, totalsStatus, totalsList);
+root.before(totalsPanel);
+
+function renderTotals() {
+  totalsList.replaceChildren();
+  const upcoming = games.filter(game => Date.parse(game.commence_time) > Date.now());
+  totalsStatus.textContent = upcoming.length
+    ? 'Experimental full-game projections from 10,000 simulations per matchup. Quarterback status, injuries and weather are unverified.'
+    : 'No upcoming NFL games in the scoring feed.';
+  for (const game of upcoming) {
+    const card = document.createElement('article');
+    const heading = document.createElement('h3');
+    heading.textContent = game.away + ' @ ' + game.home + ' · ' + timeET(game.commence_time);
+    card.append(heading);
+    totalsList.append(card);
+    const sim = simulation(game);
+    if (!sim) {
+      card.append(row('Projection unavailable', 'Insufficient regular-season scoring history'));
+      continue;
+    }
+    const projected = mean(sim.draws.map(draw => draw.total));
+    card.append(row('Projected combined score', fmt(projected) + ' points'),
+      row('80% simulated range', fmt(sim.total.low) + '–' + fmt(sim.total.high)),
+      row('Historical input snapshot', inputFetchedAt ? timeET(inputFetchedAt) : 'Unverified'));
+    const quote = sportsbookLine(game, 'totals');
+    if (!quote || quote.line <= 0) {
+      card.append(row('O/U lean unavailable', 'No current DK/FD total'));
+      continue;
+    }
+    const over = sim.draws.filter(draw => draw.total > quote.line).length;
+    const under = sim.draws.filter(draw => draw.total < quote.line).length;
+    const lean = over === under ? 'Even' : over > under ? 'Over' : 'Under';
+    card.append(row('Model lean', lean + ' · line ' + quote.line),
+      row('Over / Under / Push', [over, under, sim.n-over-under].map(n => fmt(100*n/sim.n)+'%').join(' / ')),
+      row('Market source', quote.book.toUpperCase() + ' · ' + timeET(quote.updated_at)));
+  }
+}
+window.addEventListener('ksl-nfl-moneyline-ready', renderTotals);
+window.addEventListener('ksl-nfl-moneyline-odds-updated', () => { if (games.length) renderTotals(); });
+
 window.KSL_NFL_ML_ENGINE={simulation,matchQuotes:()=>quotes,matchEvent,isFresh,getGames:()=>games,getInputTimestamp:()=>inputFetchedAt,refreshOdds:loadOdds};
 for(const x of [market,period,matchup])x.addEventListener('change',draw);const refresh=document.createElement('button');refresh.type='button';refresh.textContent='Refresh DK/FD published odds';refresh.addEventListener('click',loadOdds);section.insertBefore(refresh,status);loadOdds();
-fetch('./feed/independent_game_inputs.json?game_projection='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('inputs unavailable');return r.json()}) .then(d=>{inputFetchedAt=d.source_games_fetched_at||null;games=(d.games||[]).filter(g=>Date.parse(g.commence_time)>Date.now()&&Array.isArray(g.teams)&&g.teams.length===2).sort((a,b)=>Date.parse(a.commence_time)-Date.parse(b.commence_time));for(const g of games){const o=document.createElement('option');o.value=g.event_id;o.textContent=g.event;matchup.append(o)}window.dispatchEvent(new Event('ksl-nfl-moneyline-ready'));draw()}).catch(()=>{status.textContent='Independent team scoring feed unavailable; projections disabled'});
+fetch('./feed/independent_game_inputs.json?game_projection='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('inputs unavailable');return r.json()}) .then(d=>{inputFetchedAt=d.source_games_fetched_at||null;games=(d.games||[]).filter(g=>Date.parse(g.commence_time)>Date.now()&&Array.isArray(g.teams)&&g.teams.length===2).sort((a,b)=>Date.parse(a.commence_time)-Date.parse(b.commence_time));for(const g of games){const o=document.createElement('option');o.value=g.event_id;o.textContent=g.event;matchup.append(o)}window.dispatchEvent(new Event('ksl-nfl-moneyline-ready'));draw()}).catch(()=>{totalsStatus.textContent='NFL scoring feed unavailable.';status.textContent='Independent team scoring feed unavailable; projections disabled'});
 })();
