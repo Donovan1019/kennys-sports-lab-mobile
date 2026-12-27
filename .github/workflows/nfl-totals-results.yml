@@ -1,0 +1,32 @@
+name: Track NFL totals results
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '42 */3 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: nfl-totals-results
+  cancel-in-progress: false
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Refresh free pregame market reference
+        continue-on-error: true
+        run: python scripts/refresh_nfl_scoreboard_totals.py
+      - name: Lock forecasts and grade official finals
+        run: node scripts/track_nfl_totals.cjs
+      - name: Publish locked results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed/nfl_totals_results.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Track NFL totals forecasts and final results"
+            git restore feed/nfl_scoreboard_totals.json
+            bash scripts/publish_snapshot.sh
+          fi
