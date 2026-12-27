@@ -219,8 +219,13 @@ function renderTotals() {
     }
     const projected = mean(sim.draws.map(draw => draw.total));
     card.append(row('Kenny’s projected total', fmt(projected) + ' points'),
-      row('80% simulated range', fmt(sim.total.low) + '–' + fmt(sim.total.high)),
+      
       row('Historical input snapshot', inputFetchedAt ? timeET(inputFetchedAt) : 'Unverified'));
+    const rangeDetails = document.createElement('details');
+    const rangeLabel = document.createElement('summary');
+    rangeLabel.textContent = 'Simulation range';
+    rangeDetails.append(rangeLabel, row('Middle 80% of simulated scores', fmt(sim.total.low) + '–' + fmt(sim.total.high)));
+    card.append(rangeDetails);
     const quote = sportsbookLine(game, 'totals');
     if (!quote || quote.line <= 0) {
       card.append(row('O/U lean unavailable', 'No current DK/FD total'));
