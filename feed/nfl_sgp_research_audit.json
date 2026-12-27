@@ -1,79 +1,78 @@
 {
-  "generated_at": "2026-12-27T19:16:28.786Z",
+  "generated_at": "2026-12-27T23:22:11.966Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "games_examined": 8,
+  "games_examined": 4,
   "combinations_examined": 200,
-  "simulated": 77,
-  "blocked": 123,
+  "simulated": 96,
+  "blocked": 104,
   "reasons": {
-    "Fewer than five complete same-game samples": 84,
-    "Player not uniquely matched: Cameron Ward": 39
+    "Fewer than five complete same-game samples": 104
   },
   "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
     {
-      "event": "Tennessee Titans @ Las Vegas Raiders",
-      "kickoff": "2026-12-27T21:05:00Z",
+      "event": "Jacksonville Jaguars @ Dallas Cowboys",
+      "kickoff": "2026-12-28T01:20:00Z",
       "legs": [
         {
-          "player": "Fernando Mendoza",
-          "market": "player_rush_yds",
-          "selection": "Over",
-          "point": 19.5
-        },
-        {
-          "player": "Ashton Jeanty",
+          "player": "Bhayshul Tuten",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 33.5
-        }
-      ],
-      "joint_rate": 0.5205,
-      "trials": 2000,
-      "paired_events": 6
-    },
-    {
-      "event": "Tennessee Titans @ Las Vegas Raiders",
-      "kickoff": "2026-12-27T21:05:00Z",
-      "legs": [
-        {
-          "player": "Fernando Mendoza",
-          "market": "player_rush_yds",
-          "selection": "Over",
-          "point": 20.5
+          "point": 13.5
         },
         {
-          "player": "Ashton Jeanty",
-          "market": "player_receptions",
+          "player": "Josh Cameron",
+          "market": "player_reception_yds",
           "selection": "Over",
-          "point": 3.5
+          "point": 16.5
         }
       ],
-      "joint_rate": 0.5095,
+      "joint_rate": 0.4885,
       "trials": 2000,
-      "paired_events": 6
+      "paired_events": 10
     },
     {
-      "event": "Tennessee Titans @ Las Vegas Raiders",
-      "kickoff": "2026-12-27T21:05:00Z",
+      "event": "Jacksonville Jaguars @ Dallas Cowboys",
+      "kickoff": "2026-12-28T01:20:00Z",
       "legs": [
         {
-          "player": "Fernando Mendoza",
-          "market": "player_rush_yds",
+          "player": "Brian Thomas Jr.",
+          "market": "player_reception_yds",
           "selection": "Over",
-          "point": 19.5
+          "point": 13.5
         },
         {
-          "player": "Ashton Jeanty",
+          "player": "Brenton Strange",
           "market": "player_receptions",
           "selection": "Over",
-          "point": 3.5
+          "point": 2.5
         }
       ],
-      "joint_rate": 0.498,
+      "joint_rate": 0.4335,
       "trials": 2000,
-      "paired_events": 6
+      "paired_events": 23
+    },
+    {
+      "event": "Jacksonville Jaguars @ Dallas Cowboys",
+      "kickoff": "2026-12-28T01:20:00Z",
+      "legs": [
+        {
+          "player": "Dak Prescott",
+          "market": "player_pass_yds",
+          "selection": "Over",
+          "point": 263.5
+        },
+        {
+          "player": "CeeDee Lamb",
+          "market": "player_reception_yds",
+          "selection": "Over",
+          "point": 85.5
+        }
+      ],
+      "joint_rate": 0.4005,
+      "trials": 2000,
+      "paired_events": 23
     }
   ]
 }
