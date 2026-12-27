@@ -1,21 +1,7 @@
 {
-  "generated_at": "2026-12-26T23:46:55.081590+00:00",
-  "source_fetched_at": "2026-12-26T23:45:40.336373+00:00",
+  "generated_at": "2026-12-27T05:59:04.654778+00:00",
+  "source_fetched_at": "2026-12-27T05:57:52.918006+00:00",
   "games": [
-    {
-      "event_id": "401873147",
-      "kickoff": "2026-12-27T01:00Z",
-      "teams": {
-        "home": "MIN",
-        "away": "WSH"
-      },
-      "stadium": "U.S. Bank Stadium",
-      "projection_adjustment": null,
-      "calibration": "UNVERIFIED",
-      "alerts": [],
-      "status": "COMPLETE",
-      "exposure": "indoor"
-    },
     {
       "event_id": "401873146",
       "kickoff": "2026-12-27T18:00Z",
@@ -43,9 +29,9 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 7.6,
-      "max_gust_mph": 12.1,
-      "min_temperature_f": 76.2
+      "max_wind_mph": 7.4,
+      "max_gust_mph": 13.4,
+      "min_temperature_f": 79.6
     },
     {
       "event_id": "401873148",
@@ -72,8 +58,11 @@
       "projection_adjustment": null,
       "calibration": "UNVERIFIED",
       "alerts": [],
-      "status": "UNAVAILABLE",
-      "reason": "Forecast unavailable"
+      "status": "COMPLETE",
+      "exposure": "outdoor",
+      "max_wind_mph": 3.0,
+      "max_gust_mph": 6.3,
+      "min_temperature_f": 43.8
     },
     {
       "event_id": "401873144",
@@ -88,9 +77,9 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 8.5,
-      "max_gust_mph": 15.2,
-      "min_temperature_f": 41.4
+      "max_wind_mph": 4.2,
+      "max_gust_mph": 10.3,
+      "min_temperature_f": 43.6
     },
     {
       "event_id": "401873149",
@@ -103,11 +92,8 @@
       "projection_adjustment": null,
       "calibration": "UNVERIFIED",
       "alerts": [],
-      "status": "COMPLETE",
-      "exposure": "outdoor",
-      "max_wind_mph": 6.5,
-      "max_gust_mph": 9.8,
-      "min_temperature_f": 42.7
+      "status": "UNAVAILABLE",
+      "reason": "Forecast unavailable"
     },
     {
       "event_id": "401873152",
@@ -149,7 +135,7 @@
       "calibration": "UNVERIFIED",
       "alerts": [],
       "status": "UNAVAILABLE",
-      "reason": "Forecast unavailable"
+      "reason": "Outdoor exposure not confirmed"
     },
     {
       "event_id": "401873155",
@@ -178,9 +164,9 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 4.9,
-      "max_gust_mph": 18.6,
-      "min_temperature_f": 42.0
+      "max_wind_mph": 4.7,
+      "max_gust_mph": 23.9,
+      "min_temperature_f": 41.4
     },
     {
       "event_id": "401873160",
@@ -194,7 +180,21 @@
       "calibration": "UNVERIFIED",
       "alerts": [],
       "status": "UNAVAILABLE",
-      "reason": "Incomplete game-window forecast"
+      "reason": "Forecast unavailable"
+    },
+    {
+      "event_id": "401873158",
+      "kickoff": "2027-01-03T01:00Z",
+      "teams": {
+        "home": "LAC",
+        "away": "KC"
+      },
+      "stadium": "SoFi Stadium",
+      "projection_adjustment": null,
+      "calibration": "UNVERIFIED",
+      "alerts": [],
+      "status": "UNAVAILABLE",
+      "reason": "Outdoor exposure not confirmed"
     }
   ]
 }
