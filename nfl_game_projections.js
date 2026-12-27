@@ -172,14 +172,13 @@ const armchairTeams = {
 let armchairGames = [];
 let armchairStatus = 'Loading forecast…';
 const armchairCode = name => armchairTeams[String(name).trim().split(/\s+/).pop()];
-function armchairRow(game) {
+function armchairRow(game, quote) {
   const forecast = armchairGames.find(entry =>
     entry.home === armchairCode(game.home) && entry.away === armchairCode(game.away) &&
     Date.parse(entry.kickoff) === Date.parse(game.commence_time)
   )?.consensus;
   const label = 'ArmchairLogan projected total';
   if (!Number.isFinite(forecast?.total)) return row(label, armchairStatus);
-  const quote = sportsbookLine(game, 'totals');
   const details = [fmt(forecast.total) + ' points'];
   if (quote && quote.line > 0) {
     const side = forecast.total > quote.line ? 'Over' : forecast.total < quote.line ? 'Under' : 'At line';
@@ -205,21 +204,42 @@ function distanceFromLine(points, line) {
   return gap === 0 ? 'at the line' : fmt(Math.abs(gap)) + ' points ' + (gap > 0 ? 'above' : 'below');
 }
 const scoreboardTotals = new Map();
-let scoreboardChecked = null;
 async function loadScoreboardTotals() {
-  try {
-    const response = await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard', {cache:'no-store'});
-    if (!response.ok) return;
-    const board = await response.json();
-    for (const event of board.events || []) {
-      const contest = event.competitions?.[0];
-      if (contest?.status?.type?.state !== 'pre') continue;
-      const offer = contest.odds?.find(o => ['draftkings','fanduel'].includes(clean(o.provider?.name)) && Number.isFinite(o.overUnder) && o.overUnder > 0);
-      if (offer) scoreboardTotals.set(String(event.id), {kickoff: Date.parse(event.date), line: offer.overUnder, book: offer.provider.name});
+  const day = new Intl.DateTimeFormat('en-CA', {timeZone:'America/New_York', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date()).replaceAll('-', '');
+  async function obtain(url) {
+    const response = await fetch(url, {cache:'no-store'});
+    if (!response.ok) throw Error('Scoreboard unavailable');
+    return response.json();
+  }
+  async function publish(source) {
+    if (source === 'saved') {
+      const data = await obtain('./feed/nfl_scoreboard_totals.json');
+      for (const item of data.games) remember(item, data.observed_at);
+    } else {
+      const data = await obtain('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=' + day);
+      const checked = new Date().toISOString();
+      for (const event of data.events) {
+        const contest = event.competitions?.[0];
+        if (contest?.status?.type?.state !== 'pre') continue;
+        for (const offer of contest.odds || []) {
+          const line = offer.overUnder;
+          const price = side => {
+            const entry = offer.total?.[side]?.close;
+            return entry && Number(String(entry.line).replace(/^[ou]/i,'')) === line ? entry.odds : null;
+          };
+          remember({id:event.id, date:event.date, book:offer.provider?.name, line, over:price('over'), under:price('under')}, checked);
+        }
+      }
     }
-    scoreboardChecked = new Date().toISOString();
     if (games.length) renderTotals();
-  } catch { /* The published totals board also works offline with cached feeds. */ }
+  }
+  function remember(item, checked) {
+    if (!['DraftKings','FanDuel'].includes(item.book) || !Number.isFinite(item.line) || item.line <= 0 || !Number.isFinite(Date.parse(checked))) return;
+    const key = String(item.id);
+    if (Date.parse(scoreboardTotals.get(key)?.updated_at) >= Date.parse(checked)) return;
+    scoreboardTotals.set(key, {...item, kickoff:Date.parse(item.date), updated_at:checked, reference:true});
+  }
+  await Promise.allSettled([publish('saved'), publish('live')]);
 }
 loadScoreboardTotals();
 function renderTotals() {
@@ -233,8 +253,12 @@ function renderTotals() {
     const heading = document.createElement('h3');
     heading.textContent = game.away + ' @ ' + game.home + ' · ' + timeET(game.commence_time);
     card.append(heading);
-    const quote = sportsbookLine(game, 'totals');
-    if (quote && quote.line > 0) {
+    const ref = scoreboardTotals.get(String(game.event_id));
+    const matched = ref && ref.kickoff === Date.parse(game.commence_time) && Math.abs(Date.now() - Date.parse(ref.updated_at)) <= 21600000;
+    const quote = sportsbookLine(game, 'totals') || (matched ? ref : null);
+    if (quote?.reference) {
+      card.append(row('Sportsbook game total', quote.line + ' · ' + quote.book + ' via ESPN'), row('Over / Under prices', (quote.over || 'unavailable') + ' / ' + (quote.under || 'unavailable')));
+    } else if (quote && quote.line > 0) {
       const prices = matchQuotes(game, 'totals').filter(q => q.bookmaker === quote.book && q.point === quote.line);
       const priceFor = side => {
         const offer = prices.filter(q => clean(q.selection) === side)
@@ -243,14 +267,10 @@ function renderTotals() {
       };
       card.append(row('Sportsbook game total', quote.line + ' · ' + quote.book.toUpperCase()),
         row('Over / Under prices', priceFor('over') + ' / ' + priceFor('under')));
-    } else if (scoreboardTotals.get(String(game.event_id))?.kickoff === Date.parse(game.commence_time)) {
-      const ref = scoreboardTotals.get(String(game.event_id));
-      card.append(row('Sportsbook game total', ref.line + ' · ' + ref.book + ' via ESPN'),
-        row('ESPN checked', timeET(scoreboardChecked) + ' · book update time unavailable'));
     } else {
       card.append(row('Sportsbook game total', 'Unavailable · no fresh DK/FD quote for this matchup'));
     }
-    card.append(armchairRow(game));
+    card.append(armchairRow(game, quote));
     totalsList.append(card);
     const sim = simulation(game);
     if (!sim) {
@@ -266,17 +286,13 @@ function renderTotals() {
     rangeLabel.textContent = 'Simulation range';
     rangeDetails.append(rangeLabel, row('Middle 80% of simulated scores', fmt(sim.total.low) + '–' + fmt(sim.total.high)));
     card.append(rangeDetails);
-    if (!quote || quote.line <= 0) {
-      const ref = scoreboardTotals.get(String(game.event_id));
-      if (ref && ref.kickoff === Date.parse(game.commence_time)) card.append(row('Kenny vs ESPN-listed total', distanceFromLine(projected, ref.line)));
-      continue;
-    }
+    if (!quote || quote.line <= 0) continue;
     const over = sim.draws.filter(draw => draw.total > quote.line).length;
     const under = sim.draws.filter(draw => draw.total < quote.line).length;
     const lean = over === under ? 'Even' : over > under ? 'Over' : 'Under';
     card.append(row('Model lean', lean + ' · line ' + quote.line),
       row('Over / Under / Push', [over, under, sim.n-over-under].map(n => fmt(100*n/sim.n)+'%').join(' / ')),
-      row('Market source', quote.book.toUpperCase() + ' · ' + timeET(quote.updated_at)));
+      row(quote.reference ? 'Observed via ESPN' : 'Market source', quote.book.toUpperCase() + ' · ' + timeET(quote.updated_at)));
   }
 }
 window.addEventListener('ksl-nfl-moneyline-ready', renderTotals);
