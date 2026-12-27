@@ -1,16 +1,5 @@
 /* Game-level NFL projections integrated inside Player Projections. No synthetic bookmaker lines. */
-(()=>{'use strict';if(window.KSL_ACTIVE_SPORT!=='NFL')return;
-const root=document.getElementById('ksl-stat-root');if(!root)return;
-const section=document.createElement('section');section.setAttribute('aria-label','NFL game and period projections');section.style.cssText='border:1px solid #415641;border-radius:12px;padding:14px;margin:16px 0';
-const title=document.createElement('h2');title.textContent='🏈 Game & Period Projections · Model Estimates';section.append(title);
-const note=document.createElement('p');note.textContent='Inside the projection model: team-scoring simulations, not player-stat extrapolations. Full-game estimates are experimental; period markets require verified historical period scoring. No invented sportsbook prices.';section.append(note);
-const market=document.createElement('select');market.setAttribute('aria-label','Game projection market');const period=document.createElement('select');period.setAttribute('aria-label','Game projection period');const matchup=document.createElement('select');matchup.setAttribute('aria-label','Game projection matchup');
-for(const x of [market,period,matchup])x.style.cssText='padding:10px;margin:5px 6px 5px 0;max-width:100%;background:#131d16;color:white;border:1px solid #415641;border-radius:8px';
-for(const x of ['Moneyline','Spread','Game Total','Team Total']){const o=document.createElement('option');o.textContent=x;market.append(o)}
-for(const x of ['Full game','1st half','2nd half','1st quarter','2nd quarter','3rd quarter','4th quarter']){const o=document.createElement('option');o.textContent=x;period.append(o)}
-section.append(market,period,matchup);const status=document.createElement('p');const output=document.createElement('div');section.append(status,output);
-const attachToProjectionPanel=()=>{const playerBox=Array.from(document.querySelectorAll('section')).find(x=>x.querySelector('h2')?.textContent?.includes('Player Projections · Model Estimates'));if(!playerBox)return false;playerBox.id='nfl-player-projections';section.id='nfl-game-projections';const playerMarket=playerBox.querySelector('select[aria-label="Projection market"]');if(playerMarket&&section.parentNode!==playerBox)playerBox.insertBefore(section,playerMarket);else if(!playerMarket&&section.parentNode!==playerBox)playerBox.append(section);return true};if(!attachToProjectionPanel()){const observer=new MutationObserver(()=>{if(attachToProjectionPanel())observer.disconnect()});observer.observe(document.body,{childList:true,subtree:true})}
-let games=[],quotes=[],oddsCheckedAt=null,oddsError='',inputFetchedAt=null;const clean=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+(()=>{'use strict';const clean=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const isRegular=x=>{const d=new Date(x.date);return Number(x.season_type)===2&&Number.isFinite(d.getTime())&&d.getTime()<Date.now()};
 const history=(t,kickoff)=>{const cutoff=Math.min(Date.now(),Date.parse(kickoff));return (t?.score_history||[]).filter(x=>isRegular(x)&&Date.parse(x.date)<cutoff&&Number.isFinite(Number(x.scored))&&Number.isFinite(Number(x.allowed))&&Number(x.scored)>=0&&Number(x.allowed)>=0).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,12)};
 const mean=x=>x.reduce((a,b)=>a+b,0)/x.length;
@@ -23,7 +12,57 @@ const rand=seedRand(g.event_id||g.event),draws=[];let aWins=0,hWins=0,ties=0;
 for(let i=0;i<10000;i++){const ar=ah[Math.floor(rand()*ah.length)],hr=hh[Math.floor(rand()*hh.length)];const as=Math.max(0,aMean+.5*(Number(ar.scored)-af)+.5*(Number(hr.allowed)-ha));const hs=Math.max(0,hMean+.5*(Number(hr.scored)-hf)+.5*(Number(ar.allowed)-aa));draws.push({away:as,home:hs,total:as+hs,margin:hs-as});if(hs>as)hWins++;else if(as>hs)aWins++;else ties++}
 const range=k=>{const x=draws.map(d=>d[k]).sort((a,b)=>a-b);return {mid:pct(x,.5),low:pct(x,.1),high:pct(x,.9)}};
 return {aMean,hMean,away:range('away'),home:range('home'),total:range('total'),margin:range('margin'),aWins,hWins,ties,draws,n:draws.length,ah:ah.length,hh:hh.length}}
-const row=(label,value)=>{const d=document.createElement('div');d.style.cssText='display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #1c2c20;flex-wrap:wrap';const l=document.createElement('span');l.textContent=label;const v=document.createElement('strong');v.textContent=value;d.append(l,v);return d};
+const armchairTeams = {
+  "Cardinals": "ARI",
+  "Falcons": "ATL",
+  "Ravens": "BAL",
+  "Bills": "BUF",
+  "Panthers": "CAR",
+  "Bears": "CHI",
+  "Bengals": "CIN",
+  "Browns": "CLE",
+  "Cowboys": "DAL",
+  "Broncos": "DEN",
+  "Lions": "DET",
+  "Packers": "GB",
+  "Texans": "HOU",
+  "Colts": "IND",
+  "Jaguars": "JAX",
+  "Chiefs": "KC",
+  "Raiders": "LV",
+  "Chargers": "LAC",
+  "Rams": "LA",
+  "Dolphins": "MIA",
+  "Vikings": "MIN",
+  "Patriots": "NE",
+  "Saints": "NO",
+  "Giants": "NYG",
+  "Jets": "NYJ",
+  "Eagles": "PHI",
+  "Steelers": "PIT",
+  "49ers": "SF",
+  "Seahawks": "SEA",
+  "Buccaneers": "TB",
+  "Titans": "TEN",
+  "Commanders": "WAS"
+};
+const armchairCode = name => armchairTeams[String(name).trim().split(/\s+/).pop()];
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {simulation, armchairCode, mean};
+  return;
+}
+if(window.KSL_ACTIVE_SPORT!=='NFL')return;
+const root=document.getElementById('ksl-stat-root');if(!root)return;
+const section=document.createElement('section');section.setAttribute('aria-label','NFL game and period projections');section.style.cssText='border:1px solid #415641;border-radius:12px;padding:14px;margin:16px 0';
+const title=document.createElement('h2');title.textContent='🏈 Game & Period Projections · Model Estimates';section.append(title);
+const note=document.createElement('p');note.textContent='Inside the projection model: team-scoring simulations, not player-stat extrapolations. Full-game estimates are experimental; period markets require verified historical period scoring. No invented sportsbook prices.';section.append(note);
+const market=document.createElement('select');market.setAttribute('aria-label','Game projection market');const period=document.createElement('select');period.setAttribute('aria-label','Game projection period');const matchup=document.createElement('select');matchup.setAttribute('aria-label','Game projection matchup');
+for(const x of [market,period,matchup])x.style.cssText='padding:10px;margin:5px 6px 5px 0;max-width:100%;background:#131d16;color:white;border:1px solid #415641;border-radius:8px';
+for(const x of ['Moneyline','Spread','Game Total','Team Total']){const o=document.createElement('option');o.textContent=x;market.append(o)}
+for(const x of ['Full game','1st half','2nd half','1st quarter','2nd quarter','3rd quarter','4th quarter']){const o=document.createElement('option');o.textContent=x;period.append(o)}
+section.append(market,period,matchup);const status=document.createElement('p');const output=document.createElement('div');section.append(status,output);
+const attachToProjectionPanel=()=>{const playerBox=Array.from(document.querySelectorAll('section')).find(x=>x.querySelector('h2')?.textContent?.includes('Player Projections · Model Estimates'));if(!playerBox)return false;playerBox.id='nfl-player-projections';section.id='nfl-game-projections';const playerMarket=playerBox.querySelector('select[aria-label="Projection market"]');if(playerMarket&&section.parentNode!==playerBox)playerBox.insertBefore(section,playerMarket);else if(!playerMarket&&section.parentNode!==playerBox)playerBox.append(section);return true};if(!attachToProjectionPanel()){const observer=new MutationObserver(()=>{if(attachToProjectionPanel())observer.disconnect()});observer.observe(document.body,{childList:true,subtree:true})}
+let games=[],quotes=[],oddsCheckedAt=null,oddsError='',inputFetchedAt=null;const row=(label,value)=>{const d=document.createElement('div');d.style.cssText='display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #1c2c20;flex-wrap:wrap';const l=document.createElement('span');l.textContent=label;const v=document.createElement('strong');v.textContent=value;d.append(l,v);return d};
 const fmt=x=>Number(x).toFixed(1);
 const american=p=>p>0?'+'+p:String(p);
 const decimal=p=>p>0?1+p/100:1+100/Math.abs(p);
@@ -134,44 +173,35 @@ totalsStatus.textContent = 'Loading scheduled games…';
 const totalsList = document.createElement('div');
 totalsPanel.append(totalsTitle, totalsStatus, totalsList);
 root.before(totalsPanel);
+const results = document.createElement('details');
+const resultsTitle = document.createElement('summary');
+resultsTitle.textContent = 'Tracked totals results';
+results.append(resultsTitle);
+totalsPanel.insertBefore(results, totalsList);
+fetch('./feed/nfl_totals_results.json', {cache:'no-store'}).then(response => {
+  if (!response.ok) throw Error('Results unavailable');
+  return response.json();
+}).then(ledger => {
+  const entries = Object.values(ledger).sort((a,b) => b.kickoff.localeCompare(a.kickoff));
+  for (const model of ['Kenny','Armchair']) {
+    const grades = entries.map(entry => entry[model].grade);
+    results.append(row(model + ' W–L–P', ['Win','Loss','Push'].map(g => grades.filter(value => value === g).length).join('–')));
+  }
+  for (const entry of entries) {
+    const heading = document.createElement('h3');
+    heading.textContent = entry.matchup + ' · ' + timeET(entry.kickoff);
+    results.append(heading, row('Locked total', entry.line + ' · ' + entry.book + ' · ' + timeET(entry.locked)),
+      row('Final combined score', entry.actual ?? 'Pending'));
+    for (const model of ['Kenny','Armchair']) {
+      const pick = entry[model];
+      results.append(row(model, [pick.total, pick.side, pick.grade].filter(value => value != null).join(' · ')));
+    }
+  }
+  resultsTitle.textContent = 'Tracked totals results (' + entries.length + ' games)';
+}).catch(() => { results.append(row('Results', 'Archive unavailable')); });
 
-const armchairTeams = {
-  "Cardinals": "ARI",
-  "Falcons": "ATL",
-  "Ravens": "BAL",
-  "Bills": "BUF",
-  "Panthers": "CAR",
-  "Bears": "CHI",
-  "Bengals": "CIN",
-  "Browns": "CLE",
-  "Cowboys": "DAL",
-  "Broncos": "DEN",
-  "Lions": "DET",
-  "Packers": "GB",
-  "Texans": "HOU",
-  "Colts": "IND",
-  "Jaguars": "JAX",
-  "Chiefs": "KC",
-  "Raiders": "LV",
-  "Chargers": "LAC",
-  "Rams": "LA",
-  "Dolphins": "MIA",
-  "Vikings": "MIN",
-  "Patriots": "NE",
-  "Saints": "NO",
-  "Giants": "NYG",
-  "Jets": "NYJ",
-  "Eagles": "PHI",
-  "Steelers": "PIT",
-  "49ers": "SF",
-  "Seahawks": "SEA",
-  "Buccaneers": "TB",
-  "Titans": "TEN",
-  "Commanders": "WAS"
-};
 let armchairGames = [];
 let armchairStatus = 'Loading forecast…';
-const armchairCode = name => armchairTeams[String(name).trim().split(/\s+/).pop()];
 function armchairRow(game, quote) {
   const forecast = armchairGames.find(entry =>
     entry.home === armchairCode(game.home) && entry.away === armchairCode(game.away) &&
