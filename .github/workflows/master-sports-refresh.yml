@@ -22,13 +22,18 @@ jobs:
           failed=0
           run_child() {
             local workflow="$1" id="" dispatched
-            dispatched=$(gh workflow run "$workflow" --ref main 2>&1) || { echo "$dispatched"; return 1; }
+            shift
+            dispatched=$(gh workflow run "$workflow" --ref main "$@" 2>&1) || { echo "$dispatched"; return 1; }
             echo "$dispatched"
             id=$(printf '%s\n' "$dispatched" | sed -nE 's@.*\/actions\/runs\/([0-9]+).*@\1@p' | head -1)
             [[ "$id" =~ ^[0-9]+$ ]] || { echo "Dispatch did not return a verifiable run ID"; return 1; }
             echo "Watching $workflow run $id"
             gh run watch "$id" --exit-status
           }
+          if ! run_child refresh-odds.yml -f sport=americanfootball_nfl -f markets=h2h,spreads,totals -f attempt_odds=false; then
+            echo "NFL sportsbook odds refresh failed" >> "$GITHUB_STEP_SUMMARY"
+            failed=1
+          fi
           for workflow in refresh-nba-nhl-stats.yml refresh-nhl-schedule.yml refresh-nhl-official-stats.yml nba-model-batch.yml nhl-comparison-batch.yml nfl-nfelo-import.yml nfl-consensus-build.yml ncaab-player-import.yml ncaab-research-refresh.yml ufc-card-refresh.yml pfl-free-ingestion.yml kalshi-snapshot.yml prizepicks-ingest.yml publish-market-edges.yml; do
             if run_child "$workflow"; then
               echo "$workflow: PASS" >> "$GITHUB_STEP_SUMMARY"
