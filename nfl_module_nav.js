@@ -9,6 +9,7 @@ const targets=[
 ['Big Ben','./big-ben.html?league=NFL'],
 ['Projections','#nfl-player-projections'],
 ['SGP Stack Finder','#nfl-sgp-stack-finder'],
+['Game Totals O/U','#nfl-game-totals'],
 ['Game markets','#nfl-game-projections'],
 ['Player stats','#ksl-stat-root'],
 ['Injury Report','#nfl-injury-report'],
