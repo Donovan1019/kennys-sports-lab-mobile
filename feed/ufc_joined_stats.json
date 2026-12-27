@@ -4,12 +4,12 @@
   "research_only": true,
   "bet_eligible": false,
   "coverage": {
-    "fights": 13,
-    "fighter_sides_with_historical_stats": 25,
+    "fights": 14,
+    "fighter_sides_with_historical_stats": 26,
     "paired_historical_matchups": 12,
     "paired_elo_matchups": 9,
     "verified_scheduled_round_fights": 0,
-    "legacy_blocked_fights": 13
+    "legacy_blocked_fights": 14
   },
   "fights": [
     {
@@ -1260,6 +1260,121 @@
           0.6821
         ],
         "status": "UNCALIBRATED_RESEARCH"
+      },
+      "verified_scheduled_rounds": null,
+      "legacy_simulation_blocker": "Missing fighter stats: red",
+      "calibration": {
+        "status": "UNVERIFIED",
+        "point_in_time_validated": false,
+        "evaluated_fights": 0,
+        "brier": null,
+        "log_loss": null
+      },
+      "model_ev": null,
+      "bet_eligible": false
+    },
+    {
+      "fight_id": "401954298",
+      "red": "Jackson McVey",
+      "blue": "Douglas da Lapa",
+      "fighters": {
+        "red": {
+          "name": "Jackson McVey",
+          "mirror_status": "MATCHED_HISTORICAL_STATS",
+          "source_profile": "http://ufcstats.com/fighter-details/3eeec2f53cebdf12",
+          "historical_career_round_totals": {
+            "round_rows": 5,
+            "sig_landed": 119,
+            "sig_attempted": 195,
+            "total_landed": 150,
+            "td_landed": 0,
+            "td_attempted": 1,
+            "submission_attempts": 1,
+            "knockdowns": 2,
+            "control_seconds": 288
+          },
+          "stats_asof_verified": false,
+          "fighter_status_verified": false,
+          "unified_count_research": {
+            "status": "UNAVAILABLE",
+            "reason": "Scheduled rounds UNVERIFIED; showing historical per-round rates only, not full-fight simulation",
+            "historical_per_round": {
+              "sig_landed": 23.8,
+              "sig_attempted": 39.0,
+              "td_landed": 0.0,
+              "td_attempted": 0.2
+            },
+            "duration_scenarios": {
+              "3": {
+                "status": "HYPOTHETICAL_RESEARCH_ONLY",
+                "count_means": {
+                  "sig_landed": 58.62,
+                  "sig_attempted": 96.09,
+                  "takedowns_landed": 0.0,
+                  "takedowns_attempted": 0.53
+                },
+                "hazard_sensitivity": {
+                  "low_finish_hazard": 0.08,
+                  "high_finish_hazard": 0.3,
+                  "sig_landed_mean_range": [
+                    51.64,
+                    66.89
+                  ],
+                  "takedowns_landed_mean_range": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+              },
+              "5": {
+                "status": "HYPOTHETICAL_RESEARCH_ONLY",
+                "count_means": {
+                  "sig_landed": 83.18,
+                  "sig_attempted": 136.03,
+                  "takedowns_landed": 0.0,
+                  "takedowns_attempted": 0.67
+                },
+                "hazard_sensitivity": {
+                  "low_finish_hazard": 0.08,
+                  "high_finish_hazard": 0.3,
+                  "sig_landed_mean_range": [
+                    66.04,
+                    102.35
+                  ],
+                  "takedowns_landed_mean_range": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "hazard_warning": "Illustrative 8%-30% per-round finish hazards, not empirically calibrated"
+              }
+            },
+            "scenario_warning": "Unverified fight length; hypothetical 3/5-round counts are not predictions or bet-eligible"
+          }
+        },
+        "blue": {
+          "name": "Douglas da Lapa",
+          "mirror_status": "INSUFFICIENT_OR_AMBIGUOUS",
+          "source_profile": "http://ufcstats.com/fighter-details/d399b2bfa2c27d9e",
+          "historical_career_round_totals": null,
+          "stats_asof_verified": false,
+          "fighter_status_verified": false,
+          "unified_count_research": {
+            "status": "UNAVAILABLE",
+            "reason": "Verified scheduled rounds or historical count rates missing"
+          }
+        }
+      },
+      "elo": null,
+      "sparse_data_probability": {
+        "red": 0.5,
+        "blue": 0.5,
+        "red_uncertainty_interval": [
+          0.01,
+          0.99
+        ],
+        "status": "NEUTRAL_PRIOR"
       },
       "verified_scheduled_rounds": null,
       "legacy_simulation_blocker": "Missing fighter stats: red",

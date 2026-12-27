@@ -3,9 +3,9 @@
   "sport": "UFC",
   "research_only": true,
   "bet_eligible": false,
-  "card_generated_at": "2026-12-27T00:00:11.066579+00:00",
+  "card_generated_at": "2026-12-27T10:33:28.514498+00:00",
   "trials_per_fight": 10000,
-  "scenario_count": 13,
+  "scenario_count": 14,
   "validated_full_fight_simulations": 0,
   "fights": [
     {
@@ -152,6 +152,28 @@
       "red_input_uncertainty_interval": [
         0.2941,
         0.6821
+      ],
+      "scenario_distribution": "triangular around uncalibrated sparse-data probability",
+      "bet_eligible": false,
+      "model_ev": null,
+      "limitations": [
+        "Not calibrated or backtested; results are NOT predictive win probabilities",
+        "Fighter identity, injury, lineup and scheduled rounds not verified",
+        "This is an uncertainty scenario, not a round-by-round fight simulator"
+      ]
+    },
+    {
+      "fight_id": "401954298",
+      "red": "Jackson McVey",
+      "blue": "Douglas da Lapa",
+      "status": "HYPOTHETICAL_RESEARCH_ONLY",
+      "trials": 10000,
+      "red_scenario_win_fraction": 0.4992,
+      "blue_scenario_win_fraction": 0.5008,
+      "red_input_probability": 0.5,
+      "red_input_uncertainty_interval": [
+        0.01,
+        0.99
       ],
       "scenario_distribution": "triangular around uncalibrated sparse-data probability",
       "bet_eligible": false,

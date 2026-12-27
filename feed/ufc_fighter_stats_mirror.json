@@ -2,7 +2,7 @@
   "schema": 1,
   "sport": "UFC",
   "source": "Greco1899/scrape_ufc_stats public CSV mirror",
-  "retrieved_at": "2026-12-27T00:00:14.570699+00:00",
+  "retrieved_at": "2026-12-27T10:33:33.665327+00:00",
   "source_files": [
     "ufc_fighter_details.csv",
     "ufc_fighter_tott.csv",
@@ -196,6 +196,27 @@
       "bet_eligible": false
     },
     {
+      "name": "Douglas da Lapa",
+      "status": "INSUFFICIENT_OR_AMBIGUOUS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 0,
+        "reasons": [
+          "NO_USABLE_ROUND_ROWS"
+        ]
+      },
+      "source_profile": "http://ufcstats.com/fighter-details/d399b2bfa2c27d9e",
+      "height": "--",
+      "weight": "185 lbs.",
+      "reach": "--",
+      "stance": "",
+      "career_round_totals": null,
+      "fighter_status_verified": false,
+      "stats_asof_verified": false,
+      "bet_eligible": false
+    },
+    {
       "name": "Elisha Ellison",
       "status": "MATCHED_HISTORICAL_STATS",
       "match_diagnostics": {
@@ -335,6 +356,35 @@
         "submission_attempts": 5,
         "knockdowns": 5,
         "control_seconds": 463
+      },
+      "fighter_status_verified": false,
+      "stats_asof_verified": false,
+      "bet_eligible": false
+    },
+    {
+      "name": "Jackson McVey",
+      "status": "MATCHED_HISTORICAL_STATS",
+      "match_diagnostics": {
+        "profile_matches": 1,
+        "attribute_matches": 1,
+        "usable_round_rows": 5,
+        "reasons": []
+      },
+      "source_profile": "http://ufcstats.com/fighter-details/3eeec2f53cebdf12",
+      "height": "6' 4\"",
+      "weight": "185 lbs.",
+      "reach": "77\"",
+      "stance": "Southpaw",
+      "career_round_totals": {
+        "round_rows": 5,
+        "sig_landed": 119,
+        "sig_attempted": 195,
+        "total_landed": 150,
+        "td_landed": 0,
+        "td_attempted": 1,
+        "submission_attempts": 1,
+        "knockdowns": 2,
+        "control_seconds": 288
       },
       "fighter_status_verified": false,
       "stats_asof_verified": false,
