@@ -1,15 +1,15 @@
 {
   "status": "descriptive_only",
-  "evaluated_games": 1500,
+  "evaluated_games": 1512,
   "minimum_holdout_games": 100,
   "betting_eligible": false,
   "blockers": [
     "overtime_approximation_unvalidated",
     "historical_validation_unverified"
   ],
-  "brier": 0.224799,
-  "log_loss": 0.641192,
-  "accuracy": 0.641333,
+  "brier": 0.224924,
+  "log_loss": 0.64145,
+  "accuracy": 0.640873,
   "calibration_bins": [
     {
       "range": [
@@ -29,12 +29,12 @@
         0.3,
         0.4
       ],
-      "count": 225,
-      "mean_predicted": 0.358836,
-      "observed_win_rate": 0.306667,
+      "count": 227,
+      "mean_predicted": 0.359172,
+      "observed_win_rate": 0.30837,
       "observed_wilson_95": [
-        0.25008,
-        0.369744
+        0.251898,
+        0.37122
       ]
     },
     {
@@ -42,12 +42,12 @@
         0.4,
         0.5
       ],
-      "count": 470,
-      "mean_predicted": 0.448523,
-      "observed_win_rate": 0.47234,
+      "count": 473,
+      "mean_predicted": 0.44855,
+      "observed_win_rate": 0.473573,
       "observed_wilson_95": [
-        0.427613,
-        0.517517
+        0.428969,
+        0.518602
       ]
     },
     {
@@ -55,12 +55,12 @@
         0.5,
         0.6
       ],
-      "count": 464,
-      "mean_predicted": 0.546323,
-      "observed_win_rate": 0.642241,
+      "count": 470,
+      "mean_predicted": 0.546562,
+      "observed_win_rate": 0.642553,
       "observed_wilson_95": [
-        0.597622,
-        0.684525
+        0.59823,
+        0.684565
       ]
     },
     {
@@ -68,12 +68,12 @@
         0.6,
         0.7
       ],
-      "count": 250,
-      "mean_predicted": 0.639416,
-      "observed_win_rate": 0.724,
+      "count": 251,
+      "mean_predicted": 0.639402,
+      "observed_win_rate": 0.7251,
       "observed_wilson_95": [
-        0.665514,
-        0.775706
+        0.666785,
+        0.776627
       ]
     },
     {
@@ -91,13 +91,13 @@
     }
   ],
   "baseline": {
-    "constant_home_win_rate": 0.540667,
-    "constant_brier": 0.248346,
+    "constant_home_win_rate": 0.541667,
+    "constant_brier": 0.248264,
     "warning": "In-sample constant-rate comparator, not a point-in-time bookmaker or independent out-of-sample baseline."
   },
   "calibration_coverage": {
-    "total_evaluated": 1500,
-    "binned_games": 1500,
+    "total_evaluated": 1512,
+    "binned_games": 1512,
     "excluded_games": 0,
     "small_sample_bins": [
       [
@@ -110,11 +110,11 @@
   "forward_baseline": {
     "status": "descriptive_only",
     "warmup_games": 100,
-    "evaluated_games": 1400,
-    "model_brier": 0.225179,
-    "baseline_brier": 0.248888,
-    "model_log_loss": 0.641908,
-    "baseline_log_loss": 0.690927,
+    "evaluated_games": 1412,
+    "model_brier": 0.225309,
+    "baseline_brier": 0.248797,
+    "model_log_loss": 0.642178,
+    "baseline_log_loss": 0.690744,
     "warning": "Sequential past-only constant-rate baseline; neither independently frozen model validation nor bookmaker comparison."
   },
   "calibration_warning": "Chronological diagnostic only; Wilson intervals reflect binomial sampling uncertainty, not time dependence or model uncertainty. No independent market baseline, executed odds, or validated forward performance."
