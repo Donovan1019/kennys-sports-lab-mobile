@@ -1,78 +1,79 @@
 {
-  "generated_at": "2026-12-27T23:22:11.966Z",
+  "generated_at": "2026-12-28T23:59:33.601Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "games_examined": 4,
+  "games_examined": 12,
   "combinations_examined": 200,
-  "simulated": 96,
-  "blocked": 104,
+  "simulated": 64,
+  "blocked": 136,
   "reasons": {
-    "Fewer than five complete same-game samples": 104
+    "Fewer than five complete same-game samples": 97,
+    "Player not uniquely matched: Cameron Skattebo": 39
   },
   "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
     {
-      "event": "Jacksonville Jaguars @ Dallas Cowboys",
-      "kickoff": "2026-12-28T01:20:00Z",
+      "event": "New York Giants @ Detroit Lions",
+      "kickoff": "2026-12-29T01:15:00Z",
       "legs": [
         {
-          "player": "Bhayshul Tuten",
-          "market": "player_reception_yds",
+          "player": "Cam Skattebo",
+          "market": "player_rush_yds",
           "selection": "Over",
-          "point": 13.5
+          "point": 44.5
         },
         {
-          "player": "Josh Cameron",
-          "market": "player_reception_yds",
+          "player": "Isaiah Likely",
+          "market": "player_receptions",
           "selection": "Over",
-          "point": 16.5
+          "point": 4.5
         }
       ],
-      "joint_rate": 0.4885,
+      "joint_rate": 0.511,
       "trials": 2000,
       "paired_events": 10
     },
     {
-      "event": "Jacksonville Jaguars @ Dallas Cowboys",
-      "kickoff": "2026-12-28T01:20:00Z",
+      "event": "New York Giants @ Detroit Lions",
+      "kickoff": "2026-12-29T01:15:00Z",
       "legs": [
         {
-          "player": "Brian Thomas Jr.",
-          "market": "player_reception_yds",
+          "player": "Cam Skattebo",
+          "market": "player_rush_yds",
           "selection": "Over",
-          "point": 13.5
+          "point": 44.5
         },
         {
-          "player": "Brenton Strange",
-          "market": "player_receptions",
+          "player": "Isaiah Likely",
+          "market": "player_reception_yds",
           "selection": "Over",
-          "point": 2.5
+          "point": 52.5
         }
       ],
-      "joint_rate": 0.4335,
+      "joint_rate": 0.4965,
       "trials": 2000,
-      "paired_events": 23
+      "paired_events": 10
     },
     {
-      "event": "Jacksonville Jaguars @ Dallas Cowboys",
-      "kickoff": "2026-12-28T01:20:00Z",
+      "event": "New York Giants @ Detroit Lions",
+      "kickoff": "2026-12-29T01:15:00Z",
       "legs": [
         {
-          "player": "Dak Prescott",
-          "market": "player_pass_yds",
+          "player": "J.J McCarthy",
+          "market": "player_rush_yds",
           "selection": "Over",
-          "point": 263.5
+          "point": 14.5
         },
         {
-          "player": "CeeDee Lamb",
+          "player": "Isaiah Likely",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 85.5
+          "point": 52.5
         }
       ],
-      "joint_rate": 0.4005,
+      "joint_rate": 0.459,
       "trials": 2000,
-      "paired_events": 23
+      "paired_events": 9
     }
   ]
 }
