@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-28T22:43:08.878Z",
+  "generated_utc": "2026-12-28T22:59:33.474Z",
   "method": "Equal weight external models; uncalibrated; not independent",
   "coverage": {
     "expected": 17,
@@ -30,9 +30,9 @@
       },
       "simulation": {
         "trials": 10000,
-        "home_wins": 6963,
-        "away_wins": 3037,
-        "home_probability": 0.6963,
+        "home_wins": 6977,
+        "away_wins": 3023,
+        "home_probability": 0.6977,
         "method": "Bernoulli sampling of uncalibrated three-model mean; not independent predictive evidence"
       },
       "kenny": {
@@ -43,7 +43,7 @@
         "research_only": true,
         "home_margin": null
       },
-      "comparison_probability": 0.6939996666666667,
+      "comparison_probability": 0.6989329999999999,
       "three_model_agreement": true,
       "id": "401873155",
       "home": "DET",
@@ -60,17 +60,17 @@
         {
           "name": "nfelo",
           "status": "COMPLETE",
-          "home_probability": 0.7305,
-          "home_margin": 6.5,
-          "as_of": "2026-12-28T02:42:44Z"
+          "home_probability": 0.7453,
+          "home_margin": 7,
+          "as_of": "2026-12-28T20:42:43Z"
         }
       ],
       "status": "COMPLETE",
-      "home_probability": 0.7353000000000001,
-      "home_margin": 7.45,
+      "home_probability": 0.7426999999999999,
+      "home_margin": 7.7,
       "winner": "DET",
       "agreement": true,
-      "probability_gap": 0.009599999999999942,
+      "probability_gap": 0.005199999999999982,
       "model_total": null,
       "simulation_status": "COMPLETE",
       "calibration_status": "UNVERIFIED"
