@@ -1,17 +1,30 @@
 {
   "date": "2026-12-28",
-  "generated_at": "2026-12-28T02:05:45.609065+00:00",
+  "generated_at": "2026-12-28T22:22:05.913840+00:00",
   "sports": {
     "NFL": {
-      "status": "OUTCOMES_UNVERIFIED",
+      "status": "PARTIALLY_SETTLED_MONEYLINES",
       "saved_quotes": 0,
-      "eligible_predictions": 68,
-      "research_only_predictions": 68,
+      "eligible_predictions": 132,
+      "research_only_predictions": 132,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 0,
-      "settled": [],
-      "pending": 68
+      "graded": 2,
+      "settled": [
+        {
+          "event": "Jacksonville Jaguars @ Dallas Cowboys",
+          "market": "h2h",
+          "selection": "Dallas Cowboys",
+          "outcome": "loss"
+        },
+        {
+          "event": "Jacksonville Jaguars @ Dallas Cowboys",
+          "market": "h2h",
+          "selection": "Jacksonville Jaguars",
+          "outcome": "win"
+        }
+      ],
+      "pending": 130
     },
     "NBA": {
       "status": "NO_VERIFIED_PREGAME_PREDICTIONS",
@@ -25,23 +38,96 @@
       "pending": 0
     },
     "NHL": {
-      "status": "OUTCOMES_UNVERIFIED",
+      "status": "PARTIALLY_SETTLED_MONEYLINES",
       "saved_quotes": 0,
-      "eligible_predictions": 226,
-      "research_only_predictions": 226,
+      "eligible_predictions": 282,
+      "research_only_predictions": 282,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 0,
-      "settled": [],
-      "pending": 226
+      "graded": 12,
+      "settled": [
+        {
+          "event": "Dallas Stars @ Montreal Canadiens",
+          "market": "h2h",
+          "selection": "Montreal Canadiens",
+          "outcome": "win"
+        },
+        {
+          "event": "Dallas Stars @ Montreal Canadiens",
+          "market": "h2h",
+          "selection": "Dallas Stars",
+          "outcome": "loss"
+        },
+        {
+          "event": "Boston Bruins @ New Jersey Devils",
+          "market": "h2h",
+          "selection": "New Jersey Devils",
+          "outcome": "loss"
+        },
+        {
+          "event": "Boston Bruins @ New Jersey Devils",
+          "market": "h2h",
+          "selection": "Boston Bruins",
+          "outcome": "win"
+        },
+        {
+          "event": "Ottawa Senators @ New York Islanders",
+          "market": "h2h",
+          "selection": "New York Islanders",
+          "outcome": "win"
+        },
+        {
+          "event": "Ottawa Senators @ New York Islanders",
+          "market": "h2h",
+          "selection": "Ottawa Senators",
+          "outcome": "loss"
+        },
+        {
+          "event": "Colorado Avalanche @ Anaheim Ducks",
+          "market": "h2h",
+          "selection": "Anaheim Ducks",
+          "outcome": "win"
+        },
+        {
+          "event": "Colorado Avalanche @ Anaheim Ducks",
+          "market": "h2h",
+          "selection": "Colorado Avalanche",
+          "outcome": "loss"
+        },
+        {
+          "event": "Vegas Golden Knights @ Minnesota Wild",
+          "market": "h2h",
+          "selection": "Minnesota Wild",
+          "outcome": "win"
+        },
+        {
+          "event": "Vegas Golden Knights @ Minnesota Wild",
+          "market": "h2h",
+          "selection": "Vegas Golden Knights",
+          "outcome": "loss"
+        },
+        {
+          "event": "Vegas Golden Knights @ Minnesota Wild",
+          "market": "h2h",
+          "selection": "Minnesota Wild",
+          "outcome": "win"
+        },
+        {
+          "event": "Vegas Golden Knights @ Minnesota Wild",
+          "market": "h2h",
+          "selection": "Vegas Golden Knights",
+          "outcome": "loss"
+        }
+      ],
+      "pending": 270
     }
   },
   "summary": {
-    "verified_picks": 0,
-    "wins": 0,
-    "losses": 0,
+    "verified_picks": 14,
+    "wins": 7,
+    "losses": 7,
     "pushes": 0,
     "roi": null,
-    "hit_rate": null
+    "hit_rate": 0.5
   }
 }
