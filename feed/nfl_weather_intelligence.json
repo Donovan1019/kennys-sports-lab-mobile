@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T12:47:07.517657+00:00",
-  "source_fetched_at": "2026-12-29T12:45:24.794637+00:00",
+  "generated_at": "2026-12-29T22:18:05.623583+00:00",
+  "source_fetched_at": "2026-12-29T22:16:19.671052+00:00",
   "games": [
     {
       "event_id": "401873156",
@@ -15,8 +15,8 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 4.6,
-      "max_gust_mph": 14.3,
+      "max_wind_mph": 4.5,
+      "max_gust_mph": 13.2,
       "min_temperature_f": 33.1
     },
     {
@@ -32,9 +32,9 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 4.3,
-      "max_gust_mph": 5.6,
-      "min_temperature_f": 59.3
+      "max_wind_mph": 5.0,
+      "max_gust_mph": 7.2,
+      "min_temperature_f": 59.0
     },
     {
       "event_id": "401873158",
@@ -105,9 +105,9 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 4.6,
-      "max_gust_mph": 12.1,
-      "min_temperature_f": 58.5
+      "max_wind_mph": 6.6,
+      "max_gust_mph": 22.1,
+      "min_temperature_f": 55.6
     },
     {
       "event_id": "401873161",
@@ -122,9 +122,9 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 11.3,
-      "max_gust_mph": 9.2,
-      "min_temperature_f": 73.4
+      "max_wind_mph": 10.0,
+      "max_gust_mph": 9.6,
+      "min_temperature_f": 70.9
     },
     {
       "event_id": "401873163",
@@ -139,9 +139,9 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 11.0,
-      "max_gust_mph": 15.9,
-      "min_temperature_f": 39.4
+      "max_wind_mph": 13.9,
+      "max_gust_mph": 29.5,
+      "min_temperature_f": 38.9
     },
     {
       "event_id": "401873159",
@@ -170,9 +170,9 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 4.1,
-      "max_gust_mph": 6.5,
-      "min_temperature_f": 57.3
+      "max_wind_mph": 3.8,
+      "max_gust_mph": 4.3,
+      "min_temperature_f": 49.0
     },
     {
       "event_id": "401873168",
@@ -198,12 +198,23 @@
       "stadium": "Soldier Field",
       "projection_adjustment": null,
       "calibration": "UNVERIFIED",
-      "alerts": [],
+      "alerts": [
+        {
+          "condition": "wind",
+          "markets": [
+            "passing yards",
+            "receiving yards",
+            "field goals",
+            "game total"
+          ],
+          "note": "Review deep-route exposure and short-area target distribution; direction and magnitude not calibrated."
+        }
+      ],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 13.7,
-      "max_gust_mph": 27.1,
-      "min_temperature_f": 39.3
+      "max_wind_mph": 13.4,
+      "max_gust_mph": 32.9,
+      "min_temperature_f": 41.4
     },
     {
       "event_id": "401873170",
@@ -238,9 +249,9 @@
       ],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 13.1,
-      "max_gust_mph": 30.9,
-      "min_temperature_f": 52.0
+      "max_wind_mph": 12.6,
+      "max_gust_mph": 32.9,
+      "min_temperature_f": 48.5
     },
     {
       "event_id": "401873157",
@@ -280,9 +291,9 @@
       ],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 17.3,
-      "max_gust_mph": 29.1,
-      "min_temperature_f": 31.5
+      "max_wind_mph": 16.1,
+      "max_gust_mph": 32.2,
+      "min_temperature_f": 38.6
     }
   ]
 }
