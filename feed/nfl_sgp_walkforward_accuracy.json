@@ -9,45 +9,45 @@
       "player_pass_yds": {
         "status": "FAILED_DUAL_METRIC_GATE",
         "development_samples": 272,
-        "holdout_samples": 388,
+        "holdout_samples": 419,
         "frozen_adjustment": -0.021792,
-        "raw_brier": 0.250579,
-        "frozen_brier": 0.251182,
-        "raw_ece": 0.027982,
-        "frozen_ece": 0.047752,
+        "raw_brier": 0.25011,
+        "frozen_brier": 0.25057,
+        "raw_ece": 0.033072,
+        "frozen_ece": 0.041295,
         "eligible_for_live_use": false
       },
       "player_reception_yds": {
         "status": "FAILED_DUAL_METRIC_GATE",
         "development_samples": 2164,
-        "holdout_samples": 2891,
+        "holdout_samples": 3114,
         "frozen_adjustment": -0.029913,
-        "raw_brier": 0.255049,
-        "frozen_brier": 0.254395,
-        "raw_ece": 0.070267,
-        "frozen_ece": 0.079826,
+        "raw_brier": 0.254892,
+        "frozen_brier": 0.254083,
+        "raw_ece": 0.073631,
+        "frozen_ece": 0.077594,
         "eligible_for_live_use": false
       },
       "player_rush_yds": {
         "status": "FAILED_DUAL_METRIC_GATE",
         "development_samples": 906,
-        "holdout_samples": 1250,
+        "holdout_samples": 1346,
         "frozen_adjustment": -0.022475,
-        "raw_brier": 0.256506,
-        "frozen_brier": 0.255414,
-        "raw_ece": 0.081943,
-        "frozen_ece": 0.090393,
+        "raw_brier": 0.256618,
+        "frozen_brier": 0.255334,
+        "raw_ece": 0.084165,
+        "frozen_ece": 0.092513,
         "eligible_for_live_use": false
       },
       "player_receptions": {
         "status": "BOTH_METRICS_IMPROVED",
         "development_samples": 2164,
-        "holdout_samples": 2891,
+        "holdout_samples": 3114,
         "frozen_adjustment": -0.030396,
-        "raw_brier": 0.246606,
-        "frozen_brier": 0.246449,
-        "raw_ece": 0.056332,
-        "frozen_ece": 0.047951,
+        "raw_brier": 0.247048,
+        "frozen_brier": 0.246795,
+        "raw_ece": 0.059822,
+        "frozen_ece": 0.048822,
         "eligible_for_live_use": false
       }
     },
@@ -55,15 +55,15 @@
   },
   "integrity": {
     "missing_market_stat": 0,
-    "zero_market_stat": 10680,
+    "zero_market_stat": 11022,
     "negative_or_invalid": 0,
-    "position_excluded": 105712,
+    "position_excluded": 109158,
     "duplicate_player_weeks": 0
   },
   "opportunity": {
-    "confirmed": 19707,
+    "confirmed": 20344,
     "unverified": 0,
-    "zero_opportunity": 8865,
+    "zero_opportunity": 9150,
     "invalid": 0
   },
   "participation_status": "OPPORTUNITY_CONFIRMED_ONLY",
@@ -74,12 +74,12 @@
   "baseline_warning": "Chronological rolling baseline uses only prior scored player-market outcomes (up to 10, Laplace-smoothed); constant-rate benchmark uses full evaluation outcomes (in-sample, look-ahead) and is diagnostic only. Both use postgame opportunity-conditioned samples and synthetic thresholds.",
   "method": "chronological five-opportunity-confirmed-game mean threshold and smoothed empirical frequency; position-filtered, retains zero outcomes when attempts/targets/carries > 0; NOT sportsbook-line calibration",
   "leakage_policy": "Each prediction uses only earlier games for the same player and market",
-  "total_samples": 12926,
+  "total_samples": 13499,
   "markets": {
     "player_pass_yds": {
       "status": "RESEARCH_ONLY",
-      "samples": 660,
-      "brier": 0.252999,
+      "samples": 691,
+      "brier": 0.252606,
       "calibration_acceptance_gate": {
         "status": "REJECTED",
         "brier_improved": false,
@@ -87,51 +87,51 @@
         "eligible_for_live_use": false,
         "reason": "Calibration worsened or tied at least one diagnostic metric"
       },
-      "prequential_calibrated_brier": 0.25351,
-      "prequential_calibrated_ece": 0.051068,
-      "prequential_calibration_samples": 552,
+      "prequential_calibrated_brier": 0.253059,
+      "prequential_calibrated_ece": 0.053515,
+      "prequential_calibration_samples": 583,
       "reliability_bins": [
         {
           "lower": 0.2,
           "upper": 0.3,
-          "samples": 19,
+          "samples": 22,
           "predicted": 0.285714,
-          "observed": 0.368421
+          "observed": 0.318182
         },
         {
           "lower": 0.4,
           "upper": 0.5,
-          "samples": 287,
+          "samples": 299,
           "predicted": 0.428571,
-          "observed": 0.466899
+          "observed": 0.471572
         },
         {
           "lower": 0.5,
           "upper": 0.6,
-          "samples": 323,
+          "samples": 338,
           "predicted": 0.571429,
-          "observed": 0.526316
+          "observed": 0.52071
         },
         {
           "lower": 0.7,
           "upper": 0.8,
-          "samples": 31,
+          "samples": 32,
           "predicted": 0.714286,
-          "observed": 0.483871
+          "observed": 0.5
         }
       ],
-      "expected_calibration_error": 0.051948,
-      "chronological_rolling_brier": 0.275169,
-      "skill_vs_chronological_rolling": 0.080569,
-      "constant_rate_brier_in_sample": 0.249963,
-      "skill_vs_in_sample_constant": -0.012146,
-      "mean_predicted": 0.507792,
-      "observed_rate": 0.493939
+      "expected_calibration_error": 0.054373,
+      "chronological_rolling_brier": 0.274477,
+      "skill_vs_chronological_rolling": 0.079681,
+      "constant_rate_brier_in_sample": 0.249937,
+      "skill_vs_in_sample_constant": -0.010682,
+      "mean_predicted": 0.507133,
+      "observed_rate": 0.492041
     },
     "player_reception_yds": {
       "status": "RESEARCH_ONLY",
-      "samples": 5055,
-      "brier": 0.253994,
+      "samples": 5278,
+      "brier": 0.253946,
       "calibration_acceptance_gate": {
         "status": "REJECTED",
         "brier_improved": true,
@@ -139,51 +139,51 @@
         "eligible_for_live_use": false,
         "reason": "Calibration worsened or tied at least one diagnostic metric"
       },
-      "prequential_calibrated_brier": 0.253272,
-      "prequential_calibrated_ece": 0.076053,
-      "prequential_calibration_samples": 4850,
+      "prequential_calibrated_brier": 0.253141,
+      "prequential_calibrated_ece": 0.076206,
+      "prequential_calibration_samples": 5073,
       "reliability_bins": [
         {
           "lower": 0.2,
           "upper": 0.3,
-          "samples": 693,
+          "samples": 724,
           "predicted": 0.285714,
-          "observed": 0.41847
+          "observed": 0.421271
         },
         {
           "lower": 0.4,
           "upper": 0.5,
-          "samples": 2892,
+          "samples": 3013,
           "predicted": 0.428571,
-          "observed": 0.427386
+          "observed": 0.424494
         },
         {
           "lower": 0.5,
           "upper": 0.6,
-          "samples": 1392,
+          "samples": 1459,
           "predicted": 0.571429,
-          "observed": 0.415948
+          "observed": 0.416038
         },
         {
           "lower": 0.7,
           "upper": 0.8,
-          "samples": 78,
+          "samples": 82,
           "predicted": 0.714286,
-          "observed": 0.487179
+          "observed": 0.487805
         }
       ],
-      "expected_calibration_error": 0.065197,
-      "chronological_rolling_brier": 0.271948,
-      "skill_vs_chronological_rolling": 0.066021,
-      "constant_rate_brier_in_sample": 0.244214,
-      "skill_vs_in_sample_constant": -0.040045,
-      "mean_predicted": 0.452734,
-      "observed_rate": 0.423937
+      "expected_calibration_error": 0.067396,
+      "chronological_rolling_brier": 0.27146,
+      "skill_vs_chronological_rolling": 0.064519,
+      "constant_rate_brier_in_sample": 0.244024,
+      "skill_vs_in_sample_constant": -0.040658,
+      "mean_predicted": 0.452904,
+      "observed_rate": 0.422698
     },
     "player_rush_yds": {
       "status": "RESEARCH_ONLY",
-      "samples": 2156,
-      "brier": 0.252972,
+      "samples": 2252,
+      "brier": 0.25319,
       "calibration_acceptance_gate": {
         "status": "REJECTED",
         "brier_improved": true,
@@ -191,51 +191,51 @@
         "eligible_for_live_use": false,
         "reason": "Calibration worsened or tied at least one diagnostic metric"
       },
-      "prequential_calibrated_brier": 0.25234,
-      "prequential_calibrated_ece": 0.074184,
-      "prequential_calibration_samples": 2020,
+      "prequential_calibrated_brier": 0.252382,
+      "prequential_calibrated_ece": 0.076242,
+      "prequential_calibration_samples": 2116,
       "reliability_bins": [
         {
           "lower": 0.2,
           "upper": 0.3,
-          "samples": 316,
+          "samples": 329,
           "predicted": 0.285714,
-          "observed": 0.389241
+          "observed": 0.386018
         },
         {
           "lower": 0.4,
           "upper": 0.5,
-          "samples": 1167,
+          "samples": 1217,
           "predicted": 0.428571,
-          "observed": 0.429306
+          "observed": 0.429745
         },
         {
           "lower": 0.5,
           "upper": 0.6,
-          "samples": 636,
+          "samples": 668,
           "predicted": 0.571429,
-          "observed": 0.426101
+          "observed": 0.419162
         },
         {
           "lower": 0.7,
           "upper": 0.8,
-          "samples": 37,
+          "samples": 38,
           "predicted": 0.714286,
-          "observed": 0.432432
+          "observed": 0.421053
         }
       ],
-      "expected_calibration_error": 0.063279,
-      "chronological_rolling_brier": 0.269455,
-      "skill_vs_chronological_rolling": 0.061172,
-      "constant_rate_brier_in_sample": 0.244,
-      "skill_vs_in_sample_constant": -0.036771,
-      "mean_predicted": 0.454678,
-      "observed_rate": 0.422542
+      "expected_calibration_error": 0.065402,
+      "chronological_rolling_brier": 0.269761,
+      "skill_vs_chronological_rolling": 0.061429,
+      "constant_rate_brier_in_sample": 0.243611,
+      "skill_vs_in_sample_constant": -0.039319,
+      "mean_predicted": 0.454897,
+      "observed_rate": 0.420071
     },
     "player_receptions": {
       "status": "RESEARCH_ONLY",
-      "samples": 5055,
-      "brier": 0.247567,
+      "samples": 5278,
+      "brier": 0.247786,
       "calibration_acceptance_gate": {
         "status": "RESEARCH_CANDIDATE",
         "brier_improved": true,
@@ -243,53 +243,53 @@
         "eligible_for_live_use": false,
         "reason": "Both diagnostic metrics improved; independent future holdout still required"
       },
-      "prequential_calibrated_brier": 0.247137,
-      "prequential_calibrated_ece": 0.054192,
-      "prequential_calibration_samples": 4850,
+      "prequential_calibrated_brier": 0.24732,
+      "prequential_calibrated_ece": 0.055756,
+      "prequential_calibration_samples": 5073,
       "reliability_bins": [
         {
           "lower": 0.1,
           "upper": 0.2,
-          "samples": 42,
+          "samples": 45,
           "predicted": 0.142857,
-          "observed": 0.261905
+          "observed": 0.266667
         },
         {
           "lower": 0.2,
           "upper": 0.3,
-          "samples": 935,
+          "samples": 978,
           "predicted": 0.285714,
-          "observed": 0.371123
+          "observed": 0.374233
         },
         {
           "lower": 0.4,
           "upper": 0.5,
-          "samples": 2464,
+          "samples": 2562,
           "predicted": 0.428571,
-          "observed": 0.411932
+          "observed": 0.410226
         },
         {
           "lower": 0.5,
           "upper": 0.6,
-          "samples": 1419,
+          "samples": 1491,
           "predicted": 0.571429,
-          "observed": 0.475687
+          "observed": 0.474178
         },
         {
           "lower": 0.7,
           "upper": 0.8,
-          "samples": 195,
+          "samples": 202,
           "predicted": 0.714286,
-          "observed": 0.553846
+          "observed": 0.554455
         }
       ],
-      "expected_calibration_error": 0.057962,
-      "chronological_rolling_brier": 0.270342,
-      "skill_vs_chronological_rolling": 0.084245,
-      "constant_rate_brier_in_sample": 0.244599,
-      "skill_vs_in_sample_constant": -0.012132,
-      "mean_predicted": 0.450897,
-      "observed_rate": 0.426508
+      "expected_calibration_error": 0.059952,
+      "chronological_rolling_brier": 0.269798,
+      "skill_vs_chronological_rolling": 0.081586,
+      "constant_rate_brier_in_sample": 0.244512,
+      "skill_vs_in_sample_constant": -0.013391,
+      "mean_predicted": 0.450955,
+      "observed_rate": 0.425919
     }
   },
   "limitations": "Opportunity-confirmed samples condition on observed attempts, targets or carries and exclude games with zero opportunity; this introduces post-game selection bias and is NOT a pregame hit probability. Snaps, routes, injury status and missing weekly rows are unverified. Synthetic thresholds, not posted odds or real SGP prices; no opponent, joint-correlation, or market EV validation"
