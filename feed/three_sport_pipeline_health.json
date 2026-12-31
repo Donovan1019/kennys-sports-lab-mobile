@@ -1,32 +1,38 @@
 {
-  "checked_at": "2026-12-30T22:45:25.632050+00:00",
-  "status": "operational",
+  "checked_at": "2026-12-31T01:00:13.947322+00:00",
+  "status": "attention_required",
   "sports": [
     {
       "sport": "basketball_nba",
-      "status": "operational",
+      "status": "attention_required",
       "forecast_count": 510,
       "scored_count": 25,
       "newest_forecast_at": "2026-12-23T00:34:46.735919+00:00",
-      "issues": [],
+      "issues": [
+        "stale_forecasts_over_8_days_with_market_events"
+      ],
       "note": "Zero scored forecasts alone is not an error; future games may be pending."
     },
     {
       "sport": "icehockey_nhl",
-      "status": "operational",
+      "status": "attention_required",
       "forecast_count": 279,
       "scored_count": 14,
       "newest_forecast_at": "2026-12-23T00:34:48.035592+00:00",
-      "issues": [],
+      "issues": [
+        "stale_forecasts_over_8_days_with_market_events"
+      ],
       "note": "Zero scored forecasts alone is not an error; future games may be pending."
     },
     {
       "sport": "americanfootball_nfl",
-      "status": "operational",
+      "status": "attention_required",
       "forecast_count": 556,
       "scored_count": 43,
       "newest_forecast_at": "2026-12-23T00:34:52.890742+00:00",
-      "issues": [],
+      "issues": [
+        "stale_forecasts_over_8_days_with_market_events"
+      ],
       "note": "Zero scored forecasts alone is not an error; future games may be pending."
     }
   ],
