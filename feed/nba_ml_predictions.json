@@ -1,46 +1,136 @@
 {
   "status": "validated",
   "sport": "basketball_nba",
-  "generated_at": "2027-01-01T01:21:38.722025+00:00",
+  "generated_at": "2027-01-01T06:56:00.601096+00:00",
   "calibration_passed": true,
   "model_version": "elo-walkforward-v1-holdout-audit",
   "validation_report": {
-    "walk_forward_games": 1563,
-    "brier": 0.21566,
-    "ece": 0.03572,
+    "walk_forward_games": 1572,
+    "brier": 0.21524,
+    "ece": 0.03583,
     "method": "chronological Elo, 200-game burn-in, no odds inputs",
     "holdout": {
-      "games": 353,
-      "start": "2026-11-08T23:00Z",
-      "end": "2026-12-31T03:00Z",
-      "brier": 0.235068,
-      "ece": 0.086872,
-      "constant_baseline_brier": 0.249661,
+      "games": 355,
+      "start": "2026-11-10T00:00Z",
+      "end": "2027-01-01T02:00Z",
+      "brier": 0.234502,
+      "ece": 0.088497,
+      "constant_baseline_brier": 0.249665,
       "beats_constant_baseline": true,
       "method": "untouched chronological final 20%; pregame Elo; descriptive only"
     },
     "holdout_promotion_approved": false,
     "holdout_review_reason": "Holdout metrics are descriptive; independent sportsbook price validation and injury availability remain unverified"
   },
-  "training_cutoff": "2026-12-31T03:00Z",
+  "training_cutoff": "2027-01-01T02:00Z",
   "predictions": [
     {
-      "event_id": "espn:401910234",
-      "team": "Phoenix Suns",
-      "date_et": "2026-12-31",
-      "win_probability": 0.553317,
-      "event": "New York Knicks @ Phoenix Suns",
-      "commence_time": "2027-01-01T02:00:00+00:00",
-      "prediction_created_at": "2027-01-01T01:21:38.722025+00:00"
+      "event_id": "espn:401910235",
+      "team": "Washington Wizards",
+      "date_et": "2027-01-01",
+      "win_probability": 0.132845,
+      "event": "San Antonio Spurs @ Washington Wizards",
+      "commence_time": "2027-01-01T22:00:00+00:00",
+      "prediction_created_at": "2027-01-01T06:56:00.601096+00:00"
     },
     {
-      "event_id": "espn:401910234",
-      "team": "New York Knicks",
-      "date_et": "2026-12-31",
-      "win_probability": 0.446683,
-      "event": "New York Knicks @ Phoenix Suns",
-      "commence_time": "2027-01-01T02:00:00+00:00",
-      "prediction_created_at": "2027-01-01T01:21:38.722025+00:00"
+      "event_id": "espn:401910235",
+      "team": "San Antonio Spurs",
+      "date_et": "2027-01-01",
+      "win_probability": 0.867155,
+      "event": "San Antonio Spurs @ Washington Wizards",
+      "commence_time": "2027-01-01T22:00:00+00:00",
+      "prediction_created_at": "2027-01-01T06:56:00.601096+00:00"
+    },
+    {
+      "event_id": "espn:401910236",
+      "team": "Detroit Pistons",
+      "date_et": "2027-01-01",
+      "win_probability": 0.662589,
+      "event": "Orlando Magic @ Detroit Pistons",
+      "commence_time": "2027-01-02T00:30:00+00:00",
+      "prediction_created_at": "2027-01-01T06:56:00.601096+00:00"
+    },
+    {
+      "event_id": "espn:401910236",
+      "team": "Orlando Magic",
+      "date_et": "2027-01-01",
+      "win_probability": 0.337411,
+      "event": "Orlando Magic @ Detroit Pistons",
+      "commence_time": "2027-01-02T00:30:00+00:00",
+      "prediction_created_at": "2027-01-01T06:56:00.601096+00:00"
+    },
+    {
+      "event_id": "espn:401910237",
+      "team": "Toronto Raptors",
+      "date_et": "2027-01-01",
+      "win_probability": 0.678907,
+      "event": "LA Clippers @ Toronto Raptors",
+      "commence_time": "2027-01-02T00:30:00+00:00",
+      "prediction_created_at": "2027-01-01T06:56:00.601096+00:00"
+    },
+    {
+      "event_id": "espn:401910237",
+      "team": "LA Clippers",
+      "date_et": "2027-01-01",
+      "win_probability": 0.321093,
+      "event": "LA Clippers @ Toronto Raptors",
+      "commence_time": "2027-01-02T00:30:00+00:00",
+      "prediction_created_at": "2027-01-01T06:56:00.601096+00:00"
+    },
+    {
+      "event_id": "espn:401910238",
+      "team": "Milwaukee Bucks",
+      "date_et": "2027-01-01",
+      "win_probability": 0.227943,
+      "event": "Philadelphia 76ers @ Milwaukee Bucks",
+      "commence_time": "2027-01-02T01:00:00+00:00",
+      "prediction_created_at": "2027-01-01T06:56:00.601096+00:00"
+    },
+    {
+      "event_id": "espn:401910238",
+      "team": "Philadelphia 76ers",
+      "date_et": "2027-01-01",
+      "win_probability": 0.772057,
+      "event": "Philadelphia 76ers @ Milwaukee Bucks",
+      "commence_time": "2027-01-02T01:00:00+00:00",
+      "prediction_created_at": "2027-01-01T06:56:00.601096+00:00"
+    },
+    {
+      "event_id": "espn:401910239",
+      "team": "Houston Rockets",
+      "date_et": "2027-01-01",
+      "win_probability": 0.696949,
+      "event": "Dallas Mavericks @ Houston Rockets",
+      "commence_time": "2027-01-02T01:30:00+00:00",
+      "prediction_created_at": "2027-01-01T06:56:00.601096+00:00"
+    },
+    {
+      "event_id": "espn:401910239",
+      "team": "Dallas Mavericks",
+      "date_et": "2027-01-01",
+      "win_probability": 0.303051,
+      "event": "Dallas Mavericks @ Houston Rockets",
+      "commence_time": "2027-01-02T01:30:00+00:00",
+      "prediction_created_at": "2027-01-01T06:56:00.601096+00:00"
+    },
+    {
+      "event_id": "espn:401910240",
+      "team": "Utah Jazz",
+      "date_et": "2027-01-01",
+      "win_probability": 0.147831,
+      "event": "Boston Celtics @ Utah Jazz",
+      "commence_time": "2027-01-02T02:30:00+00:00",
+      "prediction_created_at": "2027-01-01T06:56:00.601096+00:00"
+    },
+    {
+      "event_id": "espn:401910240",
+      "team": "Boston Celtics",
+      "date_et": "2027-01-01",
+      "win_probability": 0.852169,
+      "event": "Boston Celtics @ Utah Jazz",
+      "commence_time": "2027-01-02T02:30:00+00:00",
+      "prediction_created_at": "2027-01-01T06:56:00.601096+00:00"
     }
   ],
   "schedule_source": "espn-public-scoreboard"
