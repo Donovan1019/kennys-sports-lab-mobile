@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-31T23:53:18.468Z",
+  "generated_utc": "2027-01-01T07:37:27.316Z",
   "status": "WALK_FORWARD_RECONSTRUCTION",
   "method": "Scoring-margin fallback only; prior regular season games within same season, minimum four, no same-day outcomes",
   "results_source": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
@@ -83,6 +83,14 @@
       "decisive": 207,
       "brier": 0.21835078918056186,
       "accuracy": 0.6473429951690821
+    },
+    "2026": {
+      "n": 177,
+      "brier_sum": 38.37371723772094,
+      "correct": 119,
+      "decisive": 175,
+      "brier": 0.2168006623600053,
+      "accuracy": 0.68
     }
   }
 }

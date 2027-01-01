@@ -1,6 +1,6 @@
 {
-  "source_commit": "6180c72ece0a089388f1f162755aa87a96874d19",
-  "generated_utc": "2026-12-31T23:53:18.468Z",
+  "source_commit": "573f29ad519d4f4a03ca100b38e6f04867007888",
+  "generated_utc": "2027-01-01T07:37:27.316Z",
   "status": "RETROSPECTIVE_ONLY",
   "method": "Published historical closing forecasts; no point-in-time verification; not independent out-of-sample evidence",
   "seasons": {
@@ -83,9 +83,17 @@
       "decisive": 284,
       "brier": 0.21395073596491232,
       "accuracy": 0.6408450704225352
+    },
+    "2026": {
+      "n": 241,
+      "brier_sum": 49.4288042,
+      "correct": 160,
+      "decisive": 239,
+      "brier": 0.2050987726141079,
+      "accuracy": 0.6694560669456067
     }
   },
-  "skipped": 0,
+  "skipped": 15,
   "results_source": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
   "results_columns": [
     "game_id",
