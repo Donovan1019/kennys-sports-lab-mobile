@@ -1,47 +1,19 @@
 {
-  "generated_at": "2027-01-01T03:43:47.878Z",
+  "generated_at": "2027-01-01T21:30:15.969Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "source": "verified historical player logs + timestamped published DK/FD quotes",
   "games_examined": 30,
   "combinations_examined": 200,
-  "simulated": 89,
-  "blocked": 111,
+  "simulated": 79,
+  "blocked": 121,
   "reasons": {
-    "Fewer than five complete same-game samples": 111
+    "Fewer than five complete same-game samples": 121
   },
+  "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
     {
-      "event_id": "c96a3e9e40569b4ed5a546dff131c61d",
       "event": "Washington Commanders @ Jacksonville Jaguars",
       "kickoff": "2027-01-02T21:31:00Z",
-      "bookmaker": "draftkings",
-      "legs": [
-        {
-          "player": "Austin Ekeler",
-          "market": "player_reception_yds",
-          "selection": "Over",
-          "point": 10.5
-        },
-        {
-          "player": "Ben Sinnott",
-          "market": "player_reception_yds",
-          "selection": "Over",
-          "point": 8.5
-        }
-      ],
-      "joint_rate": 0.598,
-      "trials": 2000,
-      "simulation_status": "EXPERIMENTAL",
-      "paired_events": 5,
-      "betting_eligible": false,
-      "official_combined_price_available": false
-    },
-    {
-      "event_id": "c96a3e9e40569b4ed5a546dff131c61d",
-      "event": "Washington Commanders @ Jacksonville Jaguars",
-      "kickoff": "2027-01-02T21:31:00Z",
-      "bookmaker": "draftkings",
       "legs": [
         {
           "player": "Jayden Daniels",
@@ -50,44 +22,57 @@
           "point": 0.5
         },
         {
-          "player": "Stefon Diggs",
-          "market": "player_reception_yds",
+          "player": "Austin Ekeler",
+          "market": "player_rush_yds",
+          "selection": "Over",
+          "point": 13.5
+        }
+      ],
+      "joint_rate": 0.588,
+      "trials": 2000,
+      "paired_events": 12
+    },
+    {
+      "event": "Washington Commanders @ Jacksonville Jaguars",
+      "kickoff": "2027-01-02T21:31:00Z",
+      "legs": [
+        {
+          "player": "Jacory Croskey-Merritt",
+          "market": "player_rush_yds",
+          "selection": "Over",
+          "point": 42.5
+        },
+        {
+          "player": "Jayden Daniels",
+          "market": "player_rush_yds",
+          "selection": "Over",
+          "point": 30.5
+        }
+      ],
+      "joint_rate": 0.5005,
+      "trials": 2000,
+      "paired_events": 16
+    },
+    {
+      "event": "Washington Commanders @ Jacksonville Jaguars",
+      "kickoff": "2027-01-02T21:31:00Z",
+      "legs": [
+        {
+          "player": "Jayden Daniels",
+          "market": "player_pass_tds",
+          "selection": "Over",
+          "point": 0.5
+        },
+        {
+          "player": "Jacory Croskey-Merritt",
+          "market": "player_rush_yds",
           "selection": "Over",
           "point": 42.5
         }
       ],
-      "joint_rate": 0.5845,
+      "joint_rate": 0.4455,
       "trials": 2000,
-      "simulation_status": "EXPERIMENTAL",
-      "paired_events": 12,
-      "betting_eligible": false,
-      "official_combined_price_available": false
-    },
-    {
-      "event_id": "c96a3e9e40569b4ed5a546dff131c61d",
-      "event": "Washington Commanders @ Jacksonville Jaguars",
-      "kickoff": "2027-01-02T21:31:00Z",
-      "bookmaker": "fanduel",
-      "legs": [
-        {
-          "player": "Ben Sinnott",
-          "market": "player_reception_yds",
-          "selection": "Over",
-          "point": 7.5
-        },
-        {
-          "player": "Austin Ekeler",
-          "market": "player_reception_yds",
-          "selection": "Over",
-          "point": 11.5
-        }
-      ],
-      "joint_rate": 0.579,
-      "trials": 2000,
-      "simulation_status": "EXPERIMENTAL",
-      "paired_events": 5,
-      "betting_eligible": false,
-      "official_combined_price_available": false
+      "paired_events": 16
     }
   ]
 }
