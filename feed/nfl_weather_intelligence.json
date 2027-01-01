@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T12:58:15.554309+00:00",
-  "source_fetched_at": "2027-01-01T12:56:58.867228+00:00",
+  "generated_at": "2027-01-01T22:21:29.481134+00:00",
+  "source_fetched_at": "2027-01-01T22:19:46.641037+00:00",
   "games": [
     {
       "event_id": "401873160",
@@ -15,9 +15,9 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 5.6,
-      "max_gust_mph": 8.5,
-      "min_temperature_f": 51.2
+      "max_wind_mph": 5.7,
+      "max_gust_mph": 9.4,
+      "min_temperature_f": 52.3
     },
     {
       "event_id": "401873158",
@@ -60,9 +60,9 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 7.1,
-      "max_gust_mph": 14.5,
-      "min_temperature_f": 40.3
+      "max_wind_mph": 7.2,
+      "max_gust_mph": 12.8,
+      "min_temperature_f": 40.6
     },
     {
       "event_id": "401873165",
@@ -76,7 +76,7 @@
       "calibration": "UNVERIFIED",
       "alerts": [],
       "status": "UNAVAILABLE",
-      "reason": "Forecast unavailable"
+      "reason": "Outdoor exposure not confirmed"
     },
     {
       "event_id": "401873166",
@@ -89,11 +89,8 @@
       "projection_adjustment": null,
       "calibration": "UNVERIFIED",
       "alerts": [],
-      "status": "COMPLETE",
-      "exposure": "outdoor",
-      "max_wind_mph": 7.9,
-      "max_gust_mph": 19.0,
-      "min_temperature_f": 55.9
+      "status": "UNAVAILABLE",
+      "reason": "Forecast unavailable"
     },
     {
       "event_id": "401873161",
@@ -108,7 +105,7 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 11.4,
+      "max_wind_mph": 11.1,
       "max_gust_mph": 11.0,
       "min_temperature_f": 71.9
     },
@@ -125,9 +122,9 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 13.6,
-      "max_gust_mph": 19.7,
-      "min_temperature_f": 38.6
+      "max_wind_mph": 12.3,
+      "max_gust_mph": 20.4,
+      "min_temperature_f": 38.4
     },
     {
       "event_id": "401873159",
@@ -142,9 +139,9 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 12.4,
-      "max_gust_mph": 10.5,
-      "min_temperature_f": 66.7
+      "max_wind_mph": 12.7,
+      "max_gust_mph": 13.0,
+      "min_temperature_f": 67.3
     },
     {
       "event_id": "401873167",
@@ -159,9 +156,9 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 5.5,
-      "max_gust_mph": 9.2,
-      "min_temperature_f": 46.0
+      "max_wind_mph": 5.6,
+      "max_gust_mph": 9.8,
+      "min_temperature_f": 45.6
     },
     {
       "event_id": "401873168",
@@ -201,9 +198,9 @@
       ],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 12.8,
-      "max_gust_mph": 36.9,
-      "min_temperature_f": 40.5
+      "max_wind_mph": 12.6,
+      "max_gust_mph": 37.1,
+      "min_temperature_f": 40.4
     },
     {
       "event_id": "401873170",
@@ -218,9 +215,9 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 9.0,
-      "max_gust_mph": 21.7,
-      "min_temperature_f": 52.5
+      "max_wind_mph": 4.0,
+      "max_gust_mph": 13.9,
+      "min_temperature_f": 52.1
     },
     {
       "event_id": "401873157",
@@ -235,9 +232,9 @@
       "alerts": [],
       "status": "COMPLETE",
       "exposure": "outdoor",
-      "max_wind_mph": 7.6,
-      "max_gust_mph": 25.3,
-      "min_temperature_f": 29.1
+      "max_wind_mph": 8.1,
+      "max_gust_mph": 25.5,
+      "min_temperature_f": 28.8
     },
     {
       "event_id": "401873171",
@@ -249,23 +246,9 @@
       "stadium": "Lambeau Field",
       "projection_adjustment": null,
       "calibration": "UNVERIFIED",
-      "alerts": [
-        {
-          "condition": "wind",
-          "markets": [
-            "passing yards",
-            "receiving yards",
-            "field goals",
-            "game total"
-          ],
-          "note": "Review deep-route exposure and short-area target distribution; direction and magnitude not calibrated."
-        }
-      ],
-      "status": "COMPLETE",
-      "exposure": "outdoor",
-      "max_wind_mph": 16.9,
-      "max_gust_mph": 38.9,
-      "min_temperature_f": 42.7
+      "alerts": [],
+      "status": "UNAVAILABLE",
+      "reason": "Forecast unavailable"
     }
   ]
 }
