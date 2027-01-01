@@ -1,17 +1,30 @@
 {
   "date": "2026-12-31",
-  "generated_at": "2027-01-01T02:42:04.553985+00:00",
+  "generated_at": "2027-01-01T19:46:29.846952+00:00",
   "sports": {
     "NFL": {
-      "status": "OUTCOMES_UNVERIFIED",
+      "status": "PARTIALLY_SETTLED_MONEYLINES",
       "saved_quotes": 0,
       "eligible_predictions": 64,
       "research_only_predictions": 64,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 0,
-      "settled": [],
-      "pending": 64
+      "graded": 2,
+      "settled": [
+        {
+          "event": "Baltimore Ravens @ Cincinnati Bengals",
+          "market": "h2h",
+          "selection": "Cincinnati Bengals",
+          "outcome": "win"
+        },
+        {
+          "event": "Baltimore Ravens @ Cincinnati Bengals",
+          "market": "h2h",
+          "selection": "Baltimore Ravens",
+          "outcome": "loss"
+        }
+      ],
+      "pending": 62
     },
     "NBA": {
       "status": "NO_VERIFIED_PREGAME_PREDICTIONS",
@@ -31,7 +44,7 @@
       "research_only_predictions": 222,
       "bet_eligible_predictions": 0,
       "blocked_predictions": [],
-      "graded": 26,
+      "graded": 34,
       "settled": [
         {
           "event": "Washington Capitals @ New York Islanders",
@@ -166,6 +179,30 @@
           "outcome": "loss"
         },
         {
+          "event": "Winnipeg Jets @ Calgary Flames",
+          "market": "h2h",
+          "selection": "Calgary Flames",
+          "outcome": "win"
+        },
+        {
+          "event": "Winnipeg Jets @ Calgary Flames",
+          "market": "h2h",
+          "selection": "Winnipeg Jets",
+          "outcome": "loss"
+        },
+        {
+          "event": "New York Rangers @ Dallas Stars",
+          "market": "h2h",
+          "selection": "Dallas Stars",
+          "outcome": "loss"
+        },
+        {
+          "event": "New York Rangers @ Dallas Stars",
+          "market": "h2h",
+          "selection": "New York Rangers",
+          "outcome": "win"
+        },
+        {
           "event": "St. Louis Blues @ Vegas Golden Knights",
           "market": "h2h",
           "selection": "Vegas Golden Knights",
@@ -188,15 +225,39 @@
           "market": "h2h",
           "selection": "Colorado Avalanche",
           "outcome": "loss"
+        },
+        {
+          "event": "Winnipeg Jets @ Calgary Flames",
+          "market": "h2h",
+          "selection": "Calgary Flames",
+          "outcome": "win"
+        },
+        {
+          "event": "Winnipeg Jets @ Calgary Flames",
+          "market": "h2h",
+          "selection": "Winnipeg Jets",
+          "outcome": "loss"
+        },
+        {
+          "event": "New York Rangers @ Dallas Stars",
+          "market": "h2h",
+          "selection": "Dallas Stars",
+          "outcome": "loss"
+        },
+        {
+          "event": "New York Rangers @ Dallas Stars",
+          "market": "h2h",
+          "selection": "New York Rangers",
+          "outcome": "win"
         }
       ],
-      "pending": 196
+      "pending": 188
     }
   },
   "summary": {
-    "verified_picks": 26,
-    "wins": 13,
-    "losses": 13,
+    "verified_picks": 36,
+    "wins": 18,
+    "losses": 18,
     "pushes": 0,
     "roi": null,
     "hit_rate": 0.5
