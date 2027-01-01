@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_05_30PM.pdf",
-  "published_at": "2026-12-31T17:30:00-05:00",
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_10_45PM.pdf",
+  "published_at": "2026-12-31T22:45:00-05:00",
   "games": [
     {
       "date_et": "2026-12-31",
@@ -531,7 +531,7 @@
             {
               "player": "Walker Kessler",
               "player_id": "4433136",
-              "status": "Questionable",
+              "status": "Out",
               "reason": "Injury/Illness - Illness"
             },
             {
@@ -548,7 +548,7 @@
             {
               "player": "Saddiq Bey",
               "player_id": "4397136",
-              "status": "Questionable",
+              "status": "Available",
               "reason": "Injury/Illness - Illness"
             },
             {
@@ -566,19 +566,19 @@
             {
               "player": "Herbert Jones",
               "player_id": "4277813",
-              "status": "Questionable",
+              "status": "Out",
               "reason": "Injury/Illness - Right Ankle Soreness"
             },
             {
               "player": "Jaron Pierre Jr.",
               "player_id": "4703115",
-              "status": "Probable",
+              "status": "Available",
               "reason": "G League - Two-Way"
             },
             {
               "player": "Michael Porter Jr.",
               "player_id": "4278104",
-              "status": "Questionable",
+              "status": "Out",
               "reason": "Injury/Illness - Illness"
             },
             {
@@ -621,7 +621,7 @@
             {
               "player": "Tim Hardaway Jr.",
               "player_id": "2528210",
-              "status": "Questionable",
+              "status": "Out",
               "reason": "Injury/Illness - Head illness"
             }
           ]
@@ -681,7 +681,7 @@
             {
               "player": "Jalen Brunson",
               "player_id": "3934672",
-              "status": "Questionable",
+              "status": "Available",
               "reason": "Injury/Illness - Right Cervical Compression"
             },
             {
@@ -712,6 +712,12 @@
               "player_id": "3155526",
               "status": "Out",
               "reason": "Injury/Illness - Left Knee Tendon Strain"
+            },
+            {
+              "player": "Dejounte Murray",
+              "player_id": "3907497",
+              "status": "Out",
+              "reason": "Injury/Illness - Illness"
             },
             {
               "player": "Koa Peat",
@@ -889,8 +895,27 @@
       "home": "Milwaukee Bucks",
       "teams": {
         "Philadelphia 76ers": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Kentavious Caldwell-Pope",
+              "player_id": "2581018",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Left Toe Sprain"
+            },
+            {
+              "player": "VJ Edgecombe",
+              "player_id": "5124612",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Lumbar Spine Contusion"
+            },
+            {
+              "player": "Ariel Hukporti",
+              "player_id": "4871141",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Achilles Tendon Rupture / Tear"
+            }
+          ]
         },
         "Milwaukee Bucks": {
           "submitted": false,
@@ -905,12 +930,74 @@
       "home": "Houston Rockets",
       "teams": {
         "Dallas Mavericks": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Cooper Flagg",
+              "player_id": "5041939",
+              "status": "Doubtful",
+              "reason": "Injury/Illness - Right Arm Contusion"
+            },
+            {
+              "player": "Daniel Gafford",
+              "player_id": "4278049",
+              "status": "Doubtful",
+              "reason": "Injury/Illness - Left Knee Sprain"
+            },
+            {
+              "player": "Jett Howard",
+              "player_id": "5105806",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Knee Sprain"
+            },
+            {
+              "player": "Kyrie Irving",
+              "player_id": "6442",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Knee Injury Management"
+            },
+            {
+              "player": "Tobi Lawal",
+              "player_id": "5106040",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Ankle Impingement"
+            },
+            {
+              "player": "Dereck Lively II",
+              "player_id": "4683688",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Foot Surgery"
+            },
+            {
+              "player": "Caleb Martin",
+              "player_id": "3138160",
+              "status": "Doubtful",
+              "reason": "Injury/Illness - Left Ankle Contusion"
+            },
+            {
+              "player": "P.J. Washington",
+              "player_id": "4278078",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Fourth Finger Sprain"
+            }
+          ]
         },
         "Houston Rockets": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Tari Eason",
+              "player_id": "4433192",
+              "status": "Questionable",
+              "reason": "Injury/Illness - Left IT Band Strain"
+            },
+            {
+              "player": "Julian Phillips",
+              "player_id": "5105553",
+              "status": "Out",
+              "reason": "G League - Two-Way"
+            }
+          ]
         }
       }
     },
@@ -921,12 +1008,80 @@
       "home": "Utah Jazz",
       "teams": {
         "Boston Celtics": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Devin Carter",
+              "player_id": "4433188",
+              "status": "Doubtful",
+              "reason": "Injury/Illness - Right Wrist Sprain"
+            },
+            {
+              "player": "Mitchell Robinson",
+              "player_id": "4351852",
+              "status": "Questionable",
+              "reason": "Rest"
+            },
+            {
+              "player": "Jayson Tatum",
+              "player_id": "4065648",
+              "status": "Questionable",
+              "reason": "Rest"
+            }
+          ]
         },
         "Utah Jazz": {
-          "submitted": false,
-          "players": []
+          "submitted": true,
+          "players": [
+            {
+              "player": "Jonas Aidoo",
+              "player_id": "4684682",
+              "status": "Questionable",
+              "reason": "G League - Two-Way"
+            },
+            {
+              "player": "Ace Bailey",
+              "player_id": "4873138",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Hip Soreness / Tightness"
+            },
+            {
+              "player": "Josh Green",
+              "player_id": "4432811",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Ankle Sprain"
+            },
+            {
+              "player": "Jaxson Hayes",
+              "player_id": "4397077",
+              "status": "Out",
+              "reason": "Injury/Illness - Left Knee Tendinitis"
+            },
+            {
+              "player": "Chucky Hepburn",
+              "player_id": "4590360",
+              "status": "Questionable",
+              "reason": "G League - Two-Way"
+            },
+            {
+              "player": "Harrison Ingram",
+              "player_id": "4433618",
+              "status": "Questionable",
+              "reason": "G League - Two-Way"
+            },
+            {
+              "player": "Jusuf Nurkic",
+              "player_id": "3102530",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Foot / Heel Injury Management"
+            },
+            {
+              "player": "Darryn Peterson",
+              "player_id": "5041955",
+              "status": "Out",
+              "reason": "Injury/Illness - Right Adductor Strain"
+            }
+          ]
         }
       }
     }
