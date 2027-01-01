@@ -1,0 +1,118 @@
+{
+  "date": "2027-01-01",
+  "updated_at": "2027-01-01T21:39:02.397523+00:00",
+  "providers": {
+    "puckcast": {
+      "status": "UNVERIFIED",
+      "matched": 1,
+      "scheduled": 5
+    },
+    "puckpreview": {
+      "status": "UNVERIFIED",
+      "matched": 1,
+      "scheduled": 5
+    },
+    "valuepuck": {
+      "status": "UNVERIFIED",
+      "matched": 1,
+      "scheduled": 5
+    },
+    "moneypuck": {
+      "status": "UNAVAILABLE",
+      "reason": "[Errno 2] No such file or directory: 'data/moneypuck/nhl.json'"
+    },
+    "dimers": {
+      "status": "UNVERIFIED",
+      "matched": 1,
+      "scheduled": 5
+    },
+    "kennys": {
+      "status": "UNVERIFIED",
+      "matched": 0,
+      "scheduled": 5
+    }
+  },
+  "games": [
+    {
+      "id": "2026020650",
+      "away": "FLA",
+      "home": "NSH",
+      "start": "2027-01-01T19:00:00Z",
+      "state": "CRIT",
+      "away_score": 3,
+      "home_score": 3,
+      "models": {},
+      "consensus": null
+    },
+    {
+      "id": "2026020651",
+      "away": "BOS",
+      "home": "CHI",
+      "start": "2027-01-01T20:00:00Z",
+      "state": "LIVE",
+      "away_score": 1,
+      "home_score": 3,
+      "models": {},
+      "consensus": null
+    },
+    {
+      "id": "2026020652",
+      "away": "NJD",
+      "home": "ANA",
+      "start": "2027-01-01T21:00:00Z",
+      "state": "LIVE",
+      "away_score": 0,
+      "home_score": 0,
+      "models": {},
+      "consensus": null
+    },
+    {
+      "id": "2026020653",
+      "away": "PHI",
+      "home": "SJS",
+      "start": "2027-01-01T21:00:00Z",
+      "state": "LIVE",
+      "away_score": 1,
+      "home_score": 0,
+      "models": {},
+      "consensus": null
+    },
+    {
+      "id": "2026020654",
+      "away": "MIN",
+      "home": "PIT",
+      "start": "2027-01-01T23:00:00Z",
+      "state": "FUT",
+      "away_score": null,
+      "home_score": null,
+      "models": {
+        "puckcast": {
+          "home_probability": 0.354,
+          "away_probability": 0.646,
+          "updated_at": "2027-01-01T19:17:28.196319+00:00"
+        },
+        "puckpreview": {
+          "home_probability": 0.41,
+          "away_probability": 0.5900000000000001,
+          "updated_at": "2027-01-01T21:39:02.397523+00:00"
+        },
+        "valuepuck": {
+          "home_probability": 0.36,
+          "away_probability": 0.64,
+          "updated_at": "2027-01-01T21:39:02.397523+00:00"
+        },
+        "dimers": {
+          "home_probability": 0.375,
+          "away_probability": 0.625,
+          "updated_at": "2027-01-01T21:39:02.397523+00:00"
+        }
+      },
+      "consensus": {
+        "home_probability": 0.37474999999999997,
+        "home_votes": 0,
+        "away_votes": 4,
+        "models": 4
+      }
+    }
+  ]
+}
