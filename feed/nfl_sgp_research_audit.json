@@ -1,78 +1,93 @@
 {
-  "generated_at": "2026-12-31T21:07:18.840Z",
+  "generated_at": "2027-01-01T03:43:47.878Z",
   "status": "RESEARCH_ONLY",
   "betting_eligible": false,
-  "games_examined": 32,
+  "source": "verified historical player logs + timestamped published DK/FD quotes",
+  "games_examined": 30,
   "combinations_examined": 200,
-  "simulated": 78,
-  "blocked": 122,
+  "simulated": 89,
+  "blocked": 111,
   "reasons": {
-    "Fewer than five complete same-game samples": 122
+    "Fewer than five complete same-game samples": 111
   },
-  "source": "PropLine private processing + existing NFL joint simulator",
   "samples": [
     {
-      "event": "Baltimore Ravens @ Cincinnati Bengals",
-      "kickoff": "2027-01-01T01:15:00Z",
+      "event_id": "c96a3e9e40569b4ed5a546dff131c61d",
+      "event": "Washington Commanders @ Jacksonville Jaguars",
+      "kickoff": "2027-01-02T21:31:00Z",
+      "bookmaker": "draftkings",
       "legs": [
         {
-          "player": "Jacoby Brissett",
-          "market": "player_pass_yds",
-          "selection": "Over",
-          "point": 237.5
-        },
-        {
-          "player": "Justice Hill",
+          "player": "Austin Ekeler",
           "market": "player_reception_yds",
           "selection": "Over",
-          "point": 20.5
-        }
-      ],
-      "joint_rate": 0.5985,
-      "trials": 2000,
-      "paired_events": 5
-    },
-    {
-      "event": "Baltimore Ravens @ Cincinnati Bengals",
-      "kickoff": "2027-01-01T01:15:00Z",
-      "legs": [
-        {
-          "player": "Jacoby Brissett",
-          "market": "player_pass_yds",
-          "selection": "Over",
-          "point": 236.5
+          "point": 10.5
         },
         {
-          "player": "Derrick Henry",
-          "market": "player_rush_yds",
+          "player": "Ben Sinnott",
+          "market": "player_reception_yds",
           "selection": "Over",
-          "point": 43.5
+          "point": 8.5
         }
       ],
-      "joint_rate": 0.4165,
+      "joint_rate": 0.598,
       "trials": 2000,
-      "paired_events": 5
+      "simulation_status": "EXPERIMENTAL",
+      "paired_events": 5,
+      "betting_eligible": false,
+      "official_combined_price_available": false
     },
     {
-      "event": "Baltimore Ravens @ Cincinnati Bengals",
-      "kickoff": "2027-01-01T01:15:00Z",
+      "event_id": "c96a3e9e40569b4ed5a546dff131c61d",
+      "event": "Washington Commanders @ Jacksonville Jaguars",
+      "kickoff": "2027-01-02T21:31:00Z",
+      "bookmaker": "draftkings",
       "legs": [
         {
-          "player": "Jacoby Brissett",
-          "market": "player_pass_yds",
+          "player": "Jayden Daniels",
+          "market": "player_pass_tds",
           "selection": "Over",
-          "point": 236.5
+          "point": 0.5
         },
         {
-          "player": "Justice Hill",
-          "market": "player_rush_yds",
+          "player": "Stefon Diggs",
+          "market": "player_reception_yds",
           "selection": "Over",
-          "point": 38.5
+          "point": 42.5
         }
       ],
-      "joint_rate": 0.3955,
+      "joint_rate": 0.5845,
       "trials": 2000,
-      "paired_events": 5
+      "simulation_status": "EXPERIMENTAL",
+      "paired_events": 12,
+      "betting_eligible": false,
+      "official_combined_price_available": false
+    },
+    {
+      "event_id": "c96a3e9e40569b4ed5a546dff131c61d",
+      "event": "Washington Commanders @ Jacksonville Jaguars",
+      "kickoff": "2027-01-02T21:31:00Z",
+      "bookmaker": "fanduel",
+      "legs": [
+        {
+          "player": "Ben Sinnott",
+          "market": "player_reception_yds",
+          "selection": "Over",
+          "point": 7.5
+        },
+        {
+          "player": "Austin Ekeler",
+          "market": "player_reception_yds",
+          "selection": "Over",
+          "point": 11.5
+        }
+      ],
+      "joint_rate": 0.579,
+      "trials": 2000,
+      "simulation_status": "EXPERIMENTAL",
+      "paired_events": 5,
+      "betting_eligible": false,
+      "official_combined_price_available": false
     }
   ]
 }
