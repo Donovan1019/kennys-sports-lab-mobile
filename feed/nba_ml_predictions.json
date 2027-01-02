@@ -1,64 +1,208 @@
 {
   "status": "validated",
   "sport": "basketball_nba",
-  "generated_at": "2027-01-02T01:11:13.017166+00:00",
+  "generated_at": "2027-01-02T06:17:23.947485+00:00",
   "calibration_passed": true,
   "model_version": "elo-walkforward-v1-holdout-audit",
   "validation_report": {
-    "walk_forward_games": 1572,
-    "brier": 0.21524,
-    "ece": 0.03583,
+    "walk_forward_games": 1578,
+    "brier": 0.21492,
+    "ece": 0.03568,
     "method": "chronological Elo, 200-game burn-in, no odds inputs",
     "holdout": {
-      "games": 355,
-      "start": "2026-11-10T00:00Z",
-      "end": "2027-01-01T02:00Z",
-      "brier": 0.234502,
-      "ece": 0.088497,
-      "constant_baseline_brier": 0.249665,
+      "games": 356,
+      "start": "2026-11-10T02:00Z",
+      "end": "2027-01-02T02:30Z",
+      "brier": 0.232841,
+      "ece": 0.086066,
+      "constant_baseline_brier": 0.249874,
       "beats_constant_baseline": true,
       "method": "untouched chronological final 20%; pregame Elo; descriptive only"
     },
     "holdout_promotion_approved": false,
     "holdout_review_reason": "Holdout metrics are descriptive; independent sportsbook price validation and injury availability remain unverified"
   },
-  "training_cutoff": "2027-01-01T02:00Z",
+  "training_cutoff": "2027-01-02T02:30Z",
   "predictions": [
     {
-      "event_id": "espn:401910239",
-      "team": "Houston Rockets",
-      "date_et": "2027-01-01",
-      "win_probability": 0.696949,
-      "event": "Dallas Mavericks @ Houston Rockets",
-      "commence_time": "2027-01-02T01:30:00+00:00",
-      "prediction_created_at": "2027-01-02T01:11:13.017166+00:00"
+      "event_id": "espn:401910241",
+      "team": "Charlotte Hornets",
+      "date_et": "2027-01-02",
+      "win_probability": 0.577432,
+      "event": "Cleveland Cavaliers @ Charlotte Hornets",
+      "commence_time": "2027-01-02T18:00:00+00:00",
+      "prediction_created_at": "2027-01-02T06:17:23.947485+00:00"
     },
     {
-      "event_id": "espn:401910239",
+      "event_id": "espn:401910241",
+      "team": "Cleveland Cavaliers",
+      "date_et": "2027-01-02",
+      "win_probability": 0.422568,
+      "event": "Cleveland Cavaliers @ Charlotte Hornets",
+      "commence_time": "2027-01-02T18:00:00+00:00",
+      "prediction_created_at": "2027-01-02T06:17:23.947485+00:00"
+    },
+    {
+      "event_id": "espn:401910242",
+      "team": "Denver Nuggets",
+      "date_et": "2027-01-02",
+      "win_probability": 0.644994,
+      "event": "New York Knicks @ Denver Nuggets",
+      "commence_time": "2027-01-02T22:00:00+00:00",
+      "prediction_created_at": "2027-01-02T06:17:23.947485+00:00"
+    },
+    {
+      "event_id": "espn:401910242",
+      "team": "New York Knicks",
+      "date_et": "2027-01-02",
+      "win_probability": 0.355006,
+      "event": "New York Knicks @ Denver Nuggets",
+      "commence_time": "2027-01-02T22:00:00+00:00",
+      "prediction_created_at": "2027-01-02T06:17:23.947485+00:00"
+    },
+    {
+      "event_id": "espn:401910243",
+      "team": "Indiana Pacers",
+      "date_et": "2027-01-02",
+      "win_probability": 0.360637,
+      "event": "Minnesota Timberwolves @ Indiana Pacers",
+      "commence_time": "2027-01-03T00:00:00+00:00",
+      "prediction_created_at": "2027-01-02T06:17:23.947485+00:00"
+    },
+    {
+      "event_id": "espn:401910243",
+      "team": "Minnesota Timberwolves",
+      "date_et": "2027-01-02",
+      "win_probability": 0.639363,
+      "event": "Minnesota Timberwolves @ Indiana Pacers",
+      "commence_time": "2027-01-03T00:00:00+00:00",
+      "prediction_created_at": "2027-01-02T06:17:23.947485+00:00"
+    },
+    {
+      "event_id": "espn:401910244",
+      "team": "New Orleans Pelicans",
+      "date_et": "2027-01-02",
+      "win_probability": 0.271499,
+      "event": "Miami Heat @ New Orleans Pelicans",
+      "commence_time": "2027-01-03T00:00:00+00:00",
+      "prediction_created_at": "2027-01-02T06:17:23.947485+00:00"
+    },
+    {
+      "event_id": "espn:401910244",
+      "team": "Miami Heat",
+      "date_et": "2027-01-02",
+      "win_probability": 0.728501,
+      "event": "Miami Heat @ New Orleans Pelicans",
+      "commence_time": "2027-01-03T00:00:00+00:00",
+      "prediction_created_at": "2027-01-02T06:17:23.947485+00:00"
+    },
+    {
+      "event_id": "espn:401910245",
+      "team": "Atlanta Hawks",
+      "date_et": "2027-01-02",
+      "win_probability": 0.661238,
+      "event": "Dallas Mavericks @ Atlanta Hawks",
+      "commence_time": "2027-01-03T00:30:00+00:00",
+      "prediction_created_at": "2027-01-02T06:17:23.947485+00:00"
+    },
+    {
+      "event_id": "espn:401910245",
       "team": "Dallas Mavericks",
-      "date_et": "2027-01-01",
-      "win_probability": 0.303051,
-      "event": "Dallas Mavericks @ Houston Rockets",
-      "commence_time": "2027-01-02T01:30:00+00:00",
-      "prediction_created_at": "2027-01-02T01:11:13.017166+00:00"
+      "date_et": "2027-01-02",
+      "win_probability": 0.338762,
+      "event": "Dallas Mavericks @ Atlanta Hawks",
+      "commence_time": "2027-01-03T00:30:00+00:00",
+      "prediction_created_at": "2027-01-02T06:17:23.947485+00:00"
     },
     {
-      "event_id": "espn:401910240",
+      "event_id": "espn:401910246",
+      "team": "Chicago Bulls",
+      "date_et": "2027-01-02",
+      "win_probability": 0.273695,
+      "event": "Los Angeles Lakers @ Chicago Bulls",
+      "commence_time": "2027-01-03T01:00:00+00:00",
+      "prediction_created_at": "2027-01-02T06:17:23.947485+00:00"
+    },
+    {
+      "event_id": "espn:401910246",
+      "team": "Los Angeles Lakers",
+      "date_et": "2027-01-02",
+      "win_probability": 0.726305,
+      "event": "Los Angeles Lakers @ Chicago Bulls",
+      "commence_time": "2027-01-03T01:00:00+00:00",
+      "prediction_created_at": "2027-01-02T06:17:23.947485+00:00"
+    },
+    {
+      "event_id": "espn:401910247",
+      "team": "Oklahoma City Thunder",
+      "date_et": "2027-01-02",
+      "win_probability": 0.895297,
+      "event": "Utah Jazz @ Oklahoma City Thunder",
+      "commence_time": "2027-01-03T01:00:00+00:00",
+      "prediction_created_at": "2027-01-02T06:17:23.947485+00:00"
+    },
+    {
+      "event_id": "espn:401910247",
       "team": "Utah Jazz",
-      "date_et": "2027-01-01",
-      "win_probability": 0.147831,
-      "event": "Boston Celtics @ Utah Jazz",
-      "commence_time": "2027-01-02T02:30:00+00:00",
-      "prediction_created_at": "2027-01-02T01:11:13.017166+00:00"
+      "date_et": "2027-01-02",
+      "win_probability": 0.104703,
+      "event": "Utah Jazz @ Oklahoma City Thunder",
+      "commence_time": "2027-01-03T01:00:00+00:00",
+      "prediction_created_at": "2027-01-02T06:17:23.947485+00:00"
     },
     {
-      "event_id": "espn:401910240",
+      "event_id": "espn:401910248",
+      "team": "Golden State Warriors",
+      "date_et": "2027-01-02",
+      "win_probability": 0.696922,
+      "event": "Brooklyn Nets @ Golden State Warriors",
+      "commence_time": "2027-01-03T01:30:00+00:00",
+      "prediction_created_at": "2027-01-02T06:17:23.947485+00:00"
+    },
+    {
+      "event_id": "espn:401910248",
+      "team": "Brooklyn Nets",
+      "date_et": "2027-01-02",
+      "win_probability": 0.303078,
+      "event": "Brooklyn Nets @ Golden State Warriors",
+      "commence_time": "2027-01-03T01:30:00+00:00",
+      "prediction_created_at": "2027-01-02T06:17:23.947485+00:00"
+    },
+    {
+      "event_id": "espn:401910249",
+      "team": "Phoenix Suns",
+      "date_et": "2027-01-02",
+      "win_probability": 0.862769,
+      "event": "Sacramento Kings @ Phoenix Suns",
+      "commence_time": "2027-01-03T02:00:00+00:00",
+      "prediction_created_at": "2027-01-02T06:17:23.947485+00:00"
+    },
+    {
+      "event_id": "espn:401910249",
+      "team": "Sacramento Kings",
+      "date_et": "2027-01-02",
+      "win_probability": 0.137231,
+      "event": "Sacramento Kings @ Phoenix Suns",
+      "commence_time": "2027-01-03T02:00:00+00:00",
+      "prediction_created_at": "2027-01-02T06:17:23.947485+00:00"
+    },
+    {
+      "event_id": "espn:401910250",
+      "team": "Portland Trail Blazers",
+      "date_et": "2027-01-02",
+      "win_probability": 0.365973,
+      "event": "Boston Celtics @ Portland Trail Blazers",
+      "commence_time": "2027-01-03T03:00:00+00:00",
+      "prediction_created_at": "2027-01-02T06:17:23.947485+00:00"
+    },
+    {
+      "event_id": "espn:401910250",
       "team": "Boston Celtics",
-      "date_et": "2027-01-01",
-      "win_probability": 0.852169,
-      "event": "Boston Celtics @ Utah Jazz",
-      "commence_time": "2027-01-02T02:30:00+00:00",
-      "prediction_created_at": "2027-01-02T01:11:13.017166+00:00"
+      "date_et": "2027-01-02",
+      "win_probability": 0.634027,
+      "event": "Boston Celtics @ Portland Trail Blazers",
+      "commence_time": "2027-01-03T03:00:00+00:00",
+      "prediction_created_at": "2027-01-02T06:17:23.947485+00:00"
     }
   ],
   "schedule_source": "espn-public-scoreboard"
